@@ -1,0 +1,14 @@
+{
+  "name": "{{name}}",
+  "description": "{{description_json}}",
+  "owner": {
+    "name": "{{maker}}"
+  },
+  "plugins": [
+    {
+      "name": "{{name}}",
+      "source": "./",
+      "description": "{{description_json}}"
+    }
+  ]
+}

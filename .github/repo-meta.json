@@ -1,0 +1,27 @@
+{
+  "description": "Xtarvrse Skills: 114 free AI agent skills with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Plus Frontier Mode. Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skills",
+    "claude-code-plugin",
+    "claude-code-marketplace",
+    "agents-md",
+    "skill-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "antigravity",
+    "gemini-cli",
+    "claude-code",
+    "ai-agents",
+    "plugin-marketplace",
+    "open-source",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

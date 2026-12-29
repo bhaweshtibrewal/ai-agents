@@ -1,0 +1,12 @@
+{
+  "name": "{{name}}",
+  "description": "{{description_json}}",
+  "version": "0.1.0",
+  "author": {
+    "name": "{{maker}}"
+  },
+  "homepage": "https://github.com/{{owner}}/{{name}}",
+  "repository": "https://github.com/{{owner}}/{{name}}",
+  "license": "Apache-2.0",
+  "keywords": ["{{area}}", "agent skill", "xtarvrse"]
+}

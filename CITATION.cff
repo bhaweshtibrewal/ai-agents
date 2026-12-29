@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Xtarvrse Skills"
+abstract: "Xtarvrse Skills: 114 free AI agent skills with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Plus Frontier Mode. Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+date-released: 2026-12-29
+keywords:
+  - "agent skills"
+  - "AI agent skills"
+  - "Claude skills"
+  - "Claude Code skills"
+  - "Claude Code plugin marketplace"
+  - "ChatGPT skills"
+  - "Gemini skills"
+  - "Codex skills"
+  - "Agent Skills format"
+  - "SKILL.md"
+  - "AGENTS.md"
+  - "AI agents"

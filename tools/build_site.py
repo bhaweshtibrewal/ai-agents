@@ -507,11 +507,11 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
     anchors = {slug(h) for h in order} | {"quick-install", "any-chat", "about-the-maker"}
     link = Linker(repo, anchors)
     label = dept_label(m["area"])
-    crumb_items = [(SITE, "")] + ([(label, m["area"] + "/")] if m["crew"] else []) + [(m["title"], m["name"] + "/")]
+    crumb_items = [(SITE, "")] + [(label, m["area"] + "/"), (m["title"], m["name"] + "/")]
     nav, bc = crumbs(crumb_items, depth)
     parts = [f'<main class="wrap read">{nav}', '<section class="hero">']
-    chip_href = f'{up}{m["area"]}/' if m["crew"] else f"{up}#crew"
-    chip_txt = f"{label} crew" if m["crew"] else "Crew lead"
+    chip_href = f'{up}{m["area"]}/'
+    chip_txt = f"{label} crew" if m["crew"] else f"{label} · operating mode"
     parts.append(f'<a class="chip" href="{chip_href}"><span class="dot" aria-hidden="true"></span>{chip_txt}</a>')
     parts.append(f"<h1>{html.escape(m['h1'])}</h1>")
     parts.append(f'<p class="lead">{inline(m["tagline"], link)}.</p>')
@@ -606,21 +606,19 @@ def dept_page(area: str, ms: list[dict], total: int) -> str:
 def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) -> str:
     up = "./"
     crew_n = sum(1 for m in members if m["crew"])
-    modes = [m for m in members if not m["crew"]]
     link = Linker(HUB_REPO, {"crew", "faq", "install"})
     title = f"{SITE}: free Claude skills and AI agents"
     total = len(members)
-    lead = modes[0]["title"] if modes else ""
-    led = f", led by {lead}" if lead else ""
-    desc = fit([f"{total} free, open-source AI agents{led}, with job titles from copy editor to head of SEO. "
+    led = ", each one the lead for its own job"
+    desc = fit([f"{total} free, open-source AI agents{led}, from copy editor to head of SEO. "
                 f"Claude skills that also work in ChatGPT, Gemini and Codex.",
                 f"{total} free, open-source AI agents{led}. Claude skills that also work in ChatGPT and Gemini.",
                 f"{total} free, open-source AI agents{led}."], 155)
     body = ['<main class="wrap">', '<section class="hero read">',
             f'<span class="chip"><span class="dot" aria-hidden="true"></span>{SITE}</span>',
             f"<h1>{total} free AI agents{led}</h1>",
-            (f'<p class="lead">{lead} is the crew lead: it runs the rest. ' if lead else '<p class="lead">')
-            + f'Copy editor, QA lead, head of SEO and {crew_n - 3} more each have a job title. Each crew member is one folder in the '
+            f'<p class="lead">Copy editor, QA lead, head of SEO and {crew_n - 3} more each have a job title. Frontier Mode is '
+            f'the operating mode any agent can run in: it plans, delegates, saves context and keeps going. Each crew member is one folder in the '
             f'open Agent Skills format, so it works as a Claude skill in Claude Code and the Claude apps. It also works in '
             f'ChatGPT and Gemini on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local agents. '
             f'Free and open source under Apache-2.0.</p>',
@@ -635,9 +633,6 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             '<div class="search" role="search"><label for="q" class="label">Search by job, task or word</label>'
             '<input id="q" type="search" placeholder="Try seo, security review, pricing or launch" autocomplete="off">'
             f'<p id="qn" aria-live="polite">{len(members)} agents shown</p></div>']
-    if modes:
-        body.append('<section class="dept"><h2>Crew lead <span class="count">' + str(len(modes)) + "</span></h2>"
-                    '<ul class="grid">' + "".join(card(m, up, False) for m in modes) + "</ul></section>")
     for area in DEPT_ORDER:
         ms = depts.get(area, [])
         if not ms:
@@ -681,9 +676,6 @@ def llms_txt(members: list[dict], depts: dict) -> str:
            f"- [Home]({BASE}): the whole crew by department, with the install lines",
            f"- [Full text for agents]({BASE}llms-full.txt): every skill's description, install line and example prompts",
            f"- [Hub repo]({GH}{HUB_REPO}): the catalogue and the Claude Code marketplace", ""]
-    modes = [m for m in members if not m["crew"]]
-    if modes:
-        out += ["## Crew lead", ""] + [f"- [{m['title']}]({BASE}{m['name']}/): {m['tagline']}" for m in modes] + [""]
     for area in DEPT_ORDER:
         ms = depts.get(area, [])
         if ms:
@@ -719,8 +711,7 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
     by_name = {m["name"]: m for m in members}
     depts: dict[str, list] = {}
     for m in members:
-        if m["crew"]:
-            depts.setdefault(m["area"], []).append(m)
+        depts.setdefault(m["area"], []).append(m)  # Frontier Mode, the operating mode, sits in operations
     for a in depts:
         depts[a].sort(key=lambda x: x["title"].lower())
     hub_readme = (ROOT / "README.md").read_text(encoding="utf-8") if (ROOT / "README.md").is_file() else ""

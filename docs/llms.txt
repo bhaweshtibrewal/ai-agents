@@ -8,10 +8,6 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 - [Full text for agents](https://bhaweshtibrewal.com/ai-agents/llms-full.txt): every skill's description, install line and example prompts
 - [Hub repo](https://github.com/bhaweshtibrewal/xtarvrse-skills): the catalogue and the Claude Code marketplace
 
-## Crew lead
-
-- [Frontier Mode](https://bhaweshtibrewal.com/ai-agents/frontier-mode/): Frontier mode for your AI coding agent: plan, delegate, save and keep going
-
 ## Engineering (https://bhaweshtibrewal.com/ai-agents/engineering/)
 
 - [Agent Runtime Engineer Agent](https://bhaweshtibrewal.com/ai-agents/agent-runtime-engineer-agent/): Agent runs that wake on time, run once and can be observed
@@ -134,6 +130,7 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 - [Context Engineer Agent](https://bhaweshtibrewal.com/ai-agents/context-engineer-agent/): Cut long files into verbatim task cards and split agent context
 - [Context Librarian Agent](https://bhaweshtibrewal.com/ai-agents/context-librarian-agent/): Split an always-loaded instruction file without losing a line
 - [Executive Assistant Agent](https://bhaweshtibrewal.com/ai-agents/executive-assistant-agent/): A short decision list, triaged messages and drafted replies
+- [Frontier Mode](https://bhaweshtibrewal.com/ai-agents/frontier-mode/): Frontier mode for your AI coding agent: plan, delegate, save and keep going
 - [Operations Manager Agent](https://bhaweshtibrewal.com/ai-agents/operations-manager-agent/): Morning health checks, a true accounts map and safe cleanups
 - [Spreadsheet Automation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/spreadsheet-automation-engineer-agent/): Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet
 - [Task Brief Writer Agent](https://bhaweshtibrewal.com/ai-agents/task-brief-writer-agent/): Short checkable briefs for coding sub-agents

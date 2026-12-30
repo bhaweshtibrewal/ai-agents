@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="The AI Crew: 115 free, open-source AI agents, led by Frontier Mode." width="100%">
+  <img src="assets/banner-light.png" alt="The AI Crew: 115 free, open-source AI agents, each one the lead for its own job." width="100%">
 </picture>
 
 # Xtarvrse Skills: free AI agent skills for Claude, ChatGPT and Gemini
@@ -17,8 +17,9 @@
 
 </div>
 
-**Xtarvrse Skills** is a free, open-source crew of 115 AI agents, led by Frontier Mode, the crew lead that runs the
-rest. The other 114 are AI agent skills with a job title each (Copy Editor, QA Lead, Head of SEO and many more). Every skill is one folder in the
+**Xtarvrse Skills** is a free, open-source crew of 115 AI agents, each one the lead for its own job. 114 are AI agent skills with a job
+title each (Copy Editor, QA Lead, Head of SEO and many more). Frontier Mode is the operating mode any agent can run
+in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
 also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
 agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
@@ -173,7 +174,7 @@ the marketplace add command and every skill repo's link back all point there; un
 
 ### What is Xtarvrse Skills?
 
-Xtarvrse Skills is a free, open-source crew of 115 AI agents led by Frontier Mode. The other 114 are agent skills with a job title each. Each crew member is a small
+Xtarvrse Skills is a free, open-source crew of 115 AI agents, each one the lead for its own job: 114 agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 

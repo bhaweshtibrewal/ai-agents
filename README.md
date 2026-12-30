@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="The AI Crew: 115 free, open-source AI agents, led by Frontier Mode." width="100%">
+  <img src="assets/banner-light.png" alt="The AI Crew: 115 free, open-source AI agents, each one the lead for its own job." width="100%">
 </picture>
 
 # Xtarvrse Skills: free AI agent skills for Claude, ChatGPT and Gemini
@@ -17,8 +17,9 @@
 
 </div>
 
-**Xtarvrse Skills** is a free, open-source crew of 115 AI agents, led by Frontier Mode, the crew lead that runs the
-rest. The other 114 are AI agent skills with a job title each (Copy Editor, QA Lead, Head of SEO and many more). Every skill is one folder in the
+**Xtarvrse Skills** is a free, open-source crew of 115 AI agents, each one the lead for its own job. 114 are AI agent skills with a job
+title each (Copy Editor, QA Lead, Head of SEO and many more). Frontier Mode is the operating mode any agent can run
+in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
 also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
 agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
@@ -97,14 +98,6 @@ the Xtarvrse name and logo are not covered by the licence (see `TRADEMARK.md`).
 Every crew member is an AI agent skill with one job, grouped by department below: Claude skills, ChatGPT skills and
 Gemini skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
 legal and people work. Each name links to its own repo.
-
-### Crew lead
-
-Frontier Mode leads the crew and runs the rest: plan, delegate, save and keep going.
-
-| Crew member | What it does | Status | Install |
-|---|---|---|---|
-| [Frontier Mode](https://github.com/bhaweshtibrewal/frontier-mode) | Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction. | Live, v0.2.0 | `/plugin install frontier-mode@xtarvrse-skills` |
 
 ### Engineering skills (23)
 
@@ -231,7 +224,7 @@ Frontier Mode leads the crew and runs the rest: plan, delegate, save and keep go
 | [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent) | Covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you set, a one-page QBR built only from customer-shared figures, event-triggered offers, win-back for quiet one-time buyers, a reply ladder that grades urgency, expansion and clean stops. | Live, v0.1.0 | `/plugin install customer-success-manager-agent@xtarvrse-skills` |
 | [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent) | Triages a batch of support requests: logs each with its kind and deadline, escalates urgent cases first, drafts sourced answers, writes bug reports and prepares deletion or data requests for a person to run. | Live, v0.1.0 | `/plugin install customer-support-agent@xtarvrse-skills` |
 
-### Operations skills (15)
+### Operations skills (16)
 
 | Crew member | What it does | Status | Install |
 |---|---|---|---|
@@ -244,6 +237,7 @@ Frontier Mode leads the crew and runs the rest: plan, delegate, save and keep go
 | [Context Engineer Agent](https://github.com/bhaweshtibrewal/context-engineer-agent) | Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word. | Live, v0.1.0 | `/plugin install context-engineer-agent@xtarvrse-skills` |
 | [Context Librarian Agent](https://github.com/bhaweshtibrewal/context-librarian-agent) | Splits an always-loaded instruction file into a short loader plus topic parts word for word, then proves no line was lost or duplicated. | Live, v0.1.0 | `/plugin install context-librarian-agent@xtarvrse-skills` |
 | [Executive Assistant Agent](https://github.com/bhaweshtibrewal/executive-assistant-agent) | Keeps one short decision list of what only the leader can do and walks it one item at a time, triages forwarded email, drafts replies, writes meeting recaps from the transcript and notes, keeps a waiting-on list, proposes meeting times in both time zones, reviews next week's calendar and writes one-page call briefs. | Live, v0.1.0 | `/plugin install executive-assistant-agent@xtarvrse-skills` |
+| [Frontier Mode](https://github.com/bhaweshtibrewal/frontier-mode) | Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction. | Live, v0.2.0 | `/plugin install frontier-mode@xtarvrse-skills` |
 | [Operations Manager Agent](https://github.com/bhaweshtibrewal/operations-manager-agent) | Confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs vendor intake before any sign-up. | Live, v0.1.0 | `/plugin install operations-manager-agent@xtarvrse-skills` |
 | [Spreadsheet Automation Engineer Agent](https://github.com/bhaweshtibrewal/spreadsheet-automation-engineer-agent) | Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet. | Live, v0.1.0 | `/plugin install spreadsheet-automation-engineer-agent@xtarvrse-skills` |
 | [Task Brief Writer Agent](https://github.com/bhaweshtibrewal/task-brief-writer-agent) | Writes short briefs for coding sub-agents with a goal, read paths, write paths, a checkable finish line and save points, then lints them against a size cap. | Live, v0.1.0 | `/plugin install task-brief-writer-agent@xtarvrse-skills` |
@@ -359,7 +353,7 @@ the marketplace add command and every skill repo's link back all point there; un
 
 ### What is Xtarvrse Skills?
 
-Xtarvrse Skills is a free, open-source crew of 115 AI agents led by Frontier Mode. The other 114 are agent skills with a job title each. Each crew member is a small
+Xtarvrse Skills is a free, open-source crew of 115 AI agents, each one the lead for its own job: 114 agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 

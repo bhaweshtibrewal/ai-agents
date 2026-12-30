@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="The AI Crew: 115 free AI agents, led by Frontier Mode, the crew lead">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="The AI Crew: 115 free AI agents, each one the lead for its own job">
 <defs>
 <radialGradient id="glow" cx="78%" cy="45%" r="55%"><stop offset="0" stop-color="#E8B25B" stop-opacity="0.22"/><stop offset="1" stop-color="#E8B25B" stop-opacity="0"/></radialGradient>
 <radialGradient id="halo"><stop offset="0" stop-color="#E8B25B" stop-opacity=".55"/><stop offset="1" stop-color="#E8B25B" stop-opacity="0"/></radialGradient>
@@ -228,8 +228,8 @@
 <circle cx="89" cy="83" r="4.5" fill="#E8B25B"/>
 <text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  115 AI AGENTS</text>
 <text x="69" y="286" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2.3" fill="#F6F3EC">The AI Crew</text>
-<text x="72" y="342" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">115 free AI agents, led by Frontier Mode, the crew</text>
-<text x="72" y="380" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">lead</text>
+<text x="72" y="342" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">115 free AI agents, each one the lead for its own</text>
+<text x="72" y="380" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">job</text>
 <rect x="72.5" y="516.5" width="719" height="52" rx="26" fill="#15151A" stroke="#2A2A31"/>
 <text x="96" y="549" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" fill="#F6F3EC"><tspan fill="#E8B25B"></tspan>/plugin marketplace add bhaweshtibrewal/xtarvrse-skills</text>
 <text x="813" y="547" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#7C776E">Free and open source · Apache-2.0</text>

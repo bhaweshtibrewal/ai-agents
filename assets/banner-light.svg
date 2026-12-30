@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="The AI Crew: 115 free AI agents, led by Frontier Mode, the crew lead">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="The AI Crew: 115 free AI agents, each one the lead for its own job">
 <defs>
 <radialGradient id="glow" cx="78%" cy="45%" r="55%"><stop offset="0" stop-color="#9A6A14" stop-opacity="0.14"/><stop offset="1" stop-color="#9A6A14" stop-opacity="0"/></radialGradient>
 <radialGradient id="halo"><stop offset="0" stop-color="#9A6A14" stop-opacity=".55"/><stop offset="1" stop-color="#9A6A14" stop-opacity="0"/></radialGradient>
@@ -229,7 +229,7 @@
 <circle cx="73" cy="67" r="4.5" fill="#9A6A14"/>
 <text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  115 AI AGENTS</text>
 <text x="53" y="189" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#0E0E11">The AI Crew</text>
-<text x="56" y="236" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">115 free AI agents, led by Frontier Mode, the crew lead</text>
+<text x="56" y="236" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">115 free AI agents, each one the lead for its own job</text>
 <rect x="56.5" y="303.5" width="575" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>
 <text x="75" y="329" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#0E0E11"><tspan fill="#9A6A14"></tspan>/plugin marketplace add bhaweshtibrewal/xtarvrse-skills</text>
 <text x="653" y="328" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#7A766E">Free and open source · Apache-2.0</text>

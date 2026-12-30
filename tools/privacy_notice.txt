@@ -1,0 +1,52 @@
+# Privacy notice: getting new AI agents first, and asking for help
+Last updated: 30 December 2026
+
+## Who we are
+{SITE}, a free and open-source set of AI agents made by {MAKER}.
+Contact: {CONTACT}.
+
+## What we collect, and only when you send it
+1. "Get new AI agents first": on the crew website, in your terminal with `npx {CLI} join` or from the box on your local crew dashboard. We keep:
+  - your email address (required)
+  - your name and your company, only if you type them
+  - where you signed up (the website, the terminal tool or a help form)
+  - the time you ticked the consent box and the time you confirmed your email
+2. "Get help from {FIRST}" (on a crew member's page):
+  - your name, your email address and what you need help with (required)
+  - your company, only if you type it
+  - which crew member's page you were on
+  - the time you sent it
+3. For both: a scrambled code made from your internet address (IP). We keep the code, never the address itself. We use it only to stop one source from sending too many requests.
+
+## What we do not do
+- We collect nothing unless you type it and press send. The terminal tool and the local dashboard send nothing on their own; the tool shows you exactly what it will send and where before it sends it.
+- No tracking pixels, no analytics tags, no advertising cookies on these forms.
+- We do not buy, sell or rent your details.
+- We do not collect email addresses from anywhere else (no scraping, no lists).
+
+## Why we collect it
+- Your email: to send you news about new AI agents in the crew, after you confirm that you want it.
+- Your help request: to reply to you about it.
+- The scrambled IP code: to block abuse.
+
+## Confirming your email
+After you sign up we send one email with a link. You are on the list only after you click it. If you never click it, we delete your address and details within 7 days.
+
+## Where it is stored and who handles it
+- Stored in a Cloudflare D1 database run by Cloudflare, Inc. on our behalf. The database is set to Cloudflare's European Union jurisdiction, which keeps where it runs and stores data within the European Union.
+- Emails are sent through Resend from an xtarvrse.com address. Resend receives your email address and the email text so it can deliver it.
+- Help requests may be forwarded by email to {FIRST} so he can reply.
+No one else receives your details.
+
+## How long we keep it
+- Unconfirmed sign-ups: deleted within 7 days.
+- Confirmed sign-ups: until you unsubscribe or ask us to delete them.
+- Help requests: deleted 365 days after you send them, or sooner if you ask.
+- Rate-limit records: deleted after one day.
+
+## Stopping and deleting
+- Every news email has an unsubscribe link, and the page you see after confirming has one too. Unsubscribing deletes your email address, your name, your company and any help requests sent from the same email address. It is not just a "do not send" flag.
+- To delete a help request without a sign-up, or for any other question, write to {CONTACT}.
+
+## Changes
+If this notice changes we will update it here with the date at the top.

@@ -154,12 +154,35 @@ def test_allow_patterns_are_exact_lines() -> None:
             assert any(p.fullmatch(line) for p in pats), line
             assert line in FILES["index.html"], line
     assert not any(p.search("someone else " + lines[0]) for p in pats[:-2])
+    first = bs.MAKER_NAME.split()[0]
+    named = [x for x in bs.privacy_lines() if first in x]
+    assert named, "the notice names the maker"
+    for line in named:
+        assert any(p.fullmatch(line) for p in pats), line
+        assert line in FILES["privacy/index.html"], line
 
 
-def test_no_form_while_signup_closed() -> None:
-    assert bs.SIGNUP_URL == "" and bs.PRIVACY_URL == "", "ship with both empty until he opens sign-up"
+def test_signup_open_with_real_urls() -> None:
+    """Sign-up is open (privacy notice approved 30 Dec 13:31): the Worker on its custom domain, the notice on the site."""
+    assert bs.SIGNUP_URL == "https://signup.xtarvrse.com"
+    assert bs.PRIVACY_URL == bs.BASE + "privacy/"
+    home = FILES["index.html"]
+    assert 'data-crew="join"' in home and '"https://signup.xtarvrse.com"' in home
+    assert f'href="{bs.PRIVACY_URL}"' in home
+    member = CATALOG["skills"][0]["name"]
+    assert 'data-crew="lead"' in FILES[f"{member}/index.html"]
+
+
+def test_privacy_page() -> None:
+    page = FILES["privacy/index.html"]
+    assert f'<link rel="canonical" href="{bs.BASE}privacy/">' in page
+    assert "<h1>Privacy notice: getting new AI agents first, and asking for help</h1>" in page
+    assert f"<p>Contact: {bs.CONTACT_HTML}.</p>" in page and "{" + "CONTACT}" not in page and "{" + "FIRST}" not in page and "{" + "SITE}" not in page
+    assert "<form" not in page and EM not in page and "border-left" not in page
+    assert f"<loc>{bs.BASE}privacy/</loc>" in FILES["sitemap.xml"]
     for rel, text in FILES.items():
-        assert "<form" not in text and "data-crew" not in text and "crew-form" not in text, rel
+        if rel.endswith(".html"):
+            assert 'privacy/">Privacy</a></div></footer>' in text, rel
 
 
 def test_forms_when_signup_open() -> None:
@@ -213,6 +236,8 @@ def test_design_pieces() -> None:
         for b in banned:
             assert b not in page, (rel, b)
         assert page.count("<style>") <= 2 and "prefers-color-scheme:dark" in page, rel
+        if rel == "privacy/index.html":
+            continue  # a plain document: no swarm, no maker block
         assert page.count('<svg class="sw"') == 1 and "prefers-reduced-motion" in page, rel
         assert 'href="#get-help"' in page or rel == "404.html", rel
     home = FILES["index.html"]

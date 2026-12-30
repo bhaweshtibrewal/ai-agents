@@ -62,10 +62,15 @@ def url_patterns() -> list[str]:
     return [re.escape(BASE) + r"[A-Za-z0-9./#-]*",
             re.escape(f"https://raw.githubusercontent.com/{USER}/") + r"[a-z0-9-]+/main/assets/social-preview\.png"]
 MAKER_HTML = ""  # set by build() from README.md
-# Opt-in sign-up and the help form (his ask 30 Dec 11:59: opt-in only). Both stay empty until he approves the privacy
-# notice and opens the endpoint; while either is empty the site renders no form at all.
-SIGNUP_URL = ""   # the crew-signup Worker, for example https://signup.example.com (https only)
-PRIVACY_URL = ""  # the published privacy notice the consent boxes link to (https only)
+# Opt-in sign-up and the help form (his ask 30 Dec 11:59: opt-in only; privacy notice approved 30 Dec 13:31, "privacy
+# ok"). While either is empty the site renders no form at all.
+SIGNUP_URL = "https://signup.xtarvrse.com"  # the crew-signup Worker on its custom domain (https only)
+PRIVACY_PATH = "privacy/"
+PRIVACY_URL = DEFAULT_BASE + PRIVACY_PATH    # the published notice the consent boxes link to; follows --base
+PRIVACY_SRC = ROOT / "tools" / "privacy_notice.txt"  # the approved words, with {SITE} {MAKER} {FIRST} {CLI} {CONTACT}
+# The approved contact address, written with the &#64; entity. Every browser shows the plain address; simple address
+# harvesters miss it and this public repo stays free of raw addresses (tools/check_repo.py).
+CONTACT_HTML = "hello&#64;xtarvrse.com"
 MAKER_TXT = f"Made by {MAKER_NAME} ({GH}{USER}). Help: https://www.linkedin.com/in/{USER}"
 
 def _min(css: str) -> str:
@@ -339,6 +344,16 @@ summary::-webkit-details-marker{display:none}
 .help a{font-weight:500;text-decoration-color:var(--a)}
 .foot{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;color:var(--muted);font-size:14px}
 .foot a{color:var(--soft)}
+
+/* the privacy notice */
+.doc{max-width:72ch;margin:48px auto 0}
+.doc h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.03em;margin:0 0 8px}
+.doc h2{font-size:1.2rem;margin:36px 0 10px}
+.doc p,.doc li{color:var(--soft)}
+.doc p{margin:0 0 12px}
+.doc ol,.doc ul{padding-left:22px;margin:0 0 12px}
+.doc li{margin:0 0 6px}
+.doc li p{color:var(--fg);margin:0 0 6px}
 """.replace("ACCENT_L", _ACCENT_L).replace("ACCENT_D", _ACCENT_D))
 
 # Copy buttons (shown only when the script runs) and folds that open when their anchor is the target.
@@ -366,12 +381,14 @@ if(q.value)run()})();
 </script>"""
 
 
-FORM_CSS = """<style>.crew-form{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:40px 0 0}
+# The form rules join the one inline style sheet (a page carries at most two <style> blocks: the sheet and its accent).
+FORM_CSS = """.crew-form{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:40px 0 0}
 .crew-form h2{margin:0 0 6px;padding:0}.crew-form form{display:grid;gap:10px;margin-top:10px}.crew-form label{display:grid;gap:4px;font-size:.92em;color:var(--soft)}
 .crew-form input,.crew-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .crew-form .consent{display:block}.crew-form .consent input{margin-right:6px}.crew-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .crew-form button{justify-self:start;font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer}
-.crew-form .msg{margin:0;font-size:.92em;color:var(--soft)}</style>"""
+.crew-form .msg{margin:0;font-size:.92em;color:var(--soft)}"""
+CSS += _min(FORM_CSS)
 
 FORM_JS = """<script>
 (function(){var ep=%s;[].forEach.call(document.querySelectorAll('form[data-crew]'),function(f){f.addEventListener('submit',function(e){
@@ -404,7 +421,7 @@ def join_box() -> str:
     if not signup_open():
         return ""
     priv = html.escape(PRIVACY_URL)
-    return (f'{FORM_CSS}<section class="crew-form" id="get-new-agents" aria-labelledby="join-h">'
+    return (f'<section class="crew-form" id="get-new-agents" aria-labelledby="join-h">'
             '<h2 id="join-h">Get new AI agents first</h2>'
             '<p class="msg">One email when a new crew member joins. Nothing else.</p>'
             '<form data-crew="join">'
@@ -436,6 +453,71 @@ def lead_box(repo: str) -> str:
             f'{_hp()}<label class="consent"><input type="checkbox" name="consent" required>I agree that my details are used '
             f'to reply to me, as the <a href="{priv}">privacy notice</a> says.</label>'
             '<button type="submit">Send</button><p class="msg" aria-live="polite"></p></form></section>')
+
+
+def privacy_lines() -> list[str]:
+    """The approved privacy notice, word for word, one HTML line per source line (so the banned-words check can allow
+    exactly these lines: see allow_patterns). Source: tools/privacy_notice.txt."""
+    subs = {"{SITE}": SITE, "{MAKER}": MAKER_NAME, "{FIRST}": MAKER_NAME.split()[0], "{CLI}": f"{USER}-crew"}
+
+    def txt(s: str) -> str:
+        for k, v in subs.items():
+            s = s.replace(k, v)
+        parts = s.split("`")
+        out = "".join(f"<code>{html.escape(x, quote=False)}</code>" if i % 2 else html.escape(x, quote=False)
+                      for i, x in enumerate(parts))
+        return out.replace("{CONTACT}", CONTACT_HTML)
+
+    out: list[str] = []
+    stack: list[str] = []  # closing tags still open, outermost first
+
+    def close(level: int) -> None:
+        while len(stack) > level:
+            out.append(stack.pop())
+
+    for raw in PRIVACY_SRC.read_text(encoding="utf-8").splitlines():
+        line = raw.rstrip()
+        num = re.match(r"\d+\. (.*)", line)
+        if not line:
+            close(0)
+        elif line.startswith("## "):
+            close(0)
+            out.append(f"<h2>{txt(line[3:])}</h2>")
+        elif line.startswith("# "):
+            close(0)
+            out.append(f"<h1>{txt(line[2:])}</h1>")
+        elif num:
+            if stack[:1] != ["</ol>"]:
+                close(0)
+                out.append("<ol>")
+                stack.append("</ol>")
+            close(1)
+            out.append(f"<li><p>{txt(num.group(1))}</p>")
+            stack.append("</li>")
+        elif line.startswith("  - ") and len(stack) >= 2:
+            if len(stack) == 2:
+                out.append("<ul>")
+                stack.append("</ul>")
+            out.append(f"<li>{txt(line[4:])}</li>")
+        elif line.startswith("- "):
+            if stack != ["</ul>"]:
+                close(0)
+                out.append("<ul>")
+                stack.append("</ul>")
+            out.append(f"<li>{txt(line[2:])}</li>")
+        else:
+            close(0)
+            out.append(f"<p>{txt(line)}</p>")
+    close(0)
+    return out
+
+
+def privacy_page() -> str:
+    body = "\n".join(['<main class="wrap"><article class="doc" id="privacy">', *privacy_lines(), "</article></main>"])
+    return shell(path=PRIVACY_PATH, title=f"Privacy notice | {SITE}",
+                 desc=("What the AI Crew sign-up and help forms keep and why, where it is stored, how long we keep it "
+                       "and how to delete it."),
+                 image=RAW.format(repo=HUB_REPO), body=body, lds=[], depth=1, accent=None, absolute=True)
 
 
 # ---------------------------------------------------------------- Markdown (the small subset the READMEs use)
@@ -698,7 +780,8 @@ def shell(*, path: str, title: str, desc: str, image: str, body: str, lds: list,
     ]
     foot = (f'<footer class="foot"><div class="wrap">Free and open source under Apache-2.0.\n'
             f'{SITE}, Copyright 2026 {MAKER_NAME}.\n<a href="{GH}{HUB_REPO}">Source on GitHub</a> · '
-            f'<a href="{up}llms.txt">llms.txt</a> · <a href="{up}sitemap.xml">Sitemap</a></div></footer>')
+            f'<a href="{up}llms.txt">llms.txt</a> · <a href="{up}sitemap.xml">Sitemap</a> · '
+            f'<a href="{up}{PRIVACY_PATH}">Privacy</a></div></footer>')
     tail = "\n".join(x for x in (COPY_JS, script) if x)
     return "\n".join(x for x in head if x) + "\n" + body + "\n" + foot + "\n" + tail + "\n</body>\n</html>\n"
 
@@ -1145,6 +1228,8 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
     for m in members:
         files[f"{m['name']}/index.html"] = member_page(m, by_name, depts)
         paths.append(m["name"] + "/")
+    files[f"{PRIVACY_PATH}index.html"] = privacy_page()
+    paths.append(PRIVACY_PATH)
     files["sitemap.xml"] = sitemap(paths)
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
     files["llms.txt"] = llms_txt(members, depts)
@@ -1194,8 +1279,10 @@ def maker_html() -> str:
 
 
 def allow_patterns() -> list[str]:
-    """Anchored, exact-line patterns for the maker block, plus the two URL patterns."""
+    """Anchored, exact-line patterns for the maker block and the privacy notice lines that name the maker, plus the two URL patterns."""
+    names = (MAKER_NAME.split()[0].lower(), USER.lower())
     lines = [x for x in maker_lines() if x not in ("<ul>", "</ul>")] + [help_heading()]
+    lines += [x for x in privacy_lines() if any(n in x.lower() for n in names)]
     return ["^" + re.escape(x) + "$" for x in lines] + url_patterns()
 
 
@@ -1208,10 +1295,12 @@ def main() -> int:
     ap.add_argument("--base", default=DEFAULT_BASE,
                     help="canonical base URL of the site, https and ending in / (default: %(default)s)")
     a = ap.parse_args()
-    global BASE
+    global BASE, PRIVACY_URL
     if not re.fullmatch(r"https://[a-z0-9.-]+(/[a-z0-9._-]+)*/", a.base):
         raise SystemExit("build_site: --base must be an https URL ending in /")
     BASE = a.base
+    if PRIVACY_URL == DEFAULT_BASE + PRIVACY_PATH:
+        PRIVACY_URL = BASE + PRIVACY_PATH
     if a.allow_patterns:
         print("\n".join(allow_patterns()))
         return 0

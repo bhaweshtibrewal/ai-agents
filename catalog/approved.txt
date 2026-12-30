@@ -1,5 +1,5 @@
 # Releases the owner approved by hand, one a line: the agent, a space and the full commit. Example:
 #   example-agent 0123456789abcdef0123456789abcdef01234567
-# Auto publish takes a release in by itself only when text and pictures alone changed. Anything that can run waits until
+# Auto publish takes a release in by itself only when plain prose and pictures alone changed. Anything else waits until
 # its commit stands here. The line is a yes to that one commit: its CI and every content check must still pass.
 # The issue "Auto publish needs a look" has the line ready to copy. Old lines do no harm and can go.

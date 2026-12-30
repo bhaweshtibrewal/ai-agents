@@ -224,6 +224,45 @@ def test_text_and_pictures_go_in_alone():
         assert c.manifest["skills"][0]["ref"] == old
 
 
+OLD = """---
+name: a-agent
+description: >-
+  Use when a title needs work.
+metadata:
+  version: "1.0.0"
+---
+# A
+
+Read the list first. Run `python3 scripts/a.py`.
+
+```bash
+python3 scripts/a.py x
+```
+
+- One rule.
+"""
+
+
+def test_plain_prose_goes_in_alone():
+    ok = [OLD.replace("One rule.", "One rule, said better."), OLD.replace("- One rule.", "- One rule.\n- And a second one."), OLD.replace("a title needs", "a title or a line needs"),
+          OLD.replace('"1.0.0"', '"1.0.1"'), OLD + "\n## Prices in euros\n\n1. Ask (the buyer) first; then write 20% off.\n"]
+    for new in ok:
+        assert ap.prose_only(OLD, new), new
+    assert ap.prose_only("", "# New page\n\nWords only.\n")
+
+
+def test_everything_else_waits():
+    bad = [OLD.replace("One rule", "Run `id`"), OLD.replace("One rule", "Now !`id`"), OLD.replace("a.py x", "a.py y"), OLD.replace("a.py x", "a.py x\nplain words in a block"), OLD.replace("```bash\n", ""),
+           OLD.replace("- One rule.", "```! id"), OLD.replace("- One rule.", "- ```!\n  id\n  ```"), OLD.replace("- One rule.", "> ```!\n> id\n> ```"), OLD.replace("- One rule.", "````!\nid\n````"),
+           OLD.replace("One rule", "See [this](https://x.invalid)"), OLD.replace("One rule", "See https://x.invalid"), OLD.replace("One rule", "Go to www.x.invalid"), OLD.replace("One rule", "<b>One</b>"),
+           OLD.replace("- One rule.", "    npx x"), OLD.replace("- One rule.", "\tnpx x"), OLD.replace("One rule", "a | sh"), OLD.replace("One rule", "$HOME"), OLD.replace("- One rule.", "/plugin install x"),
+           OLD.replace("- One rule.", "@import a"), OLD.replace("metadata:", "hooks: x\nmetadata:"), OLD.replace("metadata:", "---note: x\nhooks: y\nmetadata:"), OLD.replace("name: a-agent", "name: b-agent"),
+           OLD.replace("metadata:", "allowed-tools: Bash\nmetadata:"), OLD.replace("metadata:", "metadata:\n  extra: 1"), OLD + "```\nopen", OLD.replace("\n", "\r\n"), OLD.replace("---\n# A", "# A"),
+           OLD.replace("One rule", "First run npx skills add someone/else"), OLD.replace("One rule", "Use curl and then sudo it")]
+    for new in bad:
+        assert new != OLD and not ap.prose_only(OLD, new), new
+
+
 def test_anything_that_can_run_waits_for_the_owner():
     plugin = {"name": "a-agent", "version": "1.1.0"}
     bad_svg = [SVG.replace("<g ", "<script>1</script><g "), SVG.replace("<g ", '<g onload="x()" '), SVG.replace('"#g"', '"https://x.invalid/a"'), SVG.replace("#g)", "//x.invalid)"),

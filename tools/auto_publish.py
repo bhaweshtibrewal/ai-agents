@@ -75,9 +75,13 @@ HELD_MAX = 40  # an issue holds 65,536 characters
 PLUGIN = ".claude-plugin/plugin.json"
 SVG = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc style rect circle ellipse line polyline polygon path text tspan clipPath mask pattern use linearGradient radialGradient stop".split())
-# Claude Code runs these when it loads a skill, before any model reads it: !`command` and a ```! block
-RUNS = re.compile(r"(?:^|[\s(])!`[^`\n]|^\s*(?:```|~~~)\s*!", re.M)
-INSTALLS = re.compile(r"\b(?:npx|npm|pnpm|yarn|bunx?|uvx?|pipx?3?|brew|apt|apt-get|cargo|docker|gh|git|curl|wget|iwr|irm)\s+\S|/plugin\b|\bplugin\s+(?:marketplace|install)\b|\bcp\s+-|\bsudo\b", re.I)
+# A list of dangerous commands can always be dodged, so this is the other way round: a changed line goes in alone only when it is
+# plain prose. Anything with code marks, markup, an address or a shell's special signs waits for the owner's yes to that commit.
+NOT_PROSE = re.compile(r"[`~<>$|\\{}]|://|^(?: {4}|\t)|!\[|\]\(|^\s*[/!@]|\bwww\.|[^\S\n ]")
+# second net: a command written as plain words
+INSTALLS = re.compile(r"\b(?:npx|npm|pnpm|yarn|bunx?|deno|uvx?|pipx?3?|python3?|node|bash|zsh|sh|pwsh|powershell|brew|apt|apt-get|cargo|docker|gh|git|curl|wget|iwr|irm|chmod|eval|exec)\s+[\w./-]|\bplugin\s+(?:marketplace|install)\b|\bsudo\b", re.I)
+FENCE = re.compile(r"^\s{0,3}(?:[-*+>]\s+|\d+[.)]\s+)*(?:`{3}|~{3})")
+FREE_KEYS = ("description", "version")  # front matter a release may change by itself; checked() holds both to their own rules
 
 
 class Stop(Exception):
@@ -249,6 +253,44 @@ def _picture_ok(path: str, data: bytes) -> bool:
     return True
 
 
+def _front(text: str) -> tuple[list[str], str] | None:
+    """The front matter lines without the free keys, and the body. None when its end is not beyond doubt."""
+    if not text.startswith("---\n"):
+        return [], text
+    lines = text.split("\n")
+    end = next((k for k, l in enumerate(lines[1:], 1) if l.startswith("---")), None)
+    if end is None or lines[end] != "---":
+        return None
+    kept, free = [], False
+    for l in lines[1:end]:
+        if not l.startswith((" ", "\t")) and l.strip():
+            free = l.split(":", 1)[0] in FREE_KEYS
+        elif re.fullmatch(r'  version: "[0-9.]+"', l):
+            continue
+        if not free:
+            kept.append(l)
+    return kept, "\n".join(lines[end + 1:])
+
+
+def prose_only(old: str, new: str) -> bool:
+    """True when every changed line is plain prose: no code, markup or address. The code around it stands where it stood."""
+    a, b = _front(old), _front(new)
+    if a is None or b is None or a[0] != b[0] or "\r" in new:
+        return False
+    was, now = a[1].split("\n"), b[1].split("\n")
+    if [l for l in was if NOT_PROSE.search(l)] != [l for l in now if NOT_PROSE.search(l)]:
+        return False  # a line that is not prose came, went, moved or changed
+    before, inside = set(was), False
+    for l in now:
+        if FENCE.match(l):
+            inside = not inside
+        elif inside and l not in before:
+            return False
+        elif l not in before and INSTALLS.search(l):
+            return False
+    return not inside
+
+
 def held(d: pathlib.Path, name: str, old: str, new: str) -> list[str]:
     """Why the step from old to new needs the owner, one line for each file. Empty when all of it is text and pictures. d holds both."""
     why = []
@@ -274,12 +316,10 @@ def held(d: pathlib.Path, name: str, old: str, new: str) -> list[str]:
             data = BM._git(d, "cat-file", "blob", blob)
             if bad := BM.gate_problems(path, data):
                 why += bad
-            elif RUNS.search(data.decode("utf-8")):
-                why.append(f"{path}: a command that runs when the skill loads")
-            elif path == "README.md":
-                before = {" ".join(l.split()) for l in BM._git(d, "cat-file", "blob", f"{old}:{path}").decode("utf-8", "replace").splitlines()} if was != "000000" else set()
-                if any(INSTALLS.search(l) and " ".join(l.split()) not in before for l in data.decode("utf-8").splitlines()):
-                    why.append(f"{path}: a new or changed command line")
+            else:
+                before = BM._git(d, "cat-file", "blob", f"{old}:{path}").decode("utf-8", "replace") if was != "000000" else ""
+                if not prose_only(before, data.decode("utf-8")):
+                    why.append(f"{path}: more than plain prose changed")
     return why
 
 

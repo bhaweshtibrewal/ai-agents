@@ -7,22 +7,29 @@
 
 A spec writer runs `check` on their own folder. It copies the agent repo and the spec's examples/ to a temporary
 folder, runs every command there twice with a throwaway HOME inside a macOS sandbox (no network, no writes outside that
-folder, no reads of the real home folder or of other temporary folders, no clipboard and no keychain), then saves what
-was printed to SPEC_DIR/runs.json. On a machine without that sandbox nothing is run and the check fails. That file is
-only ever written by this tool. Standard library only.
+folder, no reads of the real home folder or of other temporary folders, no launchctl, no other process, no terminal, no
+clipboard and no keychain: whatever is not on its short list is refused), then saves what was printed to
+SPEC_DIR/runs.json. On a machine without that sandbox nothing is run and the check fails. That file is only ever written
+by this tool. Standard library only.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import ctypes
 import hashlib
 import json
 import os
 import pathlib
 import re
+import secrets
 import shutil
+import signal
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 
 HUB = pathlib.Path(__file__).resolve().parents[1]
 PARENT = HUB.parent
@@ -37,6 +44,7 @@ OXFORD = re.compile(r"[^,.;:!?()\n|]+,[^,.;:!?()\n|]+,\s+(and|or)\s", re.I)
 DASHES = (chr(0x2014), chr(0x2013))
 TOP = {"agent", "promise", "wont", "works", "description", "cwd", "env", "runs", "demo", "rows", "notes"}
 RUN = {"cmd", "pre", "exit", "varies", "network", "cwd"}
+SKIP = (".git", "node_modules", "__pycache__", ".venv")  # never copied into a box
 
 
 def repo_of(agent: str) -> pathlib.Path:
@@ -170,6 +178,7 @@ def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[s
             if not repo_of(other).is_dir():
                 errs.append(f"description: {other} is not an agent in the crew")
     runs = spec.get("runs", {})
+    errs += [f"env: {k!r} is not a plain variable name" for k in spec.get("env") or {} if not re.fullmatch(r"[A-Za-z_]\w*", k)]
     for key, r in runs.items():
         if extra := set(r) - RUN:
             errs.append(f"runs.{key}: unknown keys {sorted(extra)}")
@@ -178,7 +187,11 @@ def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[s
             continue
         if any(x in r["cmd"] for x in DASHES):
             errs.append(f"runs.{key}: no long dash in a command")
-        cwd = workdir(repo, agent, cwd_of(spec, r, folder))
+        try:
+            cwd = workdir(repo, agent, cwd_of(spec, r, folder))
+        except Leaves as e:
+            errs.append(f"runs.{key}: cwd {e}")
+            continue
         toks = [t.strip("'\"") for t in re.split(r"[\s;|&]+", r["cmd"])]
         if not r.get("network") and not any("/" in t and pathlib.Path(os.path.normpath(cwd / t)).is_file() for t in toks):
             errs.append(f"runs.{key}: the command runs no file of this repo (looked from {cwd.relative_to(repo) if cwd != repo else 'the repo root'})")
@@ -199,7 +212,11 @@ def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[s
                     style(f"{where} note", item["note"], 70, False, errs)
             return
         ba = block["before_after"]
-        src = repo / ba.get("source", "")
+        try:
+            src = inside(repo, ba.get("source") or "")
+        except Leaves as e:
+            errs.append(f"{where}: source {e}")
+            return
         if not ba.get("source") or not src.is_file():
             errs.append(f"{where}: source file not found in the repo: {ba.get('source')}")
             return
@@ -262,69 +279,180 @@ def cwd_of(spec: dict, run: dict, folder: pathlib.Path) -> str:
     return run.get("cwd") or spec.get("cwd") or ("examples" if (folder / "examples").is_dir() else "skill")
 
 
+class Leaves(ValueError):
+    """A path in a spec that points out of the repo."""
+
+
+def inside(root: pathlib.Path, rel: str) -> pathlib.Path:
+    """root/rel. Raises Leaves when rel is absolute, climbs with .. or passes through a link."""
+    if not isinstance(rel, str) or rel.startswith("/") or ".." in (parts := pathlib.PurePosixPath(rel).parts):
+        raise Leaves(f'"{rel}" leaves the repo, give a path inside it')
+    at = root
+    for part in parts:
+        at = at / part
+        if at.is_symlink():
+            raise Leaves(f'"{rel}" goes through a link, put the folder or file itself there')
+    return at
+
+
 def workdir(root: pathlib.Path, agent: str, cwd: str) -> pathlib.Path:
-    return {"skill": root / "skills" / agent, "root": root}.get(cwd, root / cwd)
+    return inside(root, {"skill": f"skills/{agent}", "root": "."}.get(cwd, cwd))
 
 
 class NoSandbox(RuntimeError):
     """This machine cannot box a command in. Nothing was run."""
 
 
-# What a run has no business talking to: the clipboard, the keychain, other apps.
-NO_MACH = ("com.apple.pasteboard.1", "com.apple.SecurityServer", "com.apple.securityd.xpc", "com.apple.coreservices.launchservicesd",
-           "com.apple.coreservices.appleevents", "com.apple.dnssd.service")
+# The box. Everything is refused, then the few things bash and python need are allowed: read the system and the tools, start
+# programs, look at this machine's facts and work in one folder. Nothing here starts or steers a launchd job or reaches the
+# terminal, another app or another process. Both rules on process facts are needed, and by name: with one of them missing
+# a run could read the variables of this user's other processes (seen on macOS 27.3).
+SYSTEM = ("/usr", "/bin", "/sbin", "/System", "/Library", "/opt/homebrew", "/Applications/Xcode.app", "/private/etc", "/private/var/select",
+          "/private/var/db/timezone", "/private/var/db/dyld", "/private/var/db/xcode_select_link", "/dev/fd")
+DEVICES = ("/dev/null", "/dev/zero", "/dev/random", "/dev/urandom", "/dev/dtracehelper")
+MACH = ("com.apple.system.opendirectoryd.libinfo", "com.apple.system.notification_center", "com.apple.system.logger")
+MACH_NET = ("com.apple.SystemConfiguration.configd", "com.apple.dnssd.service", "com.apple.trustd.agent", "com.apple.trustd")
+# Programs that ask another process to act for them. The rules above already leave them helpless, this names them.
+NO_EXEC = ("/bin/launchctl", "/usr/bin/open", "/usr/bin/osascript", "/usr/bin/at", "/usr/bin/crontab", "/usr/bin/shortcuts", "/usr/bin/automator",
+           "/usr/bin/ssh", "/usr/bin/sudo", "/usr/bin/su", "/usr/bin/login", "/usr/bin/security", "/usr/bin/pbcopy", "/usr/bin/pbpaste")
 
 
-def sandbox(work: pathlib.Path, network: bool, loopback=False) -> list[str]:
-    """The command prefix that boxes a run in. Raises NoSandbox where there is none: a run is never started open."""
+def rule(what: str, kind: str, names) -> str:
+    return f"(allow {what} " + " ".join(f'({kind} "{x}")' for x in names) + ")"
+
+
+def sandbox(work: pathlib.Path, network: bool, loopback=False, mark="face.box") -> list[str]:
+    """The command prefix that boxes a run in. Raises NoSandbox where there is none: a run is never started open.
+    work is a real path (see Workspace). It is not resolved here, so a link put in its place later changes nothing."""
     if sys.platform != "darwin" or not (exe := shutil.which("sandbox-exec", path=SAFE_PATH)):
         raise NoSandbox("no sandbox on this machine (it needs macOS and sandbox-exec), so nothing was run")
-    w, home = work.resolve(), pathlib.Path.home().resolve()
-    if '"' in f"{w}{home}" or "\\" in f"{w}{home}":
+    if '"' in str(work) or "\\" in str(work):
         raise NoSandbox("a quote or a backslash in the folder name, so nothing was run")
-    prof = ("(version 1)(allow default)"
-            f'(deny file-write*)(allow file-write* (subpath "{w}") (literal "/dev/null") (literal "/dev/tty") (literal "/dev/dtracehelper"))'
-            f'(deny file-read* (subpath "{home}") (subpath "/private/tmp") (subpath "/private/var/folders") (subpath "/Volumes") (subpath "/Library/Keychains"))'
-            f'(allow file-read-metadata (literal "/private/tmp") (literal "/private/var/folders"))(allow file-read* (subpath "{w}"))'
-            "(deny mach-lookup " + " ".join(f'(global-name "{x}")' for x in NO_MACH) + ")(deny appleevent-send)(deny lsopen)"
-            "(deny signal)(allow signal (target same-sandbox))" + ("" if network else "(deny network*)")
-            + ('(allow network* (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))' if loopback and not network else ""))
+    prof = ("(version 1)(deny default)(allow process-fork)(allow process-exec)(allow signal (target same-sandbox))"
+            '(allow sysctl-read)(deny sysctl-read (sysctl-name-prefix "kern.proc"))(allow ipc-posix-sem (ipc-posix-name-regex #"^/mp-"))'
+            + rule("file-read*", "subpath", SYSTEM) + rule("file-read* file-write-data", "literal", DEVICES)
+            + rule("file-read*", "literal", ("/",)) + rule("file-read-metadata", "literal", ("/private", "/private/tmp", "/private/var", "/tmp", "/var", "/etc", "/dev", "/opt", "/Applications"))
+            + '(deny file-read* (subpath "/Library/Keychains"))'
+            + f'(allow file-read* file-write* file-ioctl (subpath "{work}"))(deny file-write* (literal "{work}"))'  # its content, never the folder itself
+            + rule("mach-lookup", "global-name", (mark, *MACH, *(MACH_NET if network else ())))
+            + ('(allow system-socket)(allow network-outbound (remote ip "*:*"))'
+               '(allow network-outbound (literal "/private/var/run/mDNSResponder"))' if network else "")
+            + ('(allow network* (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))' if loopback and not network else "")
+            + ('(deny network-outbound (remote ip "localhost:*"))' if network else "")  # after every other network rule, or it is not kept
+            + "(deny job-creation)(deny process-info*)(allow process-info-listpids)(allow process-info-pidinfo process-info-pidfdinfo (target same-sandbox))"
+            + "(deny process-exec " + " ".join(f'(literal "{x}")' for x in NO_EXEC) + ")")
     return [exe, "-p", prof]
 
 
-def boxed(cmd: list[str], cwd: pathlib.Path, work: pathlib.Path, network=False, env: dict | None = None, timeout=180, loopback=False) -> subprocess.CompletedProcess:
-    """One command inside the sandbox, with a throwaway HOME under work and nothing of this shell's environment."""
-    home, tmp = work / "home", work / "tmp"
-    home.mkdir(exist_ok=True), tmp.mkdir(exist_ok=True)
-    clean = {"PATH": SAFE_PATH, "HOME": str(home), "TMPDIR": str(tmp), "LANG": "en_GB.UTF-8", "TERM": "dumb", "NO_COLOR": "1",
+class Workspace:
+    """A folder the box may write to, resolved once when it is made. Before every command it must still be that same folder."""
+    def __init__(self, path: str):
+        self.path = pathlib.Path(path).resolve(strict=True)
+        self.id = self.now()
+        self.mark, self.before = f"face.box.{secrets.token_hex(16)}", processes()
+        self.home, self.tmp = self.path / "home", self.path / "tmp"
+        self.home.mkdir(), self.tmp.mkdir()
+
+    def now(self) -> tuple[int, int] | None:
+        try:
+            st = os.lstat(self.path)
+        except OSError:
+            return None
+        return (st.st_dev, st.st_ino) if stat.S_ISDIR(st.st_mode) else None
+
+    def check(self, cwd: pathlib.Path):
+        if self.now() != self.id:
+            raise SystemExit("the work folder was swapped for something else during the run, so the build stops here")
+        try:
+            at = inside(self.path, cwd.relative_to(self.path).as_posix())
+        except ValueError as e:
+            raise SystemExit(f"a run may only start inside its own copy: {e}") from None
+        if not at.is_dir():
+            raise SystemExit(f"a run starts in {cwd.relative_to(self.path)}, which is not a folder")
+
+
+@contextlib.contextmanager
+def workspace():
+    with tempfile.TemporaryDirectory(prefix="face-", dir="/private/tmp" if sys.platform == "darwin" else None) as tmp:
+        yield Workspace(tmp)
+
+
+def processes() -> dict[int, str]:
+    """This user's processes and when each started."""
+    out = subprocess.run(["/bin/ps", "-axo", "pid=,uid=,lstart="], capture_output=True, text=True, check=True).stdout
+    return {int(pid): start for pid, uid, start in (l.split(None, 2) for l in out.splitlines()) if int(uid) == os.getuid()}
+
+
+def ours(box: Workspace) -> list[int]:
+    """The processes that live in this box. The kernel is asked, by the box's mark: a name drawn for this box that only its
+    own profile allows. A process that was there before the box is never looked at."""
+    ask = ctypes.CDLL(None).sandbox_check
+    ask.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int]
+
+    def may(pid, name):  # 2: a mach service name. 0x40000000: no line in the system log
+        return ask(pid, b"mach-lookup", 2 | 0x40000000, ctypes.c_char_p(name.encode())) == 0
+    new = [pid for pid, start in processes().items() if box.before.get(pid) != start and pid != os.getpid()]
+    return [pid for pid in new if ask(pid, None, 0) == 1 and may(pid, box.mark) and not may(pid, box.mark + "-not")]
+
+
+def sweep(box: Workspace):
+    """End what a command left running: it would still be there after the build, or change files under the next command."""
+    for _ in range(50):
+        if not (left := ours(box)):
+            return
+        for sig in (signal.SIGSTOP, signal.SIGKILL):  # stop them all first, so none can start another
+            for pid in left:
+                with contextlib.suppress(ProcessLookupError):
+                    os.kill(pid, sig)
+        time.sleep(.02)
+    raise SystemExit("a run keeps starting processes that cannot be ended, so the build stops here")
+
+
+def boxed(cmd: list[str], cwd: pathlib.Path, box: Workspace, network=False, env: dict | None = None, timeout=180, loopback=False) -> subprocess.CompletedProcess:
+    """One command inside the sandbox, with a throwaway HOME in the box and nothing of this shell: no variable, no terminal."""
+    prefix = sandbox(box.path, network, loopback, box.mark)
+    box.check(cwd)
+    clean = {"PATH": SAFE_PATH, "HOME": str(box.home), "TMPDIR": str(box.tmp), "LANG": "en_GB.UTF-8", "TERM": "dumb", "NO_COLOR": "1",
              "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "COLUMNS": "80"}
-    clean.update({k: v.replace("$HOME", str(home)) for k, v in (env or {}).items()})
+    # the spec's own variables are set inside the box: sandbox-exec itself starts outside it and would obey some of them
+    own = [f"{k}={v.replace('$HOME', str(box.home))}" for k, v in (env or {}).items()]
     try:
-        return subprocess.run(sandbox(work, network, loopback) + cmd, cwd=cwd, env=clean, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+        return subprocess.run([*prefix, "/usr/bin/env", *own, *cmd], cwd=cwd, env=clean, capture_output=True, text=True, timeout=timeout,
+                              stdin=subprocess.DEVNULL, start_new_session=True)
     except subprocess.TimeoutExpired:
         return subprocess.CompletedProcess(cmd, 124, "", f"timed out after {timeout} s")
+    finally:
+        sweep(box)
 
 
-def workspace() -> tempfile.TemporaryDirectory:
-    return tempfile.TemporaryDirectory(prefix="face-", dir="/private/tmp" if sys.platform == "darwin" else None)
-
-
-def copy_tree(src: pathlib.Path, dst: pathlib.Path, *skip: str, **kw):
-    """A copy that never follows a link: a linked file could bring something from outside the repo into a picture or a release."""
+def no_links(src: pathlib.Path, *skip: str):
+    """A linked file or folder, src itself included, could bring something from outside the repo into a picture or a release."""
+    if src.is_symlink():
+        raise SystemExit(f"{src.name} is a link, put the folder itself there")
     for top, dirs, files in os.walk(src):
         dirs[:] = [d for d in dirs if d not in skip]
         if link := next((x for x in dirs + files if x not in skip and os.path.islink(os.path.join(top, x))), None):
             raise SystemExit(f"{src.name}: {os.path.relpath(os.path.join(top, link), src)} is a link, put the file itself there")
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(*skip), **kw)
+
+
+def copy_tree(src: pathlib.Path, dst: pathlib.Path, *skip: str, **kw):
+    """A copy that never follows a link. symlinks=True: one that turns up after the check is copied as a link, not read."""
+    no_links(src, *skip)
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(*skip), symlinks=True, **kw)
+
+
+def plain(text: str) -> str:
+    """Text of a run or a spec for the operator's terminal, without the codes a terminal would act on."""
+    return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", "?", text)
 
 
 def capture_once(spec: dict, folder: pathlib.Path, repo: pathlib.Path, allow_network=False) -> dict:
     """Every run in order, in one fresh copy of the repo with a throwaway HOME."""
-    with workspace() as tmp:
-        work = pathlib.Path(tmp)
-        copy, home = work / spec["agent"], work / "home"
-        copy_tree(repo, copy, ".git", "node_modules", "__pycache__", ".venv")
-        if (folder / "examples").is_dir():
+    with workspace() as box:
+        work = box.path
+        copy = work / spec["agent"]
+        copy_tree(repo, copy, *SKIP)
+        if (folder / "examples").is_dir():  # true for a link too, which copy_tree refuses
             copy_tree(folder / "examples", copy / "examples", dirs_exist_ok=True)
         got = {}
         for key, r in spec.get("runs", {}).items():
@@ -334,7 +462,7 @@ def capture_once(spec: dict, folder: pathlib.Path, repo: pathlib.Path, allow_net
                 continue
 
             def go(cmd):
-                return boxed(["/bin/bash", "-c", cmd], cwd, work, net, spec.get("env"))
+                return boxed(["/bin/bash", "-c", cmd], cwd, box, net, spec.get("env"))
             if r.get("pre"):
                 p = go(r["pre"])
                 if p.returncode:
@@ -428,6 +556,10 @@ def check(folder: pathlib.Path, run=True, allow_network=False) -> list[str]:
     repo = repo_of(folder.name)
     if not repo.is_dir():
         return [f"no local repo for {folder.name} at {repo.parent.name}/"]
+    try:
+        no_links(repo, *SKIP), no_links(folder)
+    except SystemExit as e:
+        return [str(e)]
     errs = check_static(spec, folder, repo)
     if run and not errs:
         errs, got = check_runs(spec, folder, repo, allow_network)
@@ -449,7 +581,7 @@ def main() -> int:
         bad += bool(errs)
         print(f"{f.resolve().name}: {'OK' if not errs else f'{len(errs)} problem(s)'}")
         for e in errs:
-            print("  -", e)
+            print("  -", plain(e))
     return 1 if bad else 0
 
 

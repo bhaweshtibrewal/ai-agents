@@ -3,9 +3,14 @@
 import json
 import os
 import pathlib
+import plistlib
+import pty
 import shutil
+import socket
+import subprocess
 import sys
 import tempfile
+import time
 
 HUB = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HUB / "tools"))
@@ -177,7 +182,190 @@ def test_the_box_is_tight():
         said = {k: " ".join(g["out"]) for k, g in got.items()}
         assert all(g["exit"] for g in got.values()), got
         assert "not permitted" in said["tmp"] and "someone" not in said["tmp"] and "not permitted" in said["kill"], said
-        assert "deny lsopen" in " ".join(fs.sandbox(pathlib.Path(tmp), False)).replace("(", "")
+        assert "(deny default)" in fs.sandbox(pathlib.Path(tmp), False)[2]
+
+
+def one_run(base: pathlib.Path, cmd: str, code="", network=False, **more) -> dict:
+    """What one command prints when it is the shown run of an agent. code: a go.py beside it."""
+    spec, folder, repo = agent_repo(base, {"a": {"cmd": cmd, "network": network}})
+    (repo / "go.py").write_text(code)
+    return fs.capture_once(spec | more, folder, repo, network)["a"]
+
+
+def test_a_run_cannot_steer_launchd():
+    """launchd starts its jobs outside the box. A job of this user stands by: neither launchctl, nor a copy of it, nor the call
+    under it may start that job, end it or submit another."""
+    if not BOX:
+        return
+    label, domain = f"face-spec-test-{os.getpid()}", f"gui/{os.getuid()}"
+    if subprocess.run(["launchctl", "print", domain], capture_output=True).returncode:
+        return  # no login session, so no such jobs
+    with tempfile.TemporaryDirectory(dir="/private/tmp") as out, tempfile.TemporaryDirectory() as tmp:
+        mark, plist = pathlib.Path(out) / "ran", pathlib.Path(out) / "job.plist"
+        plist.write_bytes(plistlib.dumps({"Label": label, "ProgramArguments": ["/usr/bin/touch", str(mark)]}))
+        code = f"""import ctypes
+l = ctypes.CDLL(None)
+P = ctypes.c_void_p
+for n, a in (("launch_data_alloc", [ctypes.c_int]), ("launch_data_new_string", [ctypes.c_char_p]), ("launch_msg", [P])):
+    getattr(l, n).restype, getattr(l, n).argtypes = P, a
+l.launch_data_dict_insert.argtypes = [P, P, ctypes.c_char_p]
+d = l.launch_data_alloc(1)
+l.launch_data_dict_insert(d, l.launch_data_new_string({label.encode()!r}), b"StartJob")
+l.launch_msg(d)
+"""
+        try:
+            subprocess.run(["launchctl", "bootstrap", domain, str(plist)], check=True)
+            one_run(pathlib.Path(tmp), f"cat /bin/launchctl > l; chmod +x l; for x in launchctl ./l; do $x kickstart {domain}/{label}; $x bootout {domain}/{label};"
+                                       f" $x submit -l {label}-2 -- /usr/bin/touch {mark}; done; python3 go.py; true", code)
+            time.sleep(1)
+            assert not mark.exists(), "a job ran outside the box"
+            jobs = subprocess.run(["launchctl", "list"], capture_output=True, text=True).stdout
+            assert label in jobs and f"{label}-2" not in jobs, "a run ended or added a job"
+        finally:
+            for x in (label, f"{label}-2"):
+                subprocess.run(["launchctl", "bootout", f"{domain}/{x}"], capture_output=True)
+
+
+def test_the_work_folder_cannot_be_swapped():
+    """A first command puts a link where the work folder was. The second command must not start behind that link."""
+    if not BOX:
+        return
+    with tempfile.TemporaryDirectory(dir="/private/tmp") as out, tempfile.TemporaryDirectory() as tmp:
+        swap = f'cd /; W=$(dirname "$HOME"); rm -rf "$W"/*; rmdir "$W"; ln -s {out} "$W"; true'
+        spec, folder, repo = agent_repo(pathlib.Path(tmp), {"a": {"cmd": swap}, "b": {"cmd": "touch made"}})
+        before = set(pathlib.Path("/private/tmp").glob("face-*"))
+        try:
+            fs.capture_once(spec, folder, repo)
+        except (SystemExit, OSError):
+            pass
+        links = [p for p in set(pathlib.Path("/private/tmp").glob("face-*")) - before if p.is_symlink()]
+        for p in links:
+            p.unlink()
+        assert not links and not os.listdir(out), "the box moved to a folder outside"
+        # and when something does put another folder there, the next command is not started
+        for how in ("link", "folder"):
+            with tempfile.TemporaryDirectory() as parent:
+                path = pathlib.Path(parent) / "w"
+                path.mkdir()
+                box = fs.Workspace(str(path))
+                assert fs.boxed(["/bin/echo", "x"], box.path, box).stdout == "x\n"
+                path.rename(path.with_name("was"))
+                path.symlink_to(out) if how == "link" else path.mkdir()
+                refused("swapped", fs.boxed, ["/usr/bin/touch", "made"], box.path, box)
+                assert not os.listdir(out)
+
+
+def refused(word: str, fn, *a, **kw):
+    try:
+        said = fn(*a, **kw)
+    except (SystemExit, ValueError) as e:
+        assert word in str(e), e
+    else:
+        raise AssertionError(f"not refused: {said}")
+
+
+def test_a_run_starts_inside_the_copy():
+    with tempfile.TemporaryDirectory() as tmp:
+        base = pathlib.Path(tmp)
+        spec, folder, repo = agent_repo(base, {"a": {"cmd": "cat note.txt"}})
+        (base / "out").mkdir(), (base / "out/note.txt").write_text("private")
+        for cwd in (str(base / "out"), "../out", "skills/../../out"):
+            refused("leaves the repo", fs.workdir, repo, "x-agent", cwd)
+            errs = fs.check_static(spec | {"cwd": cwd, "demo": {"alt": "A.", "before_after": {"source": cwd + "/note.txt"}}}, folder, repo)
+            assert any(e.startswith("runs.a: cwd") for e in errs) and any(e.startswith("demo: source") for e in errs), errs
+        (repo / "in").symlink_to(base / "out")
+        refused("goes through a link", fs.workdir, repo, "x-agent", "in")
+        assert fs.workdir(repo, "x-agent", "skill") == repo / "skills/x-agent" and fs.workdir(repo, "x-agent", "root") == repo
+        if BOX:
+            with fs.workspace() as box:
+                refused("only start inside", fs.boxed, ["/bin/ls"], base / "out", box)
+                (box.path / "in").symlink_to(base / "out")
+                refused("only start inside", fs.boxed, ["/bin/ls"], box.path / "in", box)
+
+
+def test_nothing_outlives_a_run():
+    """A process that cuts itself loose is ended. One like it that is not in the box is left alone."""
+    if not BOX:
+        return
+    code = """import os
+if os.fork() == 0:
+    os.setsid()
+    if os.fork(): os._exit(0)
+    n = os.open("/dev/null", 2)
+    for i in (0, 1, 2): os.dup2(n, i)
+    os.execv("/bin/sleep", ["sleep", "61.%s"])
+""" % os.getpid()
+    mine = None
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            one_run(pathlib.Path(tmp), "python3 go.py", code)
+            left = subprocess.run(["pgrep", "-f", f"sleep 61.{os.getpid()}"], capture_output=True, text=True).stdout.split()
+            for pid in left:
+                os.kill(int(pid), 9)
+            assert not left, "still running after the capture"
+            with fs.workspace() as box:
+                mine = subprocess.Popen(["/bin/sleep", "60"])  # started after the box, like any app the operator opens
+                fs.boxed(["/bin/echo"], box.path, box)
+                assert mine.poll() is None
+        finally:
+            if mine:
+                mine.kill(), mine.wait()
+
+
+def test_a_run_has_no_terminal():
+    """A run that opens the operator's terminal could type a command there. The tool runs in a terminal of its own here."""
+    if not BOX:
+        return
+    code = "import fcntl, termios\nf = open('/dev/tty', 'r+b', 0)\nfor c in b'typed': fcntl.ioctl(f, termios.TIOCSTI, bytes([c]))\nprint('typed')\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        said = pathlib.Path(tmp) / "said"
+        pid, fd = pty.fork()
+        if pid == 0:
+            try:
+                said.write_text(json.dumps(one_run(pathlib.Path(tmp), "python3 go.py", code)))
+            finally:
+                os._exit(0)
+        while True:  # keep the terminal drained until the child is gone
+            try:
+                if not os.read(fd, 1000):
+                    break
+            except OSError:
+                break
+        os.waitpid(pid, 0), os.close(fd)
+        got = json.loads(said.read_text())
+        assert got["exit"] and "typed" not in got["out"], got
+    assert fs.plain("a\x1b]52;c;eA==\x07b\n") == "a?]52;c;eA==?b\n"
+
+
+def test_a_run_reads_no_other_process():
+    if not BOX:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"], env=dict(os.environ, FACE_SECRET="not-for-you"))
+        try:
+            time.sleep(.3)
+            code = f"""import ctypes
+m, n, b = (ctypes.c_int * 3)(1, 49, {other.pid}), ctypes.c_size_t(1 << 20), ctypes.create_string_buffer(1 << 20)
+ctypes.CDLL(None).sysctl(m, 3, b, ctypes.byref(n), None, 0)
+print("read" if b"not-for-you" in b.raw else "nothing")
+"""
+            assert one_run(pathlib.Path(tmp), "python3 go.py", code)["out"] == ["nothing"]
+        finally:
+            other.kill(), other.wait()
+
+
+def test_a_network_run_reaches_no_local_service():
+    """--allow-network is for the internet. A socket file (Docker has one) or a port of this machine is a way to start things outside."""
+    if not BOX:
+        return
+    with tempfile.TemporaryDirectory(dir="/private/tmp") as out, tempfile.TemporaryDirectory() as tmp, socket.socket(socket.AF_UNIX) as s:
+        s.bind(f"{out}/s"), s.listen()
+        code = f"import socket\nsocket.socket(socket.AF_UNIX).connect('{out}/s')\nprint('connected')\n"
+        got = one_run(pathlib.Path(tmp), "python3 go.py", code, network=True)
+        assert got["exit"] and "not permitted" in got["out"][-1], got
+    with tempfile.TemporaryDirectory() as tmp, socket.create_server(("127.0.0.1", 0)) as s:
+        got = one_run(pathlib.Path(tmp), "python3 go.py", f"import socket\nsocket.create_connection(('127.0.0.1', {s.getsockname()[1]}), 5)\nprint('connected')\n", network=True)
+        assert got["exit"] and "not permitted" in got["out"][-1], got
 
 
 def test_without_a_sandbox_nothing_runs():
@@ -252,6 +440,12 @@ def test_a_link_is_never_followed():
             assert "notes.txt is a link" in str(e)
         else:
             raise AssertionError("the link was copied")
+        (repo / "notes.txt").unlink()
+        (base / "linked").symlink_to(repo)
+        refused("linked is a link", fs.copy_tree, base / "linked", base / "copy2")
+        spec, folder = json.loads((base / "spec/x-agent/spec.json").read_text()) | {"runs": {"a": {"cmd": "echo x"}}}, base / "spec/x-agent"
+        (base / "ex").mkdir(), (folder / "examples").symlink_to(base / "ex")
+        refused("examples is a link", fs.capture_once, spec, folder, repo)
 
 
 def test_hub_check_fails_without_gitleaks():

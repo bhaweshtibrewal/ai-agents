@@ -516,11 +516,10 @@ def repo_tests(repo: pathlib.Path, name: str) -> list[str] | None:
     An agent without a script has no tests."""
     if not (repo / "tests/run_all.py").is_file():
         return []
-    with fs.workspace() as t:
-        work = pathlib.Path(t)
-        fs.copy_tree(repo, work / "repo", *SKIP)
+    with fs.workspace() as box:
+        fs.copy_tree(repo, box.path / "repo", *SKIP)
         try:
-            r = fs.boxed(["/usr/bin/env", "python3", "-I", "tests/run_all.py"], work / "repo", work, timeout=600, loopback=name in LOOPBACK)
+            r = fs.boxed(["/usr/bin/env", "python3", "-I", "tests/run_all.py"], box.path / "repo", box, timeout=600, loopback=name in LOOPBACK)
         except fs.NoSandbox:
             return None
     return [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-300:] or f"exit {r.returncode}"]
@@ -574,7 +573,8 @@ def work_key(repo: pathlib.Path, folder: pathlib.Path) -> str:
         elif read or not (rel in FACE_FILES or rel.split("/")[0] in FACE_DIRS):
             parts += [rel, p.read_bytes()]
     python = subprocess.run(["/usr/bin/env", "python3", "--version"], env={"PATH": fs.SAFE_PATH}, capture_output=True, text=True).stdout
-    code = "".join(inspect.getsource(f) for f in (fs.sandbox, fs.boxed, fs.capture_once, repo_tests))
+    code = "".join(inspect.getsource(f) for f in (fs.sandbox, fs.rule, fs.Workspace, fs.boxed, fs.ours, fs.sweep, fs.capture_once, repo_tests))
+    code += repr((fs.SYSTEM, fs.DEVICES, fs.MACH, fs.MACH_NET, fs.NO_EXEC))
     return digest((folder / "spec.json").read_bytes(), python, code, name in LOOPBACK, *parts)
 
 
@@ -706,6 +706,7 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_
     src, dst, green = fs.repo_of(name), out / name, out / ".green" / name
     skill = next(s for s in CAT["skills"] if s["name"] == name)
     keys = json.loads((green / "keys.json").read_text(encoding="utf-8")) if not full and (green / "keys.json").is_file() else {}
+    fs.no_links(src, *SKIP), fs.no_links(folder)
     kept, saved = [], None
     if spec.get("runs") and keys.get("runs") == work_key(src, folder):
         kept, saved = ["runs"], json.loads((green / "runs.json").read_text(encoding="utf-8"))
@@ -885,7 +886,7 @@ def main() -> int:
                 kept = json.loads((out / name / "gates.json").read_text(encoding="utf-8"))["kept"] if not fails else []
                 print(f"{name}: {'FAILED' if fails else 'SKIPPED a gate' if missing else 'every gate green, LOST none'}{' (kept: ' + ', '.join(kept) + ')' if kept else ''}")
                 for k, v in fails.items():
-                    print(f"  - {k}: {v[:6]}")
+                    print(fs.plain(f"  - {k}: {v[:6]}"))
                 if missing:
                     print(f"  - SKIPPED: {', '.join(missing)}")
                 sys.stdout.flush()

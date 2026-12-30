@@ -587,7 +587,7 @@ def term_svg(steps: list[dict], title: str, accent: str, cols=84, font=15.0, ani
     rows, t = [], .6  # (kind, text, start, type seconds)
     for si, st in enumerate(steps):
         if st.get("note"):
-            rows.append(("note", "# " + st["note"], t, 0))
+            rows += [("note", "# " + l.strip(), t, 0) for l in wrap(st["note"], cols - 2)]
             t += .5
         for i, l in enumerate(wrap("$ " + st["cmd"], cols)):
             d = min(1.5, len(l) * .028)

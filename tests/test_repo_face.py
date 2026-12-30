@@ -76,6 +76,11 @@ def test_window_title_never_meets_its_label():
     assert 42 + len(cut) * 7.83 < small - 20 - 12 * 8.2
 
 
+def test_a_long_note_wraps():
+    svg = cf.term_svg([{"note": "a note that is a good deal longer than one phone line", "cmd": "ls", "out": []}], "t", "#fff", 30, 14, False)
+    assert svg.count(">#") >= 2 and all(len(l) <= 30 for l in rf.re.findall(r">(# [^<]*)<", svg))
+
+
 def test_inbox_is_the_hub():
     old = "- GitHub route: the user forks https://github.com/o/x-agent and opens a pull request that adds the\n  text to `skills/x-agent/references/crew-learnings.md`. Never.\n- The maker reviews."
     new = rf.improve_route(old, "x-agent")

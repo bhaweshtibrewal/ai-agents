@@ -75,13 +75,14 @@ HELD_MAX = 40  # an issue holds 65,536 characters
 PLUGIN = ".claude-plugin/plugin.json"
 SVG = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc style rect circle ellipse line polyline polygon path text tspan clipPath mask pattern use linearGradient radialGradient stop".split())
-# A list of dangerous commands can always be dodged, so this is the other way round: a changed line goes in alone only when it is
-# plain prose. Anything with code marks, markup, an address or a shell's special signs waits for the owner's yes to that commit.
-NOT_PROSE = re.compile(r"[`~<>$|\\{}\[\]@]|//|&#?\w+;|^(?: {4}|\t)|^\s*[/!]|\w\.[A-Za-z]{2,}|[^\S\n ]")
+# A list of dangerous commands can always be dodged, so this is the other way round: a changed line goes in alone only when every
+# character of it is one that plain English prose needs. No code marks, markup, underscore, slash, at sign or letter from another
+# alphabet. A dot or a colon stands only at the end of a word, so no address of any kind. All else waits for a yes to that commit.
+PROSE = re.compile(r"(?!.*[0-9]+(?:\.[0-9]+){3}) {0,3}(?:#{1,6} |(?:[-*+]|\d{1,3}\.) +)?(?:[A-Za-z0-9 ,;'\"()?%+=-]|[.:!](?=[ )\"']|$)|(?<=[0-9])\.(?=[0-9]))*")
 # second net: the bare name of a tool that runs or fetches things. The name alone is enough, so a command in quotes, with a scope or
 # split over two lines is found too. A harmless sentence that names one waits as well, which costs one look
 INSTALLS = re.compile(r"\b(?:np[xm]|pnpm|yarn|bunx?|deno|uvx?|pipx?3?|conda|python[0-9.]*|perl|ruby|gem|node|bash|zsh|fish|sh|pwsh|powershell|cmd|brew|apt|apt-get|yum|dnf|pacman|snap|choco|winget|scoop|cargo|"
-                      r"go run|docker|podman|gh|git|curl|wget|iwr|irm|iex|ssh|scp|rsync|nc|chmod|chown|eval|exec|sudo|osascript|crontab|launchctl|plugins?|install\w*|marketplace)\b", re.I)
+                      r"docker|podman|gh|git|curl|wget|iwr|irm|iex|ssh|scp|rsync|nc|chmod|chown|eval|exec|sudo|osascript|crontab|launchctl|plugins?|install\w*|marketplace)\b", re.I)
 FENCE = re.compile(r"^\s*(?:(?:[-*+>]|\d+[.)])\s+)*(`{3,}|~{3,})(.*)$")
 
 
@@ -290,7 +291,7 @@ def _code(lines: list[str]) -> list[str] | None:
 
 
 def _plain(line: str) -> bool:
-    return not NOT_PROSE.search(line) and not INSTALLS.search(line)
+    return bool(PROSE.fullmatch(line)) and not INSTALLS.search(line)
 
 
 def prose_only(old: str, new: str, skill=False) -> bool:

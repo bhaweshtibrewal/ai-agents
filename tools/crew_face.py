@@ -646,6 +646,8 @@ def before_after_svg(panes: list[dict], title: str, accent: str, pane_w: float, 
     if not stacked:
         hs = [max(hs)] * len(hs)
     w = pad * 2 + (pane_w if stacked or len(panes) == 1 else pane_w * len(panes) + gap * (len(panes) - 1))
+    if tag and len(title) * 7.83 + len(tag) * 8.2 + 70 > w:  # no room for both: drop the folder, then cut the name
+        title = title.split("/")[-1][:int((w - 70 - len(tag) * 8.2) / 7.83)]
     h = bar + pad * 2 + (sum(hs) + gap * (len(hs) - 1) if stacked else hs[0])
     e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(w)}" height="{n(h + foot)}" viewBox="0 0 {n(w)} {n(h + foot)}" role="img" aria-label="{escape(title)}">',
          f'<rect x=".75" y=".75" width="{n(w - 1.5)}" height="{n(h - 1.5)}" rx="12" fill="{bg}" stroke="#2B323C" stroke-width="1.5"/>',

@@ -29,7 +29,7 @@ WHO = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1", **{f"GIT_{r}
 
 
 def git(d, *args) -> str:
-    return subprocess.run(["git", "-C", str(d), "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args], check=True, capture_output=True, text=True, env=os.environ | WHO).stdout.strip()
+    return subprocess.run(["git", "-C", str(d), "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", *args], check=True, capture_output=True, text=True, env=os.environ | WHO).stdout.strip()
 
 
 def refuses(fn, *a, **k) -> str:
@@ -316,6 +316,15 @@ def test_a_repo_that_does_not_answer_keeps_its_pin():
     with crew("a-agent") as c:
         p = ap.look(c.catalog, c.manifest, {"a-agent": None}, c.root / "x")
         assert not p["changed"] and p["refused"][0]["why"] == "its repo did not answer"
+
+
+def test_a_fetch_leaves_nothing_running():
+    with crew("a-agent") as c:
+        log = c.root / "trace"
+        real, ap.git_env = ap.git_env, lambda: {"PATH": os.environ["PATH"], "GIT_TRACE": str(log), **WHO}
+        ap.fetch("o/a-agent", c.manifest["skills"][0]["ref"], "1.0.0", c.root / "x"), ap.on_main("o/a-agent", c.manifest["skills"][0]["ref"], c.root / "x")
+        ap.git_env = real
+        assert "fetch" in log.read_text() and not re.search(r"run_command: git (maintenance|gc)", log.read_text()), "it would write into a folder that is being removed"
 
 
 def test_pages_refuses_a_link():

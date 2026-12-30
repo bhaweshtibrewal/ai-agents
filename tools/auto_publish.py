@@ -98,7 +98,8 @@ def git_env() -> dict:
 def remote_git(*args: str, cwd: pathlib.Path | None = None, tries=3) -> str | None:
     """git against another repo: no credentials, no config, no hooks, one protocol. None when it failed every time."""
     cmd = ["git", "-c", "protocol.allow=never", "-c", f"protocol.{PROTOCOL}.allow=always", "-c", "credential.helper=",
-           "-c", f"core.hooksPath={os.devnull}", "-c", "fetch.fsckObjects=true", *args]
+           "-c", f"core.hooksPath={os.devnull}", "-c", "fetch.fsckObjects=true",
+           "-c", "gc.auto=0", "-c", "maintenance.auto=false", *args]  # no clean-up left running in a folder that is about to go
     for i in range(tries):
         try:
             r = subprocess.run(cmd, cwd=cwd, env=git_env(), capture_output=True, text=True, timeout=180, stdin=subprocess.DEVNULL)

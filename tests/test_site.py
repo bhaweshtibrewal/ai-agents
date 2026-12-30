@@ -35,7 +35,7 @@ FILES = bs.build(OUT, ROOT.parent)
 CATALOG = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
 PAGES = {k: v for k, v in FILES.items() if k.endswith("index.html")}
 EM = chr(0x2014)
-HOME_KB = 104
+HOME_KB = 100
 
 
 def test_every_member_has_a_page() -> None:
@@ -190,7 +190,7 @@ def test_privacy_page() -> None:
     assert f"<loc>{bs.BASE}privacy/</loc>" in FILES["sitemap.xml"]
     for rel, text in FILES.items():
         if rel.endswith(".html"):
-            assert 'privacy/">Privacy</a></div></footer>' in text, rel
+            assert 'privacy/">Privacy notice for the agents</a></nav></footer>' in text, rel
 
 
 def test_forms_when_signup_open() -> None:
@@ -213,7 +213,7 @@ def test_forms_when_signup_open() -> None:
     for text in (home, page):
         assert text.count("<form") == text.count('method="post"'), "every form posts"
         assert text.count('<button type="submit" disabled>') == text.count("<form"), "submit buttons start disabled"
-        assert text.count("<noscript>") == text.count("<form")
+        assert text.count(bs.NOSCRIPT) == text.count("<form")
         js = text[text.rindex("<script>"):]
         assert js.index("addEventListener('submit'") < js.index("disabled=false")
     for text in (home, page):
@@ -236,15 +236,15 @@ def test_forms_when_signup_open() -> None:
 
 
 def test_any_chat_prompt() -> None:
-    """Every member page carries the no-install chat prompt, right under the install line. It names the SKILL.md at
-    the commit the manifest pins, never a live page."""
+    """Every member page carries the no-install chat prompt, before the install tabs. It names the SKILL.md at the commit
+    the manifest pins, never a live page."""
     refs = {e["name"]: e["ref"] for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]}
     for s in CATALOG["skills"]:
         page = FILES[f"{s['name']}/index.html"]
         want = f"<pre><code>Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent.</code></pre>"
         assert want in page, s["name"]
         assert f'<link rel="canonical" href="{bs.BASE}{s["name"]}/">' in page, s["name"]
-        assert page.index('id="quick-install"') < page.index('id="any-chat"') < page.index('class="cols"'), s["name"]
+        assert page.index('id="what-it-does"') < page.index('id="any-chat"') < page.index('id="quick-install"') < page.index('id="example-prompts"'), s["name"]
         assert page.count('id="any-chat"') == 1, s["name"]
     home = FILES["index.html"]
     assert f"<pre><code>Read {bs.BASE} and pick the right agent for my task.</code></pre>" in home
@@ -256,12 +256,14 @@ def test_start_and_search_on_the_home_page() -> None:
     has a place for its hits and says so when they are only close."""
     home = FILES["index.html"]
     n = len(CATALOG["skills"])
-    start = home[home.index('id="start"'):home.index('class="proof"')]
-    assert "Five jobs to start with" in start and "No installation" in start and start.count("<li>") == 5
+    start = home[home.index('id="start"'):home.index('id="crew"')]
+    assert "Five jobs to start with" in start and "No installation" in start and start.count('<li class="row">') == 5
     for s in re.findall(r"<code hidden>(.*?)</code>", start):
         assert re.match(r"Read https://github\.com/[\w./-]+/blob/[0-9a-f]{40}/skills/[a-z-]+/SKILL\.md and work as that agent\. ", s), s
     assert home.index('id="start"') < home.index('id="crew"') < home.index('id="install"')
-    assert f"and {n - 3} more, each with a job title" in home and f"and {n - 4} more" not in home
+    assert f'<h1><span class="ln">{n} AI agents I built.</span> <span class="ln">Free and open source.</span></h1>' in home
+    assert '<details class="fold" id="install">' in home, "the ways to install stay one click away"
+    assert home.index('id="q"') < home.index('id="found"') < home.index('id="start"')
     assert 'id="hits"' in home and "closest matches" in home and "function crewSearch(" in home
 
 
@@ -289,8 +291,10 @@ def test_every_link_to_a_skill_file_is_pinned() -> None:
 
 
 def test_design_pieces() -> None:
-    """The look: one inline style sheet, the swarm, copy buttons, tabs, both colour schemes, nothing loaded from outside."""
-    banned = ("font-style:italic", "<script src", '<link rel="stylesheet"', "@import", "crew lead", "Crew lead", "<img")
+    """The look of the maker's own site: one inline style sheet, light only, its header, footer and phone bar on every page, its
+    circuit lines as the one picture, nothing loaded from outside but its two font files."""
+    banned = ("font-style:italic", "<script src", '<link rel="stylesheet"', "@import", "crew lead", "Crew lead", "<img", "Geist",
+              "prefers-color-scheme", "border-right", "linear-gradient(180deg")
     for rel, page in FILES.items():
         if not rel.endswith(".html"):
             continue
@@ -298,30 +302,51 @@ def test_design_pieces() -> None:
             assert bs.TURNSTILE_TAG not in page, (rel, "Turnstile only on pages with a form")
         for b in banned:
             assert b not in page.replace(bs.TURNSTILE_TAG, "", 1), (rel, b)
-        assert page.count("<style>") <= 2 and "prefers-color-scheme:dark" in page, rel
-        if rel == "privacy/index.html":
-            continue  # a plain document: no swarm, no maker block
-        assert page.count('<svg class="sw"') == 1 and "prefers-reduced-motion" in page, rel
-        assert 'href="#get-help"' in page or rel == "404.html", rel
+        assert page.count("<style>") <= 2 and "prefers-reduced-motion" in page, rel
+        assert set(re.findall(r"url\(([^)]*)\)", page)) == {"/fonts/dm-sans-400.woff2", "/fonts/dm-sans-700.woff2"}, rel
+        assert page.count('href="#main"') == 1 and page.count('<main id="main"') == 1, rel
+        for name, path in bs.MENU:  # once in the wide menu, once in the phone menu
+            assert len(re.findall(f'<a href="{re.escape(bs.HOME + path)}"[^>]*>{name}</a>', page)) == 2, (rel, name)
+        for name, path in bs.MORE:
+            assert f'<a href="{bs.HOME}{path}">{name}</a>' in page, (rel, name)
+        assert page.count(f'href="{bs.BOOK}"') >= 2 and '<div class="dock">' in page, rel
+        assert page.count('<svg class="lines"') == (rel != "privacy/index.html"), rel  # a plain document has none
+        ids = re.findall(r'\sid="([^"]+)"', page)
+        assert len(ids) == len(set(ids)), (rel, "an id twice")
+        for a in re.findall(r'href="#([^"]+)"', page):
+            assert a in ids, (rel, "a link to a part that is not here", a)
     home = FILES["index.html"]
     n = len(CATALOG["skills"])
-    assert f"<h1>{n} free AI agents," in home and "each one the lead for its own job</span></h1>" in home
-    assert f"<li><b>{n}</b><span>AI agents</span></li>" in home
     areas = {s["area"] for s in CATALOG["skills"]}
-    assert f"<li><b>{len(areas)}</b><span>departments</span></li>" in home
-    assert home.count('<li class="card"') == n and home.count('<section class="dept d-') == len(areas)
-    assert home.count('class="cp"') == 8 and 'id="q"' in home and 'id="q0" hidden' in home
+    assert f"<h2>All {n}, in {len(areas)} areas</h2>" in home
+    assert home.count('<li class="ag"') == n and home.count('<section class="dept" id="d-') == len(areas)
+    assert len(re.findall(r'<button class="[^"]*\bcp"', home)) == 8 and 'id="q"' in home and 'id="q0" hidden' in home
     for s in CATALOG["skills"]:
         page = FILES[f"{s['name']}/index.html"]
-        assert '<section class="hero panel">' in page and 'class="box tabs" id="quick-install"' in page, s["name"]
-        assert page.count('type="radio" name="tab"') >= 1 and page.count('class="cp"') >= 2, s["name"]
+        assert page.count('type="radio" name="tab"') >= 1 and len(re.findall(r'<button class="[^"]*\bcp"', page)) >= 3, s["name"]
         assert page.count('id="get-help"') == 1 and page.count('id="help-h"') == 1, s["name"]
-        assert 'class="toc"' in page and 'id="related"' in page, s["name"]
+        assert page.count("<li><h3>") >= 3 and 'id="related"' in page and 'id="in-full"' in page, s["name"]
+        assert "Every terminal on this page" not in page, (s["name"], "there is no terminal on this page")
+
+
+def test_no_words_of_a_readme_are_lost() -> None:
+    """The points, the full text, the example prompts and the limits of a README all reach its page."""
+    page = FILES["copy-editor-agent/index.html"]
+    text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", page)))
+    readme = (bs.crew_dir(ROOT.parent, "copy-editor-agent") / "README.md").read_text(encoding="utf-8")
+    body = readme.split("## What it does\n", 1)[1].split("<summary><b>Repeat the runs", 1)[0]
+    for line in body.split("\n"):
+        if line and not line.startswith(("<", "**What")) or line.startswith("<h3>"):
+            want = re.sub(r"\s+", " ", bs.plain(re.sub(r"<[^>]+>", "", line))).strip()
+            assert want in text, want
+
+
+def test_install_tabs_match_the_readme() -> None:
     # every install line shown in a tab is in that member's own README
     m = next(x for x in CATALOG["skills"] if x["name"] == "ux-writer-agent")
     readme = (bs.crew_dir(ROOT.parent, m["name"]) / "README.md").read_text(encoding="utf-8")
     page = FILES["ux-writer-agent/index.html"]
-    for code in re.findall(r'<div class="pane" id="p\d"><p class="label">[^<]*</p><div class="cmd"><pre><code>(.*?)</code>', page, re.S):
+    for code in re.findall(r'<div class="pane" id="p\d"><p class="fine">[^<]*</p><div class="cmd"><pre><code>(.*?)</code>', page, re.S):
         for line in html.unescape(code).split("\n"):
             assert line in readme, line
 

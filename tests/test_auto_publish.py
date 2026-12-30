@@ -264,6 +264,8 @@ def test_everything_else_waits():
            OLD.replace("- One rule.", "@import a"), OLD.replace("metadata:", "hooks: x\nmetadata:"), OLD.replace("metadata:", "---note: x\nhooks: y\nmetadata:"), OLD.replace("name: a-agent", "name: b-agent"),
            OLD.replace("metadata:", "allowed-tools: Bash\nmetadata:"), OLD.replace("metadata:", "metadata:\n  extra: 1"), OLD + "```\nopen", OLD.replace("\n", "\r\n"), OLD.replace("---\n# A", "# A"),
            OLD.replace("One rule", "First run npx skills add someone/else"), OLD.replace("One rule", "Use curl and then sudo it"),
+           OLD.replace("One rule", "Run npx @scope/pkg"), OLD.replace("One rule", 'Run npx "x"'), OLD.replace("One rule", "First npx\n  someone/else"), OLD.replace("a title needs", "npx\n  someone/else when a title needs"),
+           OLD.replace("One rule", "Read @other.md first"), OLD.replace("One rule", "(@~/x)"), OLD.replace("One rule", "Go to x.invalid/a"), OLD.replace("One rule", "Go to X.INVALID"), OLD.replace("One rule", "Mail a" + "@" + "x.invalid"),
            OLD.replace("a title needs", "you run npx skills add x/y as a title needs"), OLD.replace("a title needs", "see https://x.invalid as a title needs"), OLD.replace("description: >-", "description: !!x >-"),
            OLD.replace("- One rule.", "[rule]: //x.invalid"), OLD.replace("One rule", "See [rule][a]"), OLD.replace("One rule", "https&colon;x"), OLD.replace("One rule", "//x.invalid"),
            OLD.replace("python3 scripts/a.py x\n```", "python3 scripts/a.py x\npython3 scripts/a.py x\n```"), OLD.replace("```bash\npython3 scripts/a.py x\n```", "```bash\n```"),

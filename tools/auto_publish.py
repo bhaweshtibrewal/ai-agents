@@ -77,9 +77,11 @@ SVG = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc style rect circle ellipse line polyline polygon path text tspan clipPath mask pattern use linearGradient radialGradient stop".split())
 # A list of dangerous commands can always be dodged, so this is the other way round: a changed line goes in alone only when it is
 # plain prose. Anything with code marks, markup, an address or a shell's special signs waits for the owner's yes to that commit.
-NOT_PROSE = re.compile(r"[`~<>$|\\{}\[\]]|//|&#?\w+;|^(?: {4}|\t)|^\s*[/!@]|\bwww\.|[^\S\n ]")
-# second net: a command written as plain words
-INSTALLS = re.compile(r"\b(?:npx|npm|pnpm|yarn|bunx?|deno|uvx?|pipx?3?|python3?|node|bash|zsh|sh|pwsh|powershell|brew|apt|apt-get|cargo|docker|gh|git|curl|wget|iwr|irm|chmod|eval|exec)\s+[\w./-]|\bplugin\s+(?:marketplace|install)\b|\bsudo\b", re.I)
+NOT_PROSE = re.compile(r"[`~<>$|\\{}\[\]@]|//|&#?\w+;|^(?: {4}|\t)|^\s*[/!]|\w\.[A-Za-z]{2,}|[^\S\n ]")
+# second net: the bare name of a tool that runs or fetches things. The name alone is enough, so a command in quotes, with a scope or
+# split over two lines is found too. A harmless sentence that names one waits as well, which costs one look
+INSTALLS = re.compile(r"\b(?:np[xm]|pnpm|yarn|bunx?|deno|uvx?|pipx?3?|conda|python[0-9.]*|perl|ruby|gem|node|bash|zsh|fish|sh|pwsh|powershell|cmd|brew|apt|apt-get|yum|dnf|pacman|snap|choco|winget|scoop|cargo|"
+                      r"go run|docker|podman|gh|git|curl|wget|iwr|irm|iex|ssh|scp|rsync|nc|chmod|chown|eval|exec|sudo|osascript|crontab|launchctl|plugins?|install\w*|marketplace)\b", re.I)
 FENCE = re.compile(r"^\s*(?:(?:[-*+>]|\d+[.)])\s+)*(`{3,}|~{3,})(.*)$")
 
 

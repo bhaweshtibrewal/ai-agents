@@ -5,7 +5,11 @@ The single source of truth is catalog/skills.json. This script writes only:
 
   README.md                         the whole file, from tools/readme-template.md: the line holding only
                                     {{skills}} becomes the skills table and the line holding only {{install}}
-                                    becomes the install block. README.md has no markers and no HTML comments.
+                                    becomes the install block. {{crew_n}} is the number of live crew members and
+                                    {{skills_n}} the same without the operating mode: a count is never typed.
+                                    README.md has no markers and no HTML comments.
+  llms.txt, CITATION.cff and        only the number in "The AI Crew: N free"
+  .github/repo-meta.json
   .claude-plugin/marketplace.json   the "plugins" array (live skills only). Each plugin source is pinned to
                                     the commit recorded in catalog/manifest.json ("sha"), so an install gets
                                     exactly the hashed files. Run tools/build_manifest.py first. A live skill
@@ -192,6 +196,20 @@ def render_readme(template: str, blocks: dict[str, str]) -> str:
     return template
 
 
+def numbers(template: str, data: dict) -> str:
+    """The crew counts, from the catalogue."""
+    crew = live(data)
+    return (template.replace("{{crew_n}}", str(len(crew)))
+            .replace("{{skills_n}}", str(sum(s.get("type") != "operating-mode" for s in crew))))
+
+
+COUNTED = ("llms.txt", "CITATION.cff", ".github/repo-meta.json")
+
+
+def recount(text: str, data: dict) -> str:
+    return re.sub(r"(The AI Crew: )\d+( free)", rf"\g<1>{len(live(data))}\g<2>", text)
+
+
 def manifest_refs(data: dict) -> dict[str, str]:
     """name -> pinned commit for every live skill, read from catalog/manifest.json. Exits on any mismatch."""
     try:
@@ -242,18 +260,23 @@ def main() -> int:
     args = ap.parse_args()
     data = load_catalog()
     readme_old = README.read_text(encoding="utf-8")
-    readme_new = render_readme(TEMPLATE.read_text(encoding="utf-8"), {"skills": table(data), "install": install_block(data)})
+    readme_new = render_readme(numbers(TEMPLATE.read_text(encoding="utf-8"), data), {"skills": table(data), "install": install_block(data)})
     market_old = MARKET.read_text(encoding="utf-8") if MARKET.exists() else ""
     market_new = market_json(data)
-    stale = [p.name for p, old, new in ((README, readme_old, readme_new), (MARKET, market_old, market_new)) if old != new]
+    files = [(README, readme_old, readme_new), (MARKET, market_old, market_new)]
+    for p in (ROOT / f for f in COUNTED):
+        if p.is_file():
+            files.append((p, was := p.read_text(encoding="utf-8"), recount(was, data)))
+    stale = [p.name for p, old, new in files if old != new]
     if args.check:
         if stale:
             print("build_readme: out of date: " + ", ".join(stale) + ". Run python3 tools/build_readme.py", file=sys.stderr)
             return 1
         print(f"build_readme: up to date ({len(data['skills'])} skills, {len(live(data))} live)", file=sys.stderr)
         return 0
-    README.write_text(readme_new, encoding="utf-8")
-    MARKET.write_text(market_new, encoding="utf-8")
+    for p, old, new in files:
+        if old != new:
+            p.write_text(new, encoding="utf-8")
     print(f"build_readme: wrote {', '.join(stale) or 'nothing (already up to date)'}; "
           f"{len(data['skills'])} skills, {len(live(data))} live", file=sys.stderr)
     return 0

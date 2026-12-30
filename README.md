@@ -133,7 +133,7 @@ legal and people work. Each name links to its own repo.
 | [Website Frontend Engineer Agent](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent) | Builds and audits marketing site pages: sections from a component kit, light and dark tones, accessible motion and charts, share images, search metadata and a whole-site finish audit for contrast, overflow and console errors. | Live, v0.2.0 | `/plugin install website-frontend-engineer-agent@bhaweshtibrewal` |
 | [Website Migration Specialist Agent](https://github.com/bhaweshtibrewal/website-migration-specialist-agent) | Moves a site to a new platform or host without losing pages, redirects, email or rankings. | Live, v0.2.0 | `/plugin install website-migration-specialist-agent@bhaweshtibrewal` |
 
-### Security skills (6)
+### Security skills (7)
 
 | Crew member | What it does | Status | Install |
 |---|---|---|---|
@@ -143,6 +143,7 @@ legal and people work. Each name links to its own repo.
 | [Security Architect Agent](https://github.com/bhaweshtibrewal/security-architect-agent) | Threat-models a web app design (data flow, trust boundaries, STRIDE, abuse cases, testable requirements) and reviews a design or diff against a ten-point secure-by-design checklist and a five-layer defence model, then reports holes with severity and the fix. | Live, v0.2.0 | `/plugin install security-architect-agent@bhaweshtibrewal` |
 | [Security Engineer Agent](https://github.com/bhaweshtibrewal/security-engineer-agent) | Reads a diff line by line for who can reach what, writes probe tests that fail before a fix and pass after, checks database grants and row security on a throwaway Postgres, works dependency alerts with scoped upgrades, runs read-only exposure and header checks and scans for secret-shaped strings with masked output. | Live, v0.2.0 | `/plugin install security-engineer-agent@bhaweshtibrewal` |
 | [Security Lead Agent](https://github.com/bhaweshtibrewal/security-lead-agent) | Plans and judges security reviews of code changes that touch auth, access control, database grants, webhooks, uploads, payments, headers or dependencies. It returns a severity-rated verdict with a clear safe-to-merge line. | Live, v0.2.0 | `/plugin install security-lead-agent@bhaweshtibrewal` |
+| Supply Chain Security Analyst Agent | Checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files and the published advisories, verifies signatures, looks inside without running anything and gives one verdict with what was not checked. | Coming soon |  |
 
 ### Product skills (8)
 

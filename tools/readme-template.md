@@ -2,24 +2,24 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="The AI Crew: 115 AI agents, one character for each department." width="100%">
+  <img src="assets/header-light.png" alt="The AI Crew: {{crew_n}} AI agents, one character for each department." width="100%">
 </picture>
 
 # The AI Crew: free AI agent skills for Claude, ChatGPT and Gemini
 
-<h3>115 AI agents, each one the lead for its own job.</h3>
+<h3>{{crew_n}} AI agents, each one the lead for its own job.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: 115 AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: {{crew_n}} AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 115 AI agents</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/.github/issues/new?template=request-an-agent.yml">Request an agent</a></h3>
+<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all {{crew_n}} AI agents</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/.github/issues/new?template=request-an-agent.yml">Request an agent</a></h3>
 
 <p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run in the hub: the crew counted by department from the catalogue." width="100%"></picture></p>
 
 </div>
 
-**The AI Crew** is a free, open-source crew of 115 AI agents, each one the lead for its own job. 114 are AI agent skills with a job
+**The AI Crew** is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job. {{skills_n}} are AI agent skills with a job
 title each (Copy Editor, QA Lead, Head of SEO and many more). Frontier Mode is the operating mode any agent can run
 in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
@@ -49,7 +49,7 @@ One command scaffolds a new agent repo from the same template the crew uses, lin
 
 <img align="right" src="assets/row-3.svg" alt="One MCP server for the whole crew: a captured run" width="470">
 
-Load all 115 agents, or only the ones you name, into any MCP client. It runs on your own machine.
+Load all {{crew_n}} agents, or only the ones you name, into any MCP client. It runs on your own machine.
 
 <br clear="all">
 
@@ -86,7 +86,7 @@ a secret scan, a validation run and one independent review. Skills that ship hoo
 hooks. Coming-soon skills have not been through the gate yet. See `SECURITY.md` to report a problem.
 
 <details>
-<summary><b>The crew: all 115 AI agents by department</b></summary>
+<summary><b>The crew: all {{crew_n}} AI agents by department</b></summary>
 
 ## The crew
 
@@ -225,7 +225,7 @@ the marketplace add command and every skill repo's link back all point there; un
 
 ### What is The AI Crew?
 
-The AI Crew is a free, open-source crew of 115 AI agents, each one the lead for its own job: 114 agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
+The AI Crew is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job: {{skills_n}} agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 

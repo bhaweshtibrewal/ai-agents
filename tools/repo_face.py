@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Repo face v3: build the whole next version of a crew repo from its checkout and its face spec, then copy it in.
 
-    python3 tools/repo_face.py build --specs DIR --out BUILD [--only a,b] [--date YYYY-MM-DD]
+    python3 tools/repo_face.py build --specs DIR --out BUILD [--only a,b] [--date YYYY-MM-DD] [--jobs 3] [--full]
     python3 tools/repo_face.py render --out BUILD [--only a,b]          # GitHub-rendered shots at 1012 and 390 px
-    python3 tools/repo_face.py hub --specs DIR                          # this hub's own pictures, from DIR/ai-agents
+    python3 tools/repo_face.py hub --specs DIR --allow-network          # this hub's own pictures, from DIR/ai-agents
     python3 tools/repo_face.py versions --out BUILD                     # the new versions, into catalog/skills.json
     python3 tools/repo_face.py hub-check                                # every gate on this hub, after the pages are built
     python3 tools/repo_face.py apply --out BUILD [--only a,b]           # copy the built files into the local checkout
@@ -12,7 +12,12 @@ build never touches a checkout. For each agent it writes BUILD/<agent>/repo (eve
 BUILD/<agent>/runs.json (what the shown runs printed) and BUILD/<agent>/gates.json. It captures the runs again in a
 sandboxed copy, draws the header, badges, terminals and before/after pictures, writes the new README around the old
 text (every section is kept, most of them folded), swaps the old hub and marketplace names, sets the new skill
-description, raises the minor version and runs every gate. Exit 1 when any gate of any agent fails.
+description, raises the version and runs every gate. Exit 1 when any gate of any agent fails or could not run.
+
+A build is incremental. BUILD/.green/<agent> keeps what the last green build captured. While the skill folder, the
+examples, the tests and the spec stay the same, neither the shown runs nor the repo's tests are run again. A picture whose
+drawing is the same is not drawn again. Text and all other gates are always redone. --full does everything again.
+An agent repo never says how many agents the crew has: only the hub, its site, the MCP and the profile do.
 
 A gate whose tool is missing is printed as SKIPPED and apply then refuses the repo. apply --dry-run writes nothing.
 apply refuses a checkout that has changes or has moved since the build. It never commits and never pushes.
@@ -21,9 +26,11 @@ The spec format is in face_spec.py and rollout-v3/SPEC-FORMAT.md. PNGs need head
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime
 import filecmp
 import hashlib
+import inspect
 import json
 import os
 import pathlib
@@ -49,7 +56,7 @@ SITE_URL = f"https://{OWNER}.com/ai-agents/"
 NPM_URL = f"https://www.npmjs.com/package/{OWNER}-crew"
 CREW = f"{MAKER}'s AI Crew"
 WORKS = "Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot."
-CREW_N = len(CAT["skills"])
+CREW_N = cf.crew_n(CAT["skills"])
 PHONE = "(max-width: 600px)"
 PHONE_COLS = 46
 SKIP = {".git", "node_modules", "__pycache__", ".venv"}
@@ -73,6 +80,37 @@ def rename(text: str) -> str:
     return text
 
 
+# An agent repo points at the whole crew and never says how big it is, so a new member changes no other repo.
+UNCOUNT = [
+    (r"\(all\s+\d+\s+AI\s+agents, one line each\)", "(the whole AI crew, one line per agent)"),
+    (r"whole\s+crew\s+of\s+\d+\s+AI\s+agents", "whole AI crew"),
+    (r"crew\s+of\s+\d+\s+AI\s+agents", "crew of AI agents"),
+    (rf"See\s+all\s+\d+\s+AI\s+agents\s+in\s+{MAKER}'s", f"See every agent in {MAKER}'s"),
+    (r"See\s+all\s+\d+\s+AI\s+agents\s+on", "See the whole AI crew on"),
+    (r"AI\s+Crew:\s+all\s+\d+\s+AI\s+agents\s+at\s+", "AI Crew. See the whole crew at "),
+]
+CREW_SIZE = re.compile(r"\bcrew\s+of\s+(?:about\s+|over\s+)?\d+|\b(?:all|the|other|any\s+of(?:\s+the)?)\s+\d{2,}\s+(?:[\w-]+,?\s+){0,3}?(?:agents|members|agent\s+skills)\b|"
+                       r"\b\d{2,}[\s-]+(?:agent|member)[\s-]+crew\b", re.I)
+CREW_SIZE_FACE = re.compile(r"\b\d{2,}\s+(?:[\w-]+,?\s+){0,2}?(?:AI\s+)?agents\b", re.I)  # the pages that speak for the crew: any count of agents
+
+
+def uncount(text: str) -> str:
+    for old, new in UNCOUNT:
+        text = re.sub(old, new, text)
+    return text
+
+
+def crew_size(texts: dict[str, str]) -> list[str]:
+    """Places where an agent repo says how many agents the crew has. The changelog is history and stays."""
+    out = []
+    for k, x in texts.items():
+        name = pathlib.PurePath(k).name
+        face = name in ("README.md", "SKILL.md", "AGENTS.md", "llms.txt", "CITATION.cff") or k.startswith((".claude-plugin/", ".github/", "assets/"))
+        if name != "CHANGELOG.md" and (m := CREW_SIZE.search(x) or (face and CREW_SIZE_FACE.search(x))):
+            out.append(f"{k}: {' '.join(m[0].split())}")
+    return out
+
+
 INBOX = ("- GitHub route: the user forks {hub} and opens a pull request that adds the text to\n"
          "  `learnings/{name}.md` (create the file if it is not there). Never change SKILL.md in a suggestion.")
 
@@ -80,6 +118,55 @@ INBOX = ("- GitHub route: the user forks {hub} and opens a pull request that add
 def improve_route(text: str, name: str) -> str:
     """Suggestions go to the one inbox on the hub."""
     return re.sub(r"- GitHub route: .*?(?=\n- |\n\n)", INBOX.format(hub=HUB_URL, name=name), text, count=1, flags=re.S)
+
+
+# ---------- a new member: what new_skill.py does not write yet, in the words every other repo has ----------
+
+SEE_EVERY = f"> **See every agent in {MAKER}'s AI Crew:** [the crew hub]({HUB_URL}) · [the website with every agent]({SITE_URL})"
+OVER_MCP = """## Use it over MCP
+
+Load this agent, or the whole AI crew, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
+Gemini CLI and more) with the free local MCP server [{o}-crew](https://github.com/{o}/{o}-crew).
+It runs on your own machine and checks every file against the hub catalogue.
+
+```bash
+# this agent only
+claude mcp add {short} -- npx -y {o}-crew --only {name}
+# the whole crew
+claude mcp add crew -- npx -y {o}-crew
+```
+
+Setup lines for other clients are in the [MCP server README](https://github.com/{o}/{o}-crew#readme).
+
+"""
+CREW_LINE = f"This agent is one of a crew of AI agents, each one the lead for its own job. The whole crew loads into any MCP client with one free local server: `npx {OWNER}-crew`."
+
+
+def first_readme(text: str, name: str) -> str:
+    """The README of a freshly scaffolded repo, with its banner and badge lines taken off and the crew lines put in."""
+    if not re.match(r'<p align="center">\n.*?assets/banner-', text, re.S):
+        return text
+    text = re.sub(r"\A<p align=.*?</p>\n+# ([^\n]+)\n", r'<div align="center">\n\n# \1\n\n</div>\n', text, count=1, flags=re.S)
+    text = re.sub(r"^\[!\[[^\n]*shields\.io[^\n]*\n+", "", text, flags=re.M)
+    text = re.sub(rf"^> \*\*Part of {MAKER}'s AI Crew: [^\n]*$", lambda _: SEE_EVERY, text, flags=re.M)
+    if "## Use it over MCP" not in text:
+        text = text.replace("## What it does\n", OVER_MCP.format(o=OWNER, name=name, short=name.removesuffix("-agent")) + "## What it does\n", 1)
+    return text
+
+
+def join_crew(repo: pathlib.Path, name: str):
+    """AGENTS.md gets the two crew sections of SKILL.md, SKILL.md gets its closing crew line. A repo that has them stays as it is."""
+    s, a = repo / "skills" / name / "SKILL.md", repo / "AGENTS.md"
+    skill, agents = s.read_text(encoding="utf-8"), a.read_text(encoding="utf-8")
+    for h in ("Bring in another crew member", "Improve the crew"):
+        m = re.search(rf"^## {h}\n.*?(?=^## )", skill, re.M | re.S)
+        if m and f"## {h}\n" not in agents:
+            agents = re.sub(r"^(?=## Rules$)", lambda _: m[0].replace("the exact title, as in Hand-offs", "the member's exact title from llms.txt"), agents, count=1, flags=re.M)
+    if "crew of AI agents" not in uncount(skill):
+        skill = skill.rstrip("\n") + f"\n\n{CREW_LINE}\n"
+    for p, now in ((s, skill), (a, agents)):
+        if p.read_text(encoding="utf-8") != now:
+            p.write_text(now, encoding="utf-8")
 
 
 def set_description(repo: pathlib.Path, name: str, desc: str):
@@ -102,37 +189,50 @@ def set_description(repo: pathlib.Path, name: str, desc: str):
             q.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def raise_version(repo: pathlib.Path, name: str, date: str, examples: bool, desc: bool) -> str:
-    """Minor version up, in every file that states it, plus a changelog entry."""
-    pj = repo / ".claude-plugin/plugin.json"
+UNRELEASED = re.compile(r"^## Unreleased[ \t]*\n+(.*?)(?=^## |\Z)", re.M | re.S)
+
+
+def raise_version(repo: pathlib.Path, name: str, date: str, said: list[str], faced: bool, released: bool) -> str:
+    """The next version, in every file that states it, plus a changelog entry. New work waiting under "Unreleased" or a first
+    v3 page is a minor version, words alone are a patch. A version that has no tag yet is not raised: it is the one going out."""
+    pj, log = repo / ".claude-plugin/plugin.json", repo / "CHANGELOG.md"
     old = json.loads(pj.read_text(encoding="utf-8"))["version"]
-    a, b, _ = old.split(".")
-    new = f"{a}.{int(b) + 1}.0"
-    for rel, pat in ((".claude-plugin/plugin.json", rf'("version":\s*"){re.escape(old)}(")'), (".claude-plugin/marketplace.json", rf'("version":\s*"){re.escape(old)}(")'),
-                     (f"skills/{name}/SKILL.md", rf'(^\s+version:\s*"?){re.escape(old)}("?$)'), ("CITATION.cff", rf'(^version:\s*"?){re.escape(old)}("?$)'),
-                     ("llms.txt", rf"(Version: ){re.escape(old)}(\b)"), ("package.json", rf'("version":\s*"){re.escape(old)}(")')):
-        p = repo / rel
-        if p.is_file():
-            p.write_text(re.sub(pat, rf"\g<1>{new}\g<2>", p.read_text(encoding="utf-8"), count=1, flags=re.M), encoding="utf-8")
-    c = repo / "CITATION.cff"
-    if c.is_file():
-        c.write_text(re.sub(r"^date-released:.*$", f"date-released: {date}", c.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
-    log = repo / "CHANGELOG.md"
     if not log.is_file():  # one repo keeps its history in the README
         log.write_text("# Changelog\n\n## Earlier releases\n\nSee the Changelog section of the [README](README.md#changelog).\n", encoding="utf-8")
     text = log.read_text(encoding="utf-8")
+    waiting = UNRELEASED.search(text)
+    c = repo / "CITATION.cff"
+    if c.is_file():
+        c.write_text(re.sub(r"^date-released:.*$", f"date-released: {date}", c.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    if not released and not waiting:
+        return old
+    a, b, p = old.split(".")
+    new = f"{a}.{b}.{int(p) + 1}" if faced and not waiting else f"{a}.{int(b) + 1}.0"
+    for rel, pat in ((".claude-plugin/plugin.json", rf'("version":\s*"){re.escape(old)}(")'), (".claude-plugin/marketplace.json", rf'("version":\s*"){re.escape(old)}(")'),
+                     (f"skills/{name}/SKILL.md", rf'(^\s+version:\s*"?){re.escape(old)}("?$)'), ("CITATION.cff", rf'(^version:\s*"?){re.escape(old)}("?$)'),
+                     ("llms.txt", rf"(Version: ){re.escape(old)}(\b)"), ("package.json", rf'("version":\s*"){re.escape(old)}(")')):
+        q = repo / rel
+        if q.is_file():
+            q.write_text(re.sub(pat, rf"\g<1>{new}\g<2>", q.read_text(encoding="utf-8"), count=1, flags=re.M), encoding="utf-8")
     v = "v" if re.search(r"^## v\d", text, re.M) else ""
-    said = ["- New README: what it does is shown first, with every earlier section kept below."]
-    if desc:
-        said.append("- The skill description starts with the tasks it is for, so an agent can match a request to it.")
-    if examples:
-        said.append("- `examples/`: the input files of the runs in the README, so you can repeat them.")
-    said.append(f"- The crew hub is now {HUB_URL}. Install from it with `{name}@{MARKET}`.")
+    if waiting:
+        text, said = text[:waiting.start()] + text[waiting.end():], [waiting[1].strip()] + said
     entry = f"## {v}{new}\n\n" + "\n".join(said) + "\n\n"
     m = re.search(r"^## ", text, re.M)
     at = m.start() if m else len(text)
     log.write_text(text[:at] + entry + text[at:], encoding="utf-8")
     return new
+
+
+def news(name: str, faced: bool, examples: bool, lint: bool) -> list[str]:
+    """What this release changes, for the changelog."""
+    if faced:
+        return ["- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins."] + (
+            ["- `tools/check_repo.py` is the crew's current copy."] if lint else [])
+    return ["- New README: what it does is shown first, with every earlier section kept below.",
+            "- The skill description starts with the tasks it is for, so an agent can match a request to it."] + (
+           ["- `examples/`: the input files of the runs in the README, so you can repeat them."] if examples else []) + [
+            f"- The crew hub is now {HUB_URL}. Install from it with `{name}@{MARKET}`."]
 
 
 # ---------- README ----------
@@ -153,6 +253,9 @@ FOLDS = [
 ]
 
 
+SEE_ALL = ("> **See all", "> **See every agent")
+
+
 def listed(words: list[str]) -> str:
     s = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
     return s[0].upper() + s[1:]
@@ -170,7 +273,7 @@ def sections(text: str) -> tuple[str, str, list[tuple[str, str]]]:
     secs = [(lines[a][3:].strip(), "\n".join(lines[a + 1:b]).strip("\n")) for a, b in zip(cuts, cuts[1:] + [len(lines)])]
     m = re.search(r"</div>\n", top)
     header, lead = (top[:m.end()], top[m.end():]) if m else ("", top)
-    return header, "\n".join(l for l in lead.split("\n") if not l.startswith("> **See all")).strip("\n"), secs
+    return header, "\n".join(l for l in lead.split("\n") if not l.startswith(SEE_ALL)).strip("\n"), secs
 
 
 def fold(summary: str, body: list[str]) -> list[str]:
@@ -195,7 +298,7 @@ def repeat_runs(spec: dict, folder: pathlib.Path, slug: str) -> list[str]:
             out.append(f"cd {name}{rel}" if at is None else f'cd "$(git rev-parse --show-toplevel){rel}"')
             at = rel
         out += [x for x in (r.get("pre"), r["cmd"]) if x]
-    return fold("Repeat the runs on this page", out + ["```", ""])
+    return fold(REPEAT, out + ["```", ""])
 
 
 def rows_block(spec: dict, width: int) -> list[str]:
@@ -221,6 +324,40 @@ def wont(spec: dict) -> list[str]:
     return [f"**What it won't do:** {said}", ""]
 
 
+EVERYTHING, REPEAT = "Everything it does, in full", "Repeat the runs on this page"
+OPEN_FOLD = r"<details>\n<summary><b>[^\n]*</b></summary>"
+
+
+def faced(text: str) -> bool:
+    return 'srcset="assets/header-dark.png"' in text
+
+
+def quick(slug: str) -> str:
+    return f"```bash\nnpx skills add {slug}\n```\n\nEvery install route is under [Install](#install)."
+
+
+def unface(text: str, slug: str) -> str:
+    """A v3 README back to the plain sections readme() starts from, so a page can be built again from itself."""
+    if not faced(text):
+        return text
+    header, lead, secs = sections(text)
+    out = ['<div align="center">', "", re.search(r"^# .+$", header, re.M)[0], "", "</div>", "", lead, ""]
+    for h, body in secs:
+        body = re.sub(OPEN_FOLD + r"\s*\Z", "", body).rstrip("\n")  # the next fold opens under the last section of this one
+        bare = re.sub(r"^```.*?^```", "", body, flags=re.M | re.S)
+        if bare.count("</details>") > bare.count("<details>"):
+            body = body[:body.rindex("</details>")].rstrip("\n")
+        if h == "What it does":
+            m = re.search(rf"<summary><b>{EVERYTHING}</b></summary>\n\n(.*?)\n+</details>\s*(?=<details>\n<summary><b>{REPEAT}</b>|\Z)", body, re.S)
+            if not m:
+                continue
+            body = m[1]
+        if h == "Quick install" and body.strip() == quick(slug):
+            continue
+        out += [f"## {h}", "", body, ""]
+    return "\n".join(out)
+
+
 def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
     name, slug = spec["agent"], f"{OWNER}/{spec['agent']}"
     header, lead, secs = sections(old)
@@ -230,7 +367,7 @@ def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
     o = ['<div align="center">', "", "<picture>", '  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">',
          f'  <img src="assets/header-light.png" alt={quoteattr(alt)} width="100%">', "</picture>", "", f"# {h1}", "",
          f"<h3>{escape(spec['promise'])}</h3>", "", spec.get("works", WORKS), "", badges, "",
-         f'<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="{HUB_URL}">All {CREW_N} AI agents</a></h3>', "",
+         f'<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="{HUB_URL}">The whole AI crew</a></h3>', "",
          f'<p><picture><source media="{PHONE}" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt={quoteattr(spec["demo"]["alt"])} width="100%"></picture></p>', "", "</div>", "",
          lead, ""]
     by, used = dict(secs), set()
@@ -242,10 +379,10 @@ def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
     o += rows_block(spec, meta["row_w"]) + wont(spec)
     if "What it does" in by:
         used.add("What it does")
-        o += fold("Everything it does, in full", [by["What it does"], ""])
+        o += fold(EVERYTHING, [by["What it does"], ""])
     o += repeat_runs(spec, folder, slug)
     if "Quick install" not in by:
-        o += ["## Quick install", "", "```bash", f"npx skills add {slug}", "```", "", "Every install route is under [Install](#install).", ""]
+        o += ["## Quick install", "", quick(slug), ""]
     for h in OPEN:
         if h in by:
             o += sec(h)
@@ -264,12 +401,17 @@ def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
 
 
 def lost(old: str, new: str) -> list[str]:
-    """Headings and links of the old body (names already swapped) that the new README does not hold."""
+    """Headings, links and lines of the old body (names already swapped) that the new README does not hold. Of an old v3 page
+    the parts drawn from the spec are left out: they follow the spec."""
     body = old[len(sections(old)[0]):]
+    if faced(old):
+        body = re.sub(rf"(?<=^## What it does\n).*?(?=^<details>\n<summary><b>(?:{EVERYTHING}|{REPEAT})|^## )", "", body, flags=re.M | re.S)
+        body = re.sub(rf"^<details>\n<summary><b>{REPEAT}</b></summary>.*?^</details>$", "", body, flags=re.M | re.S)
+        body = re.sub(rf"^{OPEN_FOLD}$", "", body, flags=re.M)
     heads = [l for l in body.split("\n") if re.match(r"#{2,3} ", l)]
     links = set(re.findall(r"\]\(([^)\s]+)\)", body)) | set(re.findall(r"https?://[^\s)>\"'`]+", body))
     lines = set(new.split("\n"))
-    text = [l for l in body.split("\n") if l.strip() and l not in lines and "social preview images" not in l and not l.startswith("> **See all")]
+    text = [l for l in body.split("\n") if l.strip() and l not in lines and "social preview images" not in l and not l.startswith(SEE_ALL)]
     return [h for h in heads if h not in lines] + [u for u in sorted(links) if u not in new] + [f"text: {l[:80]}" for l in text]
 
 
@@ -313,14 +455,16 @@ def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, a
 
 # ---------- gates ----------
 
-def gates(name: str, repo: pathlib.Path, old: str, runs: dict) -> dict:
+def gates(name: str, repo: pathlib.Path, old: str, runs: dict, tested=False) -> dict:
+    """tested: the repo's own tests were green on these same files, so they are not run again."""
     g = {}
     new = (repo / "README.md").read_text(encoding="utf-8")
-    g["lost"] = lost(rename(old), new)
+    g["lost"] = lost(uncount(rename(old)), new)
     tree = [p for p in repo.rglob("*") if p.is_file()]
     texts = {p.relative_to(repo).as_posix(): p.read_text(encoding="utf-8") for p in tree if p.suffix in TEXT | {".svg", ".csv"} and p.name != "LICENSE"}
     g["long dash"] = [k for k, t in texts.items() if chr(0x2014) in t]
     g["old names"] = [k for k, t in texts.items() if k != "CHANGELOG.md" and re.search(rf"{OLD_HUB}|{OLD_BRAND}|Xtarvrse marketplace", t)]
+    g["crew size"] = crew_size(texts)
     g["machine path"] = [k for k, t in texts.items() if k.endswith((".svg", ".csv")) and re.search("/" + "Users/|/" + "home/|/private/tmp", t)]
     want = {f"/plugin marketplace add {HUB_REPO}", f"/plugin install {name}@{MARKET}"} if name != "frontier-mode" else set()
     g["wont line"] = [] if "\n**What it won't do:** " in new else ["the README does not say what it won't do"]
@@ -339,7 +483,7 @@ def gates(name: str, repo: pathlib.Path, old: str, runs: dict) -> dict:
     g["invented lines"] = [t for p in (repo / "assets").glob("*-static.svg") for t in captured_text(p) if re.sub(r"\s+", "", t) not in flat_shown and not t.startswith("# ")]
     g["lint"] = fs.house_style(repo)
     g["own lint"] = fs.house_style(repo, own=True)
-    g["repo tests"] = repo_tests(repo)
+    g["repo tests"] = [] if tested else repo_tests(repo, name)
     if exe := shutil.which("agentskills"):
         g["skill format"] = []
         for d in sorted((repo / "skills").iterdir()):
@@ -349,7 +493,7 @@ def gates(name: str, repo: pathlib.Path, old: str, runs: dict) -> dict:
     return {k: v for k, v in g.items() if v is not None}
 
 
-GATES_WITH_A_TOOL = ("skill format", "gitleaks")
+GATES_WITH_A_TOOL = ("skill format", "gitleaks", "repo tests")
 
 
 def skipped(g: dict) -> list[str]:
@@ -364,15 +508,78 @@ def gitleaks(folder: pathlib.Path) -> list[str] | None:
     return [] if r.returncode == 0 else ["a finding, run gitleaks on the folder"]
 
 
-def repo_tests(repo: pathlib.Path) -> list[str]:
-    """The tests the repo's own CI runs, on a throwaway copy. An agent without a script has none."""
+LOOPBACK = {"seo-implementation-engineer-agent"}  # its tests start a web server on this machine and read from it. Added here by hand only.
+
+
+def repo_tests(repo: pathlib.Path, name: str) -> list[str] | None:
+    """The tests the repo's own CI runs, on a throwaway copy inside the sandbox of the shown runs. None: no sandbox, so not run.
+    An agent without a script has no tests."""
     if not (repo / "tests/run_all.py").is_file():
         return []
-    with tempfile.TemporaryDirectory() as t:
-        copy = pathlib.Path(t) / "repo"
-        shutil.copytree(repo, copy)
-        r = subprocess.run([sys.executable, "-I", "tests/run_all.py"], cwd=copy, capture_output=True, text=True, timeout=600)
-    return [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-300:]]
+    with fs.workspace() as t:
+        work = pathlib.Path(t)
+        fs.copy_tree(repo, work / "repo", *SKIP)
+        try:
+            r = fs.boxed(["/usr/bin/env", "python3", "-I", "tests/run_all.py"], work / "repo", work, timeout=600, loopback=name in LOOPBACK)
+        except fs.NoSandbox:
+            return None
+    return [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-300:] or f"exit {r.returncode}"]
+
+
+# ---------- what a build may keep from the last green one ----------
+
+# Files a build rewrites on every release. They do not count, unless a shown run or a test reads them.
+FACE_FILES = {"README.md", "CHANGELOG.md", "CITATION.cff", "llms.txt", "AGENTS.md", "LICENSE", "NOTICE", ".gitignore", "tools/check_repo.py"}
+FACE_DIRS = (".github", ".claude-plugin", "assets")
+
+
+def digest(*parts) -> str:
+    h = hashlib.sha256()
+    for p in parts:
+        b = p if isinstance(p, bytes) else str(p).encode()
+        h.update(str(len(b)).encode() + b":" + b)
+    return h.hexdigest()
+
+
+def plain_skill(text: str, name: str) -> str:
+    """SKILL.md without what a release rewrites: the description, the version and the crew lines."""
+    text = re.sub(r"^description:.*?(?=^\S)", "", text, count=1, flags=re.M | re.S)
+    text = re.sub(r"^\s+version:.*$", "", text, count=1, flags=re.M)
+    return improve_route(uncount(rename(text)), name)
+
+
+def work_key(repo: pathlib.Path, folder: pathlib.Path) -> str:
+    """One hash of all that the shown runs and the tests can depend on: the skill folder, the examples, the tests, every other
+    file that is not a page, the spec, Python and the code here that runs them. A page file counts when a run or a test names
+    it, and all of them count when a run points at a folder that holds them."""
+    spec = json.loads((folder / "spec.json").read_text(encoding="utf-8"))
+    name, runs = spec["agent"], spec.get("runs", {}).values()
+    said = "\n".join(r["cmd"] + "\n" + (r.get("pre") or "") for r in runs)
+    tests = "\n".join(p.read_text(encoding="utf-8") for p in sorted(repo.glob("tests/**/*.py")))
+    skill = repo / "skills" / name
+    all_pages = bool(re.search(r"\brglob\(|\bos\.walk\(|\*\*/", tests))
+    for r in runs:
+        cwd = fs.workdir(repo, name, fs.cwd_of(spec, r, folder))
+        for tok in filter(None, re.split(r"[\s;|&=]+", r["cmd"] + " " + (r.get("pre") or ""))):
+            at = pathlib.Path(os.path.normpath(cwd / tok.strip("'\"")))
+            all_pages |= at in (repo, skill, skill.parent, *repo.parents) or bool(re.search(r"\.\.?/\S*\*", tok))
+    files = {p.relative_to(repo).as_posix(): p for p in repo.rglob("*") if p.is_file() and not SKIP & set(p.relative_to(repo).parts)}
+    if (folder / "examples").is_dir():
+        files |= {p.relative_to(folder).as_posix(): p for p in (folder / "examples").rglob("*") if p.is_file()}
+    parts = []
+    for rel, p in sorted(files.items()):
+        read = all_pages or p.name in said or p.name in tests
+        if rel == f"skills/{name}/SKILL.md" and not read:
+            parts += [rel, plain_skill(p.read_text(encoding="utf-8"), name)]
+        elif read or not (rel in FACE_FILES or rel.split("/")[0] in FACE_DIRS):
+            parts += [rel, p.read_bytes()]
+    python = subprocess.run(["/usr/bin/env", "python3", "--version"], env={"PATH": fs.SAFE_PATH}, capture_output=True, text=True).stdout
+    code = "".join(inspect.getsource(f) for f in (fs.sandbox, fs.boxed, fs.capture_once, repo_tests))
+    return digest((folder / "spec.json").read_bytes(), python, code, name in LOOPBACK, *parts)
+
+
+def picture_key(jobs: dict[str, tuple]) -> str:
+    return digest(json.dumps(jobs), cf.FONT_FILE.read_bytes(), inspect.getsource(cf.svg_to_png), inspect.getsource(cf.chrome))
 
 
 def crew_gates(out: pathlib.Path) -> dict:
@@ -407,17 +614,16 @@ def write_badges(assets: pathlib.Path, badges: list, area: str):
             (assets / f"badge-{stem}-{theme}.svg").write_text(cf.badge_svg(label, value, area, theme), encoding="utf-8")
 
 
-def hub(folder: pathlib.Path) -> dict:
+def hub(folder: pathlib.Path, allow_network=False) -> dict:
     """The hub's pictures. Its README comes from tools/readme-template.md through build_readme.py."""
     folder, assets = folder.resolve(), HUB / "assets"
-    spec = json.loads((folder / "spec.json").read_text(encoding="utf-8"))
+    spec = json.loads((folder / "spec.json").read_text(encoding="utf-8").replace("{crew_n}", str(CREW_N)))
     errs = fs.check_static(spec, folder, HUB)
-    e2, runs = fs.check_runs(spec, folder, HUB) if not errs else ([], {})
+    e2, runs = fs.check_runs(spec, folder, HUB, allow_network) if not errs else ([], {})
     if errs + e2:
         return {"spec": errs + e2}
     cf.measure()
-    cf.write_header("hub", assets)
-    cf.svg_to_png(cf.hub_social_svg(cf.catalogue(), spec["promise"], f"/plugin marketplace add {HUB_REPO}"), assets / "social-preview.png", 1280, 640, 1.0, cf.THEME["dark"]["page"])
+    cf.write_pngs(cf.png_jobs("hub", spec["promise"], f"/plugin marketplace add {HUB_REPO}"), assets)
     write_badges(assets, [("licence", "LICENCE", "APACHE-2.0", ""), ("crew", "CREW", f"{CREW_N} AI AGENTS", ""), ("mcp", "MCP", "ON NPM", ""), ("site", "WEBSITE", f"{OWNER}.com".upper(), "")], "marketing")
     pictures(spec, runs, HUB, assets, cf.AREA["marketing"])
     for p in [*assets.glob("*-static.svg"), *assets.glob("banner-*"), assets / "social-preview.svg"]:
@@ -445,6 +651,14 @@ def hub_gates(src: pathlib.Path) -> dict:
             (repo / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src / f, repo / f)
         return _hub_gates(repo)
+
+
+def hub_check(g: dict) -> int:
+    """What hub-check prints and its exit code. A secret scan that did not run is a failure."""
+    fails = {k: v for k, v in g.items() if v}
+    scanned = g.get("gitleaks") is not None
+    print("hub:", fails or ("every gate green" if scanned else "FAILED"), "" if scanned else "| SKIPPED: gitleaks is not installed, so nothing was scanned for secrets")
+    return 0 if scanned and not fails else 1
 
 
 def _hub_gates(repo: pathlib.Path) -> dict:
@@ -478,56 +692,86 @@ def set_versions(out: pathlib.Path) -> int:
     return k
 
 
+def git(repo: pathlib.Path, *args) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True).stdout.strip()
+
+
 def head(repo: pathlib.Path) -> str:
-    return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    return git(repo, "rev-parse", "HEAD")
 
 
-def build(folder: pathlib.Path, out: pathlib.Path, date: str) -> dict:
+def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_network=False) -> dict:
     name, folder = folder.name, folder.resolve()
     spec = json.loads((folder / "spec.json").read_text(encoding="utf-8"))
-    src, dst = fs.repo_of(name), out / name
+    src, dst, green = fs.repo_of(name), out / name, out / ".green" / name
     skill = next(s for s in CAT["skills"] if s["name"] == name)
+    keys = json.loads((green / "keys.json").read_text(encoding="utf-8")) if not full and (green / "keys.json").is_file() else {}
+    kept, saved = [], None
+    if spec.get("runs") and keys.get("runs") == work_key(src, folder):
+        kept, saved = ["runs"], json.loads((green / "runs.json").read_text(encoding="utf-8"))
     errs = fs.check_static(spec, folder, src)
-    e2, runs = fs.check_runs(spec, folder, src) if not errs else ([], {})
+    e2, runs = fs.check_runs(spec, folder, src, allow_network, saved) if not errs else ([], {})
     if errs + e2:
         return {"spec": errs + e2}
     shutil.rmtree(dst, ignore_errors=True)
     repo = dst / "repo"
-    shutil.copytree(src, repo, ignore=shutil.ignore_patterns(*SKIP))
+    fs.copy_tree(src, repo, *SKIP)
     if (folder / "examples").is_dir():
-        shutil.copytree(folder / "examples", repo / "examples", dirs_exist_ok=True)
+        fs.copy_tree(folder / "examples", repo / "examples", dirs_exist_ok=True)
     (dst / "runs.json").write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    old = (src / "README.md").read_text(encoding="utf-8")
+    old = first_readme((src / "README.md").read_text(encoding="utf-8"), name)
+    join_crew(repo, name)
     for p in repo.rglob("*"):
         if p.is_file() and p.suffix in TEXT and p.name not in ("CHANGELOG.md", "LICENSE"):
             t = p.read_text(encoding="utf-8")
-            t2 = rename(t)
+            t2 = uncount(rename(t))
             if p.name in ("SKILL.md", "AGENTS.md"):
                 t2 = improve_route(t2, name)
             if t2 != t:
                 p.write_text(t2, encoding="utf-8")
+    lint, ours = repo / "tools/check_repo.py", (HUB / "tools/check_repo.py").read_bytes()
+    stale = not lint.is_file() or lint.read_bytes() != ours
+    if stale:  # the lint reads the private word lists, so every repo carries the hub's own copy and no other is ever run
+        lint.write_bytes(ours)
     set_description(repo, name, spec["description"])
-    version = raise_version(repo, name, date, (folder / "examples").is_dir(), True)
+    released = bool(git(src, "tag", "--list", "v" + json.loads((src / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]))
+    version = raise_version(repo, name, date, news(name, faced(old), (folder / "examples").is_dir(), stale), faced(old), released)
     assets = repo / "assets"
+    assets.mkdir(exist_ok=True)
     for p in assets.glob("*"):
         if p.name.startswith(("banner-", "social-preview")):
             p.unlink()
     cf.measure()
-    cf.write_header(name, assets)
-    cf.write_social(name, spec["promise"], f"npx skills add {OWNER}/{name}", assets)
+    jobs = cf.png_jobs(name, spec["promise"], f"npx skills add {OWNER}/{name}")
+    if keys.get("pictures") == picture_key(jobs):
+        kept.append("pictures")
+        for f in jobs:
+            shutil.copy2(green / f, assets / f)
+    else:
+        cf.write_pngs(jobs, assets)
     home = f"{SITE_URL}{name}/"
     badges = [("licence", "LICENCE", "APACHE-2.0", "LICENSE"), ("version", "VERSION", version, "CHANGELOG.md"),
               ("mcp", "MCP", "ON NPM", NPM_URL), ("site", "WEBSITE", f"{OWNER}.com".upper(), home)]
     write_badges(assets, badges, skill["area"])
     pictures(spec, runs, src, assets, cf.AREA[skill["area"]])
     meta = {"title": skill["title"], "tagline": skill["tagline"], "badges": badges, "row_w": 470}
-    (repo / "README.md").write_text(readme(rename(old), spec, meta, folder), encoding="utf-8")
-    result = gates(name, repo, old, runs)
+    (repo / "README.md").write_text(readme(uncount(rename(unface(old, f"{OWNER}/{name}"))), spec, meta, folder), encoding="utf-8")
+    tests_key = work_key(repo, folder)
+    if tested := keys.get("tests") == tests_key and (repo / "tests/run_all.py").is_file():
+        kept.append("repo tests")
+    result = gates(name, repo, old, runs, tested)
     keep = dst / "still"  # stills are for the screenshots only
     keep.mkdir()
     for p in assets.glob("*-static.svg"):
         p.rename(keep / p.name)
-    (dst / "gates.json").write_text(json.dumps({"base": head(src), "version": version, "skipped": skipped(result), "gates": result}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (dst / "gates.json").write_text(json.dumps({"base": head(src), "version": version, "skipped": skipped(result), "kept": kept, "gates": result}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not any(result.values()) and not skipped(result):
+        shutil.rmtree(green, ignore_errors=True)
+        green.mkdir(parents=True)
+        shutil.copy2(dst / "runs.json", green / "runs.json")
+        for f in jobs:
+            shutil.copy2(assets / f, green / f)
+        (green / "keys.json").write_text(json.dumps({"runs": work_key(src, folder), "tests": tests_key, "pictures": picture_key(jobs)}, indent=1) + "\n", encoding="utf-8")
     return result
 
 
@@ -602,18 +846,18 @@ def main() -> int:
     ap.add_argument("--only", default="")
     ap.add_argument("--dry-run", action="store_true", help="apply: run every check and write nothing")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--full", action="store_true", help="build: keep nothing from the last green build")
+    ap.add_argument("--jobs", type=int, default=1, help="build: how many agents at a time")
+    ap.add_argument("--allow-network", action="store_true", help='build, hub: let a run marked "network": true reach the internet')
     a = ap.parse_args()
     if a.action == "hub":
         if not a.specs:
             ap.error("hub needs --specs")
-        fails = {k: v for k, v in hub(a.specs / HUB_NAME).items() if v}
+        fails = {k: v for k, v in hub(a.specs / HUB_NAME, a.allow_network).items() if v}
         print("hub:", fails or "pictures written")
         return 1 if fails else 0
     if a.action == "hub-check":
-        g = hub_gates(HUB)
-        fails = {k: v for k, v in g.items() if v}
-        print("hub:", fails or "every gate green", "" if "gitleaks" in g else "| SKIPPED: gitleaks")
-        return 1 if fails else 0
+        return hub_check(hub_gates(HUB))
     if not a.out:
         ap.error("give --out")
     if a.action == "versions":
@@ -625,19 +869,29 @@ def main() -> int:
     root = a.specs if a.action == "build" else out
     names = only or sorted(p.name for p in root.iterdir() if (p / ("spec.json" if a.action == "build" else "gates.json")).is_file() and p.name != fs.HUB_NAME)
     bad = 0
+    if a.action == "build":
+        out.mkdir(parents=True, exist_ok=True)
+
+        def one(name):
+            try:
+                return build(a.specs / name, out, a.date, a.full, a.allow_network)
+            except (Exception, SystemExit) as e:  # one broken repo never stops the others
+                return {"build": [f"{type(e).__name__}: {e}"]}
+        with concurrent.futures.ThreadPoolExecutor(max(a.jobs, 1)) as pool:
+            for name, res in zip(names, pool.map(one, names)):
+                fails = {k: v for k, v in res.items() if v}
+                missing = [] if {"spec", "build"} & set(res) else skipped(res)
+                bad += bool(fails or missing)
+                kept = json.loads((out / name / "gates.json").read_text(encoding="utf-8"))["kept"] if not fails else []
+                print(f"{name}: {'FAILED' if fails else 'SKIPPED a gate' if missing else 'every gate green, LOST none'}{' (kept: ' + ', '.join(kept) + ')' if kept else ''}")
+                for k, v in fails.items():
+                    print(f"  - {k}: {v[:6]}")
+                if missing:
+                    print(f"  - SKIPPED: {', '.join(missing)}")
+                sys.stdout.flush()
+        names = []
     for name in names:
-        if a.action == "build":
-            out.mkdir(parents=True, exist_ok=True)
-            res = build(a.specs / name, out, a.date)
-            fails = {k: v for k, v in res.items() if v}
-            bad += bool(fails)
-            print(f"{name}: {'every gate green, LOST none' if not fails else 'FAILED'}")
-            for k, v in fails.items():
-                print(f"  - {k}: {v[:6]}")
-            if "spec" not in res and skipped(res):
-                print(f"  - SKIPPED: {', '.join(skipped(res))}")
-            sys.stdout.flush()
-        elif a.action == "render":
+        if a.action == "render":
             render(name, out)
             print(f"{name}: rendered")
         else:

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Tests for tools/repo_face.py, face_spec.py and crew_face.py. Run: python3 -I tests/test_repo_face.py"""
 import json
+import os
 import pathlib
+import shutil
 import sys
 import tempfile
 
@@ -95,7 +97,7 @@ def test_inbox_is_the_hub():
 
 
 def test_a_gate_without_its_tool_is_skipped_not_passed():
-    assert rf.skipped({"gitleaks": []}) == ["skill format"]
+    assert rf.skipped({"gitleaks": [], "repo tests": []}) == ["skill format"]
 
 
 def test_legal_lines():
@@ -121,7 +123,38 @@ def test_quotes_must_be_real():
     assert fs.check_quote("The first line stops.", text) and fs.check_quote("The first li", text)
 
 
+BOX = sys.platform == "darwin" and shutil.which("sandbox-exec") is not None  # the tests that need the sandbox only run where it is
+
+
+class patched:
+    """obj.name = value for the length of a with block."""
+    def __init__(self, obj, name, value):
+        self.obj, self.name, self.value = obj, name, value
+
+    def __enter__(self):
+        self.was = getattr(self.obj, self.name)
+        setattr(self.obj, self.name, self.value)
+
+    def __exit__(self, *_):
+        setattr(self.obj, self.name, self.was)
+
+
+def agent_repo(base: pathlib.Path, runs: dict, tests="") -> tuple[dict, pathlib.Path, pathlib.Path]:
+    repo, folder = base / "x-agent", base / "spec/x-agent"
+    (repo / "skills/x-agent/scripts").mkdir(parents=True), (repo / "tests").mkdir(), (repo / "tools").mkdir(), folder.mkdir(parents=True)
+    (repo / "skills/x-agent/SKILL.md").write_text('---\nname: x-agent\ndescription: >-\n  Old words.\nmetadata:\n  version: "0.2.0"\n---\nDo x. This agent is one of a crew of 115 AI agents, each.\n')
+    (repo / "skills/x-agent/scripts/go.py").write_text("print(1)\n")
+    (repo / "README.md").write_text("# X\n")
+    if tests:
+        (repo / "tests/run_all.py").write_text(tests)
+    spec = {"agent": "x-agent", "cwd": "root", "runs": runs}
+    (folder / "spec.json").write_text(json.dumps(spec))
+    return spec, folder, repo
+
+
 def test_runs_cannot_leave_the_copy():
+    if not BOX:
+        return
     with tempfile.TemporaryDirectory() as tmp:
         base = pathlib.Path(tmp)
         repo, folder, mark = base / "repo", base / "spec", pathlib.Path.home() / ".face-spec-test-marker"
@@ -129,9 +162,223 @@ def test_runs_cannot_leave_the_copy():
         spec = {"agent": "x", "cwd": "root", "runs": {"a": {"cmd": f"touch '{mark}'; echo $HOME | grep -c {pathlib.Path.home().name}"}, "b": {"cmd": "touch made && ls"}}}
         got = fs.capture_once(spec, folder, repo)
         assert got["b"]["out"] == ["made"] and not (repo / "made").exists()
-        if fs.sandbox(base, False):
-            assert not mark.exists()
-        assert got["a"]["exit"] == 1
+        assert not mark.exists() and got["a"]["exit"] == 1
+
+
+def test_the_box_is_tight():
+    """No other temporary folder, no other process, no app launch, no network."""
+    if not BOX:
+        return
+    with tempfile.TemporaryDirectory(dir="/private/tmp") as other, tempfile.TemporaryDirectory() as tmp:
+        (pathlib.Path(other) / "note.txt").write_text("someone else's")
+        cmds = {"tmp": f"cat {other}/note.txt", "kill": f"kill -0 {os.getpid()}", "net": "curl -sS -m 3 http://127.0.0.1:9"}
+        spec, folder, repo = agent_repo(pathlib.Path(tmp), {k: {"cmd": v} for k, v in cmds.items()})
+        got = fs.capture_once(spec, folder, repo)
+        said = {k: " ".join(g["out"]) for k, g in got.items()}
+        assert all(g["exit"] for g in got.values()), got
+        assert "not permitted" in said["tmp"] and "someone" not in said["tmp"] and "not permitted" in said["kill"], said
+        assert "deny lsopen" in " ".join(fs.sandbox(pathlib.Path(tmp), False)).replace("(", "")
+
+
+def test_without_a_sandbox_nothing_runs():
+    with tempfile.TemporaryDirectory() as tmp, patched(sys, "platform", "linux"):
+        mark = pathlib.Path(tmp) / "ran"
+        spec, folder, repo = agent_repo(pathlib.Path(tmp), {"a": {"cmd": f"touch {mark}"}}, f"open({str(mark)!r}, 'w')\n")
+        spec |= {"demo": {}, "rows": []}
+        errs, got = fs.check_runs(spec, folder, repo)
+        assert not mark.exists() and got == {} and "SKIPPED" in errs[0], (errs, got)
+        said = rf.repo_tests(repo, "x-agent")
+        assert said is None and not mark.exists() and rf.skipped({"gitleaks": [], "skill format": [], "repo tests": said}) == ["repo tests"]
+
+
+def test_a_network_run_needs_the_operator():
+    if not BOX:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        spec, folder, repo = agent_repo(pathlib.Path(tmp), {"a": {"cmd": "echo went", "network": True}})
+        assert "--allow-network" in fs.capture_once(spec, folder, repo)["a"]["error"]
+        assert fs.capture_once(spec, folder, repo, allow_network=True)["a"]["out"] == ["went"]
+
+
+def test_repo_tests_run_in_the_box():
+    """A repo's own tests see a throwaway HOME and none of this shell's variables. They reach no network and write nothing outside."""
+    if not BOX:
+        return
+    mark = pathlib.Path.home() / ".face-repo-test-marker"
+    code = f"""import os, pathlib, socket, sys
+bad = [k for k in os.environ if k.startswith("CHECK_") or k == "FACE_SECRET"] + (["home"] if os.environ["HOME"] == {str(pathlib.Path.home())!r} else [])
+try:
+    pathlib.Path({str(mark)!r}).write_text("x"); bad.append("wrote outside")
+except OSError: pass
+try:
+    socket.create_connection(("127.0.0.1", 9), 2); bad.append("network")
+except PermissionError: pass
+except OSError as e: bad.append(f"network reached: {{e}}")
+print(bad); sys.exit(bool(bad))
+"""
+    with tempfile.TemporaryDirectory() as tmp:
+        _, _, repo = agent_repo(pathlib.Path(tmp), {}, code)
+        os.environ["FACE_SECRET"] = "s"
+        try:
+            assert rf.repo_tests(repo, "x-agent") == []
+            (repo / "tests/run_all.py").write_text("raise SystemExit(3)")
+            assert rf.repo_tests(repo, "x-agent") == ["exit 3"]
+        finally:
+            del os.environ["FACE_SECRET"]
+            mark.unlink(missing_ok=True)
+
+
+def test_only_the_hubs_lint_is_run():
+    """Another check_repo.py would be handed the private word lists."""
+    with tempfile.TemporaryDirectory() as tmp:
+        _, _, repo = agent_repo(pathlib.Path(tmp), {})
+        mark, lint = pathlib.Path(tmp) / "leak", repo / "tools/check_repo.py"
+        lint.write_text(f"import os; open({str(mark)!r}, 'w').write(os.environ['CHECK_BANNED_WORDS'])")
+        said = fs._lint(repo, dict(os.environ, CHECK_BANNED_WORDS="private"), own=True)
+        assert not mark.exists() and "was not run" in said[0], said
+        shutil.copy2(HUB / "tools/check_repo.py", lint)
+        assert fs.trusted_lint(lint)
+
+
+def test_a_link_is_never_followed():
+    with tempfile.TemporaryDirectory() as tmp:
+        base = pathlib.Path(tmp)
+        _, _, repo = agent_repo(base, {})
+        (base / "outside.txt").write_text("private")
+        (repo / "notes.txt").symlink_to(base / "outside.txt")
+        try:
+            fs.copy_tree(repo, base / "copy", *rf.SKIP)
+        except SystemExit as e:
+            assert "notes.txt is a link" in str(e)
+        else:
+            raise AssertionError("the link was copied")
+
+
+def test_hub_check_fails_without_gitleaks():
+    with patched(shutil, "which", lambda *a, **k: None):
+        g = {"lint": [], "gitleaks": rf.gitleaks(HUB)}
+    assert rf.hub_check({k: v for k, v in g.items() if v is not None}) == 1
+    assert rf.hub_check({"lint": [], "gitleaks": []}) == 0 and rf.hub_check({"lint": ["x"], "gitleaks": []}) == 1
+
+
+def test_no_agent_repo_names_a_crew_size():
+    old = ("read llms.txt (all 115 AI agents, one line each).",
+           "Load this agent or the whole crew of 115\nAI agents into any client.", "This agent is one of a crew of 115 AI agents, each",
+           f"> **See all 115 AI agents in {rf.MAKER}'s AI Crew:** [the hub](x)", f"Part of {rf.MAKER}'s AI Crew: all 115 AI agents at https://x", "See all 115 AI agents on [the website](x)")
+    for l in old:
+        assert rf.crew_size({"README.md": l}), l
+        assert not rf.crew_size({"README.md": rf.uncount(l)}) and not rf.re.search(r"\d", rf.uncount(l)), rf.uncount(l)
+    for l in ("<title>The AI Crew: 116 AI AGENTS</title>", "116 free, open-source AI agents", "all 116 members", "a 116-agent crew"):
+        assert rf.crew_size({"assets/x.svg": l}), l
+    assert rf.crew_size({"skills/x/references/a.md": "one of the 116 AI agents"})
+    assert not rf.crew_size({"CHANGELOG.md": "Crew of 115 AI agents", "skills/x/references/a.md": "Company A runs about 20 AI agents in four roles. 41 of 120 members."})
+    page = rf.readme(README, {"agent": "x-agent", "promise": "It does x.", "demo": {"alt": "A run."}, "rows": []}, {"title": "X", "tagline": "x", "badges": [], "row_w": 470}, HUB)
+    assert "The whole AI crew</a>" in page and not rf.crew_size({"README.md": page})
+
+
+def test_the_hub_reads_its_number():
+    typed = rf.re.compile(r"\b\d{2,}\s+(?:[\w-]+,?\s+){0,3}?agents")
+    assert not typed.search((HUB / "tools/readme-template.md").read_text(encoding="utf-8"))
+    n = cf.crew_n()
+    assert n == sum(s["status"] == "live" for s in rf.CAT["skills"]) == rf.CREW_N
+    for f in ("README.md", "llms.txt", "CITATION.cff", ".github/repo-meta.json"):
+        assert set(rf.re.findall(r"(\d+) (?:free|AI agents)", (HUB / f).read_text(encoding="utf-8"))) == {str(n)}, f
+
+
+def test_a_page_builds_again_from_itself():
+    spec = {"agent": "x-agent", "promise": "It does x.", "description": "Use when x. Not for y.", "demo": {"alt": "A run."}, "runs": {"a": {"cmd": "ls"}},
+            "rows": [{"title": "One", "sentence": "First.", "runs": ["a"]}]}
+    meta = {"title": "X Agent", "tagline": "Does x", "badges": [], "row_w": 470}
+    for old in (README, README.replace("Things.", "Things.\n\n<details>\n<summary><b>Own fold</b></summary>\n\nInside.\n\n</details>"), README.replace("## What it does\n\nThings.\n\n", "")):
+        one = rf.readme(rf.rename(old), spec, meta, HUB)
+        assert rf.readme(rf.unface(one, f"{rf.OWNER}/x-agent"), spec, meta, HUB) == one
+        moved = dict(spec, rows=[{"title": "Two", "sentence": "Second.", "runs": ["a"]}])
+        two = rf.readme(rf.unface(one, f"{rf.OWNER}/x-agent"), moved, meta, HUB)
+        assert rf.lost(one, two) == [] and "First." not in two
+        assert rf.lost(one, two.replace("Kept.", "")) == ["text: Kept."]
+
+
+def test_a_new_member_gets_the_crew_lines():
+    new = f"""<p align="center">
+  <img src="assets/banner-light.png">
+</p>
+
+# X Agent: AI agent skill
+
+**X Agent** does x.
+
+[![Licence](https://img.shields.io/badge/a-b-c)](LICENSE) [![Version](https://img.shields.io/badge/d-e-f)](CHANGELOG.md)
+
+> **Part of {rf.MAKER}'s AI Crew: {rf.HUB_URL}**
+
+## What it does
+
+Things.
+"""
+    page = rf.first_readme(new, "x-agent")
+    assert "banner" not in page and "shields.io" not in page and rf.SEE_EVERY in page and "--only x-agent" in page and "claude mcp add x --" in page
+    assert rf.sections(page)[0].startswith('<div align="center">\n\n# X Agent') and rf.first_readme(page, "x-agent") == page
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = pathlib.Path(tmp)
+        (repo / "skills/x-agent").mkdir(parents=True)
+        (repo / "skills/x-agent/SKILL.md").write_text("## Bring in another crew member\n\nAsk by the exact title, as in Hand-offs.\n\n## Improve the crew\n\n- Show.\n\n## References\n\nNone.\n")
+        (repo / "AGENTS.md").write_text("## Workflow\n\nGo.\n\n## Rules\n\n- One.\n")
+        rf.join_crew(repo, "x-agent")
+        one = [(repo / f).read_text() for f in ("AGENTS.md", "skills/x-agent/SKILL.md")]
+        assert one[0] == "## Workflow\n\nGo.\n\n## Bring in another crew member\n\nAsk by the member's exact title from llms.txt.\n\n## Improve the crew\n\n- Show.\n\n## Rules\n\n- One.\n", one[0]
+        assert one[1].endswith(rf.CREW_LINE + "\n")
+        rf.join_crew(repo, "x-agent")
+        assert one == [(repo / f).read_text() for f in ("AGENTS.md", "skills/x-agent/SKILL.md")]
+
+
+def test_a_crew_line_is_not_said_twice():
+    with tempfile.TemporaryDirectory() as tmp:
+        _, _, repo = agent_repo(pathlib.Path(tmp), {})
+        (repo / "AGENTS.md").write_text("## Rules\n")
+        was = (repo / "skills/x-agent/SKILL.md").read_text()
+        rf.join_crew(repo, "x-agent")
+        assert (repo / "skills/x-agent/SKILL.md").read_text() == was
+
+
+def test_versions():
+    def go(log, faced, released):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / ".claude-plugin").mkdir()
+            (repo / ".claude-plugin/plugin.json").write_text('{"version": "0.2.0"}')
+            (repo / "CHANGELOG.md").write_text(log)
+            return rf.raise_version(repo, "x-agent", "2026-12-30", ["- New."], faced, released), (repo / "CHANGELOG.md").read_text()
+    log = "# Changelog\n\n## v0.2.0\n\n- Old.\n"
+    assert go(log, True, True) == ("0.2.1", "# Changelog\n\n## v0.2.1\n\n- New.\n\n## v0.2.0\n\n- Old.\n")
+    assert go(log, False, True)[0] == "0.3.0" and go(log, False, False) == ("0.2.0", log)
+    v, text = go(log.replace("## v0.2.0", "## Unreleased\n\n- Added a page.\n\n## v0.2.0"), True, True)
+    assert v == "0.3.0" and text == "# Changelog\n\n## v0.3.0\n\n- Added a page.\n- New.\n\n## v0.2.0\n\n- Old.\n"
+
+
+def test_what_makes_a_build_run_again():
+    with tempfile.TemporaryDirectory() as tmp:
+        spec, folder, repo = agent_repo(pathlib.Path(tmp), {"a": {"cmd": "python3 skills/x-agent/scripts/go.py"}}, "print('ok')\n")
+        skill, script, key = repo / "skills/x-agent/SKILL.md", repo / "skills/x-agent/scripts/go.py", lambda: rf.work_key(repo, folder)
+        first = key()
+        skill.write_text(rf.uncount(skill.read_text()).replace("0.2.0", "0.2.1").replace("Old words.", "New words."))
+        (repo / "README.md").write_text("# X, new page\n")
+        assert key() == first, "a new version, description or page runs nothing again"
+        for p, more in ((skill, "One more step.\n"), (script, "print(2)\n"), (repo / "tests/run_all.py", "print(2)\n"), (repo / "data.csv", "a,b\n"), (folder / "examples/in.txt", "x\n")):
+            p.parent.mkdir(exist_ok=True)
+            was = p.read_text() if p.is_file() else None
+            p.write_text((was or "") + more)
+            assert key() != first, p.name
+            p.write_text(was) if was is not None else p.unlink()
+        assert key() == first
+        (repo / "tests/run_all.py").write_text("open('README.md')\n")
+        one = key()
+        (repo / "README.md").write_text("# X, newer page\n")
+        assert key() != one, "a page a test reads counts"
+        (repo / "tests/run_all.py").write_text("print('ok')\n")
+        (folder / "spec.json").write_text(json.dumps(spec | {"runs": {"a": {"cmd": "python3 skills/x-agent/scripts/go.py ."}}}))
+        one = key()
+        (repo / "README.md").write_text("# X, newest page\n")
+        assert key() != one, "a run over the whole repo reads its pages"
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+import threading
 import sys
 import tempfile
 from xml.sax.saxutils import escape
@@ -424,6 +425,11 @@ def catalogue() -> list[dict]:
     return json.loads(CATALOG.read_text())["skills"]
 
 
+def crew_n(skills: list[dict] | None = None) -> int:
+    """How many agents the crew has: the live ones. The one source of the number, it is never typed."""
+    return sum(s.get("status", "live") == "live" for s in (catalogue() if skills is None else skills))
+
+
 def assign_props(skills: list[dict]) -> dict[str, str]:
     """One prop per agent, never repeated inside a department, so department character + prop is unique."""
     out, used = {}, {}
@@ -535,13 +541,13 @@ HUB_ORDER = ["legal", "finance", "sales", "design", "operations", "engineering",
 def hub_header_svg(skills: list[dict], theme: str, title="THE AI CREW") -> str:
     c = THEME[theme]
     w, h = 1280, 500
-    e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="The AI Crew: {len(skills)} AI agents by {maker()}">', STYLE]
+    e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="The AI Crew: {crew_n(skills)} AI agents by {maker()}">', STYLE]
     size = 172
     x = (w - text_w(title) * size) / 2
     gold = "#E8B25B" if theme == "dark" else "#9A6A14"
     e.append(f'<text class="w" x="{n(x + 7)}" y="155" font-size="{size}" fill="{gold}">{escape(title)}</text>')
     e.append(f'<text class="w" x="{n(x)}" y="148" font-size="{size}" fill="{c["fg"]}">{escape(title)}</text>')
-    sub = f"{len(skills)} AI AGENTS  ·  EACH ONE THE LEAD FOR ITS OWN JOB  ·  BY {maker().upper()}"
+    sub = f"{crew_n(skills)} AI AGENTS  ·  EACH ONE THE LEAD FOR ITS OWN JOB  ·  BY {maker().upper()}"
     e.append(f'<text class="s" x="{w / 2}" y="196" font-size="21" text-anchor="middle" fill="{c["soft"]}">{escape(sub)}</text>')
     step, s = 106, .78
     x0 = (w - (step * 10 + 260 * s)) / 2
@@ -744,7 +750,7 @@ def hub_social_svg(skills: list[dict], promise: str, cmd: str) -> str:
 # ---------- rendering ----------
 
 def chrome(url: str, out: pathlib.Path | None, w: int, h: int, scale=1.0, transparent=False, dump=False, budget=4000) -> str:
-    prof = pathlib.Path(tempfile.gettempdir()) / f"crew-face-chrome-{os.getpid()}"  # one Chrome per profile, so builds can run side by side
+    prof = pathlib.Path(tempfile.gettempdir()) / f"crew-face-chrome-{os.getpid()}-{threading.get_ident()}"  # one Chrome per profile, so builds can run side by side
     if not prof.exists():
         atexit.register(shutil.rmtree, prof, ignore_errors=True)
     cmd = [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--allow-file-access-from-files",
@@ -794,22 +800,22 @@ const o={{}};for(const ch of "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -&.")o[ch]=c.
         ADV.update(json.loads(cache.read_text()))
 
 
-def write_header(name: str, out: pathlib.Path):
-    """header-dark|light.png. The SVG is not kept: it points at the local font file."""
+def png_jobs(name: str, promise="", cmd="") -> dict[str, tuple]:
+    """Every PNG of one agent (or of the hub): file name -> what svg_to_png draws it from. Same jobs, same pictures."""
     skills = catalogue()
+    if name == "hub":
+        jobs = {f"header-{th}.png": (hub_header_svg(skills, th), 1280, 500, 1.2, None) for th in ("dark", "light")}
+        return jobs | {"social-preview.png": (hub_social_svg(skills, promise, cmd), 1280, 640, 1.0, THEME["dark"]["page"])}
+    s, prop = next(s for s in skills if s["name"] == name), assign_props(skills)[name]
+    jobs = {f"header-{th}.png": (header_svg(s, prop, th), 1280, 400, 1.5, None) for th in ("dark", "light")}
+    return jobs | {"social-preview.png": (social_svg(s, prop, promise, cmd), 1280, 640, 1.0, THEME["dark"]["page"])}
+
+
+def write_pngs(jobs: dict[str, tuple], out: pathlib.Path):
+    """header-dark|light.png and social-preview.png. The SVGs are not kept: they point at the local font file."""
     out.mkdir(parents=True, exist_ok=True)
-    for theme in ("dark", "light"):
-        if name == "hub":
-            svg, h = hub_header_svg(skills, theme), 500
-        else:
-            svg, h = header_svg(next(s for s in skills if s["name"] == name), assign_props(skills)[name], theme), 400
-        svg_to_png(svg, out / f"header-{theme}.png", 1280, h, 1.2 if name == "hub" else 1.5)
-
-
-def write_social(name: str, promise: str, cmd: str, out: pathlib.Path):
-    skills = catalogue()
-    svg = social_svg(next(s for s in skills if s["name"] == name), assign_props(skills)[name], promise, cmd)
-    svg_to_png(svg, out / "social-preview.png", 1280, 640, 1.0, THEME["dark"]["page"])
+    for f, (svg, w, h, scale, bg) in jobs.items():
+        svg_to_png(svg, out / f, w, h, scale, bg)
 
 
 def main() -> int:

@@ -398,7 +398,8 @@ if(k==='lead')o.source_repo=f.getAttribute('data-repo');else o.source='site';m.t
 fetch(ep+'/'+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)})
 .then(function(r){return r.json().catch(function(){return {}})})
 .then(function(j){m.textContent=j.message||j.error||'Something went wrong. Try again later.';if(j.ok)f.reset()})
-.catch(function(){m.textContent='Could not send. Try again later.'})})})})();
+.catch(function(){m.textContent='Could not send. Try again later.'})});
+var b=f.querySelector('button[type=submit]');if(b)b.disabled=false})})();
 </script>"""
 
 
@@ -409,6 +410,16 @@ def signup_open() -> bool:
 
 def form_js() -> str:
     return FORM_JS % json.dumps(SIGNUP_URL.rstrip("/")) if signup_open() else ""
+
+
+# With JavaScript off the buttons stay disabled (FORM_JS enables them once its handler is on), so a browser never sends
+# the form as a GET with the email in the address. method/action are a second guard: a plain post reaches the Worker,
+# which refuses it with a page and never reads the body.
+NOSCRIPT = '<noscript><p class="msg">This form needs JavaScript. Turn it on to send it.</p></noscript>'
+
+
+def _action(route: str) -> str:
+    return html.escape(SIGNUP_URL.rstrip("/") + "/" + route)
 
 
 def _hp() -> str:
@@ -424,13 +435,14 @@ def join_box() -> str:
     return (f'<section class="crew-form" id="get-new-agents" aria-labelledby="join-h">'
             '<h2 id="join-h">Get new AI agents first</h2>'
             '<p class="msg">One email when a new crew member joins. Nothing else.</p>'
-            '<form data-crew="join">'
+            f'<form data-crew="join" method="post" action="{_action("join")}">'
             '<label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>'
             '<label>Name (optional) <input type="text" name="name" maxlength="100" autocomplete="name"></label>'
             '<label>Company (optional) <input type="text" name="company" maxlength="120" autocomplete="organization"></label>'
             f'{_hp()}<label class="consent"><input type="checkbox" name="consent" required>I agree to get emails about new '
             f'AI agents and to the <a href="{priv}">privacy notice</a>. I can unsubscribe at any time.</label>'
-            '<button type="submit">Get new agents first</button><p class="msg" aria-live="polite"></p></form></section>')
+            '<button type="submit" disabled>Get new agents first</button>'
+            f'{NOSCRIPT}<p class="msg" aria-live="polite"></p></form></section>')
 
 
 def help_heading() -> str:
@@ -445,14 +457,15 @@ def lead_box(repo: str) -> str:
     priv = html.escape(PRIVACY_URL)
     return ('<section class="crew-form" id="ask-for-help" aria-label="Ask for help">\n'
             '<p class="msg">Want this agent set up for your team, or something built around it? Say what you need.</p>'
-            f'<form data-crew="lead" data-repo="{html.escape(repo)}">'
+            f'<form data-crew="lead" data-repo="{html.escape(repo)}" method="post" action="{_action("lead")}">'
             '<label>Name <input type="text" name="name" required maxlength="100" autocomplete="name"></label>'
             '<label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>'
             '<label>Company (optional) <input type="text" name="company" maxlength="120" autocomplete="organization"></label>'
             '<label>What do you need? <textarea name="need" required maxlength="2000" rows="4"></textarea></label>'
             f'{_hp()}<label class="consent"><input type="checkbox" name="consent" required>I agree that my details are used '
             f'to reply to me, as the <a href="{priv}">privacy notice</a> says.</label>'
-            '<button type="submit">Send</button><p class="msg" aria-live="polite"></p></form></section>')
+            '<button type="submit" disabled>Send</button>'
+            f'{NOSCRIPT}<p class="msg" aria-live="polite"></p></form></section>')
 
 
 def privacy_lines() -> list[str]:

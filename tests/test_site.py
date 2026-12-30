@@ -198,6 +198,16 @@ def test_forms_when_signup_open() -> None:
     member = CATALOG["skills"][0]
     page = files[f"{member['name']}/index.html"]
     assert 'data-crew="join"' in page and f'data-crew="lead" data-repo="{html.escape(member["repo"])}"' in page
+    # JavaScript off: no GET with the email in the address. Buttons start disabled; FORM_JS enables them after its
+    # submit handler is on. The forms post to the Worker (which refuses a plain form post without reading it).
+    assert 'method="post" action="https://signup.example.com/join"' in home
+    assert 'method="post" action="https://signup.example.com/lead"' in page
+    for text in (home, page):
+        assert text.count("<form") == text.count('method="post"'), "every form posts"
+        assert text.count('<button type="submit" disabled>') == text.count("<form"), "submit buttons start disabled"
+        assert text.count("<noscript>") == text.count("<form")
+        js = text[text.rindex("<script>"):]
+        assert js.index("addEventListener('submit'") < js.index("disabled=false")
     for text in (home, page):
         assert text.count('href="https://example.com/privacy/"') >= 1
         assert 'name="consent" required' in text and 'name="website"' in text

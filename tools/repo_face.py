@@ -3,9 +3,10 @@
 
     python3 tools/repo_face.py build --specs DIR --out BUILD [--only a,b] [--date YYYY-MM-DD] [--jobs 3] [--full]
     python3 tools/repo_face.py render --out BUILD [--only a,b]          # GitHub-rendered shots at 1012 and 390 px
-    python3 tools/repo_face.py hub --specs DIR --allow-network          # this hub's own pictures, from DIR/ai-agents
+    python3 tools/repo_face.py hub --allow-network                      # this hub's own pictures, from tools/hub-face
+    python3 tools/repo_face.py hub --own-runs                           # the same without the sandbox, for the auto-publish Action
     python3 tools/repo_face.py versions --out BUILD                     # the new versions, into catalog/skills.json
-    python3 tools/repo_face.py hub-check                                # every gate on this hub, after the pages are built
+    python3 tools/repo_face.py hub-check [--names-elsewhere]            # every gate on this hub, after the pages are built
     python3 tools/repo_face.py apply --out BUILD [--only a,b]           # copy the built files into the local checkout
 
 build never touches a checkout. For each agent it writes BUILD/<agent>/repo (every file of the next commit),
@@ -18,6 +19,11 @@ A build is incremental. BUILD/.green/<agent> keeps what the last green build cap
 examples, the tests and the spec stay the same, neither the shown runs nor the repo's tests are run again. A picture whose
 drawing is the same is not drawn again. Text and all other gates are always redone. --full does everything again.
 An agent repo never says how many agents the crew has: only the hub, its site, the MCP and the profile do.
+
+The hub's own pictures can also be made on Linux, where the sandbox is missing. hub --own-runs runs only the commands of
+tools/hub-face: this hub's own tools on this hub's own files. It reads no agent repo. A run that wants the network is
+not made there: its picture stays the captured run it was. The header and the social preview are drawn again
+only when their drawing changed (tools/hub-face/drawn.json), because Chrome smooths letters differently on each system.
 
 A gate whose tool is missing is printed as SKIPPED and apply then refuses the repo. apply --dry-run writes nothing.
 apply refuses a checkout that has changes or has moved since the build. It never commits and never pushes.
@@ -450,7 +456,8 @@ def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, a
     draw(spec["demo"], "demo", fs.DEMO_COLS, 15.0, "demo", False)
     draw(spec["demo"], "demo-phone", PHONE_COLS, 14.0, "row", True)
     for i, r in enumerate(spec["rows"]):
-        draw(r, f"row-{i + 1}", fs.ROW_COLS, 14.0, "row", True)
+        if not r.get("stays"):
+            draw(r, f"row-{i + 1}", fs.ROW_COLS, 14.0, "row", True)
 
 
 # ---------- gates ----------
@@ -614,16 +621,65 @@ def write_badges(assets: pathlib.Path, badges: list, area: str):
             (assets / f"badge-{stem}-{theme}.svg").write_text(cf.badge_svg(label, value, area, theme), encoding="utf-8")
 
 
-def hub(folder: pathlib.Path, allow_network=False) -> dict:
+FACE = HUB / "tools/hub-face"  # the hub's own spec, and what its PNGs were last drawn from
+
+
+def own_runs(spec: dict) -> tuple[dict, dict]:
+    """The hub's own commands, run twice in throwaway copies with nothing of this shell. A run that wants the network is not
+    made and the row that shows it is marked: its picture stays. Only for the spec in tools/hub-face: it is as trusted as this file."""
+    away = {k for k, r in spec["runs"].items() if r.get("network")}
+    if away & set(spec["demo"].get("runs", [])):
+        raise SystemExit("repo_face: the demo of the hub may not need the network")
+    rows = [{"title": r["title"], "stays": True} if away & {x if isinstance(x, str) else x["run"] for x in r.get("runs", [])} else r for r in spec["rows"]]
+    spec = spec | {"runs": {k: r for k, r in spec["runs"].items() if k not in away}, "rows": rows}
+
+    def once():
+        got = {}
+        with tempfile.TemporaryDirectory() as t:
+            copy, home = pathlib.Path(t) / HUB_NAME, pathlib.Path(t) / "home"
+            fs.copy_tree(HUB, copy, *SKIP)
+            home.mkdir()
+            env = {"PATH": fs.SAFE_PATH, "HOME": str(home), "LC_ALL": "C", "TERM": "dumb", "NO_COLOR": "1", "COLUMNS": "80", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"}
+            for k, r in spec["runs"].items():
+                for cmd in filter(None, (r.get("pre"), r["cmd"])):
+                    p = subprocess.run(["/bin/bash", "-c", cmd], cwd=copy, env=env, capture_output=True, text=True, timeout=180, stdin=subprocess.DEVNULL)
+                    if cmd == r.get("pre") and p.returncode:
+                        raise SystemExit(f"repo_face: the pre step of runs.{k} failed")
+                text = (p.stdout + p.stderr).rstrip("\n").expandtabs(4)
+                if t in text:
+                    raise SystemExit(f"repo_face: runs.{k} prints a machine path")
+                got[k] = {"cmd": r["cmd"], "out": text.split("\n") if text else [], "exit": p.returncode}
+        return got
+    got = once()
+    if got != once():
+        raise SystemExit("repo_face: two runs of the hub's own commands print different text")
+    return spec, got
+
+
+def hub_pngs(promise: str, assets: pathlib.Path, always: bool) -> bool:
+    """The header and the social preview. They hold the size of the crew, so a new size draws them again. True when drawn."""
+    jobs, drawn = cf.png_jobs("hub", promise, f"/plugin marketplace add {HUB_REPO}"), FACE / "drawn.json"
+    key = digest(json.dumps(jobs).replace(cf.FONT_FILE.as_uri(), "font").replace(str(cf.FONT_FILE), "font"), cf.FONT_FILE.read_bytes())
+    was = json.loads(drawn.read_text(encoding="utf-8")).get("pngs") if drawn.is_file() else None
+    if key == was and not always and all((assets / f).is_file() for f in jobs):
+        return False
+    cf.write_pngs(jobs, assets)
+    drawn.write_text(json.dumps({"pngs": key}, indent=1) + "\n", encoding="utf-8")
+    return True
+
+
+def hub(folder: pathlib.Path, allow_network=False, own=False, redraw=False) -> dict:
     """The hub's pictures. Its README comes from tools/readme-template.md through build_readme.py."""
     folder, assets = folder.resolve(), HUB / "assets"
     spec = json.loads((folder / "spec.json").read_text(encoding="utf-8").replace("{crew_n}", str(CREW_N)))
-    errs = fs.check_static(spec, folder, HUB)
-    e2, runs = fs.check_runs(spec, folder, HUB, allow_network) if not errs else ([], {})
+    errs, runs = fs.check_static(spec, folder, HUB), None
+    if own and not errs:
+        spec, runs = own_runs(spec)
+    e2, runs = fs.check_runs(spec, folder, HUB, allow_network, runs) if not errs else ([], {})
     if errs + e2:
         return {"spec": errs + e2}
     cf.measure()
-    cf.write_pngs(cf.png_jobs("hub", spec["promise"], f"/plugin marketplace add {HUB_REPO}"), assets)
+    hub_pngs(spec["promise"], assets, redraw)
     write_badges(assets, [("licence", "LICENCE", "APACHE-2.0", ""), ("crew", "CREW", f"{CREW_N} AI AGENTS", ""), ("mcp", "MCP", "ON NPM", ""), ("site", "WEBSITE", f"{OWNER}.com".upper(), "")], "marketing")
     pictures(spec, runs, HUB, assets, cf.AREA["marketing"])
     for p in [*assets.glob("*-static.svg"), *assets.glob("banner-*"), assets / "social-preview.svg"]:
@@ -634,8 +690,7 @@ def hub(folder: pathlib.Path, allow_network=False) -> dict:
             "rows": [r["title"] for r in spec["rows"] if escape(r["title"]) not in text]}
 
 
-
-def hub_gates(src: pathlib.Path) -> dict:
+def hub_gates(src: pathlib.Path, names=True) -> dict:
     """The same checks for the finished hub: its README, its pages, its lint, its tests and its secret scan. They read a copy of
     the files git would commit, so a worktree's own .git file is never looked at."""
     # -z: git quotes odd names otherwise, and a quoted name would be left out of the secret scan without a word
@@ -650,7 +705,7 @@ def hub_gates(src: pathlib.Path) -> dict:
                 raise SystemExit(f"hub_gates: cannot copy {f!r}, so it cannot be scanned")
             (repo / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src / f, repo / f)
-        return _hub_gates(repo)
+        return _hub_gates(repo, names)
 
 
 def hub_check(g: dict) -> int:
@@ -661,7 +716,8 @@ def hub_check(g: dict) -> int:
     return 0 if scanned and not fails else 1
 
 
-def _hub_gates(repo: pathlib.Path) -> dict:
+def _hub_gates(repo: pathlib.Path, names=True) -> dict:
+    """names: False when the lint with the private word lists runs in another job, the only one that may see them."""
     g, new = {}, (repo / "README.md").read_text(encoding="utf-8")
     texts = {p.relative_to(repo).as_posix(): p.read_text(encoding="utf-8") for p in repo.rglob("*") if p.is_file() and p.suffix in TEXT | {".svg", ".html", ".xml"} and p.name != "LICENSE"}
     g["long dash"] = [k for k, t in texts.items() if chr(0x2014) in t]
@@ -669,7 +725,8 @@ def _hub_gates(repo: pathlib.Path) -> dict:
     g["links"] = [u for u in re.findall(r'(?:src|srcset|href)="([^"#]+)"', new) if not u.startswith("http") and not (repo / u).exists()]
     g["request link"] = [] if "issues/new?template=request-an-agent.yml" in new else ["no Request an agent link"]
     g["sizes"] = [p.name for p in repo.glob("assets/header-*.png") if p.stat().st_size > 300_000]
-    g["lint"] = fs.house_style(repo, own=True)
+    if names:
+        g["lint"] = fs.house_style(repo, own=True)
     g["gitleaks"] = gitleaks(repo)
     with tempfile.TemporaryDirectory() as t:
         copy = pathlib.Path(t) / repo.name
@@ -850,15 +907,20 @@ def main() -> int:
     ap.add_argument("--full", action="store_true", help="build: keep nothing from the last green build")
     ap.add_argument("--jobs", type=int, default=1, help="build: how many agents at a time")
     ap.add_argument("--allow-network", action="store_true", help='build, hub: let a run marked "network": true reach the internet')
+    ap.add_argument("--own-runs", action="store_true", help="hub: run the hub's own commands without the sandbox, never an agent's")
+    ap.add_argument("--redraw", action="store_true", help="hub: draw the PNGs even when their drawing did not change")
+    ap.add_argument("--names-elsewhere", action="store_true", help="hub-check: leave out the lint with the private word lists, another job runs it")
     a = ap.parse_args()
     if a.action == "hub":
-        if not a.specs:
-            ap.error("hub needs --specs")
-        fails = {k: v for k, v in hub(a.specs / HUB_NAME, a.allow_network).items() if v}
+        if a.own_runs and (a.specs or a.allow_network):
+            ap.error("--own-runs is only for the spec in tools/hub-face, without the network")
+        fails = {k: v for k, v in hub((a.specs or FACE) / HUB_NAME, a.allow_network, a.own_runs, a.redraw).items() if v}
         print("hub:", fails or "pictures written")
         return 1 if fails else 0
     if a.action == "hub-check":
-        return hub_check(hub_gates(HUB))
+        if a.names_elsewhere:
+            print("hub-check: the names and house style lint is NOT part of this run, another job has to run it")
+        return hub_check(hub_gates(HUB, not a.names_elsewhere))
     if not a.out:
         ap.error("give --out")
     if a.action == "versions":

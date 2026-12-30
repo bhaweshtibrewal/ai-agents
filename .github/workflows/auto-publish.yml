@@ -1,0 +1,212 @@
+name: auto-publish
+
+# Agent repo release -> this hub. Every hour, and by hand with "Run workflow".
+#
+# OFF switch: the repo variable AUTO_PUBLISH. Only the word "on" lets a run commit, tag or write an issue. With anything
+# else every run just reports what it would do. A run by hand is a dry run unless its box is unticked.
+#
+# What it may take in, and what it never does, is written at the top of tools/auto_publish.py. In short: only a release
+# whose own CI is green and whose files pass the content checks. No code from another repo runs here, in any job.
+# Text from other repos travels in files between the jobs. The only outputs are a word, a tag and a hash.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only, change nothing"
+        type: boolean
+        default: true
+      full_check:
+        description: "Rebuild the whole hub and draw every picture, to compare with what is committed (never published)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+
+jobs:
+  look:
+    if: github.repository == 'bhaweshtibrewal/ai-agents' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.look.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Look for newer releases with green CI
+        id: look
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FULL: ${{ inputs.full_check && '--full' || '' }}
+        run: python3 -I tools/auto_publish.py look --state "$RUNNER_TEMP/state" $FULL
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: look
+          path: ${{ runner.temp }}/state/plan.json
+          retention-days: 7
+
+  build:
+    # No secret and no write right in here. It reads the members as data and runs only this repo's own tools.
+    needs: look
+    if: needs.look.outputs.changed == 'true' || inputs.full_check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.build.outputs.sha256 }}
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      # The same release and sha256 as in check.yml. Change both together.
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: look
+          path: ${{ runner.temp }}/state
+
+      - name: Secret scanner (pinned and verified)
+        run: |
+          tarball="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -sSfL -o "$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  ${tarball}" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/bin"
+          tar -xzf "$tarball" -C "$RUNNER_TEMP/bin" gitleaks
+
+      - name: Rebuild the hub and run every gate but the names lint
+        id: build
+        env:
+          FULL: ${{ inputs.full_check && '--full' || '' }}
+        run: PATH="$RUNNER_TEMP/bin:$PATH" python3 -I tools/auto_publish.py build --state "$RUNNER_TEMP/state" --work "$RUNNER_TEMP/work" $FULL
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: built
+          path: ${{ runner.temp }}/state
+          retention-days: 7
+
+  lint:
+    # The only job that can see the two private lists. It runs this repo's own lint on the built files and nothing else.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: built
+          path: ${{ runner.temp }}/state
+
+      - name: Put the built files in place
+        env:
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: python3 -I tools/auto_publish.py apply --state "$RUNNER_TEMP/state" --sha256 "$SHA256"
+
+      - name: Lint (banned words, leaks, house style)
+        env:
+          BANNED_LIST: ${{ secrets.CHECK_BANNED_WORDS }}
+          ALLOW_LIST: ${{ secrets.CHECK_ALLOW_PATTERNS }}
+        run: |
+          if [ -z "$BANNED_LIST" ] || [ -z "$ALLOW_LIST" ]; then
+            echo "::error::The CHECK_BANNED_WORDS or CHECK_ALLOW_PATTERNS repo secret is empty or missing."
+            exit 1
+          fi
+          list="$(mktemp "$RUNNER_TEMP/banned.XXXXXX")"
+          allow="$(mktemp "$RUNNER_TEMP/allow.XXXXXX")"
+          trap 'rm -f "$list" "$allow"' EXIT
+          printf '%s\n' "$BANNED_LIST" > "$list"
+          printf '%s\n' "$ALLOW_LIST" > "$allow"
+          unset BANNED_LIST ALLOW_LIST
+          CHECK_BANNED_WORDS="$list" CHECK_ALLOW_PATTERNS="$allow" python3 -I tools/check_repo.py
+
+  publish:
+    # The only job that can write to the repo. It commits the very bytes that build made and lint read.
+    needs: [look, build, lint]
+    if: vars.AUTO_PUBLISH == 'on' && needs.look.outputs.changed == 'true' && inputs.dry_run != true && inputs.full_check != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: built
+          path: ${{ runner.temp }}/state
+
+      - name: Commit, tag and push, both or neither
+        env:
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          python3 -I tools/auto_publish.py apply --state "$RUNNER_TEMP/state" --sha256 "$SHA256"
+          python3 -I tools/auto_publish.py push --state "$RUNNER_TEMP/state"
+
+  pages:
+    # A push with the job token starts no other workflow, the GitHub Pages build included, so it is asked for here.
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+    steps:
+      - name: Ask for a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+
+  issue:
+    # One issue for whatever needs a person. Opened once, updated when the reason changes, closed when all is well.
+    needs: [look, build, lint, publish, pages]
+    if: always() && needs.look.result != 'skipped' && vars.AUTO_PUBLISH == 'on' && inputs.dry_run != true && inputs.full_check != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        continue-on-error: true
+        with:
+          name: ${{ needs.build.result == 'skipped' && 'look' || 'built' }}
+          path: ${{ runner.temp }}/state
+
+      - name: Open, update or close the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          JOB_LOOK: ${{ needs.look.result }}
+          JOB_BUILD: ${{ needs.build.result }}
+          JOB_LINT: ${{ needs.lint.result }}
+          JOB_PUBLISH: ${{ needs.publish.result }}
+          JOB_PAGES: ${{ needs.pages.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -I tools/auto_publish.py issue --state "$RUNNER_TEMP/state"

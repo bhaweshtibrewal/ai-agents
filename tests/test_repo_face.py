@@ -575,6 +575,19 @@ def test_what_makes_a_build_run_again():
         assert key() != one, "a run over the whole repo reads its pages"
 
 
+def test_the_hubs_own_pictures_are_the_same_on_every_system():
+    """hub --own-runs in a copy of this hub: no sandbox, no network, no agent repo. What it draws is what is committed."""
+    with tempfile.TemporaryDirectory() as tmp:
+        hub = pathlib.Path(tmp) / "ai-agents"
+        shutil.copytree(HUB, hub, ignore=shutil.ignore_patterns(*rf.SKIP))
+        r = subprocess.run([sys.executable, "-I", "tools/repo_face.py", "hub", "--own-runs"], cwd=hub, capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        old, new = ({p.name: p.read_bytes() for p in (d / "assets").iterdir()} for d in (HUB, hub))
+        assert old.keys() == new.keys() and not [k for k in old if old[k] != new[k]], [k for k in old if old[k] != new.get(k)]
+        r = subprocess.run([sys.executable, "-I", "tools/repo_face.py", "hub", "--own-runs", "--allow-network"], cwd=hub, capture_output=True, text=True)
+        assert r.returncode == 2, "own runs never get the network"
+
+
 if __name__ == "__main__":
     for name, fn in sorted((k, v) for k, v in globals().items() if k.startswith("test_")):
         fn()

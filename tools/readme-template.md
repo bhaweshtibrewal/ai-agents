@@ -183,6 +183,8 @@ catalog/manifest.json             every live skill pinned: commit, file hashes, 
 .claude-plugin/marketplace.json   the Claude Code marketplace (generated from the catalogue)
 tools/build_readme.py             rebuilds the table, the install line and the marketplace list
 tools/build_manifest.py           builds and checks catalog/manifest.json from the skill repos
+tools/pin_release.py              puts released versions of the agents into catalog/skills.json
+tools/auto_publish.py             brings new agent releases into this hub every hour (.github/workflows/auto-publish.yml)
 tools/new_skill.py                scaffolds a new skill repo from templates/skill-repo/
 tools/apply_seo.py                applies the README design and search skin (--seo-only: search blocks only)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
@@ -202,6 +204,10 @@ installs skill files checks the bytes against it. Rebuild it after a live skill 
 python3 tools/build_manifest.py --repos-root .. --repos-root ../workers   # folders holding the skill repo checkouts
 python3 tools/build_manifest.py --check --repos-root .. --repos-root ../workers
 ```
+
+An hourly job does this by itself for every agent with a newer release: it takes the release only when that repo's own
+CI is green and its files pass the content checks, runs every check of this hub and tags the next `catalog-vN`. A tag
+that moved after it was pinned is refused.
 
 Hashes come from the commit (the tag `v<version>` when it exists, else HEAD), never from uncommitted files. The
 build lists only the `.md` files under `skills/<name>/` (scripts and tests stay in the skill repo and ship

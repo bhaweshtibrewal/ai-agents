@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+"""The first link of the auto-publish chain: agent repo release -> this hub. Run by .github/workflows/auto-publish.yml.
+
+    python3 -I tools/auto_publish.py look  --state DIR [--full]            # which members have a newer release
+    python3 -I tools/auto_publish.py build --state DIR --work DIR [--full] # rebuild the hub at those releases, every gate
+    python3 -I tools/auto_publish.py apply --state DIR --sha256 HEX        # put that build into a fresh checkout
+    python3 -I tools/auto_publish.py push  --state DIR [--dry-run]         # commit it, tag it, push both or neither
+    python3 -I tools/auto_publish.py issue --state DIR [--dry-run]         # the one open issue: open, update or close
+
+look reads the tags of every live member with git ls-remote (no API call) and asks the API for the CI only of a tag that
+is newer than the pin. A member is left at its old pin when the tag of its pin moved, when the CI of the new tag is not
+green on main or when the new release fails the content checks of tools/build_manifest.py. The others go on.
+
+A new member comes in only by a person: a commit that sets it live in catalog/skills.json. It has no old pin to stay
+at, so nothing is built until its first release is good.
+
+No code of a member is ever run and no member is ever checked out: files are read as git objects at the exact commit,
+and only README.md and SKILL.md are written to disk, as plain files. All text of a member is data. What reaches a report
+is cut to plain characters by safe(). Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import hashlib
+import importlib.util
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _load(name: str):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+PR = _load("pin_release")
+BM, BR = PR.BM, PR.BM.BR
+GITHUB, API, PROTOCOL = "https://github.com/", "https://api.github.com/", "https"
+CI_FILE = ".github/workflows/check.yml"  # every member has the same one
+HUB_TAG = re.compile(r"catalog-v([1-9][0-9]{0,5})")
+AUTHOR_ID = "107643124"
+TITLE = "Auto publish needs a look"
+# all a build may change. A patch that touches anything else is refused, the tools and the workflows above all.
+MAY_CHANGE = re.compile(r"(catalog/(skills|manifest)\.json|README\.md|llms\.txt|CITATION\.cff|\.github/repo-meta\.json|"
+                        r"\.claude-plugin/marketplace\.json|docs/[A-Za-z0-9._/-]+|assets/[A-Za-z0-9._-]+\.(svg|png)|tools/hub-face/drawn\.json)")
+PAGE_MAX = 1024 * 1024
+
+
+class Stop(Exception):
+    """The run cannot go on. The message is ours, never a member's text."""
+
+
+def safe(text: object, limit=300) -> str:
+    """Text that may come from another repo, for a report: plain characters, no markup, no mention, one line."""
+    s = re.sub(r"[^A-Za-z0-9 .,:;/_()+=-]", "?", " ".join(str(text).split()))
+    return s if len(s) <= limit else s[:limit] + " (cut)"
+
+
+def git_env() -> dict:
+    keep = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR") if k in os.environ}
+    return keep | {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
+
+
+def remote_git(*args: str, cwd: pathlib.Path | None = None, tries=3) -> str | None:
+    """git against another repo: no credentials, no config, no hooks, one protocol. None when it failed every time."""
+    cmd = ["git", "-c", "protocol.allow=never", "-c", f"protocol.{PROTOCOL}.allow=always", "-c", "credential.helper=",
+           "-c", f"core.hooksPath={os.devnull}", "-c", "fetch.fsckObjects=true", *args]
+    for i in range(tries):
+        try:
+            r = subprocess.run(cmd, cwd=cwd, env=git_env(), capture_output=True, text=True, timeout=180, stdin=subprocess.DEVNULL)
+            if r.returncode == 0:
+                return r.stdout
+        except subprocess.TimeoutExpired:
+            pass
+        time.sleep(2 * i)
+    return None
+
+
+def remote_tags(repo: str) -> dict[str, str] | None:
+    """tag -> commit, annotated tags followed to their commit. None when the repo did not answer."""
+    out = remote_git("ls-remote", "--tags", f"{GITHUB}{repo}")
+    if out is None:
+        return None
+    direct, peeled = {}, {}
+    for line in out.splitlines():
+        sha, _, ref = line.partition("\t")
+        name = ref.removeprefix("refs/tags/")
+        if BM.REF_RE.fullmatch(sha):
+            (peeled if name.endswith("^{}") else direct)[name.removesuffix("^{}")] = sha
+    return direct | peeled
+
+
+def api(path: str, body: dict | None = None, method: str | None = None):
+    head = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "crew-auto-publish"}
+    if token := os.environ.get("GITHUB_TOKEN"):
+        head["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(API + path, headers=head, method=method, data=None if body is None else json.dumps(body).encode())
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == 2:
+                raise Stop(f"the GitHub API answered {e.code}") from None
+        except (OSError, ValueError):
+            if i == 2:
+                raise Stop("the GitHub API did not answer") from None
+        time.sleep(2 * (i + 1))
+
+
+def ci_state(repo: str, sha: str) -> str:
+    """green, red, running or none: the newest run of the member's own check.yml for a push of this commit to main."""
+    runs = api(f"repos/{repo}/actions/runs?head_sha={sha}&event=push&per_page=100").get("workflow_runs", [])
+    mine = [r for r in runs if r.get("path") == CI_FILE and r.get("head_branch") == "main" and r.get("head_sha") == sha and r.get("event") == "push"]
+    if not mine:
+        return "none"
+    last = max(mine, key=lambda r: r["run_number"])
+    if last["status"] != "completed":
+        return "running"
+    return "green" if last["conclusion"] == "success" else "red"
+
+
+def fetch(repo: str, sha: str, version: str, crew: pathlib.Path) -> pathlib.Path:
+    """The member at this commit, as git objects only. The local tag names the pinned commit, whatever GitHub's tag says later."""
+    d = crew / repo.split("/")[1]
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", "--template=", str(d)], env=git_env(), check=True, capture_output=True)
+    if remote_git("fetch", "-q", "--depth", "1", "--no-tags", f"{GITHUB}{repo}", sha, cwd=d) is None:
+        raise BM.ManifestError("its commit could not be fetched")
+    if BM._git(d, "rev-parse", "FETCH_HEAD^{commit}").decode().strip() != sha:
+        raise BM.ManifestError("another commit came back")
+    BM._git(d, "update-ref", f"refs/tags/v{version}", sha)
+    return d
+
+
+def pages(d: pathlib.Path, name: str, sha: str):
+    """README.md and SKILL.md as plain files, the only two the site reads. A link or a huge file is refused."""
+    for rel in ("README.md", f"skills/{name}/SKILL.md"):
+        row = BM._git(d, "ls-tree", "-z", "-l", sha, "--", rel).decode("utf-8", "replace").strip("\0")
+        mode, kind, blob, size = (row.partition("\t")[0].split() + [""] * 4)[:4]
+        if kind != "blob" or mode not in ("100644", "100755") or int(size) > PAGE_MAX:
+            raise BM.ManifestError(f"{rel} is missing, a link or over {PAGE_MAX} bytes")
+        (d / rel).parent.mkdir(parents=True, exist_ok=True)
+        (d / rel).write_bytes(BM._git(d, "cat-file", "blob", blob))
+
+
+def checked(entry: dict, version: str, sha: str, crew: pathlib.Path) -> dict:
+    """The catalogue entry at this release, after the content checks. Raises ManifestError with the reason."""
+    d = fetch(entry["repo"], sha, version, crew)
+    pages(d, entry["name"], sha)
+    new = PR.set_release(entry, version, PR.skill_text(d, sha, entry["name"]))
+    if BM.read_entry(new, [crew])["ref"] != sha:
+        raise BM.ManifestError("the hashes were taken at another commit")
+    return new
+
+
+def look(catalog: dict, manifest: dict, tags: dict[str, dict | None], crew: pathlib.Path) -> dict:
+    """What a build would do. tags: member -> its tags on GitHub."""
+    pins = {e["name"]: e for e in manifest["skills"]}
+    updates, refused, waiting, blocked = [], [], [], False
+    for s in BR.live(catalog):
+        name, pin, on = s["name"], pins.get(s["name"]), tags.get(s["name"])
+
+        def no(version, why, where=refused, name=name):
+            where.append({"name": name, "version": version, "why": safe(why)})
+        have = pin["version"] if pin else None
+        found = False
+        if on is None:
+            no(have, "its repo did not answer")
+        elif pin and on.get("v" + have) != pin["ref"]:
+            no(have, f"its tag v{have} no longer points at the commit that was checked. Nothing newer is taken until a person has looked")
+        else:
+            floor = PR.number(have or s["version"])
+            newer = sorted((t for t in on if PR.TAG.fullmatch(t) and (PR.number(t) > floor or (not pin and PR.number(t) == floor))), key=PR.number, reverse=True)
+            for tag in newer:
+                version, sha = tag[1:], on[tag]
+                state = ci_state(s["repo"], sha)
+                if state == "running":
+                    no(version, "its CI is still running", waiting)
+                elif state != "green":
+                    no(version, "its CI is red" if state == "red" else "it has no CI run on main for this commit")
+                else:
+                    try:
+                        checked(s, version, sha, crew)
+                    except BM.ManifestError as e:
+                        no(version, e)
+                        break
+                    updates.append({"name": name, "from": have, "to": version, "ref": sha})
+                    found = True
+                    break
+            if not pin and not newer:
+                no(s["version"], "a new member without a release at or above this version")
+        blocked |= not pin and not found
+    gone = sorted(set(pins) - {s["name"] for s in BR.live(catalog)})
+    return {"updates": updates, "gone": gone, "refused": refused, "waiting": waiting, "blocked": blocked, "red": [],
+            "changed": bool(updates or gone) and not blocked}
+
+
+def next_tag() -> str:
+    tags = remote_tags(BR.load_catalog()["hub"])
+    if tags is None:
+        raise Stop("the hub's own tags could not be read")
+    return f"catalog-v{max([int(m[1]) for t in tags if (m := HUB_TAG.fullmatch(t))], default=0) + 1}"
+
+
+# ---------- the build ----------
+
+def run(name: str, cmd: list[str], env: dict, report: dict) -> bool:
+    print(f"== {name}", flush=True)
+    r = subprocess.run([sys.executable, *cmd], cwd=ROOT, env=env, capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)
+    said = (r.stdout + r.stderr).strip()
+    print("\n".join("  " + l[:400] for l in said.splitlines()[-15:]), flush=True)  # two spaces first: a line can never be a workflow command
+    if r.returncode:
+        report["red"].append({"gate": name, "why": safe(said[-300:])})
+    return r.returncode == 0
+
+
+def own_git(*args: str) -> bytes:
+    return subprocess.run(["git", "-C", str(ROOT), "-c", f"core.hooksPath={os.devnull}", *args], check=True, capture_output=True, env=git_env()).stdout
+
+
+def build(plan: dict, state: pathlib.Path, work: pathlib.Path, full=False) -> bool:
+    if own_git("rev-parse", "HEAD").decode().strip() != plan["base"]:
+        raise Stop("this checkout is not the commit that look read")
+    if own_git("status", "--porcelain").strip():
+        raise Stop("the checkout is not clean")
+    catalog = BR.load_catalog()
+    pins = {e["name"]: (e["version"], e["ref"]) for e in json.loads(BM.MANIFEST.read_text(encoding="utf-8"))["skills"]}
+    pins |= {u["name"]: (u["to"], u["ref"]) for u in plan["updates"]}
+    crew = work / "crew"
+
+    def one(s):
+        for wait in (0, 10):  # a member already checked by look: only the network can fail here
+            time.sleep(wait)
+            try:
+                return checked(s, *pins[s["name"]], crew)
+            except BM.ManifestError as e:
+                why = e
+        raise Stop(f"{s['name']} at its pin: {safe(why)}")
+    live = [i for i, s in enumerate(catalog["skills"]) if s["status"] == "live"]
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        for i, new in zip(live, pool.map(one, [catalog["skills"][i] for i in live])):
+            catalog["skills"][i] = new
+    BR.CATALOG.write_text(PR.dumps(catalog), encoding="utf-8")
+    print(f"{len(live)} members read at their commits", flush=True)
+
+    env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "TMPDIR", "LANG", "CHECK_BANNED_WORDS", "CHECK_ALLOW_PATTERNS")}
+    elsewhere = [] if env.get("CHECK_BANNED_WORDS") else ["--names-elsewhere"]
+    steps = [("manifest", ["-I", "tools/build_manifest.py", "--repos-root", str(crew)]),
+             ("README and marketplace", ["-I", "tools/build_readme.py"]),
+             ("hub pictures", ["-I", "tools/repo_face.py", "hub", "--own-runs", *(["--redraw"] if full else [])]),
+             ("site", ["-I", "tools/build_site.py", "--crew-root", str(crew)])]
+    gates = [("manifest rebuilt and compared", ["-I", "tools/build_manifest.py", "--check", "--repos-root", str(crew)]),
+             ("learnings", ["-I", "tools/sync_learnings.py", "--check"]),
+             ("hub-check", ["-I", "tools/repo_face.py", "hub-check", *elsewhere])]
+    if all(run(n, c, env, plan) for n, c in steps):  # a failed step makes the next ones meaningless, a failed gate does not
+        for n, c in gates:
+            run(n, c, env, plan)
+    own_git("add", "-A")
+    files = [f for f in own_git("diff", "--cached", "--name-only", "-z", "--no-renames").decode().split("\0") if f]
+    if odd := [f for f in files if not MAY_CHANGE.fullmatch(f)]:
+        plan["red"].append({"gate": "files", "why": safe("the build changed files it may not touch: " + ", ".join(odd[:5]))})
+    patch = own_git("diff", "--cached", "--binary", "--full-index", "--no-renames", "--no-ext-diff", "--no-textconv")
+    (state / "update.patch").write_bytes(patch)
+    own_git("reset", "-q")
+    plan["files"], plan["sha256"] = files, hashlib.sha256(patch).hexdigest()
+    return not plan["red"]
+
+
+def apply(state: pathlib.Path, sha256: str):
+    """The patch of build in a fresh checkout. It must be the very bytes build made and touch only what a build may."""
+    patch = state / "update.patch"
+    if hashlib.sha256(patch.read_bytes()).hexdigest() != sha256:
+        raise Stop("the patch is not the one that was built")
+    if not patch.stat().st_size:
+        print("the build equals this checkout")
+        return
+    rows = own_git("apply", "--numstat", "-z", str(patch.resolve())).decode().split("\0")
+    names = [r.split("\t", 2)[2] for r in rows if r]
+    if not names or any(not MAY_CHANGE.fullmatch(n) or ".." in n for n in names):
+        raise Stop("the patch touches a file that a build may not change")
+    if re.search(rb"^(new file mode|new mode) (?!100644$)", patch.read_bytes(), re.M):
+        raise Stop("the patch makes a link or a program")
+    own_git("apply", "--index", str(patch.resolve()))
+    print(f"{len(names)} files applied")
+
+
+def message(plan: dict) -> str:
+    """The commit message. Names and versions passed the catalogue's own patterns."""
+    ups, new = [u for u in plan["updates"] if u["from"]], [u for u in plan["updates"] if not u["from"]]
+    n = lambda k, w: f"{k} agent{'s' if k != 1 else ''} {w}"  # noqa: E731
+    head = ", ".join([*([n(len(ups), "at a new release")] if ups else []), *([n(len(new), "joined")] if new else []), *([n(len(plan["gone"]), "left")] if plan["gone"] else [])])
+    rows = [f"{u['name']} {u['from'] or 'new'} -> {u['to']}" for u in plan["updates"]] + [f"{g} left" for g in plan["gone"]]
+    return f"Catalogue {plan['tag'].removeprefix('catalog-')}: {head}\n\n" + "\n".join(rows) + "\n"
+
+
+def push(plan: dict, dry: bool):
+    if not HUB_TAG.fullmatch(plan["tag"]) or own_git("rev-parse", "HEAD").decode().strip() != plan["base"]:
+        raise Stop("the plan does not fit this checkout")
+    hub, maker = BR.load_catalog()["hub"], BR.load_catalog()["maker"]["name"]
+    mail = f"{AUTHOR_ID}+{hub.split('/')[0]}" + "@" + "users.noreply.github.com"
+    who = {f"GIT_{r}_{k}": v for r in ("AUTHOR", "COMMITTER") for k, v in (("NAME", maker), ("EMAIL", mail))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | who
+
+    def go(*args):
+        r = subprocess.run(["git", "-C", str(ROOT), "-c", f"core.hooksPath={os.devnull}", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args], env=env, capture_output=True, text=True)
+        if r.returncode:
+            raise Stop(f"git {args[0]} was refused" + (": main moved while this ran, the next run does it again" if args[0] == "push" else ""))
+    go("commit", "-q", "-m", message(plan))
+    go("tag", plan["tag"])
+    if dry:
+        print("dry run: committed and tagged here, not pushed")
+        return
+    go("push", "--atomic", "origin", "HEAD:refs/heads/main", f"refs/tags/{plan['tag']}")
+    print(f"pushed {plan['tag']}")
+
+
+# ---------- the reports ----------
+
+def lines(plan: dict) -> list[str]:
+    """The report in Markdown. Every value went through safe() or a pattern."""
+    out = [f"- {u['name']}: {u['from'] or 'new'} to {u['to']}" for u in plan.get("updates", [])]
+    out = [f"**Newer releases: {len(out)}**", "", *out, ""] if out else ["**No newer release.**", ""]
+    if plan.get("gone"):
+        out += ["Taken off the live list: " + ", ".join(plan["gone"]), ""]
+    for key, head in (("refused", "Kept at the old version"), ("waiting", "Waiting for the next run")):
+        if plan.get(key):
+            out += [f"**{head}**", "", *(f"- {r['name']} {r['version'] or ''}: `{r['why']}`" for r in plan[key]), ""]
+    if plan.get("blocked"):
+        out += ["**Nothing is built: a new live member has no good release yet.** Release it or set it back to coming-soon.", ""]
+    if plan.get("red"):
+        out += ["**Red, nothing published**", "", *(f"- {r['gate']}: `{r['why']}`" for r in plan["red"]), ""]
+    return out
+
+
+def issue_text(plan: dict, jobs: dict[str, str], run_url: str) -> str | None:
+    """The body of the one issue, None when all is well."""
+    bad = [f"- job {j}: {r}" for j, r in sorted(jobs.items()) if r not in ("success", "skipped")]
+    if not (plan.get("refused") or plan.get("red") or plan.get("blocked") or bad):
+        return None
+    body = [l for l in lines({k: v for k, v in plan.items() if k != "waiting"})]
+    if bad:
+        body += ["**Stopped jobs, nothing published**", "", *bad, ""]
+    state = hashlib.sha256("\n".join(body).encode()).hexdigest()[:16]
+    return "\n".join(["The hourly job that brings new agent releases into this hub needs a person.", "", *body,
+                      f"Last run with a change: {run_url}", "", "This issue is updated by the job and closes by itself when all is well.", "", f"State {state}"])
+
+
+def set_issue(text: str | None, repo: str, dry: bool) -> str:
+    """Open, update or leave the one issue. A comment goes out only when the reason changed, so there is one mail for each reason."""
+    mine = [i for i in api(f"repos/{repo}/issues?state=open&per_page=100&creator=github-actions%5Bbot%5D")
+            if i.get("title") == TITLE and i.get("user", {}).get("login") == "github-actions[bot]" and "pull_request" not in i]
+    now = mine[0] if mine else None
+    if text is None:
+        what = "close" if now else "nothing to say"
+    elif not now:
+        what = "open"
+    else:
+        what = "already said" if (now.get("body") or "").rstrip().endswith(text[-16:]) else "update"
+    if dry or what in ("nothing to say", "already said"):
+        return what
+    if what == "open":
+        api(f"repos/{repo}/issues", {"title": TITLE, "body": text})
+        return what
+    at = f"repos/{repo}/issues/{int(now['number'])}"
+    api(f"{at}/comments", {"body": "All is well again." if what == "close" else "The reason changed, see the updated text above."})
+    api(at, {"state": "closed"} if what == "close" else {"body": text}, "PATCH")
+    return what
+
+
+def tell(plan: dict, **outputs):
+    """The job summary, and the outputs the workflow reads: fixed words, a tag or a hash, nothing else."""
+    print("\n".join(lines(plan)))
+    if f := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(f, "a", encoding="utf-8") as h:
+            h.write("\n".join(lines(plan)) + "\n")
+    if f := os.environ.get("GITHUB_OUTPUT"):
+        with open(f, "a", encoding="utf-8") as h:
+            for k, v in outputs.items():
+                if not re.fullmatch(r"[a-z0-9-]{0,64}", v):
+                    raise Stop(f"output {k} is not plain")
+                h.write(f"{k}={v}\n")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("action", choices=["look", "build", "apply", "push", "issue"])
+    ap.add_argument("--state", type=pathlib.Path, required=True, help="the folder that carries plan.json and update.patch from job to job")
+    ap.add_argument("--work", type=pathlib.Path, help="build: where the members are fetched to")
+    ap.add_argument("--sha256", default="")
+    ap.add_argument("--full", action="store_true", help="build all of it and draw every picture even when nothing is newer: a comparison, never pushed")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    a.state.mkdir(parents=True, exist_ok=True)
+    at = a.state / "plan.json"
+    plan = json.loads(at.read_text(encoding="utf-8")) if at.is_file() else {}
+    try:
+        if a.action == "look":
+            catalog, manifest = BR.load_catalog(), json.loads(BM.MANIFEST.read_text(encoding="utf-8"))
+            live = BR.live(catalog)
+            with concurrent.futures.ThreadPoolExecutor(12) as pool:
+                tags = dict(zip([s["name"] for s in live], pool.map(lambda s: remote_tags(s["repo"]), live)))
+            if (quiet := sum(t is None for t in tags.values())) > 5:
+                raise Stop(f"{quiet} repos did not answer, GitHub has a bad moment")
+            plan = look(catalog, manifest, tags, a.state.resolve() / "candidates")
+            shutil.rmtree(a.state / "candidates", ignore_errors=True)
+            if a.full:  # nothing newer means no question to the API, so a full run asks about a few pins
+                for e in manifest["skills"][:5]:
+                    print(f"CI of the pinned {e['name']}: {ci_state(e['repo'], e['ref'])}")
+            plan |= {"base": own_git("rev-parse", "HEAD").decode().strip(), "tag": next_tag()}
+            at.write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
+            tell(plan, changed="true" if plan["changed"] else "false")
+        elif a.action == "build":
+            if not (plan["changed"] or a.full):
+                raise Stop("nothing to build")
+            green = build(plan, a.state, a.work.resolve(), a.full)
+            at.write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
+            tell(plan, sha256=plan["sha256"])
+            print(f"{len(plan['files'])} files differ from the checkout" + "".join(f"\n  {f}" for f in plan["files"][:200]))
+            return 0 if green else 1
+        elif a.action == "apply":
+            apply(a.state, a.sha256)
+        elif a.action == "push":
+            if not plan.get("changed") or plan.get("red"):
+                raise Stop("the plan has nothing to publish or is red")
+            push(plan, a.dry_run)
+        else:
+            jobs = {k[4:].lower(): v for k, v in os.environ.items() if k.startswith("JOB_")}
+            text = issue_text(plan, jobs, os.environ.get("RUN_URL", ""))
+            print(text or "all is well")
+            print("issue:", set_issue(text, BR.load_catalog()["hub"], a.dry_run))
+    except Stop as e:
+        print(f"auto_publish: {e}", file=sys.stderr)
+        if f := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(f, "a", encoding="utf-8") as h:
+                h.write(f"Stopped: {e}\n")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

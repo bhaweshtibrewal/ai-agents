@@ -1,0 +1,53 @@
+{
+  "agent": "ai-agents",
+  "cwd": "root",
+  "promise": "{crew_n} AI agents, each one the lead for its own job.",
+  "runs": {
+    "areas": {
+      "cmd": "grep -o '\"area\": \"[a-z-]*\"' catalog/skills.json | cut -d'\"' -f4 | sort | uniq -c | awk '{printf \"%4d %s\\n\", $1, $2}' | sort -rn"
+    },
+    "manifest": {
+      "cmd": "python3 tools/build_manifest.py --check"
+    },
+    "new": {
+      "pre": "mkdir made",
+      "cmd": "python3 tools/new_skill.py release-notes-agent --title \"Release Notes Agent\" --description \"Writes release notes from merged pull requests.\" --area engineering --out made 2>&1 | tail -1"
+    },
+    "mcp": {
+      "cmd": "npx -y bhaweshtibrewal-crew --help 2>&1 | head -5",
+      "network": true
+    }
+  },
+  "demo": {
+    "runs": [
+      "areas"
+    ],
+    "alt": "A captured run in the hub: the crew counted by department from the catalogue."
+  },
+  "rows": [
+    {
+      "title": "Every file pinned and hashed",
+      "sentence": "The manifest pins each agent to a commit and a hash, so what you install is what was checked.",
+      "runs": [
+        "manifest"
+      ]
+    },
+    {
+      "title": "Make your own agent",
+      "sentence": "One command scaffolds a new agent repo from the same template the crew uses, lint included.",
+      "runs": [
+        "new"
+      ]
+    },
+    {
+      "title": "One MCP server for the whole crew",
+      "sentence": "Load all {crew_n} agents, or only the ones you name, into any MCP client. It runs on your own machine.",
+      "runs": [
+        "mcp"
+      ]
+    }
+  ],
+  "env": {
+    "npm_config_update_notifier": "false"
+  }
+}

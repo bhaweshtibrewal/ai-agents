@@ -88,6 +88,9 @@ jobs:
       - name: Repo face tests
         run: python3 -I tests/test_repo_face.py
 
+      - name: Auto publish tests (no network)
+        run: python3 -I tests/test_auto_publish.py
+
       - name: Crew learnings belong to a live member and pass the content gate
         run: |
           python3 -I tools/sync_learnings.py --check

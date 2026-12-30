@@ -28,7 +28,7 @@ from face_spec import CODE_SCALE as MONO_SCALE, wrap  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 CATALOG = pathlib.Path(os.environ.get("CREW_CATALOG", HERE.parent / "catalog/skills.json"))
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" if sys.platform == "darwin" else shutil.which("google-chrome") or "google-chrome"
 FONT_FILE = HERE / "fonts/Geist-Variable.woff2"
 
 INK, CREAM = "#17141F", "#FFF6E5"

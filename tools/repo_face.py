@@ -145,7 +145,6 @@ claude mcp add crew -- npx -y {o}-crew
 Setup lines for other clients are in the [MCP server README](https://github.com/{o}/{o}-crew#readme).
 
 """
-CREW_LINE = f"This agent is one of a crew of AI agents, each one the lead for its own job. The whole crew loads into any MCP client with one free local server: `npx {OWNER}-crew`."
 
 
 def first_readme(text: str, name: str) -> str:
@@ -161,18 +160,15 @@ def first_readme(text: str, name: str) -> str:
 
 
 def join_crew(repo: pathlib.Path, name: str):
-    """AGENTS.md gets the two crew sections of SKILL.md, SKILL.md gets its closing crew line. A repo that has them stays as it is."""
+    """AGENTS.md gets the two crew sections of SKILL.md. A repo that has them stays as it is."""
     s, a = repo / "skills" / name / "SKILL.md", repo / "AGENTS.md"
     skill, agents = s.read_text(encoding="utf-8"), a.read_text(encoding="utf-8")
     for h in ("Bring in another crew member", "Improve the crew"):
         m = re.search(rf"^## {h}\n.*?(?=^## )", skill, re.M | re.S)
         if m and f"## {h}\n" not in agents:
-            agents = re.sub(r"^(?=## Rules$)", lambda _: m[0].replace("the exact title, as in Hand-offs", "the member's exact title from llms.txt"), agents, count=1, flags=re.M)
-    if "crew of AI agents" not in uncount(skill):
-        skill = skill.rstrip("\n") + f"\n\n{CREW_LINE}\n"
-    for p, now in ((s, skill), (a, agents)):
-        if p.read_text(encoding="utf-8") != now:
-            p.write_text(now, encoding="utf-8")
+            agents = re.sub(r"^(?=## Rules$)", lambda _: m[0].replace("the exact title, as in Hand-offs", "the member's exact title"), agents, count=1, flags=re.M)
+    if a.read_text(encoding="utf-8") != agents:
+        a.write_text(agents, encoding="utf-8")
 
 
 def set_description(repo: pathlib.Path, name: str, desc: str):

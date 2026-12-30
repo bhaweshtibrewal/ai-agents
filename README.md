@@ -330,7 +330,7 @@ own paths, under "Use it with".
 | Claude apps (web, desktop, mobile) | Zip the skill folder and upload it, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
-| ChatGPT (other plans) | Attach `SKILL.md` to a project or a custom GPT and ask it to follow the file | n/a |
+| ChatGPT (other plans) | Add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file | n/a |
 | Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
 | Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
 | Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
@@ -469,8 +469,8 @@ API all load `SKILL.md` folders. The hub is also a Claude Code plugin marketplac
 ### Do the skills work with ChatGPT and Gemini?
 
 Yes, on the plans that have skills. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload a skill
-folder. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On a
-ChatGPT plan without skills, attach `SKILL.md` to a project or a custom GPT and ask it to follow the file.
+folder. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On other
+ChatGPT plans, add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file.
 
 ### Which AI agents can load these skills?
 

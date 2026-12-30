@@ -95,6 +95,9 @@ jobs:
       - name: Search tests (everyday founder sentences)
         run: python3 -I tests/test_search.py
 
+      - name: No instruction promotes anybody (lint tests)
+        run: python3 -I tests/test_maker_line.py
+
       - name: Crew learnings belong to a live member and pass the content gate
         run: |
           python3 -I tools/sync_learnings.py --check

@@ -389,7 +389,7 @@ def use_it_with(v: dict) -> str:
         ("Claude apps (web, desktop, mobile)", f"Zip `{folder}` and upload it as a skill, with code execution on", "claude_apps", "Using skills"),
         ("Claude API", "Upload the folder with the Skills API (`/v1/skills`)", "claude_api", "Agent Skills"),
         ("ChatGPT (Business, Enterprise, Healthcare and Edu)", "Skills, then Add, then Upload from your computer", "chatgpt", "Skills in ChatGPT"),
-        ("ChatGPT (other plans)", "Attach `SKILL.md` to a project or a custom GPT and ask it to follow the file", "", ""),
+        ("ChatGPT (other plans)", "Add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file", "", ""),
         ("Gemini app (web, Mac, mobile; 18 or over)", f"Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page", "gemini_app", "Skills for Gemini Apps"),
         ("Codex (CLI, IDE extension, app)", "Copy the folder into `.agents/skills/` in the repo or `~/.agents/skills/`", "codex", "Codex skills"),
         ("Antigravity and Gemini CLI", "Copy the folder into `.agents/skills/` in the workspace or `~/.agents/skills/`", "antigravity+gemini_cli", "Antigravity skills+Gemini CLI skills"),
@@ -443,8 +443,8 @@ def seo_faq(v: dict) -> list[tuple[str, str]]:
          "API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace."),
         (f"Does {title} work with ChatGPT and Gemini?",
          "Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app "
-         "(web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On a ChatGPT plan "
-         "without skills, attach `SKILL.md` to a project or a custom GPT and ask it to follow the file. Every route is "
+         "(web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On other ChatGPT plans, "
+         "add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file. Every route is "
          "under [Use it with](#use-it-with)."),
         (f"Does {title} work with Codex, Cursor, GitHub Copilot or Gemini CLI?",
          f"Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/{name}/` into `.agents/skills/` "

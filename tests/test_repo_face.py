@@ -519,8 +519,8 @@ Things.
         (repo / "AGENTS.md").write_text("## Workflow\n\nGo.\n\n## Rules\n\n- One.\n")
         rf.join_crew(repo, "x-agent")
         one = [(repo / f).read_text() for f in ("AGENTS.md", "skills/x-agent/SKILL.md")]
-        assert one[0] == "## Workflow\n\nGo.\n\n## Bring in another crew member\n\nAsk by the member's exact title from llms.txt.\n\n## Improve the crew\n\n- Show.\n\n## Rules\n\n- One.\n", one[0]
-        assert one[1].endswith(rf.CREW_LINE + "\n")
+        assert one[0] == "## Workflow\n\nGo.\n\n## Bring in another crew member\n\nAsk by the member's exact title.\n\n## Improve the crew\n\n- Show.\n\n## Rules\n\n- One.\n", one[0]
+        assert one[1].endswith("## References\n\nNone.\n")  # nothing is added after the last line of SKILL.md
         rf.join_crew(repo, "x-agent")
         assert one == [(repo / f).read_text() for f in ("AGENTS.md", "skills/x-agent/SKILL.md")]
 

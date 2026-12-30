@@ -46,7 +46,9 @@ def wrap(line: str, cols: int) -> list[str]:
     out = []
     while len(line) > cols:
         cut = line.rfind(" ", 8, cols + 1)
-        cut = cut if cut > cols * .3 else cols
+        if cut <= cols * .3:  # no good space: break a long path after a slash, else at the edge
+            cut = line.rfind("/", 8, cols) + 1
+            cut = cut if cut > cols * .3 else cols
         out.append(line[:cut])
         line = "  " + line[cut:].lstrip(" ")
     return out + [line]
@@ -82,9 +84,23 @@ def wrap_prose(s: str, width: float, size: float) -> list[str]:
 BA = {"demo": {"pane": 440.0, "size": 16.0, "max": 13}, "row": {"pane": 430.0, "size": 17.0, "max": 11}}
 
 
-def ba_lines(pane: dict, where: str) -> list[list[str]]:
-    b = BA[where]
-    return [wrap_prose(x, b["pane"] - 44, b["size"]) for x in pane["lines"]]
+CODE_SCALE = .84  # code in a pane is drawn in a smaller monospace, like crew_face.MONO_SCALE
+
+
+def code_text(raw: str) -> str:
+    """The text of every fenced block that names a programming language, in the form quotes are compared in."""
+    blocks = re.findall(r"^```(\w+)[^\n]*\n(.*?)^```", raw, re.M | re.S)
+    return " ".join(flat(b) for lang, b in blocks if lang.lower() not in ("text", "txt", "markdown", "md"))
+
+
+def ba_lines(pane: dict, where: str, raw: str) -> list[dict]:
+    """The wrapped entries of one pane: [{"mono": bool, "lines": [...]}]. Quotes from a code block are monospace."""
+    b, code, out = BA[where], code_text(raw), []
+    for x in pane["lines"]:
+        mono = flat(x) in code
+        lines = wrap(x, int((b["pane"] - 40) / (b["size"] * CODE_SCALE * .602))) if mono else wrap_prose(flat(x), b["pane"] - 44, b["size"])
+        out.append({"mono": mono, "lines": lines})
+    return out
 
 
 def flat(text: str) -> str:
@@ -180,7 +196,8 @@ def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[s
         if not ba.get("source") or not src.is_file():
             errs.append(f"{where}: source file not found in the repo: {ba.get('source')}")
             return
-        text = flat(src.read_text(encoding="utf-8"))
+        raw = src.read_text(encoding="utf-8")
+        text = flat(raw)
         total = 0
         for side in ("before", "after"):
             pane = ba.get(side)
@@ -194,7 +211,7 @@ def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[s
                     errs.append(f'{where}.{side}.lines[{i}] {why}: "{l[:70]}"')
                 if any(x in l for x in DASHES):
                     errs.append(f"{where}.{side}.lines[{i}]: no long dash, quote another line")
-            k = sum(len(x) for x in ba_lines(pane, kind))
+            k = sum(len(x["lines"]) for x in ba_lines(pane, kind, raw))
             if not k:
                 errs.append(f"{where}.{side}: no lines")
             total += k
@@ -326,7 +343,17 @@ def house_style(folder: pathlib.Path) -> list[str]:
         if not (private / "banned-words.txt").is_file():
             return ["names gate: set CHECK_BANNED_WORDS and CHECK_ALLOW_PATTERNS"]
         os.environ.update(CHECK_BANNED_WORDS=str(private / "banned-words.txt"), CHECK_ALLOW_PATTERNS=str(private / "allow-patterns.txt"))
-    r = subprocess.run([sys.executable, "-I", str(HUB / "tools/check_repo.py"), "--root", str(folder), "--generic"], capture_output=True, text=True)
+    env, extra = dict(os.environ), PARENT / "oss-workers-plan-2026-12-29/rollout-v3/allow-additions.txt"
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", encoding="utf-8") as both:  # the new marketplace name, until stage 3 merges it
+        if extra.is_file() and env.get("CHECK_ALLOW_PATTERNS"):
+            both.write(pathlib.Path(env["CHECK_ALLOW_PATTERNS"]).read_text(encoding="utf-8").rstrip("\n") + "\n" + extra.read_text(encoding="utf-8"))
+            both.flush()
+            env["CHECK_ALLOW_PATTERNS"] = both.name
+        return _lint(folder, env)
+
+
+def _lint(folder: pathlib.Path, env: dict) -> list[str]:
+    r = subprocess.run([sys.executable, "-I", str(HUB / "tools/check_repo.py"), "--root", str(folder), "--generic"], capture_output=True, text=True, env=env)
     return [f"lint: {l}" for l in r.stdout.splitlines()] or ([] if r.returncode == 0 else [f"lint failed: {r.stderr.strip()[:200]}"])
 
 

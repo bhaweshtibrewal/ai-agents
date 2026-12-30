@@ -48,7 +48,8 @@
       "seo_description": "Frontier Mode puts your AI coding agent in frontier mode: plan, delegate, save and keep going. One skill and ten standard-library hooks size every ask, brief helper agents with short task cards, keep limits, save state on disk, survive compaction and never end a turn idle. For Claude Code. Apache-2.0.",
       "tagline": "Frontier mode for your AI coding agent: plan, delegate, save and keep going",
       "install_cmd": "/plugin marketplace add bhaweshtibrewal/frontier-mode",
-      "type": "operating-mode"
+      "type": "operating-mode",
+      "prop": "flag"
     },
     {
       "name": "account-executive-agent",
@@ -90,7 +91,8 @@
         "xtarvrse"
       ],
       "tagline": "Call briefs, exact notes, same-day follow-ups and proposals",
-      "type": "crew"
+      "type": "crew",
+      "prop": "target"
     },
     {
       "name": "agency-work-reviewer-agent",
@@ -122,7 +124,8 @@
         "copy-review"
       ],
       "type": "crew",
-      "tagline": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list"
+      "tagline": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list",
+      "prop": "clipboard"
     },
     {
       "name": "agent-fleet-dispatcher-agent",
@@ -163,7 +166,8 @@
         "xtarvrse"
       ],
       "tagline": "Size every request and run it with the fewest agents",
-      "install_cmd": "npx skills add bhaweshtibrewal/agent-fleet-dispatcher-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/agent-fleet-dispatcher-agent",
+      "prop": "nodes"
     },
     {
       "name": "agent-runtime-engineer-agent",
@@ -205,7 +209,8 @@
         "xtarvrse"
       ],
       "tagline": "Agent runs that wake on time, run once and can be observed",
-      "type": "crew"
+      "type": "crew",
+      "prop": "gear"
     },
     {
       "name": "ai-performance-coach-agent",
@@ -247,7 +252,8 @@
         "xtarvrse"
       ],
       "tagline": "Weekly retros and monthly scorecards that make AI agents better",
-      "type": "crew"
+      "type": "crew",
+      "prop": "cap"
     },
     {
       "name": "ai-search-strategist-agent",
@@ -289,7 +295,8 @@
         "xtarvrse"
       ],
       "tagline": "Map buyer questions to answer-first pages that AI engines cite",
-      "install_cmd": "npx skills add bhaweshtibrewal/ai-search-strategist-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/ai-search-strategist-agent",
+      "prop": "magnifier"
     },
     {
       "name": "ai-visibility-analyst-agent",
@@ -331,7 +338,8 @@
         "xtarvrse"
       ],
       "tagline": "Score how AI answer engines name and cite your brand each month",
-      "install_cmd": "npx skills add bhaweshtibrewal/ai-visibility-analyst-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/ai-visibility-analyst-agent",
+      "prop": "eye"
     },
     {
       "name": "app-frontend-engineer-agent",
@@ -373,7 +381,8 @@
         "xtarvrse"
       ],
       "tagline": "Signed-in app screens: tokens, both themes, phone-safe and tested",
-      "type": "crew"
+      "type": "crew",
+      "prop": "cursor"
     },
     {
       "name": "attack-surface-auditor-agent",
@@ -414,7 +423,8 @@
         "xtarvrse"
       ],
       "tagline": "A consented read-only audit of what the internet can see",
-      "install_cmd": "npx skills add bhaweshtibrewal/attack-surface-auditor-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/attack-surface-auditor-agent",
+      "prop": "target"
     },
     {
       "name": "backend-engineer-agent",
@@ -456,7 +466,8 @@
         "xtarvrse"
       ],
       "tagline": "API routes with auth first, safe writes and failing-first tests",
-      "type": "crew"
+      "type": "crew",
+      "prop": "terminal"
     },
     {
       "name": "backend-hardening-engineer-agent",
@@ -498,7 +509,8 @@
         "xtarvrse"
       ],
       "tagline": "Twelve production hardening checks for any backend",
-      "install_cmd": "npx skills add bhaweshtibrewal/backend-hardening-engineer-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/backend-hardening-engineer-agent",
+      "prop": "shield"
     },
     {
       "name": "brand-designer-agent",
@@ -540,7 +552,8 @@
         "xtarvrse"
       ],
       "tagline": "On-brand covers, banners and post images at exact platform sizes",
-      "type": "crew"
+      "type": "crew",
+      "prop": "star"
     },
     {
       "name": "brand-entity-specialist-agent",
@@ -581,7 +594,8 @@
         "xtarvrse"
       ],
       "tagline": "Make your brand the first answer for its own name",
-      "install_cmd": "npx skills add bhaweshtibrewal/brand-entity-specialist-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/brand-entity-specialist-agent",
+      "prop": "badge"
     },
     {
       "name": "brand-lead-agent",
@@ -623,7 +637,8 @@
         "xtarvrse"
       ],
       "tagline": "Keep a brand consistent: reference card, reviews and audits",
-      "type": "crew"
+      "type": "crew",
+      "prop": "palette"
     },
     {
       "name": "build-machine-steward-agent",
@@ -665,7 +680,8 @@
         "xtarvrse"
       ],
       "tagline": "Keep a parallel-build machine healthy with dry-run cleanups",
-      "type": "crew"
+      "type": "crew",
+      "prop": "gear"
     },
     {
       "name": "chief-financial-officer-agent",
@@ -707,7 +723,8 @@
         "xtarvrse"
       ],
       "tagline": "Keep a small company's spend bounded and reported monthly",
-      "type": "crew"
+      "type": "crew",
+      "prop": "coin"
     },
     {
       "name": "chief-marketing-officer-agent",
@@ -749,7 +766,8 @@
         "xtarvrse"
       ],
       "tagline": "Plan marketing, assign owners, review work and report weekly",
-      "type": "crew"
+      "type": "crew",
+      "prop": "megaphone"
     },
     {
       "name": "chief-of-staff-agent",
@@ -791,7 +809,8 @@
         "xtarvrse"
       ],
       "tagline": "Size and route every ask and write a one-screen morning brief",
-      "type": "crew"
+      "type": "crew",
+      "prop": "calendar"
     },
     {
       "name": "chief-operating-officer-agent",
@@ -833,7 +852,8 @@
         "xtarvrse"
       ],
       "tagline": "Weekly ops reviews, owned process changes and blameless reviews",
-      "type": "crew"
+      "type": "crew",
+      "prop": "trophy"
     },
     {
       "name": "chief-product-officer-agent",
@@ -875,7 +895,8 @@
         "xtarvrse"
       ],
       "tagline": "Rank the road map and judge release readiness",
-      "type": "crew"
+      "type": "crew",
+      "prop": "trophy"
     },
     {
       "name": "chief-revenue-officer-agent",
@@ -917,7 +938,8 @@
         "xtarvrse"
       ],
       "tagline": "Revenue motions, a privacy-safe CRM and a sourced talk track",
-      "type": "crew"
+      "type": "crew",
+      "prop": "coin"
     },
     {
       "name": "chief-technology-officer-agent",
@@ -959,7 +981,8 @@
         "xtarvrse"
       ],
       "tagline": "Turn a business goal into an engineering plan with gates",
-      "type": "crew"
+      "type": "crew",
+      "prop": "trophy"
     },
     {
       "name": "cloud-cost-controller-agent",
@@ -1000,7 +1023,8 @@
         "xtarvrse"
       ],
       "tagline": "Warn before a free-plan limit blocks you",
-      "install_cmd": "npx skills add bhaweshtibrewal/cloud-cost-controller-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/cloud-cost-controller-agent",
+      "prop": "coin"
     },
     {
       "name": "code-reviewer-agent",
@@ -1041,7 +1065,8 @@
         "xtarvrse"
       ],
       "tagline": "One independent read-only review per diff and one fix round",
-      "install_cmd": "npx skills add bhaweshtibrewal/code-reviewer-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/code-reviewer-agent",
+      "prop": "code"
     },
     {
       "name": "communications-manager-agent",
@@ -1074,7 +1099,8 @@
         "social-media"
       ],
       "type": "crew",
-      "tagline": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice"
+      "tagline": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice",
+      "prop": "envelope"
     },
     {
       "name": "community-manager-agent",
@@ -1116,7 +1142,8 @@
         "xtarvrse"
       ],
       "tagline": "Run an online community day to day in the host's voice",
-      "type": "crew"
+      "type": "crew",
+      "prop": "bubble"
     },
     {
       "name": "compliance-manager-agent",
@@ -1158,7 +1185,8 @@
         "xtarvrse"
       ],
       "tagline": "A calendar of legal duties with clocks, evidence and owners",
-      "type": "crew"
+      "type": "crew",
+      "prop": "clipboard"
     },
     {
       "name": "content-consistency-manager-agent",
@@ -1191,7 +1219,8 @@
         "governance"
       ],
       "type": "crew",
-      "tagline": "When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line"
+      "tagline": "When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line",
+      "prop": "coin"
     },
     {
       "name": "content-writer-agent",
@@ -1233,7 +1262,8 @@
         "xtarvrse"
       ],
       "tagline": "Sourced articles and guides with every product claim proved",
-      "type": "crew"
+      "type": "crew",
+      "prop": "document"
     },
     {
       "name": "context-engineer-agent",
@@ -1275,7 +1305,8 @@
         "xtarvrse"
       ],
       "tagline": "Cut long files into verbatim task cards and split agent context",
-      "type": "crew"
+      "type": "crew",
+      "prop": "layers"
     },
     {
       "name": "context-librarian-agent",
@@ -1316,7 +1347,8 @@
         "xtarvrse"
       ],
       "tagline": "Split an always-loaded instruction file without losing a line",
-      "install_cmd": "npx skills add bhaweshtibrewal/context-librarian-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/context-librarian-agent",
+      "prop": "book"
     },
     {
       "name": "contracts-manager-agent",
@@ -1358,7 +1390,8 @@
         "xtarvrse"
       ],
       "tagline": "A dated contract register and redline notes, drafts only",
-      "type": "crew"
+      "type": "crew",
+      "prop": "document"
     },
     {
       "name": "copy-editor-agent",
@@ -1399,7 +1432,8 @@
         "xtarvrse"
       ],
       "tagline": "Find stock AI phrasing and fix only what you approve",
-      "install_cmd": "npx skills add bhaweshtibrewal/copy-editor-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/copy-editor-agent",
+      "prop": "pen"
     },
     {
       "name": "core-product-manager-agent",
@@ -1441,7 +1475,8 @@
         "xtarvrse"
       ],
       "tagline": "Core specs with invariants and builds accepted on evidence",
-      "type": "crew"
+      "type": "crew",
+      "prop": "lifebuoy"
     },
     {
       "name": "customer-story-writer-agent",
@@ -1473,7 +1508,8 @@
         "customer-interview"
       ],
       "type": "crew",
-      "tagline": "Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer's written yes to the exact version"
+      "tagline": "Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer's written yes to the exact version",
+      "prop": "book"
     },
     {
       "name": "customer-success-lead-agent",
@@ -1515,7 +1551,8 @@
         "xtarvrse"
       ],
       "tagline": "Plan support and success after sign-up with sourced answers",
-      "type": "crew"
+      "type": "crew",
+      "prop": "heart"
     },
     {
       "name": "customer-success-manager-agent",
@@ -1557,7 +1594,8 @@
         "xtarvrse"
       ],
       "tagline": "Move each account from sign-up to a first result",
-      "type": "crew"
+      "type": "crew",
+      "prop": "lifebuoy"
     },
     {
       "name": "customer-support-agent",
@@ -1599,7 +1637,8 @@
         "xtarvrse"
       ],
       "tagline": "Triage requests by deadline and draft sourced answers",
-      "type": "crew"
+      "type": "crew",
+      "prop": "bubble"
     },
     {
       "name": "data-analyst-agent",
@@ -1641,7 +1680,8 @@
         "xtarvrse"
       ],
       "tagline": "Numbers to their definitions with read-only SQL",
-      "type": "crew"
+      "type": "crew",
+      "prop": "chart"
     },
     {
       "name": "database-cost-strategist-agent",
@@ -1682,7 +1722,8 @@
         "xtarvrse"
       ],
       "tagline": "Keep each app's data inside free plans with no surprise bills",
-      "install_cmd": "npx skills add bhaweshtibrewal/database-cost-strategist-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/database-cost-strategist-agent",
+      "prop": "database"
     },
     {
       "name": "database-engineer-agent",
@@ -1724,7 +1765,8 @@
         "xtarvrse"
       ],
       "tagline": "Forward-only Postgres migrations with a proof and rollback SQL",
-      "type": "crew"
+      "type": "crew",
+      "prop": "chart"
     },
     {
       "name": "demand-generation-manager-agent",
@@ -1756,7 +1798,8 @@
         "attribution"
       ],
       "type": "crew",
-      "tagline": "Runs lead programmes for cold, in-funnel and existing-customer audiences"
+      "tagline": "Runs lead programmes for cold, in-funnel and existing-customer audiences",
+      "prop": "target"
     },
     {
       "name": "design-lead-agent",
@@ -1798,7 +1841,8 @@
         "xtarvrse"
       ],
       "tagline": "Own the design system, decision pages and contrast checks",
-      "type": "crew"
+      "type": "crew",
+      "prop": "ruler"
     },
     {
       "name": "design-qa-reviewer-agent",
@@ -1839,7 +1883,8 @@
         "xtarvrse"
       ],
       "tagline": "Catch visual defects and generic AI look before you ship",
-      "install_cmd": "npx skills add bhaweshtibrewal/design-qa-reviewer-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/design-qa-reviewer-agent",
+      "prop": "image"
     },
     {
       "name": "developer-relations-lead-agent",
@@ -1881,7 +1926,8 @@
         "xtarvrse"
       ],
       "tagline": "Test every quickstart and back every tested label with proof",
-      "type": "crew"
+      "type": "crew",
+      "prop": "mic"
     },
     {
       "name": "embeddable-tool-engineer-agent",
@@ -1914,7 +1960,8 @@
         "marketing-engineering"
       ],
       "type": "crew",
-      "tagline": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads"
+      "tagline": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads",
+      "prop": "layers"
     },
     {
       "name": "event-highlight-editor-agent",
@@ -1946,7 +1993,8 @@
         "social-video"
       ],
       "type": "crew",
-      "tagline": "Cuts a highlight film from hours of event footage or photos without downloading it all"
+      "tagline": "Cuts a highlight film from hours of event footage or photos without downloading it all",
+      "prop": "play"
     },
     {
       "name": "event-marketing-manager-agent",
@@ -1978,7 +2026,8 @@
         "b2b-events"
       ],
       "type": "crew",
-      "tagline": "Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city"
+      "tagline": "Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city",
+      "prop": "ticket"
     },
     {
       "name": "executive-assistant-agent",
@@ -2020,7 +2069,8 @@
         "xtarvrse"
       ],
       "tagline": "A short decision list, triaged messages and drafted replies",
-      "type": "crew"
+      "type": "crew",
+      "prop": "clipboard"
     },
     {
       "name": "fact-checker-agent",
@@ -2061,7 +2111,8 @@
         "xtarvrse"
       ],
       "tagline": "Mark every claim Verified, Unverified or Wrong before merge",
-      "install_cmd": "npx skills add bhaweshtibrewal/fact-checker-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/fact-checker-agent",
+      "prop": "magnifier"
     },
     {
       "name": "finance-manager-agent",
@@ -2103,7 +2154,8 @@
         "xtarvrse"
       ],
       "tagline": "A dated vendor ledger, usage alerts and a read-only month close",
-      "type": "crew"
+      "type": "crew",
+      "prop": "coins"
     },
     {
       "name": "frontend-lead-agent",
@@ -2145,7 +2197,8 @@
         "xtarvrse"
       ],
       "tagline": "Plan frontend cards, review branches and check design parity",
-      "type": "crew"
+      "type": "crew",
+      "prop": "image"
     },
     {
       "name": "generative-image-director-agent",
@@ -2178,7 +2231,8 @@
         "brand-consistency"
       ],
       "type": "crew",
-      "tagline": "Gets consistent, on-brief images out of image models for ads, print and social"
+      "tagline": "Gets consistent, on-brief images out of image models for ads, print and social",
+      "prop": "camera"
     },
     {
       "name": "go-to-market-strategist-agent",
@@ -2220,7 +2274,8 @@
         "xtarvrse"
       ],
       "tagline": "Segment cards, channel plans and pre-registered experiments",
-      "type": "crew"
+      "type": "crew",
+      "prop": "compass"
     },
     {
       "name": "growth-product-manager-agent",
@@ -2262,7 +2317,8 @@
         "xtarvrse"
       ],
       "tagline": "Walk the first hour, map activation and run experiments",
-      "type": "crew"
+      "type": "crew",
+      "prop": "megaphone"
     },
     {
       "name": "head-of-content-agent",
@@ -2304,7 +2360,8 @@
         "xtarvrse"
       ],
       "tagline": "Run an editorial engine from calendar to monthly audit",
-      "type": "crew"
+      "type": "crew",
+      "prop": "trophy"
     },
     {
       "name": "head-of-legal-agent",
@@ -2346,7 +2403,8 @@
         "xtarvrse"
       ],
       "tagline": "Legal questions answered from quoted sources, not legal advice",
-      "type": "crew"
+      "type": "crew",
+      "prop": "scales"
     },
     {
       "name": "head-of-people-agent",
@@ -2388,7 +2446,8 @@
         "xtarvrse"
       ],
       "tagline": "Hold AI agent roles to one charter and find ownership gaps",
-      "type": "crew"
+      "type": "crew",
+      "prop": "heart"
     },
     {
       "name": "head-of-sales-agent",
@@ -2430,7 +2489,8 @@
         "xtarvrse"
       ],
       "tagline": "Pipeline stages, scored qualification and reviewed outreach",
-      "type": "crew"
+      "type": "crew",
+      "prop": "phone"
     },
     {
       "name": "head-of-seo-agent",
@@ -2472,7 +2532,8 @@
         "xtarvrse"
       ],
       "tagline": "Plan search and AI visibility by evidence, then report monthly",
-      "type": "crew"
+      "type": "crew",
+      "prop": "globe"
     },
     {
       "name": "homepage-messaging-strategist-agent",
@@ -2504,7 +2565,8 @@
         "landing-page"
       ],
       "type": "crew",
-      "tagline": "Writes the message a homepage carries"
+      "tagline": "Writes the message a homepage carries",
+      "prop": "cursor"
     },
     {
       "name": "integrations-engineer-agent",
@@ -2546,7 +2608,8 @@
         "xtarvrse"
       ],
       "tagline": "MCP tools, OAuth sign-in and setup guides that are tested",
-      "type": "crew"
+      "type": "crew",
+      "prop": "puzzle"
     },
     {
       "name": "integrations-lead-agent",
@@ -2588,7 +2651,8 @@
         "xtarvrse"
       ],
       "tagline": "Plan MCP and plugin work and label every claim proven or not",
-      "type": "crew"
+      "type": "crew",
+      "prop": "plug"
     },
     {
       "name": "investor-relations-agent",
@@ -2630,7 +2694,8 @@
         "xtarvrse"
       ],
       "tagline": "Stay investor-ready with real metrics and honest answers",
-      "type": "crew"
+      "type": "crew",
+      "prop": "chart"
     },
     {
       "name": "knowledge-base-engineer-agent",
@@ -2662,7 +2727,8 @@
         "ai-memory"
       ],
       "type": "crew",
-      "tagline": "Serves one git knowledge corpus to several AI tools through a read-only MCP server"
+      "tagline": "Serves one git knowledge corpus to several AI tools through a read-only MCP server",
+      "prop": "book"
     },
     {
       "name": "launch-planner-agent",
@@ -2704,7 +2770,8 @@
         "xtarvrse"
       ],
       "tagline": "Turn a launch date into a dated four-rung launch plan",
-      "install_cmd": "npx skills add bhaweshtibrewal/launch-planner-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/launch-planner-agent",
+      "prop": "flag"
     },
     {
       "name": "launch-video-agent",
@@ -2750,7 +2817,8 @@
       "tagline": "Plan a product launch video: format, beat sheet, shot list and QA",
       "install_cmd": "npx skills add bhaweshtibrewal/launch-video-agent",
       "type": "crew",
-      "job_title": "Launch Video Producer"
+      "job_title": "Launch Video Producer",
+      "prop": "camera"
     },
     {
       "name": "lifecycle-messaging-manager-agent",
@@ -2782,7 +2850,8 @@
         "crm"
       ],
       "type": "crew",
-      "tagline": "Writes the status-led and re-engagement messages that move a person from drop-off to done"
+      "tagline": "Writes the status-led and re-engagement messages that move a person from drop-off to done",
+      "prop": "star"
     },
     {
       "name": "localization-engineer-agent",
@@ -2814,7 +2883,8 @@
         "multilingual"
       ],
       "type": "crew",
-      "tagline": "Translates a site or app's strings with a language model and proves every answer landed on the right key"
+      "tagline": "Translates a site or app's strings with a language model and proves every answer landed on the right key",
+      "prop": "globe"
     },
     {
       "name": "market-research-analyst-agent",
@@ -2856,7 +2926,8 @@
         "xtarvrse"
       ],
       "tagline": "Quoted, dated and strength-labelled facts for every brief",
-      "type": "crew"
+      "type": "crew",
+      "prop": "globe"
     },
     {
       "name": "marketing-measurement-engineer-agent",
@@ -2888,7 +2959,8 @@
         "event-tracking"
       ],
       "type": "crew",
-      "tagline": "Sets up and checks campaign measurement so every lead can be traced to its source"
+      "tagline": "Sets up and checks campaign measurement so every lead can be traced to its source",
+      "prop": "chart"
     },
     {
       "name": "open-source-program-manager-agent",
@@ -2920,7 +2992,8 @@
         "community"
       ],
       "type": "crew",
-      "tagline": "Takes internal skills, tools and code to public repos safely"
+      "tagline": "Takes internal skills, tools and code to public repos safely",
+      "prop": "seedling"
     },
     {
       "name": "operations-manager-agent",
@@ -2962,7 +3035,8 @@
         "xtarvrse"
       ],
       "tagline": "Morning health checks, a true accounts map and safe cleanups",
-      "type": "crew"
+      "type": "crew",
+      "prop": "clock"
     },
     {
       "name": "outbound-automation-engineer-agent",
@@ -2995,7 +3069,8 @@
         "sequences"
       ],
       "type": "crew",
-      "tagline": "Designs and runs a safe cold outbound engine"
+      "tagline": "Designs and runs a safe cold outbound engine",
+      "prop": "wrench"
     },
     {
       "name": "paid-media-manager-agent",
@@ -3027,7 +3102,8 @@
         "ad-budget"
       ],
       "type": "crew",
-      "tagline": "Plans and audits search, display and social ad accounts, triages disapproved ads and hands ready-to-upload files to the people who run the account"
+      "tagline": "Plans and audits search, display and social ad accounts, triages disapproved ads and hands ready-to-upload files to the people who run the account",
+      "prop": "funnel"
     },
     {
       "name": "partnerships-manager-agent",
@@ -3069,7 +3145,8 @@
         "xtarvrse"
       ],
       "tagline": "List a product in marketplaces and registries with true text",
-      "type": "crew"
+      "type": "crew",
+      "prop": "puzzle"
     },
     {
       "name": "platform-engineering-lead-agent",
@@ -3111,7 +3188,8 @@
         "xtarvrse"
       ],
       "tagline": "Break platform work into briefs and review every diff",
-      "type": "crew"
+      "type": "crew",
+      "prop": "wrench"
     },
     {
       "name": "positioning-strategist-agent",
@@ -3143,7 +3221,8 @@
         "strategy"
       ],
       "type": "crew",
-      "tagline": "Decides where a product stands before anyone writes a page"
+      "tagline": "Decides where a product stands before anyone writes a page",
+      "prop": "compass"
     },
     {
       "name": "presentation-designer-agent",
@@ -3175,7 +3254,8 @@
         "visual-communication"
       ],
       "type": "crew",
-      "tagline": "Builds slide decks from code on a brand kit and checks the rendered file"
+      "tagline": "Builds slide decks from code on a brand kit and checks the rendered file",
+      "prop": "chart"
     },
     {
       "name": "pricing-analyst-agent",
@@ -3217,7 +3297,8 @@
         "xtarvrse"
       ],
       "tagline": "Pricing options with a cost floor, scenarios and one pick",
-      "type": "crew"
+      "type": "crew",
+      "prop": "tag"
     },
     {
       "name": "product-analyst-agent",
@@ -3259,7 +3340,8 @@
         "xtarvrse"
       ],
       "tagline": "Metrics a query can count and an event map true to code",
-      "type": "crew"
+      "type": "crew",
+      "prop": "grid"
     },
     {
       "name": "product-designer-agent",
@@ -3301,7 +3383,8 @@
         "xtarvrse"
       ],
       "tagline": "Every state of every screen as comparable options",
-      "type": "crew"
+      "type": "crew",
+      "prop": "layers"
     },
     {
       "name": "product-marketing-manager-agent",
@@ -3343,7 +3426,8 @@
         "xtarvrse"
       ],
       "tagline": "Positioning, claims tied to proof and release briefs",
-      "type": "crew"
+      "type": "crew",
+      "prop": "bolt"
     },
     {
       "name": "qa-engineer-agent",
@@ -3385,7 +3469,8 @@
         "xtarvrse"
       ],
       "tagline": "Run a proof plan step by step with evidence anyone can check",
-      "type": "crew"
+      "type": "crew",
+      "prop": "clipboard"
     },
     {
       "name": "qa-lead-agent",
@@ -3427,7 +3512,8 @@
         "xtarvrse"
       ],
       "tagline": "Turn features into proof plans and judge when work is verified",
-      "type": "crew"
+      "type": "crew",
+      "prop": "target"
     },
     {
       "name": "research-coordinator-agent",
@@ -3468,7 +3554,8 @@
         "xtarvrse"
       ],
       "tagline": "Parallel narrow research briefs with every link checked",
-      "install_cmd": "npx skills add bhaweshtibrewal/research-coordinator-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/research-coordinator-agent",
+      "prop": "link"
     },
     {
       "name": "revenue-operations-analyst-agent",
@@ -3500,7 +3587,8 @@
         "reporting"
       ],
       "type": "crew",
-      "tagline": "Keeps every inbound lead routed once, owned by one person and traceable to its source"
+      "tagline": "Keeps every inbound lead routed once, owned by one person and traceable to its source",
+      "prop": "coins"
     },
     {
       "name": "sales-development-representative-agent",
@@ -3542,7 +3630,8 @@
         "xtarvrse"
       ],
       "tagline": "Researched, scored prospects and short first messages to send",
-      "type": "crew"
+      "type": "crew",
+      "prop": "envelope"
     },
     {
       "name": "sales-enablement-manager-agent",
@@ -3574,7 +3663,8 @@
         "onboarding"
       ],
       "type": "crew",
-      "tagline": "Turns what sales reps actually face into talk tracks, reply templates and leave-behinds"
+      "tagline": "Turns what sales reps actually face into talk tracks, reply templates and leave-behinds",
+      "prop": "funnel"
     },
     {
       "name": "sales-engineer-agent",
@@ -3616,7 +3706,8 @@
         "xtarvrse"
       ],
       "tagline": "Demos, technical discovery and a sourced security answer bank",
-      "type": "crew"
+      "type": "crew",
+      "prop": "code"
     },
     {
       "name": "secrets-security-engineer-agent",
@@ -3657,7 +3748,8 @@
         "xtarvrse"
       ],
       "tagline": "Keep secret values out of chats, logs, files and commits",
-      "install_cmd": "npx skills add bhaweshtibrewal/secrets-security-engineer-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/secrets-security-engineer-agent",
+      "prop": "key"
     },
     {
       "name": "security-architect-agent",
@@ -3699,7 +3791,8 @@
         "xtarvrse"
       ],
       "tagline": "Review a web app design against a secure-by-design checklist",
-      "install_cmd": "npx skills add bhaweshtibrewal/security-architect-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/security-architect-agent",
+      "prop": "padlock"
     },
     {
       "name": "security-engineer-agent",
@@ -3741,7 +3834,8 @@
         "xtarvrse"
       ],
       "tagline": "Probe tests that fail before a fix and pass after it",
-      "type": "crew"
+      "type": "crew",
+      "prop": "eye"
     },
     {
       "name": "security-lead-agent",
@@ -3783,7 +3877,8 @@
         "xtarvrse"
       ],
       "tagline": "Security reviews with fixed severities and a safe-to-merge verdict",
-      "type": "crew"
+      "type": "crew",
+      "prop": "trophy"
     },
     {
       "name": "seo-implementation-engineer-agent",
@@ -3827,7 +3922,8 @@
         "xtarvrse"
       ],
       "tagline": "Ship robots.txt, sitemap, llms.txt and JSON-LD from one config",
-      "install_cmd": "npx skills add bhaweshtibrewal/seo-implementation-engineer-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/seo-implementation-engineer-agent",
+      "prop": "link"
     },
     {
       "name": "seo-specialist-agent",
@@ -3869,7 +3965,8 @@
         "xtarvrse"
       ],
       "tagline": "Weekly technical SEO checks and a monthly AI-answer run",
-      "type": "crew"
+      "type": "crew",
+      "prop": "database"
     },
     {
       "name": "site-reliability-engineer-agent",
@@ -3911,7 +4008,8 @@
         "xtarvrse"
       ],
       "tagline": "Read-only health checks and deploy watches with evidence",
-      "type": "crew"
+      "type": "crew",
+      "prop": "gauge"
     },
     {
       "name": "site-reliability-lead-agent",
@@ -3953,7 +4051,8 @@
         "xtarvrse"
       ],
       "tagline": "Keep production up with change cards, tested backups and clocks",
-      "type": "crew"
+      "type": "crew",
+      "prop": "bell"
     },
     {
       "name": "social-content-creator-agent",
@@ -3995,7 +4094,8 @@
         "xtarvrse"
       ],
       "tagline": "Platform-ready posts, threads and captions from a brief",
-      "type": "crew"
+      "type": "crew",
+      "prop": "heart"
     },
     {
       "name": "social-media-manager-agent",
@@ -4037,7 +4137,8 @@
         "xtarvrse"
       ],
       "tagline": "Plan channels, brief posts, review drafts and read results",
-      "type": "crew"
+      "type": "crew",
+      "prop": "gear"
     },
     {
       "name": "spreadsheet-automation-engineer-agent",
@@ -4069,7 +4170,8 @@
         "reporting"
       ],
       "type": "crew",
-      "tagline": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet"
+      "tagline": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet",
+      "prop": "grid"
     },
     {
       "name": "talent-operations-agent",
@@ -4111,7 +4213,8 @@
         "xtarvrse"
       ],
       "tagline": "Turn agreed role changes into validated agent files",
-      "type": "crew"
+      "type": "crew",
+      "prop": "badge"
     },
     {
       "name": "task-brief-writer-agent",
@@ -4152,7 +4255,8 @@
         "xtarvrse"
       ],
       "tagline": "Short checkable briefs for coding sub-agents",
-      "install_cmd": "npx skills add bhaweshtibrewal/task-brief-writer-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/task-brief-writer-agent",
+      "prop": "document"
     },
     {
       "name": "technical-writer-agent",
@@ -4194,7 +4298,8 @@
         "xtarvrse"
       ],
       "tagline": "Product docs written from the code and kept free of drift",
-      "type": "crew"
+      "type": "crew",
+      "prop": "document"
     },
     {
       "name": "token-optimization-lead-agent",
@@ -4236,7 +4341,8 @@
         "xtarvrse"
       ],
       "tagline": "Cut agent token spend without dropping a review or a test",
-      "type": "crew"
+      "type": "crew",
+      "prop": "gauge"
     },
     {
       "name": "token-usage-analyst-agent",
@@ -4278,7 +4384,8 @@
         "xtarvrse"
       ],
       "tagline": "A read-only token meter and weekly counts by role and task",
-      "type": "crew"
+      "type": "crew",
+      "prop": "coins"
     },
     {
       "name": "training-onboarding-designer-agent",
@@ -4311,7 +4418,8 @@
         "lms"
       ],
       "type": "crew",
-      "tagline": "Builds onboarding and training for new joiners, interns and partner staff"
+      "tagline": "Builds onboarding and training for new joiners, interns and partner staff",
+      "prop": "palette"
     },
     {
       "name": "ui-engineer-agent",
@@ -4353,7 +4461,8 @@
         "xtarvrse"
       ],
       "tagline": "Own the design system layer: tokens, primitives and guards",
-      "type": "crew"
+      "type": "crew",
+      "prop": "phone"
     },
     {
       "name": "usage-metering-engineer-agent",
@@ -4394,7 +4503,8 @@
         "xtarvrse"
       ],
       "tagline": "Calls, peak context and tokens per run, day and task tag",
-      "install_cmd": "npx skills add bhaweshtibrewal/usage-metering-engineer-agent"
+      "install_cmd": "npx skills add bhaweshtibrewal/usage-metering-engineer-agent",
+      "prop": "hourglass"
     },
     {
       "name": "ux-writer-agent",
@@ -4436,7 +4546,8 @@
         "xtarvrse"
       ],
       "tagline": "Every sentence inside a product, checked against the code",
-      "type": "crew"
+      "type": "crew",
+      "prop": "pen"
     },
     {
       "name": "vp-go-to-market-agent",
@@ -4478,7 +4589,8 @@
         "xtarvrse"
       ],
       "tagline": "Route-to-market plan, launch sequence and GTM reviews",
-      "type": "crew"
+      "type": "crew",
+      "prop": "pin"
     },
     {
       "name": "website-frontend-engineer-agent",
@@ -4520,7 +4632,8 @@
         "xtarvrse"
       ],
       "tagline": "Marketing pages from a kit, then a whole-site finish audit",
-      "type": "crew"
+      "type": "crew",
+      "prop": "megaphone"
     },
     {
       "name": "website-migration-specialist-agent",
@@ -4552,7 +4665,8 @@
         "technical-seo"
       ],
       "type": "crew",
-      "tagline": "Moves a site to a new platform or host without losing pages, redirects or rankings"
+      "tagline": "Moves a site to a new platform or host without losing pages, redirects or rankings",
+      "prop": "box"
     },
     {
       "name": "website-strategist-agent",
@@ -4584,7 +4698,8 @@
         "homepage"
       ],
       "type": "crew",
-      "tagline": "Plans a website before anyone designs it"
+      "tagline": "Plans a website before anyone designs it",
+      "prop": "code"
     }
   ]
 }

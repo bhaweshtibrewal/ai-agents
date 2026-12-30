@@ -1,282 +1,475 @@
 #!/usr/bin/env python3
-"""Repo face: the banner, social preview and README header every crew repo opens with.
+"""Repo face v3: build the whole next version of a crew repo from its checkout and its face spec, then copy it in.
 
-    python3 -I tools/repo_face.py --root ../workers --root .. [--only NAME] [--no-png] [--dry-run]
+    python3 tools/repo_face.py build --specs DIR --out BUILD [--only a,b] [--date YYYY-MM-DD]
+    python3 tools/repo_face.py render --out BUILD [--only a,b]          # GitHub-rendered shots at 1012 and 390 px
+    python3 tools/repo_face.py apply --out BUILD [--only a,b]           # copy the built files into the local checkout
 
-For each repo it writes assets/banner-dark|light.svg+png and assets/social-preview.svg+png, then replaces the README
-header (everything above the first "## " heading) with one centred block: banner, H1, tagline, badges, "works with"
-badges and a jump line. The prose under the header is kept as it is. Standard library only; PNGs via apply_seo's
-renderer (headless Chrome, rsvg-convert or sips).
+build never touches a checkout. For each agent it writes BUILD/<agent>/repo (every file of the next commit),
+BUILD/<agent>/runs.json (what the shown runs printed) and BUILD/<agent>/gates.json. It captures the runs again in a
+sandboxed copy, draws the header, badges, terminals and before/after pictures, writes the new README around the old
+text (every section is kept, most of them folded), swaps the old hub and marketplace names, sets the new skill
+description, raises the minor version and runs every gate. Exit 1 when any gate of any agent fails.
+
+apply refuses a checkout that has changes or has moved since the build. It never commits and never pushes.
+The spec format is in face_spec.py and rollout-v3/SPEC-FORMAT.md. PNGs need headless Chrome.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
+import datetime
+import filecmp
 import json
-import math
 import pathlib
-import random
 import re
+import shutil
+import subprocess
 import sys
-from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import apply_seo  # noqa: E402
+import crew_face as cf  # noqa: E402
+import face_spec as fs  # noqa: E402
 
-HUB_REPO = apply_seo.HUB_REPO
-OWNER = HUB_REPO.split("/")[0]
-_CAT = json.loads((pathlib.Path(__file__).resolve().parents[1] / "catalog/skills.json").read_text())
-MAKER = _CAT["maker"]["name"]  # the maker's name lives in the catalogue, like apply_seo
-MAKER_FIRST = MAKER.split()[0]
-CREW_N = len(_CAT["skills"])  # the whole crew: every job-titled agent plus Frontier Mode, the operating mode
-HUB = f"https://github.com/{HUB_REPO}"
-FONT = apply_seo.FONT
-MONO = apply_seo.MONO
+HUB = pathlib.Path(__file__).resolve().parents[1]
+CAT = json.loads((HUB / "catalog/skills.json").read_text(encoding="utf-8"))
+MAKER = CAT["maker"]["name"]
+OWNER, HUB_NAME, MARKET = "bhaweshtibrewal", "ai-agents", "bhaweshtibrewal"
+OLD_HUB, OLD_BRAND = "xtarvrse-" + "skills", "Xtarvrse " + "Skills"
+HUB_REPO = f"{OWNER}/{HUB_NAME}"
+HUB_URL = f"https://github.com/{HUB_REPO}"
+SITE_URL = f"https://{OWNER}.com/ai-agents/"
+NPM_URL = "https://www.npmjs.com/package/bhaweshtibrewal-crew"
+CREW = f"{MAKER}'s AI Crew"
+WORKS = "Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot."
+CREW_N = len(CAT["skills"])
+PHONE = "(max-width: 600px)"
+PHONE_COLS = 46
+SKIP = {".git", "node_modules", "__pycache__", ".venv"}
+TEXT = {".md", ".txt", ".cff", ".json", ".yml", ".yaml", ".py", ".toml", ""}
 
-AREA = {  # one accent per department, picked to read on near-black and on off-white
-    "marketing": ("#E8B25B", "#9A6A14"), "engineering": ("#6EA8FE", "#1F5FC4"), "design": ("#F08BB4", "#B03A6B"),
-    "product": ("#B39CFF", "#5B3FD1"), "sales": ("#5EDB8F", "#17803F"), "security": ("#FF7D7D", "#B42323"),
-    "operations": ("#4FD8C6", "#0E8273"), "finance": ("#F6C744", "#8F6A00"), "legal": ("#A9B8CC", "#475569"),
-    "customer-success": ("#5CC8FA", "#0B6E9E"), "people": ("#FFA066", "#B4510F"),
-}
-LABEL = {"customer-success": "Customer success"}
-THEME = {
-    "dark": {"bg": "#09090B", "fg": "#F6F3EC", "soft": "#B9B4AA", "muted": "#7C776E", "panel": "#15151A", "line": "#2A2A31"},
-    "light": {"bg": "#FBFAF7", "fg": "#0E0E11", "soft": "#45433F", "muted": "#7A766E", "panel": "#F1EFEA", "line": "#E2DED6"},
-}
-WORKS = [  # label, simple-icons logo, colour; true for every crew member (see the hub SPEC on verified platforms)
-    ("Claude Code", "claude", "D97757"), ("ChatGPT", "openai", "10A37F"), ("Gemini", "googlegemini", "8E75B2"),
-    ("Codex", "openai", "111111"), ("Cursor", "cursor", "000000"), ("GitHub Copilot", "githubcopilot", "24292F"),
+# ---------- names: everything that still points at the old hub or marketplace ----------
+
+RENAME = [
+    (rf"https://{OWNER}\.github\.io/{OLD_HUB}/?", SITE_URL),
+    (rf"{OWNER}/{OLD_HUB}", HUB_REPO),
+    (rf"@{OLD_HUB}", f"@{MARKET}"),
+    (r"From the Xtarvrse marketplace \(all skills\)", "From the crew marketplace (all agents)"),
+    (r"from the Xtarvrse marketplace", "from the crew marketplace"),
+    (OLD_BRAND, CREW),
 ]
-JUMP = [("Quick install", "Install"), ("What it does", "What it does"), ("First run", "First run"),
-        ("Use it with", "Use it with"), ("Example prompts", "Examples"), ("When to use it", "When to use it"),
-        ("About the maker", f"Connect with {MAKER_FIRST}")]
 
 
-def wrap(text: str, width: int, lines: int) -> list[str]:
-    return apply_seo.wrap(text, width, lines)
+def rename(text: str) -> str:
+    for old, new in RENAME:
+        text = re.sub(old, new, text)
+    return text
 
 
-def swarm(w: int, h: int, x0: int, seed: str, accent: str, theme: str, palette: list[str] | None = None) -> list[str]:
-    """Flowing particle field on the right: thin curves with nodes, a few haloed hubs. Same seed, same picture."""
-    r = random.Random(int(hashlib.sha256(seed.encode()).hexdigest()[:12], 16))
-    pick = (lambda: r.choice(palette)) if palette else (lambda: accent)
-    dark = theme == "dark"
-    e = []
-    span = w - x0
-    for i in range(14):
-        y0 = h * (0.08 + 0.84 * i / 13) + r.uniform(-12, 12)
-        amp, ph, fr = r.uniform(18, 60), r.uniform(0, 6.28), r.uniform(0.8, 1.8)
-        pts = [(x0 + span * t / 40, y0 + amp * math.sin(ph + fr * 3.14 * t / 40)) for t in range(41)]
-        d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-        e.append(f'<path d="{d}" fill="none" stroke="{accent}" stroke-opacity="{0.10 if dark else 0.16}" stroke-width="1"/>')
-        for x, y in pts[::r.choice((3, 4, 5))]:
-            if r.random() < 0.55:
-                rad = r.choice((1.2, 1.6, 2.2, 2.8))
-                e.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rad}" fill="{pick()}" fill-opacity="{r.uniform(.45, .95):.2f}"/>')
-    hubs = [(r.uniform(x0 + span * .25, w - 50), r.uniform(50, h - 50)) for _ in range(11 if palette else 7)]
-    for i, (x, y) in enumerate(hubs):
-        near = sorted(hubs[:i] + hubs[i + 1:], key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)[:2]
-        for nx, ny in near:
-            e.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{accent}" stroke-opacity="{0.35 if dark else 0.4}" stroke-width="1.2"/>')
-    for i, (x, y) in enumerate(hubs):
-        col = palette[i % len(palette)] if palette else accent
-        e.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="20" fill="{col}" fill-opacity=".14"/>')
-        e.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="{col}"/>')
-        e.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="none" stroke="{col}" stroke-opacity=".5"/>')
-    for _ in range(60):
-        x, y = r.uniform(x0 - 80, w), r.uniform(0, h)
-        e.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r.uniform(.5, 1.1):.1f}" fill="{THEME[theme]["muted"]}" fill-opacity=".5"/>')
-    return e
+INBOX = ("- GitHub route: the user forks {hub} and opens a pull request that adds the text to\n"
+         "  `learnings/{name}.md` (create the file if it is not there). Never change SKILL.md in a suggestion.")
 
 
-def banner(kind: str, theme: str, title: str, tagline: str, cmd: str, area: str, seed: str, scale: int = 1) -> str:
-    c = THEME[theme]
-    ti = 0 if theme == "dark" else 1
-    palette = [v[ti] for v in AREA.values()] if area == "crew" else None
-    accent = "#E8B25B" if area == "crew" and ti == 0 else "#9A6A14" if area == "crew" else AREA.get(area, AREA["operations"])[ti]
-    w, h = (1280, 640) if kind == "social" else (1280, 400)
-    pad = 72 if kind == "social" else 56
-    big = 78 if kind == "social" else 60
-    avail = int(w * 0.62) - pad
-    size = int(min(big, avail / (max(len(title), 1) * 0.56)))
-    tl = [title]
-    if size < big * 0.7:
-        tl = wrap(title, max(len(title) // 2 + 2, 12), 2)
-        size = int(min(big, avail / (max(len(x) for x in tl) * 0.56)))
-    tag = 28 if kind == "social" else 22
-    tag_lines = wrap(tagline, int(avail / (tag * 0.5)), 2)
-    mono = 20 if kind == "social" else 16
-    prompt = "" if cmd.startswith("/") else "$ "
-    pill_h = int(mono * 2.6)
-    pill_w = int((len(prompt) + len(cmd)) * mono * 0.61 + mono * 2.4)
-    dept = ("" if area == "crew" else (LABEL.get(area) or area.replace("-", " ").capitalize()) if area else "Operating mode")
-    e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * scale}" height="{h * scale}" viewBox="0 0 {w} {h}" role="img" aria-label={quoteattr(f"{title}: {tagline}")}>',
-         "<defs>",
-         f'<radialGradient id="glow" cx="78%" cy="45%" r="55%"><stop offset="0" stop-color="{accent}" stop-opacity="{0.22 if theme == "dark" else 0.14}"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>',
-         f'<radialGradient id="halo"><stop offset="0" stop-color="{accent}" stop-opacity=".55"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>',
-         f'<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{c["bg"]}"/><stop offset=".42" stop-color="{c["bg"]}" stop-opacity=".92"/><stop offset=".62" stop-color="{c["bg"]}" stop-opacity="0"/></linearGradient>',
-         f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{0 if kind == "social" else 18}"/></clipPath>',
-         "</defs>", '<g clip-path="url(#card)">',
-         f'<rect width="{w}" height="{h}" rx="{0 if kind == "social" else 18}" fill="{c["bg"]}"/>',
-         f'<rect width="{w}" height="{h}" fill="url(#glow)"/>']
-    e += swarm(w, h, int(w * 0.38), seed, accent, theme, palette)
-    e.append(f'<rect width="{w}" height="{h}" fill="url(#fade)"/>')
-    e.append("</g>")
-    if kind == "banner":
-        e.append(f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{c["line"]}"/>')
-    # chip: dot + brand + department
-    who = MAKER.upper()
-    chip = (f"{who}  ·  {CREW_N} AI AGENTS" if area == "crew"
-            else f"{who}  ·  OPERATING MODE" if title == "Frontier Mode"
-            else f"{who}  ·  AI AGENT  ·  {dept.upper()}")
-    cw = int(len(chip) * 9.0 + 44)
-    cy = pad - 4
-    e.append(f'<rect x="{pad}" y="{cy}" width="{cw}" height="30" rx="15" fill="{c["panel"]}" stroke="{c["line"]}"/>')
-    e.append(f'<circle cx="{pad + 17}" cy="{cy + 15}" r="4.5" fill="{accent}"/>')
-    e.append(f'<text x="{pad + 31}" y="{cy + 20}" font-family={quoteattr(MONO)} font-size="12.5" letter-spacing="1.4" fill="{c["soft"]}">{escape(chip)}</text>')
-    pill_y = h - pad - pill_h
-    block = len(tl) * size * 1.04 + 14 + len(tag_lines) * tag * 1.35
-    top = cy + 30 + max(0, (pill_y - (cy + 30) - block) / 2)
-    y = top + size * 0.82
-    for i, line in enumerate(tl):
-        e.append(f'<text x="{pad - 3}" y="{y + i * size * 1.04:.0f}" font-family={quoteattr(FONT)} font-size="{size}" font-weight="700" letter-spacing="{-size * 0.03:.1f}" fill="{c["fg"]}">{escape(line)}</text>')
-    y = top + len(tl) * size * 1.04 + 14 + tag * 0.9
-    for i, line in enumerate(tag_lines):
-        e.append(f'<text x="{pad}" y="{y + i * tag * 1.35:.0f}" font-family={quoteattr(FONT)} font-size="{tag}" fill="{c["soft"]}">{escape(line)}</text>')
-    e.append(f'<rect x="{pad}.5" y="{pill_y}.5" width="{pill_w}" height="{pill_h}" rx="{pill_h // 2}" fill="{c["panel"]}" stroke="{c["line"]}"/>')
-    e.append(f'<text x="{pad + mono * 1.2:.0f}" y="{pill_y + pill_h / 2 + mono * 0.36:.0f}" font-family={quoteattr(MONO)} font-size="{mono}" fill="{c["fg"]}"><tspan fill="{accent}">{prompt}</tspan>{escape(cmd)}</text>')
-    e.append(f'<text x="{pad + pill_w + 22}" y="{pill_y + pill_h / 2 + 5:.0f}" font-family={quoteattr(FONT)} font-size="{14 if kind == "banner" else 17}" fill="{c["muted"]}">Free and open source · Apache-2.0</text>')
-    e.append("</svg>")
-    return "\n".join(e) + "\n"
+def improve_route(text: str, name: str) -> str:
+    """Suggestions go to the one inbox on the hub."""
+    return re.sub(r"- GitHub route: .*?(?=\n- |\n\n)", INBOX.format(hub=HUB_URL, name=name), text, count=1, flags=re.S)
 
 
-def write_assets(repo: pathlib.Path, title: str, tagline: str, cmd: str, area: str, png: bool) -> bool:
-    a = repo / "assets"
-    a.mkdir(exist_ok=True)
-    ok = True
-    for stem, kind, theme, scale, size in (("banner-dark", "banner", "dark", 2, (2560, 800)),
-                                         ("banner-light", "banner", "light", 2, (2560, 800)),
-                                         ("social-preview", "social", "dark", 1, (1280, 640))):
-        args = (kind, theme, title, tagline, cmd, area, repo.name)
-        (a / f"{stem}.svg").write_text(banner(*args), encoding="utf-8")
-        if png:
-            ok &= bool(apply_seo.render_png(banner(*args, scale=scale), a / f"{stem}.png", *size))
-    return ok
+def set_description(repo: pathlib.Path, name: str, desc: str):
+    p = repo / "skills" / name / "SKILL.md"
+    text = p.read_text(encoding="utf-8")
+    new, k = re.subn(r"^description:.*?(?=^\S)", lambda _: f"description: >-\n  {desc}\n", text, count=1, flags=re.M | re.S)
+    if k != 1:
+        raise SystemExit(f"{name}: no description in SKILL.md")
+    p.write_text(new, encoding="utf-8")
+    was = json.loads((repo / ".claude-plugin/plugin.json").read_text(encoding="utf-8")).get("description")
+    for f in ("plugin.json", "marketplace.json"):
+        q = repo / ".claude-plugin" / f
+        if q.is_file():
+            d = json.loads(q.read_text(encoding="utf-8"))
+            if d.get("description") == was:  # a marketplace may carry its own shorter line
+                d["description"] = desc
+            for pl in d.get("plugins", []):
+                if pl.get("name") == name:
+                    pl["description"] = desc
+            q.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def badge(label: str, msg: str, color: str, logo: str = "", link: str = "") -> str:
-    q = lambda s: quote(s.replace("-", "--").replace("_", "__"), safe="")
-    url = (f"https://img.shields.io/badge/{q(label)}-{q(msg)}-{color}?style=flat-square" if msg
-           else f"https://img.shields.io/badge/{q(label)}-{color}?style=flat-square")
-    if logo:
-        url += f"&logo={logo}&logoColor=white"
-    img = f"![{label}: {msg}]({url})" if msg else f"![{label}]({url})"
-    return f"[{img}]({link})" if link else img
-
-
-def header(repo: pathlib.Path, readme: str, meta: dict) -> str:
-    name, title, h1 = repo.name, meta["title"], meta["h1"]
-    slug = f"{OWNER}/{name}"
-    alt = f"{title}: {meta['tagline']}. A free, open-source AI agent by {MAKER}."
-    row1 = [
-        badge("license", "Apache-2.0", "3B82F6", link="LICENSE"),
-        badge("version", meta["version"], "8B5CF6", link="CHANGELOG.md"),
-        f"[![Checks](https://img.shields.io/github/actions/workflow/status/{slug}/check.yml?style=flat-square&label=checks)](https://github.com/{slug}/actions/workflows/check.yml)"
-        if (repo / ".github/workflows/check.yml").is_file() else "",
-        f"[![GitHub stars](https://img.shields.io/github/stars/{slug}?style=flat-square&logo=github&color=E8B25B)](https://github.com/{slug}/stargazers)",
-        f"[![Last commit](https://img.shields.io/github/last-commit/{slug}?style=flat-square&color=10B981)](https://github.com/{slug}/commits/main)",
-        badge("format", "Agent Skills", "F97316", link=meta["skill_link"]) if meta["skill_link"] else "",
-    ]
-    works = [badge(l, "", c, logo) for l, logo, c in meta["works"]]
-    jump = []
-    for heading, label in JUMP:
-        if re.search(rf"^## {re.escape(heading)}\s*$", readme, re.M):
-            anchor = re.sub(r"[^a-z0-9 -]", "", heading.lower()).replace(" ", "-")
-            jump.append(f"[{label}](#{anchor})")
-    if meta["is_member"]:
-        jump.insert(len(jump) - 1 if jump and jump[-1].startswith("[Connect") else len(jump), f"[All crew members]({HUB})")
-    out = ['<div align="center">', "", "<picture>",
-           '  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">',
-           f'  <img src="assets/banner-light.png" alt={quoteattr(alt)} width="100%">', "</picture>", "",
-           f"# {h1}", "",
-           " ".join(b for b in row1 if b), "", "**Works with**", "", " ".join(works), ""]
-    if jump:
-        out += [" · ".join(jump), ""]
-    out += ["</div>", ""]
-    return "\n".join(out)
-
-
-def split_readme(text: str) -> tuple[str, str, str]:
-    """Returns (old header, lead prose, rest from the first ## heading)."""
-    m = re.search(r"^## ", text, re.M)
-    head, rest = (text[:m.start()], text[m.start():]) if m else (text, "")
-    h1 = re.search(r"^# (.+)$", head, re.M)
-    lead = head[h1.end():] if h1 else head
-    lead = re.sub(r"^\s*(\[!\[[^\n]*\n)", "", lead, flags=re.M)        # old badge line
-    lead = re.sub(r"\n{3,}", "\n\n", lead).strip("\n")
-    return (h1.group(1).strip() if h1 else ""), lead, rest
-
-
-def repo_meta(repo: pathlib.Path, catalog: dict) -> dict | None:
+def raise_version(repo: pathlib.Path, name: str, date: str, examples: bool, desc: bool) -> str:
+    """Minor version up, in every file that states it, plus a changelog entry."""
     pj = repo / ".claude-plugin/plugin.json"
-    if not pj.is_file():
-        return None
-    plugin = json.loads(pj.read_text())
-    c = catalog.get(repo.name) or catalog.get(plugin.get("name", "")) or {}
-    skills = sorted((repo / "skills").glob("*/SKILL.md")) if (repo / "skills").is_dir() else []
-    return {
-        "title": c.get("title") or plugin.get("name", repo.name).replace("-", " ").title(),
-        "tagline": (c.get("tagline") or plugin.get("description", "")).rstrip("."),
-        "version": plugin.get("version", "0.1.0"),
-        "cmd": c.get("install_cmd") or f"npx skills add {OWNER}/{repo.name}",
-        "area": c.get("area", ""),
-        "skill_link": str(skills[0].relative_to(repo)) if skills else "",
-        "is_member": c.get("type") != "operating-mode",
-        "works": WORKS if c.get("type") != "operating-mode" else [("Claude Code", "claude", "D97757")],
-    }
+    old = json.loads(pj.read_text(encoding="utf-8"))["version"]
+    a, b, _ = old.split(".")
+    new = f"{a}.{int(b) + 1}.0"
+    for rel, pat in ((".claude-plugin/plugin.json", rf'("version":\s*"){re.escape(old)}(")'), (".claude-plugin/marketplace.json", rf'("version":\s*"){re.escape(old)}(")'),
+                     (f"skills/{name}/SKILL.md", rf'(^\s+version:\s*"?){re.escape(old)}("?$)'), ("CITATION.cff", rf'(^version:\s*"?){re.escape(old)}("?$)'),
+                     ("llms.txt", rf"(Version: ){re.escape(old)}(\b)"), ("package.json", rf'("version":\s*"){re.escape(old)}(")')):
+        p = repo / rel
+        if p.is_file():
+            p.write_text(re.sub(pat, rf"\g<1>{new}\g<2>", p.read_text(encoding="utf-8"), count=1, flags=re.M), encoding="utf-8")
+    c = repo / "CITATION.cff"
+    if c.is_file():
+        c.write_text(re.sub(r"^date-released:.*$", f"date-released: {date}", c.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    log = repo / "CHANGELOG.md"
+    if not log.is_file():  # one repo keeps its history in the README
+        log.write_text("# Changelog\n\n## Earlier releases\n\nSee the Changelog section of the [README](README.md#changelog).\n", encoding="utf-8")
+    text = log.read_text(encoding="utf-8")
+    v = "v" if re.search(r"^## v\d", text, re.M) else ""
+    said = ["- New README: what it does is shown first, with every earlier section kept below."]
+    if desc:
+        said.append("- The skill description starts with the tasks it is for, so an agent can match a request to it.")
+    if examples:
+        said.append("- `examples/`: the input files of the runs in the README, so you can repeat them.")
+    said.append(f"- The crew hub is now {HUB_URL}. Install from it with `{name}@{MARKET}`.")
+    entry = f"## {v}{new}\n\n" + "\n".join(said) + "\n\n"
+    m = re.search(r"^## ", text, re.M)
+    at = m.start() if m else len(text)
+    log.write_text(text[:at] + entry + text[at:], encoding="utf-8")
+    return new
+
+
+# ---------- README ----------
+
+OPEN = ["Quick install", "Quick start", "Use it over MCP"]
+TAIL = ["About the maker", "Licence"]
+# (what the closed line says for each section it holds, in order). A pattern not listed lands under "More".
+FOLDS = [
+    [(r"What this plugin changes", "What this plugin changes: read this before you install")],
+    [(r"First run", "first run"), (r"Demo: .*", "a demo"), (r"How it works.*", "how it works"), (r"Rules it follows", "the rules it follows")],
+    [(r"When to use it", "when to use it"), (r"Example prompts", "example prompts")],
+    [(r".* compared with .*", "how it compares"), (r"What .* does not do", "what it does not do")],
+    [(r"Run (it|the audit) .*", "run it on every commit")],
+    [(r"Use it with", "Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents")],
+    [(r"FAQ", "FAQ")],
+    [(r"Install", "every install route"), (r"Use", "use"), (r"Test", "tests")],
+    [(r"Repo layout", "repo layout"), (r"Rebuilding the catalogue", "rebuilding the catalogue"), (r"Checking the repo", "checks"), (r"Changelog", "changelog")],
+]
+
+
+def listed(words: list[str]) -> str:
+    s = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+    return s[0].upper() + s[1:]
+
+
+def sections(text: str) -> tuple[str, str, list[tuple[str, str]]]:
+    """(header, lead, [(heading, body)]). A "## " inside a code fence is not a heading."""
+    lines, fence, cuts = text.split("\n"), False, []
+    for i, l in enumerate(lines):
+        if l.startswith("```"):
+            fence = not fence
+        elif l.startswith("## ") and not fence:
+            cuts.append(i)
+    top = "\n".join(lines[:cuts[0]]) if cuts else text
+    secs = [(lines[a][3:].strip(), "\n".join(lines[a + 1:b]).strip("\n")) for a, b in zip(cuts, cuts[1:] + [len(lines)])]
+    m = re.search(r"</div>\n", top)
+    header, lead = (top[:m.end()], top[m.end():]) if m else ("", top)
+    return header, "\n".join(l for l in lead.split("\n") if not l.startswith("> **See all")).strip("\n"), secs
+
+
+def fold(summary: str, body: list[str]) -> list[str]:
+    return ["<details>", f"<summary><b>{escape(summary)}</b></summary>", ""] + body + ["</details>", ""]
+
+
+def themed(stem: str, alt: str, attrs: str) -> str:
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{stem}-dark.svg">'
+            f'<img src="assets/{stem}-light.svg" alt={quoteattr(alt)} {attrs}></picture>')
+
+
+def repeat_runs(spec: dict, folder: pathlib.Path, slug: str) -> list[str]:
+    """The exact commands behind the pictures, so a reader can run them."""
+    if not spec.get("runs"):
+        return []
+    name, at = spec["agent"], None
+    out = ["Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only", "wrapped. To repeat them:", "", "```bash", f"git clone https://github.com/{slug}"]
+    for r in spec["runs"].values():
+        cwd = fs.cwd_of(spec, r, folder)
+        rel = {"skill": f"/skills/{name}", "root": ""}.get(cwd, "/" + cwd)
+        if rel != at:
+            out.append(f"cd {name}{rel}" if at is None else f'cd "$(git rev-parse --show-toplevel){rel}"')
+            at = rel
+        out += [x for x in (r.get("pre"), r["cmd"]) if x]
+    return fold("Repeat the runs on this page", out + ["```", ""])
+
+
+def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
+    name, slug = spec["agent"], f"{OWNER}/{spec['agent']}"
+    header, lead, secs = sections(old)
+    h1 = re.search(r"^# (.+)$", header or old, re.M).group(1)
+    alt = f"{meta['title']}: {meta['tagline'].rstrip('.')}. A free, open-source AI agent by {MAKER}."
+    badges = " ".join(f'<a href="{href}">{themed("badge-" + stem, "Website of the crew" if stem == "site" else f"{label.capitalize()}: {value}", 'height="30"')}</a>' for stem, label, value, href in meta["badges"])
+    o = ['<div align="center">', "", "<picture>", '  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">',
+         f'  <img src="assets/header-light.png" alt={quoteattr(alt)} width="100%">', "</picture>", "", f"# {h1}", "",
+         f"<h3>{escape(spec['promise'])}</h3>", "", spec.get("works", WORKS), "", badges, "",
+         f'<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="{HUB_URL}">All {CREW_N} AI agents</a></h3>', "",
+         f'<p><picture><source media="{PHONE}" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt={quoteattr(spec["demo"]["alt"])} width="100%"></picture></p>', "", "</div>", "",
+         lead, ""]
+    by, used = dict(secs), set()
+
+    def sec(h):
+        used.add(h)
+        return [f"## {h}", "", by[h], ""]
+    o += ["## What it does", ""]
+    for i, r in enumerate(spec["rows"]):
+        kind = "a captured run" if r.get("runs") else "quoted from the worked example"
+        o += [f"<h3>{escape(r['title'])}</h3>", "", f'<img align="right" src="assets/row-{i + 1}.svg" alt={quoteattr(r["title"] + ": " + kind)} width="{meta["row_w"]}">', "",
+              r["sentence"], "", '<br clear="all">', ""]
+    if "What it does" in by:
+        used.add("What it does")
+        o += fold("Everything it does, in full", [by["What it does"], ""])
+    o += repeat_runs(spec, folder, slug)
+    if "Quick install" not in by:
+        o += ["## Quick install", "", "```bash", f"npx skills add {slug}", "```", "", "Every install route is under [Install](#install).", ""]
+    for h in OPEN:
+        if h in by:
+            o += sec(h)
+    for group in FOLDS:
+        hit = [(h, said) for pat, said in group for h, _ in secs if h not in used and h not in TAIL and re.fullmatch(pat, h)]
+        if hit:
+            o += fold(listed(list(dict.fromkeys(s for _, s in hit))), [x for h, _ in hit for x in sec(h)])
+    rest = [h for h, _ in secs if h not in used and h not in TAIL]
+    if rest:
+        o += fold("More", [x for h in rest for x in sec(h)])
+    for h in TAIL:
+        if h in by:
+            o += sec(h)
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(o)).rstrip("\n") + "\n"
+    return text.replace("banner and social preview images", "header, demo and social preview images")
+
+
+def lost(old: str, new: str) -> list[str]:
+    """Headings and links of the old body (names already swapped) that the new README does not hold."""
+    body = old[len(sections(old)[0]):]
+    heads = [l for l in body.split("\n") if re.match(r"#{2,3} ", l)]
+    links = set(re.findall(r"\]\(([^)\s]+)\)", body)) | set(re.findall(r"https?://[^\s)>\"'`]+", body))
+    lines = set(new.split("\n"))
+    text = [l for l in body.split("\n") if l.strip() and l not in lines and "social preview images" not in l and not l.startswith("> **See all")]
+    return [h for h in heads if h not in lines] + [u for u in sorted(links) if u not in new] + [f"text: {l[:80]}" for l in text]
+
+
+# ---------- assets ----------
+
+def kind_fits(agent: str, script: str) -> bool:
+    """A long agent name and a long file name do not fit the title of a small window together."""
+    return len(agent) + len(script) <= 40
+
+
+def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, accent: str):
+    def steps(items):
+        return [{"cmd": runs[k]["cmd"], "out": runs[k]["out"], "exit": runs[k]["exit"], "note": note} for k, note in
+                ((i, None) if isinstance(i, str) else (i["run"], i.get("note")) for i in items)]
+
+    def named(items):  # the window title: the agent and the file this picture runs
+        cmd = runs[items[0] if isinstance(items[0], str) else items[0]["run"]]["cmd"]
+        script = next((pathlib.PurePath(t).name for t in re.split(r"[\s;|]+", cmd) if t.endswith((".py", ".sh", ".mjs", ".js"))), "")
+        return " · ".join(x for x in (spec["agent"] if kind_fits(spec["agent"], script) else "", script) if x)
+
+    def draw(block, stem, cols, font, kind, stacked):
+        foot = 12 if kind == "row" and stem != "demo-phone" else 0
+        for still in (False, True):
+            if block.get("runs"):
+                svg = cf.term_svg(steps(block["runs"]), named(block["runs"]), accent, cols, font, not still, foot)
+            elif still:
+                continue
+            else:
+                ba, b = block["before_after"], fs.BA[kind]
+                raw = (repo / ba["source"]).read_text(encoding="utf-8")
+                panes = [{"side": s, "label": ba[s]["label"], "entries": fs.ba_lines(ba[s], kind, raw)} for s in ("before", "after") if ba.get(s)]
+                svg = cf.before_after_svg(panes, "quoted from " + "/".join(pathlib.Path(ba["source"]).parts[-2:]), accent, b["pane"], b["size"], stacked, foot)
+            (assets / f"{stem}{'-static' if still else ''}.svg").write_text(svg, encoding="utf-8")
+    draw(spec["demo"], "demo", fs.DEMO_COLS, 15.0, "demo", False)
+    draw(spec["demo"], "demo-phone", PHONE_COLS, 14.0, "row", True)
+    for i, r in enumerate(spec["rows"]):
+        draw(r, f"row-{i + 1}", fs.ROW_COLS, 14.0, "row", True)
+
+
+# ---------- gates ----------
+
+def gates(name: str, repo: pathlib.Path, old: str, runs: dict) -> dict:
+    g = {}
+    new = (repo / "README.md").read_text(encoding="utf-8")
+    g["lost"] = lost(rename(old), new)
+    tree = [p for p in repo.rglob("*") if p.is_file()]
+    texts = {p.relative_to(repo).as_posix(): p.read_text(encoding="utf-8") for p in tree if p.suffix in TEXT | {".svg", ".csv"} and p.name != "LICENSE"}
+    g["long dash"] = [k for k, t in texts.items() if chr(0x2014) in t]
+    g["old names"] = [k for k, t in texts.items() if k != "CHANGELOG.md" and re.search(rf"{OLD_HUB}|{OLD_BRAND}|Xtarvrse marketplace", t)]
+    g["machine path"] = [k for k, t in texts.items() if k.endswith((".svg", ".csv")) and re.search(r"/Users/|/home/|/private/tmp", t)]
+    want = {f"/plugin marketplace add {HUB_REPO}", f"/plugin install {name}@{MARKET}"} if name != "frontier-mode" else set()
+    g["install lines"] = [w for w in want if w not in new]
+    g["links"] = [u for u in re.findall(r'(?:src|srcset|href)="([^"#]+)"', new) if not u.startswith("http") and not (repo / u).exists()]
+    g["links"] += [u for u in re.findall(r"\]\((?!https?:|#|mailto:)([^)\s#]+)", new) if not (repo / u).exists()]
+    anchors = {re.sub(r"[^\w -]", "", h.lower()).strip().replace(" ", "-") for h in re.findall(r"^#{1,6} (.+)$", new, re.M)}
+    g["anchors"] = [a for a in set(re.findall(r'(?:\]\(|href=")#([^)"]+)', new)) if a not in anchors]
+    g["badge kinds"] = re.findall(r"shields\.io[^\s)]*|badge-(?:stars|trending|award|members|users|language)", new)
+    g["sizes"] = [p.name for p in tree if (p.suffix == ".png" and p.name.startswith("header") and p.stat().st_size > 300_000) or (p.suffix == ".svg" and p.stat().st_size > 2_000_000)]
+    shown = [l for r in runs.values() for l in [r["cmd"], *r["out"]]]
+    flat_shown = re.sub(r"\s+", "", "".join(shown) + "".join(f"exit {r['exit']}" for r in runs.values()))
+    g["invented lines"] = [t for p in (repo / "assets").glob("*-static.svg") for t in captured_text(p) if re.sub(r"\s+", "", t) not in flat_shown and not t.startswith("# ")]
+    g["lint"] = [e for e in fs.house_style(repo)]
+    if exe := shutil.which("agentskills"):
+        for d in sorted((repo / "skills").iterdir()):
+            r = subprocess.run([exe, "validate", str(d)], capture_output=True, text=True)
+            g["skill format"] = [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[:200]]
+    if exe := shutil.which("gitleaks"):
+        r = subprocess.run([exe, "detect", "--no-git", "--source", str(repo), "--redact", "--no-banner"], capture_output=True, text=True)
+        g["gitleaks"] = [] if r.returncode == 0 else ["a finding, run gitleaks on the folder"]
+    return g
+
+
+def captured_text(svg: pathlib.Path) -> list[str]:
+    body = re.sub(r"</?tspan[^>]*>", "", svg.read_text(encoding="utf-8"))
+    found = re.findall(r'<text x="[^"]+" y="[^"]+" fill="[^"]+" textLength[^>]*>([^<]*)</text>', body)
+    return [re.sub(r"^\$ ", "", t.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")).strip() for t in found]
+
+
+# ---------- build, render, apply ----------
+
+def head(repo: pathlib.Path) -> str:
+    return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+
+
+def build(folder: pathlib.Path, out: pathlib.Path, date: str) -> dict:
+    name, folder = folder.name, folder.resolve()
+    spec = json.loads((folder / "spec.json").read_text(encoding="utf-8"))
+    src, dst = fs.repo_of(name), out / name
+    skill = next(s for s in CAT["skills"] if s["name"] == name)
+    errs = fs.check_static(spec, folder, src)
+    e2, runs = fs.check_runs(spec, folder, src) if not errs else ([], {})
+    if errs + e2:
+        return {"spec": errs + e2}
+    shutil.rmtree(dst, ignore_errors=True)
+    repo = dst / "repo"
+    shutil.copytree(src, repo, ignore=shutil.ignore_patterns(*SKIP))
+    if (folder / "examples").is_dir():
+        shutil.copytree(folder / "examples", repo / "examples", dirs_exist_ok=True)
+    (dst / "runs.json").write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    old = (src / "README.md").read_text(encoding="utf-8")
+    for p in repo.rglob("*"):
+        if p.is_file() and p.suffix in TEXT and p.name not in ("CHANGELOG.md", "LICENSE"):
+            t = p.read_text(encoding="utf-8")
+            t2 = rename(t)
+            if p.name in ("SKILL.md", "AGENTS.md"):
+                t2 = improve_route(t2, name)
+            if t2 != t:
+                p.write_text(t2, encoding="utf-8")
+    set_description(repo, name, spec["description"])
+    version = raise_version(repo, name, date, (folder / "examples").is_dir(), True)
+    assets = repo / "assets"
+    for p in assets.glob("*"):
+        if p.name.startswith(("banner-", "social-preview")):
+            p.unlink()
+    cf.measure()
+    cf.write_header(name, assets)
+    cf.write_social(name, spec["promise"], f"npx skills add {OWNER}/{name}", assets)
+    home = f"{SITE_URL}{name}/"
+    badges = [("licence", "LICENCE", "APACHE-2.0", "LICENSE"), ("version", "VERSION", version, "CHANGELOG.md"),
+              ("mcp", "MCP", "ON NPM", NPM_URL), ("site", "WEBSITE", f"{OWNER}.com".upper(), home)]
+    for stem, label, value, _ in badges:
+        for theme in ("dark", "light"):
+            (assets / f"badge-{stem}-{theme}.svg").write_text(cf.badge_svg(label, value, skill["area"], theme), encoding="utf-8")
+    pictures(spec, runs, src, assets, cf.AREA[skill["area"]])
+    meta = {"title": skill["title"], "tagline": skill["tagline"], "badges": badges, "row_w": 470}
+    (repo / "README.md").write_text(readme(rename(old), spec, meta, folder), encoding="utf-8")
+    result = gates(name, repo, old, runs)
+    keep = dst / "still"  # stills are for the screenshots only
+    keep.mkdir()
+    for p in assets.glob("*-static.svg"):
+        p.rename(keep / p.name)
+    (dst / "gates.json").write_text(json.dumps({"base": head(src), "version": version, "gates": result}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return result
+
+
+CSS = """
+:root{--bg:#0d1117;--fg:#f0f6fc;--muted:#9198a1;--border:#3d444d;--a:#4493f8;--code:#151b23;--codei:rgba(101,108,118,.2)}
+html[data-theme=light]{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--a:#0969da;--code:#f6f8fa;--codei:rgba(129,139,152,.12)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;word-wrap:break-word}
+.markdown-body{padding:32px}@media(max-width:600px){.markdown-body{padding:16px}}
+h1,h2{padding-bottom:.3em;border-bottom:1px solid var(--border)}h1{font-size:2em;margin:.67em 0}h2{font-size:1.5em;margin:24px 0 16px}h3{font-size:1.25em;margin:24px 0 16px}
+h1,h2,h3{font-weight:600;line-height:1.25}a{color:var(--a)}img{max-width:100%;box-sizing:content-box;vertical-align:middle}img[align=right]{padding-left:20px}
+p,blockquote,ul,ol,table,pre,details{margin:0 0 16px}ul,ol{padding-left:2em}
+code{font:85% ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--codei);padding:.2em .4em;border-radius:6px}
+pre{background:var(--code);padding:16px;border-radius:6px;overflow:auto;font-size:85%;line-height:1.45}pre code{background:none;padding:0;font-size:100%}
+table{border-collapse:collapse;display:block;max-width:100%;overflow:auto;width:max-content}th,td{border:1px solid var(--border);padding:6px 13px}
+summary{cursor:pointer}.anchor,.octicon{display:none}
+"""
+
+
+def render(name: str, out: pathlib.Path):
+    """The README through GitHub's own renderer, with still pictures: shots/<agent>-<theme>-<width>.png."""
+    repo, shots = out / name / "repo", out / "shots"
+    shots.mkdir(exist_ok=True)
+    r = subprocess.run(["gh", "api", "markdown", "-F", f"text=@{repo / 'README.md'}", "-f", "mode=gfm", "-f", f"context={OWNER}/{name}"], capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        raise SystemExit(f"gh api markdown failed: {r.stderr[:300]}")
+    for theme, w, h, scale in (("dark", 1012, 2700, 1.0), ("dark", 390, 3300, 1.6), ("light", 1012, 2700, 1.0)):
+        html = re.sub(r"assets/((?:demo(?:-phone)?|row-\d)\.svg)", lambda m: f"../still/{m[1][:-4]}-static.svg" if (out / name / "still" / f"{m[1][:-4]}-static.svg").is_file() else m[0], r.stdout)
+        html = html.replace("<br>\n", "\n")  # the endpoint draws comments, where a line end is a break. A README has none
+        html = re.sub(r'<source media="\(prefers-color-scheme: dark\)"', '<source media="all"' if theme == "dark" else '<source media="not all"', html)
+        page = repo / f"_page-{theme}-{w}.html"
+        page.write_text(f'<!doctype html><html data-theme="{theme}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style><body><article class="markdown-body">{html}</article></body></html>', encoding="utf-8")
+        target = page
+        if w < 500:  # headless Chrome lays out at 500 px or more, a frame gives the true phone width
+            target = repo / "_frame.html"
+            target.write_text(f'<!doctype html><body style="margin:0"><iframe src="{page.name}" style="border:0;width:{w}px;height:{h}px;display:block"></iframe></body>', encoding="utf-8")
+        cf.chrome(target.as_uri(), shots / f"{name}-{theme}-{w}.png", w, h, scale, budget=6000)
+        for p in {page, target}:
+            p.unlink()
+
+
+def apply(name: str, out: pathlib.Path) -> str:
+    """Copy the built tree over the checkout. Nothing is committed."""
+    dst, src = fs.repo_of(name), out / name / "repo"
+    state = json.loads((out / name / "gates.json").read_text(encoding="utf-8"))
+    if any(state["gates"].values()):
+        return "REFUSED: a gate failed in the build"
+    if subprocess.run(["git", "-C", str(dst), "status", "--porcelain"], capture_output=True, text=True).stdout.strip():
+        return "REFUSED: the checkout has changes"
+    if head(dst) != state["base"]:
+        return "REFUSED: the checkout moved since the build, build again"
+    new = {p.relative_to(src) for p in src.rglob("*") if p.is_file()}
+    tracked = subprocess.run(["git", "-C", str(dst), "ls-files"], capture_output=True, text=True).stdout.splitlines()
+    gone = [f for f in tracked if pathlib.Path(f) not in new]
+    if odd := [f for f in gone if not f.startswith("assets/")]:
+        return f"REFUSED: the build lacks tracked files outside assets/: {odd[:3]}"
+    changed = [f for f in new if not (dst / f).is_file() or not filecmp.cmp(src / f, dst / f, shallow=False)]
+    for f in changed:
+        (dst / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src / f, dst / f)
+    for f in gone:
+        (dst / f).unlink()
+    return f"{len(changed)} files written, {len(gone)} old assets removed, version {state['version']}"
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", action="append", required=True)
-    ap.add_argument("--only")
-    ap.add_argument("--no-png", action="store_true")
-    ap.add_argument("--dry-run", action="store_true")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("action", choices=["build", "render", "apply"])
+    ap.add_argument("--specs", type=pathlib.Path)
+    ap.add_argument("--out", type=pathlib.Path, required=True)
+    ap.add_argument("--only", default="")
+    ap.add_argument("--date", default=datetime.date.today().isoformat())
     a = ap.parse_args()
-    hub = pathlib.Path(__file__).resolve().parents[1]
-    cat = json.loads((hub / "catalog/skills.json").read_text())
-    cat = {s["name"]: s for s in (cat.get("skills", cat) if isinstance(cat, dict) else cat)}
-    repos = []
-    for root in a.root:
-        for d in sorted(pathlib.Path(root).resolve().iterdir()):
-            if d.is_dir() and (d / ".claude-plugin/plugin.json").is_file() and d.name in cat and (not a.only or d.name == a.only):
-                repos.append(d)
-    done = 0
-    for repo in repos:
-        meta = repo_meta(repo, cat)
-        if meta is None:
-            continue
-        rd = repo / "README.md"
-        text = rd.read_text(encoding="utf-8")
-        if text.startswith('<div align="center">'):
-            text = re.sub(r'\A<div align="center">.*?</div>\n', "", text, flags=re.S)
-            h1, lead, rest = "", text.split("\n## ", 1)[0].strip("\n"), "## " + text.split("\n## ", 1)[1]
-            h1 = re.search(r"^# (.+)$", rd.read_text(), re.M).group(1)
+    only, out = [x for x in a.only.split(",") if x], a.out.resolve()
+    if a.action == "build" and not a.specs:
+        ap.error("build needs --specs")
+    root = a.specs if a.action == "build" else out
+    names = only or sorted(p.name for p in root.iterdir() if (p / ("spec.json" if a.action == "build" else "gates.json")).is_file())
+    bad = 0
+    for name in names:
+        if a.action == "build":
+            out.mkdir(parents=True, exist_ok=True)
+            res = build(a.specs / name, out, a.date)
+            fails = {k: v for k, v in res.items() if v}
+            bad += bool(fails)
+            print(f"{name}: {'every gate green, LOST none' if not fails else 'FAILED'}")
+            for k, v in fails.items():
+                print(f"  - {k}: {v[:6]}")
+        elif a.action == "render":
+            render(name, out)
+            print(f"{name}: rendered")
         else:
-            h1, lead, rest = split_readme(text)
-        meta["h1"] = h1 or meta["title"]
-        new = header(repo, text, meta) + "\n" + lead + "\n\n" + rest
-        if a.dry_run:
-            print(new[:2500])
-            continue
-        ok = write_assets(repo, meta["title"], meta["tagline"], meta["cmd"], meta["area"], not a.no_png)
-        rd.write_text(new, encoding="utf-8")
-        done += 1
-        print(f"{repo.name}: header + assets {'ok' if ok else 'PNG MISSING'}")
-    print(f"repos: {done}")
-    return 0
+            said = apply(name, out)
+            bad += said.startswith("REFUSED")
+            print(f"{name}: {said}")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

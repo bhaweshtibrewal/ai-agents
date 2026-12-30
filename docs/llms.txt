@@ -6,7 +6,7 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 
 - [Home](https://bhaweshtibrewal.com/ai-agents/): the whole crew by department, with the install lines
 - [Full text for agents](https://bhaweshtibrewal.com/ai-agents/llms-full.txt): every skill's description, install line and example prompts
-- [Hub repo](https://github.com/bhaweshtibrewal/xtarvrse-skills): the catalogue and the Claude Code marketplace
+- [Hub repo](https://github.com/bhaweshtibrewal/ai-agents): the catalogue and the Claude Code marketplace
 
 ## Engineering (https://bhaweshtibrewal.com/ai-agents/engineering/)
 

@@ -29,6 +29,7 @@ be merged. To sign off commits you already made, run `git rebase --signoff main`
 python3 tools/build_readme.py --check        # the table and marketplace match the catalogue
 python3 tools/build_manifest.py --check     # the manifest is valid for the live skills
 python3 tests/test_build_manifest.py        # the manifest tool's tests
+python3 tools/sync_learnings.py --check     # crew learnings are clean (learnings/README.md)
 export CHECK_BANNED_WORDS=path/to/words.txt  # your own word list, one per line, never committed
 python3 tools/check_repo.py                  # leaks, ids, contact details, house style
 gitleaks detect --source .                   # secrets

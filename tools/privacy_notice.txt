@@ -39,13 +39,14 @@ After you sign up we send one email with a link. You are on the list only after 
 - Emails are sent through Resend from an xtarvrse.com address. Resend receives your email address and the email text so it can deliver it.
 - Help requests may be forwarded by email to {FIRST} so he can reply.
 - To stop automated sign-ups, the forms on our site may run a Cloudflare Turnstile check, which Cloudflare, Inc. processes under its own privacy policy.
-No one else receives your details.
+No one else receives your details. The only exception is an improvement you choose to send: its text may be published as a public suggestion on GitHub, without your email or name.
 
 ## How long we keep it
 - Unconfirmed sign-ups: deleted within 7 days.
 - Confirmed sign-ups: until you unsubscribe or ask us to delete them.
 - Help requests: deleted 365 days after you send them, or sooner if you ask.
 - Rate-limit records: deleted after one day.
+- Improvements you send are kept while the suggestion is open or part of the crew. Write to {CONTACT} to have one removed. Once merged into the public open-source files, it may stay in their history.
 
 ## Stopping and deleting
 - Every news email has an unsubscribe link, and the page you see after confirming has one too. Unsubscribing deletes your email address, your name, your company and any help requests sent from the same email address. It is not just a "do not send" flag.

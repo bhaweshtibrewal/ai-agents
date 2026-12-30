@@ -19,8 +19,10 @@ jobs:
           persist-credentials: false
 
       - name: Lint (banned words, leaks, house style)
-        # Decided from non-secret facts: forks and pull requests from forks never get the secret.
-        if: github.repository == 'bhaweshtibrewal/xtarvrse-skills' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        # Decided from non-secret facts: forks and pull requests from forks never get the secret. Suggestions sent by
+        # users (crew-learning/ branches) do not either: a public pass or fail on their text would let anyone guess
+        # the private words. The maintainer runs the lint before merge and the push to main runs it again.
+        if: github.repository == 'bhaweshtibrewal/xtarvrse-skills' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'crew-learning/')))
         env:
           BANNED_LIST: ${{ secrets.CHECK_BANNED_WORDS }}
           ALLOW_LIST: ${{ secrets.CHECK_ALLOW_PATTERNS }}
@@ -42,8 +44,8 @@ jobs:
           CHECK_BANNED_WORDS="$list" CHECK_ALLOW_PATTERNS="$allow" python3 -I tools/check_repo.py
 
       - name: Lint skipped
-        if: ${{ !(github.repository == 'bhaweshtibrewal/xtarvrse-skills' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) }}
-        run: echo "::notice::This run comes from a fork, which never gets the CHECK_BANNED_WORDS or CHECK_ALLOW_PATTERNS secrets. Lint skipped; a maintainer runs it before merge."
+        if: ${{ !(github.repository == 'bhaweshtibrewal/xtarvrse-skills' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'crew-learning/')))) }}
+        run: echo "::notice::This run comes from a fork or a user suggestion, which never gets the CHECK_BANNED_WORDS or CHECK_ALLOW_PATTERNS secrets. Lint skipped; a maintainer runs it before merge."
 
   validate:
     # Third-party tools run here, in a job with no secret. Every download is pinned and verified.
@@ -82,6 +84,11 @@ jobs:
 
       - name: SEO tool tests (search blocks change in place, nothing else)
         run: python3 -I tests/test_apply_seo.py
+
+      - name: Crew learnings belong to a live member and pass the content gate
+        run: |
+          python3 -I tools/sync_learnings.py --check
+          python3 -I tests/test_sync_learnings.py
 
       - name: Template scaffolds a valid skill
         run: |

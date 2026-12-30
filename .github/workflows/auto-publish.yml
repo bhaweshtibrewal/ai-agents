@@ -40,6 +40,7 @@ jobs:
       contents: read
     outputs:
       changed: ${{ steps.look.outputs.changed }}
+      tag: ${{ steps.look.outputs.tag }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
@@ -182,9 +183,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
 
+  checks:
+    # Nor does it start check.yml, and the MCP server and the website take a tag only when that is green on its commit.
+    needs: [look, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Ask for the checks on the new tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.look.outputs.tag }}
+        run: gh workflow run check.yml -R "$GITHUB_REPOSITORY" --ref "$TAG"
+
   issue:
     # One issue for whatever needs a person. Opened once, updated when the reason changes, closed when all is well.
-    needs: [look, build, lint, publish, pages]
+    needs: [look, build, lint, publish, pages, checks]
     if: always() && needs.look.result != 'skipped' && vars.AUTO_PUBLISH == 'on' && inputs.dry_run != true && inputs.full_check != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -210,5 +225,6 @@ jobs:
           JOB_LINT: ${{ needs.lint.result }}
           JOB_PUBLISH: ${{ needs.publish.result }}
           JOB_PAGES: ${{ needs.pages.result }}
+          JOB_CHECKS: ${{ needs.checks.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 -I tools/auto_publish.py issue --state "$RUNNER_TEMP/state"

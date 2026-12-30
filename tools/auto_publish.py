@@ -78,7 +78,8 @@ SVG_TAGS = set("svg g defs title desc style rect circle ellipse line polyline po
 # A list of dangerous commands can always be dodged, so this is the other way round: a changed line goes in alone only when every
 # character of it is one that plain English prose needs. No code marks, markup, underscore, slash, at sign or letter from another
 # alphabet. A dot or a colon stands only at the end of a word, so no address of any kind. All else waits for a yes to that commit.
-PROSE = re.compile(r"(?! {4})(?!.*[0-9]+(?:\.[0-9]+){3}) {0,3}(?:#{1,6} |(?:[-*+]|\d{1,3}\.) +)?(?:[A-Za-z0-9 ,;'\"()?%+=-]|[.:!](?=[ )\"']|$)|(?<=[0-9])\.(?=[0-9]))*")
+PROSE = re.compile(r"(?! {4})(?! *(?:[-*+]|\d{1,3}\.) {4})(?!.*[0-9]+(?:\.[0-9]+){3}) {0,3}(?:#{1,6} |(?:[-*+]|\d{1,3}\.) +)?(?:[A-Za-z0-9 ,;'\"()?%+=-]|[.:!](?=[ )\"']|$)|(?<=[0-9])\.(?=[0-9]))*")
+BADGE = re.compile(r'alt="Version: V?[0-9]+\.[0-9]+\.[0-9]+"', re.I)  # the README's version badge is the one bit of markup a release always changes
 # second net: the bare name of a tool that runs or fetches things. The name alone is enough, so a command in quotes, with a scope or
 # split over two lines is found too. A harmless sentence that names one waits as well, which costs one look
 INSTALLS = re.compile(r"\b(?:np[xm]|pnpm|yarn|bunx?|deno|uvx?|pipx?3?|conda|python[0-9.]*|perl|ruby|gem|node|bash|zsh|fish|sh|pwsh|powershell|cmd|brew|apt|apt-get|yum|dnf|pacman|snap|choco|winget|scoop|cargo|"
@@ -297,6 +298,7 @@ def _plain(line: str) -> bool:
 def prose_only(old: str, new: str, skill=False) -> bool:
     """True when every changed line is plain prose: no code, markup or address. The code around it stands where it stood.
     Only a SKILL.md may change words in its front matter, and only its description and version."""
+    old, new = (BADGE.sub('alt="Version"', t) for t in (old, new))
     a, b = _front(old), _front(new)
     if a is None or b is None or a[0] != b[0] or "\r" in new:
         return False
@@ -644,7 +646,7 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"CI of the pinned {e['name']}: {ci_state(e['repo'], e['ref'])}")
             plan |= {"base": own_git("rev-parse", "HEAD").decode().strip(), "tag": next_tag()}
             at.write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
-            tell(plan, changed="true" if plan["changed"] else "false")
+            tell(plan, changed="true" if plan["changed"] else "false", tag=plan["tag"])
         elif a.action == "build":
             if not (plan["changed"] or a.full):
                 raise Stop("nothing to build")

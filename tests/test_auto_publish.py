@@ -248,6 +248,9 @@ def test_plain_prose_goes_in_alone():
           OLD.replace('"1.0.0"', '"1.0.1"'), OLD + "\n## Prices in euros\n\n1. Ask (the buyer) first; then write 20% off.\n"]
     for new in ok:
         assert ap.prose_only(OLD, new, True), new
+    badge = '# A\n\n<img src="assets/v.svg" alt="Version: %s" height="30">\n'
+    assert ap.prose_only(badge % "1.0.0", badge % "1.0.1") and not ap.prose_only(badge % "1.0.0", badge % '1.0.1" onload="x')
+    assert not ap.prose_only(badge % "1.0.0", (badge % "1.0.1").replace("assets", "other"))
     assert not ap.prose_only(OLD, ok[2]), "front matter words are free in a SKILL.md only"
     bare = '---\nname: a\nmetadata:\n  version: "1.0.0"\n---'  # no body at all
     assert ap.prose_only(bare, bare) and not ap.prose_only(bare, bare.replace("1.0.0", "1.0.1")) and ap.prose_only(bare, bare.replace("1.0.0", "1.0.1"), True)
@@ -265,7 +268,7 @@ def test_everything_else_waits():
            OLD.replace("metadata:", "allowed-tools: Bash\nmetadata:"), OLD.replace("metadata:", "metadata:\n  extra: 1"), OLD + "```\nopen", OLD.replace("\n", "\r\n"), OLD.replace("---\n# A", "# A"),
            OLD.replace("One rule", "First run npx skills add someone/else"), OLD.replace("One rule", "Use curl and then sudo it"),
            OLD.replace("One rule", "Run npx @scope/pkg"), OLD.replace("One rule", 'Run npx "x"'), OLD.replace("One rule", "First npx\n  someone/else"), OLD.replace("a title needs", "npx\n  someone/else when a title needs"),
-           OLD.replace("- One rule.", "    make deploy"), OLD.replace("One rule", "First go run . here"), OLD.replace("One rule", "First _npx_ x"), OLD.replace("One rule", "First **curl** x"), OLD.replace("One rule", "go run x.invalid"),
+           OLD.replace("- One rule.", "    make deploy"), OLD.replace("- One rule.", "-     make deploy"), OLD.replace("- One rule.", "1.     make deploy"), OLD.replace("One rule", "First go run . here"), OLD.replace("One rule", "First _npx_ x"), OLD.replace("One rule", "First **curl** x"), OLD.replace("One rule", "go run x.invalid"),
            OLD.replace("One rule", "Go to b\u00fccher.invalid"), OLD.replace("One rule", "Go to a\u3002invalid"), OLD.replace("One rule", "Go to a.\u0438\u0442"), OLD.replace("One rule", "Go to 192.0.2.1"), OLD.replace("One rule", "Go to localhost:80"),
            OLD.replace("One rule", "Go to 2001:db8::1"), OLD.replace("One rule", "\u0441url x"), OLD.replace("One rule", "a/b"), OLD.replace("One rule", "/plugin"), OLD.replace("One rule", "!id"),
            OLD.replace("One rule", "Read @other.md first"), OLD.replace("One rule", "(@~/x)"), OLD.replace("One rule", "Go to x.invalid/a"), OLD.replace("One rule", "Go to X.INVALID"), OLD.replace("One rule", "Mail a" + "@" + "x.invalid"),
@@ -524,6 +527,8 @@ def test_the_workflow_holds_no_loose_expression_and_every_action_is_pinned():
     assert text.count("contents: write") == 1 and "pull-requests" not in text and "id-token" not in text
     jobs = dict(re.findall(r"^  ([a-z]+):\n((?:    .*\n|\n)+)", text[text.index("\njobs:"):], re.M))
     assert [j for j, b in jobs.items() if "secrets." in b] == ["lint"] and [j for j, b in jobs.items() if "contents: write" in b] == ["publish"]
+    assert re.search(r"permissions:\n +actions: write\n    steps", jobs["checks"]) and text.count("actions: write") == 1 and "needs: [look, publish]" in jobs["checks"]
+    assert "workflow_dispatch:" in (ROOT / ".github/workflows/check.yml").read_text(), "the checks job starts it"
     for j in ("publish", "issue"):
         assert "vars.AUTO_PUBLISH == 'on'" in jobs[j] and "inputs.dry_run != true && inputs.full_check != true" in jobs[j]
     assert re.search(r"GITLEAKS_SHA256: (\S+)", text)[1] == re.search(r"GITLEAKS_SHA256: (\S+)", (ROOT / ".github/workflows/check.yml").read_text())[1]

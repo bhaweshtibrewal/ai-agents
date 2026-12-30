@@ -5,7 +5,7 @@ Run: python3 -I tests/test_site.py   (exit 0 when every test passes)
 
 Builds the site twice into temporary folders and checks: every catalogue member has a page, the build is
 deterministic, titles and descriptions are unique and within length, every JSON-LD block parses, the sitemap lists
-every page, pages stay under the size budget, no em dash and no Oxford comma in the site's own copy. When
+every page, pages stay under the size budget (80 KB before images), the design pieces are there, no em dash and no Oxford comma in the site's own copy. When
 CHECK_BANNED_WORDS (and optionally CHECK_ALLOW_PATTERNS) are set, it also runs tools/check_repo.py on the built site.
 """
 from __future__ import annotations
@@ -42,7 +42,8 @@ def test_every_member_has_a_page() -> None:
     assert not missing, missing
     for s in CATALOG["skills"]:
         page = FILES[f"{s['name']}/index.html"]
-        assert f"<h1>{html.escape(s['title'])}:" in page, s["name"]
+        h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", page, re.S).group(1))
+        assert h1.startswith(html.escape(s["title"]) + ": "), (s["name"], h1)
         assert f'href="https://github.com/{s["repo"]}"' in page, s["name"]
         assert 'id="about-the-maker"' in page, s["name"]
 
@@ -117,7 +118,7 @@ def test_sitemap_lists_every_page() -> None:
 
 
 def test_size_budget() -> None:
-    big = {rel: len(p.encode()) for rel, p in FILES.items() if rel.endswith(".html") and len(p.encode()) > 50 * 1024}
+    big = {rel: len(p.encode()) for rel, p in FILES.items() if rel.endswith(".html") and len(p.encode()) > 80 * 1024}
     assert not big, big
 
 
@@ -178,7 +179,7 @@ def test_forms_when_signup_open() -> None:
         assert text.count('href="https://example.com/privacy/"') >= 1
         assert 'name="consent" required' in text and 'name="website"' in text
         assert "<script src" not in text, "no external scripts"
-        assert len(text.encode()) <= 50 * 1024
+        assert len(text.encode()) <= 80 * 1024
         assert EM not in text and "border-left" not in text
     # a half-open config (endpoint but no privacy notice) still renders nothing
     try:
@@ -196,11 +197,45 @@ def test_any_chat_prompt() -> None:
         want = f"<pre><code>Read {bs.BASE}{s['name']}/ and work as that agent.</code></pre>"
         assert want in page, s["name"]
         assert f'<link rel="canonical" href="{bs.BASE}{s["name"]}/">' in page, s["name"]
-        assert page.index('id="quick-install"') < page.index('id="any-chat"') < page.index('class="btns"'), s["name"]
+        assert page.index('id="quick-install"') < page.index('id="any-chat"') < page.index('class="cols"'), s["name"]
         assert page.count('id="any-chat"') == 1, s["name"]
     home = FILES["index.html"]
     assert f"<pre><code>Read {bs.BASE} and pick the right agent for my task.</code></pre>" in home
     assert bs.CHAT_HOW in home and "Use it in any AI chat" in home
+
+
+def test_design_pieces() -> None:
+    """The look: one inline style sheet, the swarm, copy buttons, tabs, both colour schemes, nothing loaded from outside."""
+    banned = ("font-style:italic", "<script src", '<link rel="stylesheet"', "@import", "crew lead", "Crew lead", "<img")
+    for rel, page in FILES.items():
+        if not rel.endswith(".html"):
+            continue
+        for b in banned:
+            assert b not in page, (rel, b)
+        assert page.count("<style>") <= 2 and "prefers-color-scheme:dark" in page, rel
+        assert page.count('<svg class="sw"') == 1 and "prefers-reduced-motion" in page, rel
+        assert 'href="#get-help"' in page or rel == "404.html", rel
+    home = FILES["index.html"]
+    n = len(CATALOG["skills"])
+    assert f"<h1>{n} free AI agents," in home and "each one the lead for its own job</span></h1>" in home
+    assert f"<li><b>{n}</b><span>AI agents</span></li>" in home
+    areas = {s["area"] for s in CATALOG["skills"]}
+    assert f"<li><b>{len(areas)}</b><span>departments</span></li>" in home
+    assert home.count('<li class="card"') == n and home.count('<section class="dept d-') == len(areas)
+    assert home.count('class="cp"') == 3 and 'id="q"' in home and 'id="q0" hidden' in home
+    for s in CATALOG["skills"]:
+        page = FILES[f"{s['name']}/index.html"]
+        assert '<section class="hero panel">' in page and 'class="box tabs" id="quick-install"' in page, s["name"]
+        assert page.count('type="radio" name="tab"') >= 1 and page.count('class="cp"') >= 2, s["name"]
+        assert page.count('id="get-help"') == 1 and page.count('id="help-h"') == 1, s["name"]
+        assert 'class="toc"' in page and 'id="related"' in page, s["name"]
+    # every install line shown in a tab is in that member's own README
+    m = next(x for x in CATALOG["skills"] if x["name"] == "ux-writer-agent")
+    readme = (bs.crew_dir(ROOT.parent, m["name"]) / "README.md").read_text(encoding="utf-8")
+    page = FILES["ux-writer-agent/index.html"]
+    for code in re.findall(r'<div class="pane" id="p\d"><p class="label">[^<]*</p><div class="cmd"><pre><code>(.*?)</code>', page, re.S):
+        for line in html.unescape(code).split("\n"):
+            assert line in readme, line
 
 
 def test_check_repo_on_site() -> None:

@@ -17,9 +17,12 @@ are removed, so a second run changes nothing. Only the Python standard library i
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
+import math
 import pathlib
+import random
 import re
 import sys
 
@@ -65,49 +68,300 @@ SIGNUP_URL = ""   # the crew-signup Worker, for example https://signup.example.c
 PRIVACY_URL = ""  # the published privacy notice the consent boxes link to (https only)
 MAKER_TXT = f"Made by {MAKER_NAME} ({GH}{USER}). Help: https://www.linkedin.com/in/{USER}"
 
-CSS = """:root{--bg:#FBFAF7;--fg:#0E0E11;--soft:#45433F;--muted:#6B675F;--panel:#F1EFEA;--line:#E2DED6;--link:#1F5FC4;--a:#9A6A14;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#09090B;--fg:#F6F3EC;--soft:#B9B4AA;--muted:#8C877E;--panel:#15151A;--line:#2A2A31;--link:#8DBBFF;--a:#E8B25B}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Geist,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
-a{color:var(--link);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
-code,pre{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
-code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5}
-pre code{background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}.install pre code{white-space:pre;overflow-wrap:normal}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}.read{max-width:780px}
-.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
-.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.top nav a{color:var(--soft);text-decoration:none;margin-left:16px;font-size:.95em}
-.crumbs{font-size:.88em;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
-.hero{padding:28px 0 8px}.hero h1{font-size:clamp(1.75rem,5.2vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px}
-.lead{font-size:1.1rem;color:var(--soft);margin:0 0 18px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 10px;text-decoration:none}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
-.install{margin:0 0 14px}.install pre{margin:6px 0 0}.install.chat pre code{white-space:pre-wrap;overflow-wrap:anywhere}.label{font-size:.85em;color:var(--muted);margin:0}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
-.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
-.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-main h2{font-size:1.35rem;letter-spacing:-.01em;margin:40px 0 10px;padding-top:8px}main h3{font-size:1.05rem;margin:22px 0 6px}
-main li{margin:4px 0}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.9em}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
-th{background:var(--panel)}tr:last-child td{border-bottom:0}
-.grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:12px 0 0}
-@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0;min-width:0}
-.card a{display:block;padding:14px 16px;color:var(--fg);text-decoration:none;height:100%;border-radius:12px}.card a:hover{background:var(--line)}
-.card b{display:flex;align-items:center;gap:8px}.card span{display:block;color:var(--soft);font-size:.9em;margin-top:4px}
-.dept h2{display:flex;align-items:center;gap:10px}.dept h2 a{color:var(--fg);text-decoration:none}.count{color:var(--muted);font-weight:400;font-size:.8em}
-.search{margin:22px 0 4px}.search input{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
-.search p{margin:6px 0 0;font-size:.88em;color:var(--muted)}
-.maker,.foot{border-top:1px solid var(--line);margin-top:48px}.foot{padding:18px 0 40px;color:var(--muted);font-size:.88em}
-details summary{cursor:pointer;color:var(--link)}
-"""
+def _min(css: str) -> str:
+    """Collapse the readable style sheet below to one line (the pages carry it inline)."""
+    s = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s*([{};,>])\s*", r"\1", s)
+    s = re.sub(r":\s+", ":", s)
+    return s.replace(";}", "}").strip() + "\n"
 
-SEARCH_JS = """<script>
-(function(){var q=document.getElementById('q'),n=document.getElementById('qn');if(!q)return;
-var cards=[].slice.call(document.querySelectorAll('.card')),secs=[].slice.call(document.querySelectorAll('.dept'));
-q.addEventListener('input',function(){var t=q.value.toLowerCase().trim().split(/\\s+/),c=0;
-cards.forEach(function(e){var k=(e.textContent+' '+e.getAttribute('data-k')).toLowerCase(),ok=t.every(function(w){return k.indexOf(w)>-1});e.hidden=!ok;if(ok)c++});
-secs.forEach(function(s){s.hidden=!s.querySelector('.card:not([hidden])')});n.textContent=c+' of '+cards.length+' agents shown'});})();
+
+# The look follows the maker's own site (near-black ground, warm white ink, one plain sans, white pill buttons) and the
+# repo banners (mono chip, the particle "swarm" in the department accent). Light and dark both, by prefers-color-scheme.
+# The two font files are the site's own (/fonts/); anywhere else the system sans takes over.
+_ACCENT_L = "".join(f".d-{a}{{--a:{c[1]}}}" for a, c in sorted(ACCENT.items()))
+_ACCENT_D = "".join(f".d-{a}{{--a:{c[0]}}}" for a, c in sorted(ACCENT.items()))
+CSS = _min(r"""
+@font-face{font-family:Geist;src:url(/fonts/geist-latin-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono-latin-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#FBFAF7;--panel:#FFFFFF;--panel2:#F2F0EA;--fg:#0E0E11;--soft:#45433F;--muted:#6B675F;--line:rgba(14,14,17,.1);
+  --line2:rgba(14,14,17,.2);--a:#9A6A14;--so:.24;--glow:13%;--shadow:0 18px 40px -22px rgba(14,14,17,.3);
+  --sans:Geist,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light dark}
+ACCENT_L
+@media (prefers-color-scheme:dark){
+  :root{--bg:#07090D;--panel:#0E1117;--panel2:#151A23;--fg:#F3EFE7;--soft:#BDB9B1;--muted:#8F8B84;--line:rgba(243,239,231,.1);
+    --line2:rgba(243,239,231,.2);--a:#E8B25B;--so:.14;--glow:17%;--shadow:0 24px 50px -24px rgba(0,0,0,.85)}
+  ACCENT_D
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--line2);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:6px}
+b{font-weight:600}
+code,pre{font-family:var(--mono)}
+code{font-size:.86em;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:.08em .38em;overflow-wrap:anywhere}
+pre{margin:0;font-size:13px;line-height:1.6;overflow-x:auto}
+pre code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:normal}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1232px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 24px}}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;align-items:center;gap:2px}
+.top nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{color:var(--fg);background:var(--panel2)}
+.top nav .pill,.top nav .pill:hover{color:var(--bg);background:var(--fg);font-weight:500;padding:9px 16px;margin-left:8px}
+@media (max-width:719px){.top nav .opt{display:none}}
+.crumbs{font-size:13.5px;color:var(--muted);margin:18px 0 0}
+.crumbs a{color:var(--muted)}
+
+/* shared pieces */
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0;font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--soft);text-decoration:none;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:8px 14px 8px 12px}
+a.eyebrow:hover{color:var(--fg);border-color:var(--a)}
+.label{font:500 11.5px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+.hint{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.hint a{color:var(--soft)}
+h2{font-size:clamp(1.45rem,2.6vw,1.85rem);line-height:1.2;letter-spacing:-.025em;font-weight:600;margin:0 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;
+  font-size:15.5px;border:1px solid var(--line2);color:var(--fg);transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{background:var(--panel2);border-color:var(--muted)}
+.btn.main,.btn.main:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.main:after{content:"\2192";transition:transform .15s}
+.btn.main:hover:after{transform:translateX(3px)}
+.cmd{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:12px;min-width:0}
+.box .cmd{background:var(--bg)}
+.cmd pre{flex:1;min-width:0;padding:13px 14px}
+.cmd.w code{white-space:pre-wrap;overflow-wrap:anywhere}
+.cp{flex:none;margin:0 7px 0 0;font:500 12.5px/1 var(--sans);color:var(--soft);background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;padding:8px 11px;min-width:62px;cursor:pointer}
+.cp:hover{color:var(--fg);border-color:var(--muted)}
+.cp.ok{color:var(--a);border-color:var(--a)}
+.cp[hidden]{display:none}
+.box{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:20px 16px;min-width:0}
+@media (min-width:720px){.box{padding:24px}}
+.box h2,.box h3{font-size:1.1rem;letter-spacing:-.01em;line-height:1.3;font-weight:600;margin:0 0 12px}
+
+/* the swarm */
+.art{position:relative;height:150px;margin:0 -16px;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);
+  mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(58% 62% at 62% 45%,color-mix(in srgb,var(--a) var(--glow),transparent),transparent 72%)}
+.sw{position:absolute;inset:0;width:100%;height:100%;fill:var(--a);color:var(--a)}
+.sw .ln{fill:none;stroke:var(--a);stroke-opacity:var(--so)}
+.sw .lk{fill:none;stroke:var(--a);stroke-opacity:.4;stroke-width:1.2}
+.sw .dt{fill:none;stroke:var(--a);stroke-linecap:round;stroke-opacity:.85}
+.sw .st{fill:none;stroke:var(--muted);stroke-linecap:round;stroke-width:1.6;stroke-opacity:.55}
+.sw use{fill:var(--a);color:var(--a)}
+.sw .sg{fill:var(--fg);opacity:0}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes go{0%{opacity:0;transform:translate(0,0)}14%,86%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes drift{to{transform:translateX(-22px)}}
+@media (prefers-reduced-motion:no-preference){
+  .sw use{animation:pulse 6s ease-in-out infinite}
+  .sw .sg{animation:go 7s linear infinite}
+  .sw .fl{animation:drift 24s ease-in-out infinite alternate}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* hero */
+.hero{position:relative}
+.hero-in{position:relative;padding:4px 0 8px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:20px 0 16px;text-wrap:balance}
+.h1b{color:var(--soft)}
+.h1s{display:block;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.4;letter-spacing:0;font-weight:400;color:var(--muted);margin-top:14px}
+.h1s:first-letter{text-transform:uppercase}
+.lead{font-size:clamp(1.08rem,1.6vw,1.25rem);line-height:1.5;color:var(--soft);margin:0;max-width:58ch}
+.works{font-size:13.5px;color:var(--muted);margin:18px 0 0}
+.hero.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden;margin-top:14px}
+.hero.panel .art{margin:0}
+.hero.panel .hero-in{padding:0 20px 28px;margin-top:-34px}
+.hero.panel .lead{color:var(--fg)}
+.ways{display:grid;gap:14px;margin:28px 0 0;max-width:600px}
+.ways .hint{margin:-3px 0 8px}
+.ways>div{min-width:0}
+@media (min-width:860px){
+  .art{position:absolute;height:auto;margin:0;inset:0 -24px 0 44%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 36%,#000 88%,transparent)}
+  .hero.home .hero-in{max-width:660px;padding:56px 0 44px}
+  .hero.panel .art{inset:0 0 0 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+  .hero.panel .hero-in{max-width:66%;padding:48px 48px 50px;margin:0}
+}
+
+/* proof strip */
+.proof{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden}
+.proof li{margin:0;padding:15px 16px;background:var(--panel)}
+.proof b{display:block;font-size:1.55rem;line-height:1.15;letter-spacing:-.03em}
+.proof span{font-size:13px;color:var(--muted)}
+.proof .wk{grid-column:1/-1}
+.proof .wk p{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0}
+.proof .wk p span{font-size:13.5px;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--bg)}
+@media (min-width:940px){.proof{grid-template-columns:auto auto auto 1fr}.proof li{padding:18px 26px}.proof .wk{grid-column:auto}}
+
+/* the crew: search, department pills, groups and cards */
+#crew{margin-top:64px}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.search{position:relative}
+.search svg{position:absolute;left:16px;top:17px;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.search input{width:100%;height:52px;font:16px var(--sans);padding:0 16px 0 46px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);
+  color:var(--fg);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 24%,transparent)}
+#qn{position:absolute;right:16px;top:16px;margin:0;font-size:13px;color:var(--muted);background:var(--panel);padding-left:10px}
+@media (max-width:719px){#qn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}}
+#q0{color:var(--soft);padding:28px 0}
+.pills{display:flex;gap:8px;list-style:none;margin:4px -16px 0;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills li{margin:0;flex:none}
+.pills a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;color:var(--soft);text-decoration:none;border:1px solid var(--line);
+  background:var(--panel);border-radius:999px;padding:7px 13px 7px 11px}
+.pills a:hover,.pills a[aria-current]{color:var(--fg);border-color:var(--a)}
+.pills small{font:500 11.5px var(--mono);color:var(--muted)}
+@media (min-width:720px){.pills{flex-wrap:wrap;margin:4px 0 0;padding:0;overflow:visible}}
+.dept{margin:16px 0 0;padding:18px 12px 12px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--a) 9%,var(--bg)),var(--bg) 170px);scroll-margin-top:84px}
+@media (min-width:720px){.dept{padding:24px}}
+.dh{display:flex;align-items:center;gap:10px;margin:0 4px 14px}
+.dh h3{font-size:1.25rem;letter-spacing:-.02em;font-weight:600;margin:0;line-height:1.2}
+.dh h3 a{text-decoration:none}
+.dh .dot{width:11px;height:11px}
+.count{font:500 12px/1 var(--mono);color:var(--a);border:1px solid color-mix(in srgb,var(--a) 42%,transparent);border-radius:999px;padding:4px 8px}
+.all{margin-left:auto;font-size:14px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.all:after{content:" \2192"}
+.all:hover{color:var(--fg)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;list-style:none;padding:0;margin:0}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{margin:0;min-width:0}
+.card a{position:relative;display:block;height:100%;padding:15px 40px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  text-decoration:none;transition:transform .18s ease,border-color .18s,background .18s,box-shadow .18s}
+.card a:after{content:"\2192";position:absolute;right:15px;top:13px;color:var(--muted);transition:transform .18s,color .18s}
+.card b{display:flex;align-items:baseline;gap:9px;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
+.card b:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--a);flex:none}
+.card .t{display:block;color:var(--soft);font-size:14px;line-height:1.45;margin-top:6px}
+@media (hover:hover){
+  .card a:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 62%,transparent);background:var(--panel2);box-shadow:var(--shadow)}
+  .card a:hover:after{transform:translateX(3px);color:var(--a)}
+}
+.how{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:n}
+@media (min-width:860px){.how{grid-template-columns:1fr 1fr 1fr}}
+.how li{counter-increment:n;margin:0}
+.how li:before,#what-it-does ol li:before{content:counter(n,decimal-leading-zero);display:block;font:500 11.5px var(--mono);letter-spacing:.09em;color:var(--a);margin-bottom:8px}
+.how p{margin:0;color:var(--soft);font-size:15px}
+.sec{margin-top:72px}
+
+/* agent page */
+.get{display:grid;gap:12px;margin-top:12px}
+@media (min-width:860px){.get{grid-template-columns:1.25fr 1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.tabs h2{flex-basis:100%;margin-bottom:8px}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
+.tabs label{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+.tabs label:hover{color:var(--fg);border-color:var(--muted)}
+.tabs input:checked+label{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.tabs input:focus-visible+label{outline:2px solid var(--a);outline-offset:2px}
+.pane{display:none;flex-basis:100%;min-width:0;margin-top:12px}
+#t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3{display:block}
+.tabs>.hint{flex-basis:100%;margin:10px 0 0}
+.cols{margin-top:4px}
+.toc{display:none}
+@media (min-width:1080px){
+  .cols{display:grid;grid-template-columns:minmax(0,760px) 220px;justify-content:space-between;gap:48px}
+  .toc{display:block;position:sticky;top:28px;align-self:start;margin-top:64px}
+  .toc a{display:block;font-size:14px;color:var(--muted);text-decoration:none;padding:5px 0}
+  .toc a:hover{color:var(--fg)}
+}
+.read{max-width:760px}
+.read section,.read .fold{margin-top:60px}
+.read h3{font-size:1.05rem;line-height:1.35;font-weight:600;margin:24px 0 6px}
+.read p,.read li{color:var(--soft)}
+.read b,.read td:first-child{color:var(--fg)}
+.read li{margin:6px 0}
+.read a{color:var(--fg);text-decoration-color:var(--a)}
+.read>section>pre,.read details pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+#what-it-does ol{list-style:none;counter-reset:n;padding:0;margin:18px 0 0;display:grid;gap:10px}
+@media (min-width:640px){#what-it-does ol{grid-template-columns:1fr 1fr}}
+#what-it-does ol li{counter-increment:n;margin:0;padding:15px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14.5px;line-height:1.55}
+#how-it-works ol{list-style:none;counter-reset:n;padding:0;margin:0}
+#how-it-works ol li{counter-increment:n;position:relative;margin:0;padding:3px 0 16px 44px}
+#how-it-works ol li:before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);
+  display:grid;place-items:center;font:500 12.5px var(--mono);color:var(--a)}
+#when-to-use-it ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+#when-to-use-it li{margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14.5px;line-height:1.45;color:var(--fg)}
+.prompts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.prompts li{display:flex;gap:12px;align-items:flex-start;margin:0;padding:14px 14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.prompts p{flex:1;min-width:0;margin:0;font-size:14.5px;line-height:1.55;color:var(--fg)}
+.prompts .cp{margin:0}
+.tw{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--panel);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font:500 11.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+@media (max-width:639px){
+  .tw table,.tw tbody,.tw tr,.tw td{display:block}
+  .tw thead{display:none}
+  .tw tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tw tr:last-child{border-bottom:0}
+  .tw td{padding:2px 0;border:0}
+}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary,.fold summary{display:flex;align-items:center;gap:14px;min-height:52px;padding:12px 0}
+.qa summary h3,.fold summary h2{flex:1;margin:0;font-size:1.02rem;line-height:1.4;letter-spacing:0;font-weight:500;color:var(--fg)}
+.qa summary:after,.fold summary:after{content:"+";font:400 20px/1 var(--mono);color:var(--muted);transition:transform .2s}
+.qa[open] summary:after,.fold[open] summary:after{transform:rotate(45deg)}
+.qa[open]{padding-bottom:10px}
+.qa p{margin:0 0 10px}
+.fold{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 16px}
+.fold[open]{padding-bottom:12px}
+.fold pre{background:var(--bg)!important}
+.note{color:var(--soft);font-size:15px;margin:18px 0 0}
+
+/* maker and footer */
+.maker{margin-top:72px;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px 16px;display:grid;gap:20px;scroll-margin-top:24px}
+@media (min-width:860px){.maker{grid-template-columns:1.2fr 1fr;gap:40px;padding:36px;align-items:start}}
+.maker h2{font-size:1.15rem;letter-spacing:-.01em;margin:0 0 10px}
+.maker p,.maker li{color:var(--soft);font-size:15px;margin:0 0 8px}
+.maker ul{padding-left:18px;margin:0}
+.maker b,.maker a{color:var(--fg)}
+.help{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:18px 18px 12px}
+.help a{font-weight:500;text-decoration-color:var(--a)}
+.foot{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;color:var(--muted);font-size:14px}
+.foot a{color:var(--soft)}
+""".replace("ACCENT_L", _ACCENT_L).replace("ACCENT_D", _ACCENT_D))
+
+# Copy buttons (shown only when the script runs) and folds that open when their anchor is the target.
+COPY_JS = r"""<script>
+(function(){[].forEach.call(document.querySelectorAll('.cp'),function(x){x.hidden=false;x.addEventListener('click',function(){
+var t=x.parentNode.querySelector('code,p').textContent;
+function ok(){x.textContent='Copied';x.classList.add('ok');setTimeout(function(){x.textContent='Copy';x.classList.remove('ok')},1600)}
+function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()})});
+function o(){var h=location.hash.slice(1),e=h&&document.getElementById(h);while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement}}
+window.addEventListener('hashchange',o);o()})();
+</script>"""
+
+SEARCH_JS = r"""<script>
+(function(){var q=document.getElementById('q'),n=document.getElementById('qn'),z=document.getElementById('q0');if(!q)return;
+var cards=[].slice.call(document.querySelectorAll('#crew .card')),secs=[].slice.call(document.querySelectorAll('.dept'));
+var keys=cards.map(function(e){return (e.textContent+' '+e.getAttribute('data-k')).toLowerCase()});
+function run(){var t=q.value.toLowerCase().trim().split(/\s+/),c=0;
+cards.forEach(function(e,i){var ok=t.every(function(w){return keys[i].indexOf(w)>-1});e.hidden=!ok;if(ok)c++});
+secs.forEach(function(s){s.hidden=!s.querySelector('.card:not([hidden])')});n.textContent=c+' of '+cards.length+' agents shown';z.hidden=c>0}
+q.addEventListener('input',run);
+document.addEventListener('keydown',function(e){var a=document.activeElement;
+if(e.key==='/'&&a!==q&&!/INPUT|TEXTAREA/.test(a.tagName)){e.preventDefault();q.focus()}else if(e.key==='Escape'&&a===q){q.value='';run()}});
+if(q.value)run()})();
 </script>"""
 
 
@@ -167,11 +421,11 @@ def help_heading() -> str:
 
 
 def lead_box(repo: str) -> str:
-    """The "Get help" form on member pages. Empty string while sign-up is closed."""
+    """The "Get help" form on member pages, under the maker block's help heading. Empty while sign-up is closed."""
     if not signup_open():
         return ""
     priv = html.escape(PRIVACY_URL)
-    return (f'<section class="crew-form" id="get-help" aria-labelledby="help-h">\n{help_heading()}\n'
+    return ('<section class="crew-form" id="ask-for-help" aria-label="Ask for help">\n'
             '<p class="msg">Want this agent set up for your team, or something built around it? Say what you need.</p>'
             f'<form data-crew="lead" data-repo="{html.escape(repo)}">'
             '<label>Name <input type="text" name="name" required maxlength="100" autocomplete="name"></label>'
@@ -429,7 +683,7 @@ def shell(*, path: str, title: str, desc: str, image: str, body: str, lds: list,
         f"<title>{e(title)}</title>", f'<meta name="description" content="{e(desc)}">',
         f'<link rel="canonical" href="{canon}">',
         '<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">',
-        '<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">',
+        '<meta name="theme-color" content="#07090D" media="(prefers-color-scheme: dark)">',
         f'<meta property="og:type" content="website">', f'<meta property="og:site_name" content="{SITE}">',
         f'<meta property="og:title" content="{e(title)}">', f'<meta property="og:description" content="{e(desc)}">',
         f'<meta property="og:url" content="{canon}">', f'<meta property="og:image" content="{image}">',
@@ -438,12 +692,14 @@ def shell(*, path: str, title: str, desc: str, image: str, body: str, lds: list,
         f'<meta name="twitter:description" content="{e(desc)}">', f'<meta name="twitter:image" content="{image}">',
         f"<style>{CSS}</style>", acc, *[ld(x) for x in lds], "</head>", "<body>",
         f'<header class="top"><div class="wrap"><a class="brand" href="{up}">{SITE}</a>'
-        f'<nav aria-label="Site"><a href="{up}#crew">All agents</a><a href="{GH}{HUB_REPO}">GitHub</a></nav></div></header>',
+        f'<nav aria-label="Site"><a class="opt" href="{up}#crew">All agents</a><a class="opt" href="{GH}{HUB_REPO}">GitHub</a>'
+        f'<a class="pill" href="{up if absolute else ""}#get-help">Get help</a></nav></div></header>',
     ]
     foot = (f'<footer class="foot"><div class="wrap">Free and open source under Apache-2.0.\n'
             f'{SITE}, Copyright 2026 {MAKER_NAME}.\n<a href="{GH}{HUB_REPO}">Source on GitHub</a> · '
             f'<a href="{up}llms.txt">llms.txt</a> · <a href="{up}sitemap.xml">Sitemap</a></div></footer>')
-    return "\n".join(x for x in head if x) + "\n" + body + "\n" + foot + ("\n" + script if script else "") + "\n</body>\n</html>\n"
+    tail = "\n".join(x for x in (COPY_JS, script) if x)
+    return "\n".join(x for x in head if x) + "\n" + body + "\n" + foot + "\n" + tail + "\n</body>\n</html>\n"
 
 
 def crumbs(items: list[tuple[str, str]], depth: int) -> tuple[str, dict]:
@@ -462,16 +718,90 @@ def crumbs(items: list[tuple[str, str]], depth: int) -> tuple[str, dict]:
 def card(m: dict, up: str, dot: bool = True) -> str:
     # search terms beyond the visible text: the department and the primary keyword
     k = " ".join([m["area"].replace("-", " "), *(m.get("keywords") or [""])[:1]]).lower()
-    return (f'<li class="card" data-k="{html.escape(k)}"><a href="{up}{m["name"]}/">'
-            f'<b>{f'<span class="dot d-{m["area"]}" aria-hidden="true"></span>' if dot else ""}{html.escape(m["title"])}</b>'
-            f'<span>{html.escape(m["tagline"])}</span></a></li>')
+    cls = f' d-{m["area"]}' if dot else ""  # inside a department group the colour is inherited
+    return (f'<li class="card{cls}" data-k="{html.escape(k)}"><a href="{up}{m["name"]}/">'
+            f'<b>{html.escape(m["title"])}</b><span class="t">{html.escape(m["tagline"])}</span></a></li>')
 
 
-def dot_css() -> str:
-    light = "".join(f".d-{a}{{background:{c[1]}}}" for a, c in sorted(ACCENT.items()))
-    dark = "".join(f".d-{a}{{background:{c[0]}}}" for a, c in sorted(ACCENT.items()))
-    return f"<style>{light}@media (prefers-color-scheme:dark){{{dark}}}</style>"
+def cmd(code: str, wrap: bool = False) -> str:
+    """A command or prompt with its Copy button. The button stays hidden until the page script runs."""
+    return (f'<div class="cmd{" w" if wrap else ""}"><pre><code>{html.escape(code, quote=False)}</code></pre>'
+            '<button class="cp" type="button" hidden>Copy</button></div>')
 
+
+def h1_html(text: str) -> str:
+    """One h1 with the same words as before: the name large, the rest of the line small under it."""
+    t, sep, rest = text.partition(": ")
+    if not sep:
+        return f"<h1>{html.escape(text)}</h1>"
+    return f'<h1>{html.escape(t)}<span class="vh">: </span><span class="h1s">{html.escape(rest)}</span></h1>'
+
+
+def swarm_svg(seed: str, areas: list[str] | None = None, w: int = 800, h: int = 520) -> str:
+    """The particle field of the repo banners as one small inline SVG: flowing lines with nodes, a few haloed hubs that
+    pass work along. Colours come from the page (--a, or one department class per hub), so it follows the accent and
+    the colour scheme. Same seed, same picture."""
+    r = random.Random(int(hashlib.sha256(seed.encode()).hexdigest()[:12], 16))
+    lines, dots = [], {}
+    rows = round(h / 52)
+    for i in range(rows):
+        y0 = h * (0.06 + 0.88 * i / (rows - 1)) + r.uniform(-12, 12)
+        amp, ph, fr = r.uniform(16, 54), r.uniform(0, 6.28), r.uniform(0.8, 1.8)
+        pts = [(-30 + (w + 60) * t / 16, y0 + amp * math.sin(ph + fr * 3.14 * t / 16)) for t in range(17)]
+        d = f"M{pts[0][0]:.0f} {pts[0][1]:.0f}"
+        step = r.choice((2, 3))
+        for k in range(1, 16):
+            mx, my = (pts[k][0] + pts[k + 1][0]) / 2, (pts[k][1] + pts[k + 1][1]) / 2
+            d += f"Q{pts[k][0]:.0f} {pts[k][1]:.0f} {mx:.0f} {my:.0f}"
+            if k % step == 0 and r.random() < 0.62:
+                key = (r.choice(areas) if areas else "", r.choice((3, 4.4, 5.6)))
+                dots.setdefault(key, []).append(f"M{mx:.0f} {my:.0f}h0")
+        lines.append(d)
+    hubs: list[tuple[float, float]] = []
+    for _ in range(11 if areas else 7):
+        for _try in range(40):
+            p = (r.uniform(w * 0.26, w - 56), r.uniform(52, h - 52))
+            if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 78 ** 2 for q in hubs):
+                break
+        hubs.append(p)
+    links: list[tuple[int, int]] = []
+    for i, (x, y) in enumerate(hubs):
+        near = sorted((j for j in range(len(hubs)) if j != i), key=lambda j: (hubs[j][0] - x) ** 2 + (hubs[j][1] - y) ** 2)[:2]
+        links += [(i, j) for j in near if (j, i) not in links and (i, j) not in links]
+    e = [f'<svg class="sw" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">',
+         '<defs><g id="hb"><circle r="22" opacity=".14"/><circle r="9.5" fill="none" stroke="currentColor" stroke-opacity=".55"/>'
+         '<circle r="4.4"/></g></defs>',
+         '<path class="st" d="' + "".join(f"M{r.uniform(0, w):.0f} {r.uniform(0, h):.0f}h0" for _ in range(46)) + '"/>',
+         '<g class="fl">', f'<path class="ln" d="{"".join(lines)}"/>']
+    for (area, size), ds in sorted(dots.items()):
+        e.append(f'<path class="dt{" d-" + area if area else ""}" stroke-width="{size}" d="{"".join(ds)}"/>')
+    e.append("</g>")
+    e.append('<path class="lk" d="' + "".join(
+        f"M{hubs[i][0]:.0f} {hubs[i][1]:.0f}L{hubs[j][0]:.0f} {hubs[j][1]:.0f}" for i, j in links) + '"/>')
+    for n, (i, j) in enumerate(links[:7]):
+        (x, y), (x2, y2) = hubs[i], hubs[j]
+        e.append(f'<circle class="sg" r="2.6" cx="{x:.0f}" cy="{y:.0f}" style="--dx:{x2 - x:.0f}px;--dy:{y2 - y:.0f}px;'
+                 f'animation-delay:-{n * 1.9:.1f}s"/>')
+    for i, (x, y) in enumerate(hubs):
+        cls = f' class="d-{areas[i % len(areas)]}"' if areas else ""
+        e.append(f'<use href="#hb" x="{x:.0f}" y="{y:.0f}"{cls} style="animation-delay:-{i * 0.8:.1f}s"/>')
+    return "".join(e) + "</svg>"
+
+
+def dept_pills(depts: dict, up: str, here: str = "", anchors: bool = False) -> str:
+    """One pill per department, in its own colour. On the home page they jump to the group, elsewhere to its page."""
+    out = ['<ul class="pills" aria-label="Departments">']
+    for area in DEPT_ORDER:
+        ms = depts.get(area, [])
+        if ms:
+            href = f"#d-{area}" if anchors else f"{up}{area}/"
+            cur = ' aria-current="page"' if area == here else ""
+            out.append(f'<li class="d-{area}"><a href="{href}"{cur}><span class="dot" aria-hidden="true"></span>'
+                       f"{dept_label(area)} <small>{len(ms)}</small></a></li>")
+    return "".join(out) + "</ul>"
+
+
+TOOLS = ["Claude", "ChatGPT", "Gemini", "Codex", "Cursor", "Copilot"]  # the routes every crew README lists
 
 # ---------------------------------------------------------------- pages
 
@@ -490,8 +820,46 @@ def chat_prompt(path: str = "") -> str:
 
 
 def chat_box(path: str = "") -> str:
-    return ('<div class="install chat" id="any-chat"><p class="label">Use it in any AI chat</p>'
-            f'<p class="label">{CHAT_HOW}</p><pre><code>{html.escape(chat_prompt(path), quote=False)}</code></pre></div>')
+    return ('<div class="box chat" id="any-chat"><h2>Use it in any AI chat</h2>'
+            f'<p class="hint">{CHAT_HOW}</p>{cmd(chat_prompt(path), wrap=True)}</div>')
+
+
+def install_box(m: dict) -> str:
+    """The install lines as tabs, one per tool family. Every line is taken from the member's own README."""
+    secs, name = m["secs"], m["name"]
+    tabs = [("npx" if m["install"].startswith("npx") else "Claude Code", "Install in one line", m["install"])]
+    line = f"/plugin install {name}@xtarvrse-skills"
+    if line in secs.get("Install", "") and line not in m["install"]:
+        tabs.append(("Claude Code", "Add the crew marketplace, then install this agent",
+                     f"/plugin marketplace add {HUB_REPO}\n{line}"))
+    shared = first_code(secs.get("Use it with", ""))
+    if ".agents/skills" in shared:
+        tabs.append(("Codex, Cursor, Copilot", "One copy into the shared .agents/skills folder", shared))
+    out = ['<div class="box tabs" id="quick-install">', "<h2>Install it</h2>"]
+    for i, (lab, _, _) in enumerate(tabs, 1):
+        out.append(f'<input type="radio" name="tab" id="t{i}"{" checked" if i == 1 else ""}><label for="t{i}">{lab}</label>')
+    for i, (_, how, code) in enumerate(tabs, 1):
+        out.append(f'<div class="pane" id="p{i}"><p class="label">{how}</p>{cmd(code)}</div>')
+    if "Use it with" in secs:
+        out.append(f'<p class="hint">Every route, tool by tool, is under <a href="#{slug("Use it with")}">Works with</a>.</p>')
+    return "\n".join(out) + "</div>"
+
+
+def prompt_chips(body: str, link) -> str:
+    """Example prompts as chips with a Copy button each (the README keeps them in one fenced block, a blank line apart)."""
+    code = first_code(body)
+    items = [re.sub(r"\s*\n\s*", " ", x).strip() for x in re.split(r"\n\s*\n", code) if x.strip()] if code else []
+    if len(items) < 2:
+        return md_blocks(body, link)
+    rest = re.sub(r"```[a-z]*\n.*?\n```", "", body, count=1, flags=re.S).strip()
+    chips = "".join(f'<li><p>{html.escape(x, quote=False)}</p><button class="cp" type="button" hidden>Copy</button></li>'
+                    for x in items)
+    return (md_blocks(rest, link) + "\n" if rest else "") + f'<ul class="prompts">{chips}</ul>'
+
+
+def faq_html(pairs: list[tuple[str, str]], link) -> str:
+    return "\n".join(f'<details class="qa"><summary><h3>{inline(q, link)}</h3></summary>\n{md_blocks(a, link)}</details>'
+                     for q, a in pairs)
 
 
 def member_page(m: dict, by_name: dict, depts: dict) -> str:
@@ -503,28 +871,45 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
              "Use it with", "FAQ", "Install"]
     order += [h for h in secs if h.endswith("does not do")]
     order = [h for h in order if h in secs]
-    names = {"Use it with": "Works with", "Install": "Install routes"}
-    anchors = {slug(h) for h in order} | {"quick-install", "any-chat", "about-the-maker"}
+    names = {"What it does": "What it does for you", "Use it with": "Works with", "Install": "All install routes"}
+    anchors = {slug(h) for h in order} | {"quick-install", "any-chat", "about-the-maker", "get-help", "related"}
     link = Linker(repo, anchors)
     label = dept_label(m["area"])
     crumb_items = [(SITE, "")] + [(label, m["area"] + "/"), (m["title"], m["name"] + "/")]
     nav, bc = crumbs(crumb_items, depth)
-    parts = [f'<main class="wrap read">{nav}', '<section class="hero">']
-    chip_href = f'{up}{m["area"]}/'
-    chip_txt = f"{label} crew" if m["crew"] else f"{label} · operating mode"
-    parts.append(f'<a class="chip" href="{chip_href}"><span class="dot" aria-hidden="true"></span>{chip_txt}</a>')
-    parts.append(f"<h1>{html.escape(m['h1'])}</h1>")
-    parts.append(f'<p class="lead">{inline(m["tagline"], link)}.</p>')
-    parts.append(md_blocks(m["intro"], link))
-    parts.append(f'<div class="install" id="quick-install"><p class="label">Install in one line</p>'
-                 f'<pre><code>{html.escape(m["install"], quote=False)}</code></pre></div>')
-    parts.append(chat_box(m["name"] + "/"))
-    parts.append(f'<div class="btns"><a class="btn main" href="{GH}{repo}">View the repo on GitHub</a>'
-                 f'<a class="btn" href="#{slug("Use it with") if "Use it with" in secs else "install"}">'
-                 f'{"Other agents" if "Use it with" in secs else "All install routes"}</a></div></section>')
+    chip_txt = f"{label} · AI agent" if m["crew"] else f"{label} · operating mode"
+    parts = [f'<main class="wrap">{nav}', '<section class="hero panel">', f'<div class="art">{swarm_svg(m["name"])}</div>',
+             '<div class="hero-in">',
+             f'<a class="eyebrow" href="{up}{m["area"]}/"><span class="dot" aria-hidden="true"></span>{chip_txt}</a>',
+             h1_html(m["h1"]), f'<p class="lead">{inline(m["tagline"], link)}.</p>',
+             f'<div class="btns"><a class="btn main" href="#quick-install">Install it</a>'
+             f'<a class="btn" href="{GH}{repo}">View the repo on GitHub</a></div>']
+    if m["crew"]:
+        parts.append(f'<p class="works">Free and open source. Works in {", ".join(TOOLS[:-1])} and {TOOLS[-1]}.</p>')
+    parts += ["</div></section>", '<section class="get" aria-label="Get this agent">', install_box(m),
+              chat_box(m["name"] + "/"), "</section>", '<div class="cols"><div class="read">']
+    toc = [("quick-install", "Install")]
+    if "What it does" not in order and m["intro"]:
+        parts.append(f'<section id="what-it-does"><h2>{names["What it does"]}</h2>\n{md_blocks(m["intro"], link)}</section>')
+        toc.append(("what-it-does", names["What it does"]))
     for h in order:
-        parts.append(f'<section id="{slug(h)}"><h2>{html.escape(names.get(h, h))}</h2>')
-        parts.append(md_blocks(secs[h], link))
+        head = html.escape(names.get(h, h))
+        toc.append((slug(h), head))
+        if h == "Install":  # the tabs above carry the main routes: the full list folds
+            parts.append(f'<details class="fold" id="{slug(h)}"><summary><h2>{head}</h2></summary>')
+            parts.append(md_blocks(secs[h], link))
+            parts.append("</details>")
+            continue
+        parts.append(f'<section id="{slug(h)}"><h2>{head}</h2>')
+        if h == "What it does" and m["intro"]:
+            parts.append(md_blocks(m["intro"], link))
+        if h == "Example prompts":
+            parts.append(prompt_chips(secs[h], link))
+        elif h == "FAQ" and faq_pairs(secs[h]):
+            before = secs[h].split("### ", 1)[0].strip()
+            parts.append((md_blocks(before, link) + "\n" if before else "") + faq_html(faq_pairs(secs[h]), link))
+        else:
+            parts.append(md_blocks(secs[h], link))
         parts.append("</section>")
     rel = [n for n in m["hand"] if n in by_name][:5]
     same = [x["name"] for x in depts.get(m["area"], []) if x["name"] != m["name"]]
@@ -533,15 +918,18 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
         start = sorted(k).index(m["name"])
         ring = sorted(same)[start:] + sorted(same)[:start]
         for n in ring:
-            if len(rel) >= 8:
+            if len(rel) >= 6:
                 break
             if n not in rel:
                 rel.append(n)
+    toc += ([("related", "Related agents")] if rel else []) + [("about-the-maker", "About the maker")]
+    parts.append('</div><aside class="toc" aria-label="On this page"><p class="label">On this page</p>'
+                 + "".join(f'<a href="#{a}">{t}</a>' for a, t in toc) + "</aside></div>")
     if rel:
-        parts.append('<section id="related"><h2>Related crew members</h2><ul class="grid">')
+        parts.append('<section class="sec" id="related"><h2>Related agents</h2><ul class="grid">')
         parts.extend(card(by_name[n], up) for n in rel)
         parts.append("</ul></section>")
-    parts.append(f'<p>All {len(by_name)} AI agents are listed on the <a href="{up}">{SITE} home page</a> and in the '
+    parts.append(f'<p class="note">All {len(by_name)} AI agents are listed on the <a href="{up}">{SITE} home page</a> and in the '
                  f'<a href="{GH}{HUB_REPO}">hub repo</a>.</p>')
     if signup_open():
         parts.append(join_box() + lead_box(repo))
@@ -562,7 +950,7 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
             for q, a in faq]})
     acc = ACCENT.get(m["area"]) if m["crew"] else ACCENT["operations"]
     return shell(path=m["name"] + "/", title=m["page_title"], desc=m["page_desc"], image=image,
-                 body="\n".join(parts), lds=lds, depth=depth, accent=acc, script=form_js()).replace("</head>", dot_css() + "\n</head>", 1)
+                 body="\n".join(parts), lds=lds, depth=depth, accent=acc, script=form_js())
 
 
 def dept_meta(area: str, ms: list[dict]) -> tuple[str, str, str]:
@@ -578,29 +966,40 @@ def dept_meta(area: str, ms: list[dict]) -> tuple[str, str, str]:
     return title, desc, h1
 
 
-def dept_page(area: str, ms: list[dict], total: int) -> str:
+def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
     depth = 1
     up = "../"
     title, desc, h1 = dept_meta(area, ms)
     lab = dept_label(area)
     nav, bc = crumbs([(SITE, ""), (lab, area + "/")], depth)
-    body = [f'<main class="wrap">{nav}<section class="hero read">',
-            f'<span class="chip"><span class="dot" aria-hidden="true"></span>{lab} crew</span>',
-            f"<h1>{html.escape(h1)}</h1>",
+    body = [f'<main class="wrap">{nav}', '<section class="hero panel">', f'<div class="art">{swarm_svg(area)}</div>',
+            '<div class="hero-in">',
+            f'<p class="eyebrow"><span class="dot" aria-hidden="true"></span>{lab} · {len(ms)} AI agents</p>',
+            h1_html(h1),
             f'<p class="lead">Each one is a free crew member with a {lab.lower()} job title, in the open Agent Skills '
             f'format. It works as a Claude skill in Claude Code and the Claude apps. It also works in ChatGPT and Gemini '
             f'on the plans that have skills, and in Codex, Cursor and GitHub Copilot.</p>',
-            '<div class="install"><p class="label">Add the whole crew to Claude Code, then install any member</p>'
-            f'<pre><code>/plugin marketplace add {HUB_REPO}\n/plugin install &lt;name&gt;@xtarvrse-skills</code></pre></div>',
-            "</section>", '<ul class="grid">', *[card(m, up) for m in ms], "</ul>",
-            f'<p>See all {total} AI agents on the <a href="{up}">{SITE} home page</a>.</p>', MAKER_HTML, "</main>"]
+            f'<div class="btns"><a class="btn main" href="#agents">See the {len(ms)} agents</a></div>',
+            "</div></section>",
+            '<section class="get" aria-label="Get the crew"><div class="box" id="install"><h2>Add the whole crew to Claude Code</h2>'
+            f'{cmd(f"/plugin marketplace add {HUB_REPO}")}'
+            '<p class="label" style="margin-top:14px">Then install any member by name</p>'
+            f'{cmd("/plugin install <name>@xtarvrse-skills")}</div>',
+            '<div class="box chat" id="any-chat"><h2>Use it in any AI chat</h2>'
+            f'<p class="hint">{CHAT_HOW}</p>{cmd(f"Read {BASE}{area}/ and pick the right agent for my task.", wrap=True)}</div>',
+            "</section>",
+            f'<section class="sec" id="agents"><h2>{lab} agents</h2>', '<ul class="grid">', *[card(m, up) for m in ms], "</ul>",
+            "</section>",
+            '<section class="sec"><h2>Other departments</h2>', dept_pills(depts, up, area),
+            f'<p class="note">See all {total} AI agents on the <a href="{up}">{SITE} home page</a>.</p></section>',
+            MAKER_HTML, "</main>"]
     items = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc,
              "url": BASE + area + "/", "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE},
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(ms), "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "name": m["title"], "url": BASE + m["name"] + "/"}
                  for i, m in enumerate(ms)]}}
     return shell(path=area + "/", title=title, desc=desc, image=RAW.format(repo=HUB_REPO), body="\n".join(body),
-                 lds=[items, bc], depth=depth, accent=ACCENT[area]) .replace("</head>", dot_css() + "\n</head>", 1)
+                 lds=[items, bc], depth=depth, accent=ACCENT[area])
 
 
 def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) -> str:
@@ -614,53 +1013,72 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
                 f"Claude skills that also work in ChatGPT, Gemini and Codex.",
                 f"{total} free, open-source AI agents{led}. Claude skills that also work in ChatGPT and Gemini.",
                 f"{total} free, open-source AI agents{led}."], 155)
-    body = ['<main class="wrap">', '<section class="hero read">',
-            f'<span class="chip"><span class="dot" aria-hidden="true"></span>{SITE}</span>',
-            f"<h1>{total} free AI agents{led}</h1>",
-            f'<p class="lead">Copy editor, QA lead, head of SEO and {crew_n - 3} more each have a job title. Frontier Mode is '
-            f'the operating mode any agent can run in: it plans, delegates, saves context and keeps going. Each crew member is one folder in the '
-            f'open Agent Skills format, so it works as a Claude skill in Claude Code and the Claude apps. It also works in '
-            f'ChatGPT and Gemini on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local agents. '
-            f'Free and open source under Apache-2.0.</p>',
-            '<div class="install" id="install"><p class="label">Add the whole crew to Claude Code</p>'
-            f'<pre><code>/plugin marketplace add {HUB_REPO}</code></pre>'
-            '<p class="label" style="margin-top:10px">Then install any member by name</p>'
-            '<pre><code>/plugin install launch-video-agent@xtarvrse-skills</code></pre></div>',
-            chat_box(),
+    live = [a for a in DEPT_ORDER if depts.get(a)]
+    mode = next((m for m in members if not m["crew"]), None)
+    body = ['<main class="wrap">', '<section class="hero home">', f'<div class="art">{swarm_svg("crew", live, 760, 800)}</div>',
+            '<div class="hero-in">',
+            f'<p class="eyebrow"><span class="dot" aria-hidden="true"></span>{SITE}</p>',
+            f'<h1>{total} free AI agents,<span class="h1b"> each one the lead for its own job</span></h1>',
+            f'<p class="lead">Copy editor, QA lead, head of SEO and {crew_n - 3} more, each with a job title. Pick one and '
+            f'give it a task in the AI tool you already use.</p>',
             f'<div class="btns"><a class="btn main" href="#crew">Find an agent</a><a class="btn" href="{GH}{HUB_REPO}">'
-            f"View the hub on GitHub</a></div>", "</section>",
-            '<section id="crew" aria-labelledby="crew-h"><h2 id="crew-h">The crew</h2>',
-            '<div class="search" role="search"><label for="q" class="label">Search by job, task or word</label>'
-            '<input id="q" type="search" placeholder="Try seo, security review, pricing or launch" autocomplete="off">'
-            f'<p id="qn" aria-live="polite">{len(members)} agents shown</p></div>']
-    for area in DEPT_ORDER:
-        ms = depts.get(area, [])
-        if not ms:
-            continue
-        body.append(f'<section class="dept" id="d-{area}"><h2><span class="dot d-{area}" aria-hidden="true"></span>'
-                    f'<a href="{area}/">{dept_label(area)}</a> <span class="count">{len(ms)}</span></h2>'
+            f"View the hub on GitHub</a></div>",
+            '<div class="ways" id="install">'
+            f'<div><p class="label">Add the whole crew to Claude Code</p>{cmd(f"/plugin marketplace add {HUB_REPO}")}</div>'
+            f'<div><p class="label">Then install any agent by name</p>{cmd("/plugin install launch-video-agent@xtarvrse-skills")}</div>'
+            f'<div id="any-chat"><p class="label">Use it in any AI chat</p><p class="hint">{CHAT_HOW}</p>'
+            f'{cmd(chat_prompt(), wrap=True)}</div></div>',
+            "</div></section>",
+            '<ul class="proof" aria-label="The crew in numbers">'
+            f"<li><b>{total}</b><span>AI agents</span></li><li><b>{len(live)}</b><span>departments</span></li>"
+            "<li><b>Free</b><span>open source, Apache-2.0</span></li>"
+            '<li class="wk"><span>Works in</span><p>' + "".join(f"<span>{t}</span>" for t in TOOLS) + "</p></li></ul>",
+            '<section id="crew" aria-labelledby="crew-h"><h2 id="crew-h">Find the agent for the job</h2>',
+            '<div class="find"><div class="search" role="search"><label for="q" class="vh">Search by job, task or word</label>'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>'
+            f'<input id="q" type="search" placeholder="Search {total} agents by job or task" autocomplete="off">'
+            f'<p id="qn" aria-live="polite">{total} agents shown</p></div></div>',
+            dept_pills(depts, up, anchors=True),
+            '<p id="q0" hidden>No agent matches that yet. Try a job title or a task, such as seo, security review, '
+            "pricing or launch.</p>"]
+    for area in live:
+        ms = depts[area]
+        body.append(f'<section class="dept d-{area}" id="d-{area}"><div class="dh"><span class="dot" aria-hidden="true"></span>'
+                    f'<h3><a href="{area}/">{dept_label(area)}</a></h3><span class="count">{len(ms)}</span>'
+                    f'<a class="all" href="{area}/" aria-label="All {dept_label(area).lower()} agents">See all</a></div>'
                     '<ul class="grid">' + "".join(card(m, up, False) for m in ms) + "</ul></section>")
     body.append("</section>")
+    how = ['<section class="sec" id="how"><h2>How the crew works</h2><ol class="how">',
+           '<li class="box"><h3>Every agent has a job title</h3><p>Copy editor, QA lead, head of SEO and '
+           f"{crew_n - 3} more each have a job title. Each one is the lead for its own job.</p></li>",
+           '<li class="box"><h3>It works where you work</h3><p>Each crew member is one folder in the open Agent Skills '
+           "format, so it works as a Claude skill in Claude Code and the Claude apps. It also works in ChatGPT and Gemini "
+           "on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local agents.</p></li>"]
+    if mode:
+        how.append(f'<li class="box"><h3>Any agent can run in {html.escape(mode["title"])}</h3><p>'
+                   f'<a href="{mode["name"]}/">{html.escape(mode["title"])}</a> is the operating mode any agent can run in: '
+                   "it plans, delegates, saves context and keeps going.</p></li>")
+    body.append("".join(how) + "</ol><p class=\"note\">Free and open source under Apache-2.0.</p></section>")
     lds = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "description": desc,
             "publisher": PERSON}]
     if hub_faq:
-        body.append('<section class="read" id="faq"><h2>FAQ</h2>')
-        for q, a in hub_faq:
-            body.append(f"<h3>{inline(q, link)}</h3>" + md_blocks(a, link))
+        body.append('<section class="sec read" id="faq"><h2>FAQ</h2>')
+        body.append(faq_html(hub_faq, link))
         body.append("</section>")
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
             for q, a in hub_faq]})
-    body += [f'<div class="read">{join_box()}{MAKER_HTML}</div>', "</main>"]
-    page = shell(path="", title=title, desc=desc, image=RAW.format(repo=HUB_REPO), body="\n".join(body), lds=lds,
-                 depth=0, accent=None, script=SEARCH_JS + ("\n" + form_js() if signup_open() else ""))
-    return page.replace("</head>", dot_css() + "\n</head>", 1)
+    body += [join_box(), MAKER_HTML, "</main>"]
+    return shell(path="", title=title, desc=desc, image=RAW.format(repo=HUB_REPO), body="\n".join(x for x in body if x),
+                 lds=lds, depth=0, accent=None, script=SEARCH_JS + ("\n" + form_js() if signup_open() else ""))
 
 
 def not_found(members: list[dict]) -> str:
-    body = ['<main class="wrap read"><section class="hero"><h1>That page is not here</h1>',
-            f'<p class="lead">The address may have changed. Every skill is listed on the <a href="{BASE}">{SITE} home page</a>.</p>',
-            f'<div class="btns"><a class="btn main" href="{BASE}#crew">See all {len(members)} AI agents</a></div></section></main>']
+    body = ['<main class="wrap"><section class="hero panel">', f'<div class="art">{swarm_svg("404")}</div>',
+            '<div class="hero-in"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Page not found</p>',
+            "<h1>That page is not here</h1>",
+            f'<p class="lead">The address may have changed. Every agent is listed on the <a href="{BASE}">{SITE} home page</a>.</p>',
+            f'<div class="btns"><a class="btn main" href="{BASE}#crew">See all {len(members)} AI agents</a></div></div></section></main>']
     page = shell(path="404.html", title=f"Page not found | {SITE}", desc=f"This page is not on {SITE}.",
                  image=RAW.format(repo=HUB_REPO), body="\n".join(body), lds=[], depth=0, accent=None, absolute=True)
     return page.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
@@ -721,7 +1139,7 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
     paths = [""]
     for area in DEPT_ORDER:
         if area in depts:
-            files[f"{area}/index.html"] = dept_page(area, depts[area], len(members))
+            files[f"{area}/index.html"] = dept_page(area, depts[area], len(members), depts)
             paths.append(area + "/")
     for m in members:
         files[f"{m['name']}/index.html"] = member_page(m, by_name, depts)
@@ -765,8 +1183,13 @@ def maker_lines() -> list[str]:
 
 
 def maker_html() -> str:
-    return "\n".join(['<section class="maker" id="about-the-maker" aria-labelledby="maker-h">',
-                      '<h2 id="maker-h">About the maker</h2>', *maker_lines(), "</section>"])
+    """The calm closing block: who made it on one side, the help links on the other (links only, no form)."""
+    lines = maker_lines()
+    cut = max(i for i, x in enumerate(lines) if x.startswith("<p>"))
+    about, ask = (lines[:cut], lines[cut:]) if cut else (lines, [])
+    return "\n".join(['<section class="maker" id="about-the-maker" aria-labelledby="maker-h">', "<div>",
+                      '<h2 id="maker-h">About the maker</h2>', *about, "</div>", '<div class="help" id="get-help">',
+                      help_heading(), *ask, "</div>", "</section>"])
 
 
 def allow_patterns() -> list[str]:

@@ -1,6 +1,6 @@
 # Xtarvrse Skills
 
-> Xtarvrse Skills: 114 free AI agent skills with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Plus Frontier Mode. Apache-2.0.
+> Xtarvrse Skills: 115 free AI agents led by Frontier Mode, with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Plus Frontier Mode. Apache-2.0.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
 

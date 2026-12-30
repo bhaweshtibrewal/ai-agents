@@ -92,6 +92,9 @@ jobs:
       - name: Auto publish tests (no network)
         run: python3 -I tests/test_auto_publish.py
 
+      - name: Search tests (everyday founder sentences)
+        run: python3 -I tests/test_search.py
+
       - name: Crew learnings belong to a live member and pass the content gate
         run: |
           python3 -I tools/sync_learnings.py --check

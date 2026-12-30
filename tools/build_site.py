@@ -194,7 +194,16 @@ h2{font-size:clamp(1.45rem,2.6vw,1.85rem);line-height:1.2;letter-spacing:-.025em
 .hero.panel .art{margin:0}
 .hero.panel .hero-in{padding:0 20px 28px;margin-top:-34px}
 .hero.panel .lead{color:var(--fg)}
-.ways{display:grid;gap:14px;margin:28px 0 0;max-width:600px}
+.start{margin:26px 0 0;border:1px solid var(--line2);border-radius:20px;background:var(--panel);padding:18px 16px 8px}
+.start h2{font-size:1.25rem;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px;padding:0}
+.start ul{list-style:none;margin:0;padding:0}
+.start li{display:flex;align-items:center;gap:12px;margin:0;padding:11px 0;border-top:1px solid var(--line)}
+.start .cp{margin:0}
+.sj{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.45;color:var(--soft)}
+.sj a{display:block;font-size:15.5px;font-weight:600;color:var(--fg);text-decoration:none}
+.sj a:hover{text-decoration:underline}
+@media (min-width:720px){.start{padding:20px 22px 10px}}
+.ways{display:grid;gap:14px;margin:0;max-width:600px}
 .ways .hint{margin:-3px 0 8px}
 .ways>div{min-width:0}
 @media (min-width:860px){
@@ -228,7 +237,9 @@ h2{font-size:clamp(1.45rem,2.6vw,1.85rem);line-height:1.2;letter-spacing:-.025em
 .search input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 24%,transparent)}
 #qn{position:absolute;right:16px;top:16px;margin:0;font-size:13px;color:var(--muted);background:var(--panel);padding-left:10px}
 @media (max-width:719px){#qn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}}
-#q0{color:var(--soft);padding:28px 0}
+#q0{color:var(--soft);padding:16px 0 0}
+#hits{margin-top:16px}
+#hits[hidden]{display:none}
 .pills{display:flex;gap:8px;list-style:none;margin:4px -16px 0;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pills li{margin:0;flex:none}
@@ -364,25 +375,46 @@ summary::-webkit-details-marker{display:none}
 COPY_JS = r"""<script>
 (function(){[].forEach.call(document.querySelectorAll('.cp'),function(x){x.hidden=false;x.addEventListener('click',function(){
 var t=x.parentNode.querySelector('code,p').textContent;
-function ok(){x.textContent='Copied';x.classList.add('ok');setTimeout(function(){x.textContent='Copy';x.classList.remove('ok')},1600)}
+var l=x.textContent;if(l==='Copied')return;
+function ok(){x.textContent='Copied';x.classList.add('ok');setTimeout(function(){x.textContent=l;x.classList.remove('ok')},1600)}
 function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()})});
 function o(){var h=location.hash.slice(1),e=h&&document.getElementById(h);while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement}}
 window.addEventListener('hashchange',o);o()})();
 </script>"""
 
-SEARCH_JS = r"""<script>
-(function(){var q=document.getElementById('q'),n=document.getElementById('qn'),z=document.getElementById('q0');if(!q)return;
-var cards=[].slice.call(document.querySelectorAll('#crew .card')),secs=[].slice.call(document.querySelectorAll('.dept'));
-var keys=cards.map(function(e){return (e.textContent+' '+e.getAttribute('data-k')).toLowerCase()});
-function run(){var t=q.value.toLowerCase().trim().split(/\s+/),c=0;
-cards.forEach(function(e,i){var ok=t.every(function(w){return keys[i].indexOf(w)>-1});e.hidden=!ok;if(ok)c++});
-secs.forEach(function(s){s.hidden=!s.querySelector('.card:not([hidden])')});n.textContent=c+' of '+cards.length+' agents shown';z.hidden=c>0}
-q.addEventListener('input',run);
-document.addEventListener('keydown',function(e){var a=document.activeElement;
-if(e.key==='/'&&a!==q&&!/INPUT|TEXTAREA/.test(a.tagName)){e.preventDefault();q.focus()}else if(e.key==='Escape'&&a===q){q.value='';run()}});
-if(q.value)run()})();
-</script>"""
+def _js(name: str) -> str:
+    """A script from tools/ without its comments and indents: the page carries it inline."""
+    lines = (re.sub(r"(^|\s)// .*$", "", x).strip() for x in (ROOT / "tools" / name).read_text(encoding="utf-8").split("\n"))
+    return "\n".join(x for x in lines if x)
+
+
+def search_words() -> dict:
+    """The everyday words of the search (catalog/search-words.json), without the note at its top."""
+    d = json.loads((ROOT / "catalog" / "search-words.json").read_text(encoding="utf-8"))
+    return {k: d[k] for k in ("skip", "weak", "say")}
+
+
+def search_js() -> str:
+    data = json.dumps(search_words(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"<script>\nvar CREW_WORDS={data};\n{_js('search.js')}\n{_js('search-page.js')}\n</script>"
+
+
+def card_words(m: dict) -> str:
+    """The words a card is found by beyond its title and job line: the department, the keywords and the "Use when" text.
+    What an agent is not for stays out, and so do words that say nothing."""
+    text = " ".join([m["area"].replace("-", " "), *(k for k in m.get("keywords") or [] if not GENERIC_KEY.search(k)),
+                     re.split(r"\bNot for\b", m["description"])[0]])
+    drop = set(re.findall(r"[a-z0-9]+", (search_words()["skip"] + " " + search_words()["weak"] + " " + m["title"] + " " + m["tagline"]).lower()))
+    out: list[str] = []
+    for w in re.findall(r"[a-z0-9]+", re.sub(r"['\u2019]", "", text.lower())):
+        if len(w) > 1 and w not in drop:
+            drop.add(w)
+            out.append(w)
+    return " ".join(out)
+
+
+GENERIC_KEY = re.compile(r"claude|skill|crew member|open-source", re.I)
 
 
 # The form rules join the one inline style sheet (a page carries at most two <style> blocks: the sheet and its accent).
@@ -830,11 +862,11 @@ def crumbs(items: list[tuple[str, str]], depth: int) -> tuple[str, dict]:
     return '<nav class="crumbs" aria-label="Breadcrumb">' + " / ".join(links) + "</nav>", data
 
 
-def card(m: dict, up: str, dot: bool = True) -> str:
-    # search terms beyond the visible text: the department and the primary keyword
-    k = " ".join([m["area"].replace("-", " "), *(m.get("keywords") or [""])[:1]]).lower()
+def card(m: dict, up: str, dot: bool = True, words: bool = False) -> str:
+    k = card_words(m) if words else ""
     cls = f' d-{m["area"]}' if dot else ""  # inside a department group the colour is inherited
-    return (f'<li class="card{cls}" data-k="{html.escape(k)}"><a href="{up}{m["name"]}/">'
+    key = f' data-k="{html.escape(k)}"' if k else ""  # only the home page has a search
+    return (f'<li class="card{cls}"{key}><a href="{up}{m["name"]}/">'
             f'<b>{html.escape(m["title"])}</b><span class="t">{html.escape(m["tagline"])}</span></a></li>')
 
 
@@ -1116,9 +1148,30 @@ def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
                  lds=[items, bc], depth=depth, accent=ACCENT[area])
 
 
+def start_jobs(members: list[dict]) -> list[dict]:
+    """Five jobs to start with (catalog/start-here.json), each with a ready prompt that names the agent at its release."""
+    by = {m["name"]: m for m in members}
+    jobs = json.loads((ROOT / "catalog" / "start-here.json").read_text(encoding="utf-8"))["jobs"]
+    return [{**j, "title": by[j["name"]]["title"], "text": start_prompt(by[j["name"]], j)} for j in jobs]
+
+
+def start_prompt(m: dict, job: dict) -> str:
+    return f"Read {GH}{m['repo']}/blob/v{m['version']}/skills/{m['name']}/SKILL.md and work as that agent. {job['prompt']}"
+
+
+def start_html(members: list[dict], up: str) -> str:
+    rows = "".join(
+        f'<li><p class="sj"><a href="{up}{j["name"]}/">{html.escape(j["job"])}</a><span>{html.escape(j["line"])}</span></p>'
+        f'<code hidden>{html.escape(j["text"], quote=False)}</code>'
+        f'<button class="cp" type="button" aria-label="Copy the prompt: {html.escape(j["job"])}" hidden>Copy prompt</button></li>'
+        for j in start_jobs(members))
+    return ('<div class="start" id="start"><h2>Five jobs to start with</h2><p class="hint">No installation. Copy a prompt and '
+            "paste it into ChatGPT, Claude or Gemini with web browsing on.</p>"
+            f'<ul>{rows}</ul></div>')
+
+
 def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) -> str:
     up = "./"
-    crew_n = sum(1 for m in members if m["crew"])
     link = Linker(HUB_REPO, {"crew", "faq", "install"})
     title = f"{SITE}: free Claude skills and AI agents"
     total = len(members)
@@ -1133,15 +1186,11 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             '<div class="hero-in">',
             f'<p class="eyebrow"><span class="dot" aria-hidden="true"></span>{SITE}</p>',
             f'<h1>{total} free AI agents,<span class="h1b"> each one the lead for its own job</span></h1>',
-            f'<p class="lead">Copy editor, QA lead, head of SEO and {crew_n - 3} more, each with a job title. Pick one and '
+            f'<p class="lead">Copy editor, QA lead, head of SEO and {total - 3} more, each with a job title. Pick one and '
             f'give it a task in the AI tool you already use.</p>',
+            start_html(members, up),
             f'<div class="btns"><a class="btn main" href="#crew">Find an agent</a><a class="btn" href="{GH}{HUB_REPO}">'
             f"View the hub on GitHub</a></div>",
-            '<div class="ways" id="install">'
-            f'<div><p class="label">Add the whole crew to Claude Code</p>{cmd(f"/plugin marketplace add {HUB_REPO}")}</div>'
-            f'<div><p class="label">Then install any agent by name</p>{cmd("/plugin install launch-video-agent@bhaweshtibrewal")}</div>'
-            f'<div id="any-chat"><p class="label">Use it in any AI chat</p><p class="hint">{CHAT_HOW}</p>'
-            f'{cmd(chat_prompt(), wrap=True)}</div></div>',
             "</div></section>",
             '<ul class="proof" aria-label="The crew in numbers">'
             f"<li><b>{total}</b><span>AI agents</span></li><li><b>{len(live)}</b><span>departments</span></li>"
@@ -1153,18 +1202,24 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             f'<input id="q" type="search" placeholder="Search {total} agents by job or task" autocomplete="off">'
             f'<p id="qn" aria-live="polite">{total} agents shown</p></div></div>',
             dept_pills(depts, up, anchors=True),
-            '<p id="q0" hidden>No agent matches that yet. Try a job title or a task, such as seo, security review, '
-            "pricing or launch.</p>"]
+            '<p id="q0" hidden>No agent has exactly those words. These are the closest matches.</p>',
+            '<ul class="grid" id="hits" aria-label="Agents found" hidden></ul>']
     for area in live:
         ms = depts[area]
         body.append(f'<section class="dept d-{area}" id="d-{area}"><div class="dh"><span class="dot" aria-hidden="true"></span>'
                     f'<h3><a href="{area}/">{dept_label(area)}</a></h3><span class="count">{len(ms)}</span>'
                     f'<a class="all" href="{area}/" aria-label="All {dept_label(area).lower()} agents">See all</a></div>'
-                    '<ul class="grid">' + "".join(card(m, up, False) for m in ms) + "</ul></section>")
+                    '<ul class="grid">' + "".join(card(m, up, False, True) for m in ms) + "</ul></section>")
     body.append("</section>")
+    body.append('<section class="sec" aria-labelledby="ways-h"><h2 id="ways-h">Add the crew to your AI tool</h2>'
+            '<div class="ways" id="install">'
+            f'<div><p class="label">Add the whole crew to Claude Code</p>{cmd(f"/plugin marketplace add {HUB_REPO}")}</div>'
+            f'<div><p class="label">Then install any agent by name</p>{cmd("/plugin install launch-video-agent@bhaweshtibrewal")}</div>'
+            f'<div id="any-chat"><p class="label">Use it in any AI chat</p><p class="hint">{CHAT_HOW}</p>'
+            f'{cmd(chat_prompt(), wrap=True)}</div></div>' "</section>")
     how = ['<section class="sec" id="how"><h2>How the crew works</h2><ol class="how">',
            '<li class="box"><h3>Every agent has a job title</h3><p>Copy editor, QA lead, head of SEO and '
-           f"{crew_n - 3} more each have a job title. Each one is the lead for its own job.</p></li>",
+           f"{total - 3} more: each one is named after its job. Each one is the lead for its own job.</p></li>",
            '<li class="box"><h3>It works where you work</h3><p>Each crew member is one folder in the open Agent Skills '
            "format, so it works as a Claude skill in Claude Code and the Claude apps. It also works in ChatGPT and Gemini "
            "on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local agents.</p></li>"]
@@ -1184,7 +1239,7 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             for q, a in hub_faq]})
     body += [join_box(), MAKER_HTML, "</main>"]
     return shell(path="", title=title, desc=desc, image=RAW.format(repo=HUB_REPO), body="\n".join(x for x in body if x),
-                 lds=lds, depth=0, accent=None, script=SEARCH_JS + ("\n" + form_js() if signup_open() else ""))
+                 lds=lds, depth=0, accent=None, script=search_js() + ("\n" + form_js() if signup_open() else ""))
 
 
 def not_found(members: list[dict]) -> str:

@@ -19,9 +19,43 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**The AI Crew** is a free, open-source crew of 116 AI agents, each one the lead for its own job. 115 are AI agent skills with a job
-title each (Copy Editor, QA Lead, Head of SEO and many more). Frontier Mode is the operating mode any agent can run
-in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
+## Five jobs to start with
+
+No installation. Copy a prompt and paste it into ChatGPT, Claude or Gemini with web browsing on.
+
+1. **Say what your product is** with [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent). Who it is for, what they use today and why yours is worth the switch.
+
+   ```text
+   Read https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/v0.3.0/skills/positioning-strategist-agent/SKILL.md and work as that agent. Help me say what my product is and who it is for. I may have no customers yet, so mark every guess. Start by asking me at most five short questions.
+   ```
+
+2. **Fix your homepage words** with [Homepage Messaging Strategist Agent](https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent). A first screen a stranger understands, then the rest of the page.
+
+   ```text
+   Read https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/v0.3.0/skills/homepage-messaging-strategist-agent/SKILL.md and work as that agent. Rewrite the words on my homepage so a stranger understands them. Ask me for the text of the page and who it is for.
+   ```
+
+3. **Plan a launch** with [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent). A dated list of places to post, also for one person with no budget.
+
+   ```text
+   Read https://github.com/bhaweshtibrewal/launch-planner-agent/blob/v0.3.0/skills/launch-planner-agent/SKILL.md and work as that agent. Plan my launch. I work alone and have no budget. Ask me for the date, what I launch and which channels I already have.
+   ```
+
+4. **Write to first customers** with [Sales Development Representative Agent](https://github.com/bhaweshtibrewal/sales-development-representative-agent). A short list of people worth writing to and a first email for each.
+
+   ```text
+   Read https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/v0.3.0/skills/sales-development-representative-agent/SKILL.md and work as that agent. Help me write to my first ten possible customers. Ask me what I sell and who it is for, then show me how to pick the ten and draft the first email. Send nothing.
+   ```
+
+5. **Check the facts in a text** with [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent). Every number and claim checked against a source before you publish.
+
+   ```text
+   Read https://github.com/bhaweshtibrewal/fact-checker-agent/blob/v0.3.0/skills/fact-checker-agent/SKILL.md and work as that agent. Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source.
+   ```
+
+**The AI Crew** is a free, open-source crew of 116 AI agents, each one the lead for its own job:
+Copy Editor, QA Lead, Head of SEO and 113 more. One of them, Frontier Mode, is the operating mode the others can
+run in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
 also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
 agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
@@ -412,7 +446,7 @@ the marketplace add command and every skill repo's link back all point there; un
 
 ### What is The AI Crew?
 
-The AI Crew is a free, open-source crew of 116 AI agents, each one the lead for its own job: 115 agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
+The AI Crew is a free, open-source crew of 116 AI agents, each one the lead for its own job. One of them, Frontier Mode, is the operating mode the others can run in. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 

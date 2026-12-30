@@ -1,0 +1,10 @@
+{
+  "about": "Five jobs to start with: the first thing on the agents page and in the README. No installation. tools/build_site.py and tools/build_readme.py add the address of the agent at its release tag in front of each prompt.",
+  "jobs": [
+    {"name": "positioning-strategist-agent", "job": "Say what your product is", "line": "Who it is for, what they use today and why yours is worth the switch.", "prompt": "Help me say what my product is and who it is for. I may have no customers yet, so mark every guess. Start by asking me at most five short questions."},
+    {"name": "homepage-messaging-strategist-agent", "job": "Fix your homepage words", "line": "A first screen a stranger understands, then the rest of the page.", "prompt": "Rewrite the words on my homepage so a stranger understands them. Ask me for the text of the page and who it is for."},
+    {"name": "launch-planner-agent", "job": "Plan a launch", "line": "A dated list of places to post, also for one person with no budget.", "prompt": "Plan my launch. I work alone and have no budget. Ask me for the date, what I launch and which channels I already have."},
+    {"name": "sales-development-representative-agent", "job": "Write to first customers", "line": "A short list of people worth writing to and a first email for each.", "prompt": "Help me write to my first ten possible customers. Ask me what I sell and who it is for, then show me how to pick the ten and draft the first email. Send nothing."},
+    {"name": "fact-checker-agent", "job": "Check the facts in a text", "line": "Every number and claim checked against a source before you publish.", "prompt": "Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source."}
+  ]
+}

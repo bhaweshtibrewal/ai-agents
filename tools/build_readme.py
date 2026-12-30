@@ -188,8 +188,24 @@ def install_block(data: dict) -> str:
     return "\n".join(out)
 
 
+START = ROOT / "catalog" / "start-here.json"
 TEMPLATE = ROOT / "tools" / "readme-template.md"
-SLOTS = ("install", "skills")
+SLOTS = ("start", "install", "skills")
+
+
+def start_block(data: dict) -> str:
+    """Five jobs to start with (catalog/start-here.json): one line each and a ready prompt GitHub shows a copy button for."""
+    by = {s["name"]: s for s in live(data)}
+    jobs = json.loads(START.read_text(encoding="utf-8"))["jobs"]
+    if missing := [j["name"] for j in jobs if j["name"] not in by]:
+        sys.exit("build_readme: catalog/start-here.json names agents that are not live: " + ", ".join(missing))
+    out = ["## Five jobs to start with", "", "No installation. Copy a prompt and paste it into ChatGPT, Claude or Gemini with web browsing on.", ""]
+    for i, j in enumerate(jobs, 1):
+        s = by[j["name"]]
+        out += [f"{i}. **{j['job']}** with [{s['title']}](https://github.com/{s['repo']}). {j['line']}", "", "   ```text",
+                f"   Read https://github.com/{s['repo']}/blob/v{s['version']}/skills/{s['name']}/SKILL.md and work as that agent. {j['prompt']}",
+                "   ```", ""]
+    return "\n".join(out)
 
 
 def render_readme(template: str, blocks: dict[str, str]) -> str:
@@ -208,7 +224,7 @@ def numbers(template: str, data: dict) -> str:
     """The crew counts, from the catalogue."""
     crew = live(data)
     return (template.replace("{{crew_n}}", str(len(crew)))
-            .replace("{{skills_n}}", str(sum(s.get("type") != "operating-mode" for s in crew))))
+            .replace("{{more_n}}", str(len(crew) - 3)))  # the text names three of them
 
 
 COUNTED = ("llms.txt", "CITATION.cff", ".github/repo-meta.json")
@@ -268,7 +284,7 @@ def main() -> int:
     args = ap.parse_args()
     data = load_catalog()
     readme_old = README.read_text(encoding="utf-8")
-    readme_new = render_readme(numbers(TEMPLATE.read_text(encoding="utf-8"), data), {"skills": table(data), "install": install_block(data)})
+    readme_new = render_readme(numbers(TEMPLATE.read_text(encoding="utf-8"), data), {"start": start_block(data), "skills": table(data), "install": install_block(data)})
     market_old = MARKET.read_text(encoding="utf-8") if MARKET.exists() else ""
     market_new = market_json(data)
     files = [(README, readme_old, readme_new), (MARKET, market_old, market_new)]

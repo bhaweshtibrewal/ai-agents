@@ -35,6 +35,7 @@ FILES = bs.build(OUT, ROOT.parent)
 CATALOG = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
 PAGES = {k: v for k, v in FILES.items() if k.endswith("index.html")}
 EM = chr(0x2014)
+HOME_KB = 104
 
 
 def test_every_member_has_a_page() -> None:
@@ -118,7 +119,9 @@ def test_sitemap_lists_every_page() -> None:
 
 
 def test_size_budget() -> None:
-    big = {rel: len(p.encode()) for rel, p in FILES.items() if rel.endswith(".html") and len(p.encode()) > 80 * 1024}
+    # the home page also carries the search words of every agent, so it has its own budget (about 32 KB compressed)
+    big = {rel: len(p.encode()) for rel, p in FILES.items()
+           if rel.endswith(".html") and len(p.encode()) > (HOME_KB if rel == "index.html" else 80) * 1024}
     assert not big, big
 
 
@@ -221,7 +224,7 @@ def test_forms_when_signup_open() -> None:
         assert "<script src" not in text.replace(bs.TURNSTILE_TAG, ""), "no other external scripts"
         assert text.count('class="cf-turnstile"') == text.count("<form"), "a Turnstile check in every form"
         assert "o.turnstile=o['cf-turnstile-response']" in text and "turnstile.reset(w)" in text
-        assert len(text.encode()) <= 80 * 1024
+        assert len(text.encode()) <= (HOME_KB if text is home else 80) * 1024
         assert EM not in text and "border-left" not in text
     # a half-open config (endpoint but no privacy notice) still renders nothing
     try:
@@ -246,6 +249,20 @@ def test_any_chat_prompt() -> None:
     assert bs.CHAT_HOW in home and "Use it in any AI chat" in home
 
 
+def test_start_and_search_on_the_home_page() -> None:
+    """Five jobs to start with come first, each with a ready prompt at a release tag. One number for the crew. The search
+    has a place for its hits and says so when they are only close."""
+    home = FILES["index.html"]
+    n = len(CATALOG["skills"])
+    start = home[home.index('id="start"'):home.index('class="proof"')]
+    assert "Five jobs to start with" in start and "No installation" in start and start.count("<li>") == 5
+    for s in re.findall(r"<code hidden>(.*?)</code>", start):
+        assert re.match(r"Read https://github\.com/[\w./-]+/blob/v\d+\.\d+\.\d+/skills/[a-z-]+/SKILL\.md and work as that agent\. ", s), s
+    assert home.index('id="start"') < home.index('id="crew"') < home.index('id="install"')
+    assert f"and {n - 3} more, each with a job title" in home and f"and {n - 4} more" not in home
+    assert 'id="hits"' in home and "closest matches" in home and "function crewSearch(" in home
+
+
 def test_design_pieces() -> None:
     """The look: one inline style sheet, the swarm, copy buttons, tabs, both colour schemes, nothing loaded from outside."""
     banned = ("font-style:italic", "<script src", '<link rel="stylesheet"', "@import", "crew lead", "Crew lead", "<img")
@@ -268,7 +285,7 @@ def test_design_pieces() -> None:
     areas = {s["area"] for s in CATALOG["skills"]}
     assert f"<li><b>{len(areas)}</b><span>departments</span></li>" in home
     assert home.count('<li class="card"') == n and home.count('<section class="dept d-') == len(areas)
-    assert home.count('class="cp"') == 3 and 'id="q"' in home and 'id="q0" hidden' in home
+    assert home.count('class="cp"') == 8 and 'id="q"' in home and 'id="q0" hidden' in home
     for s in CATALOG["skills"]:
         page = FILES[f"{s['name']}/index.html"]
         assert '<section class="hero panel">' in page and 'class="box tabs" id="quick-install"' in page, s["name"]

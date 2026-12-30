@@ -20,14 +20,14 @@ spec.loader.exec_module(br)
 
 
 def test_render_fills_slots() -> None:
-    out = br.render_readme("# Title\n\n{{install}}\n\ntext\n\n{{skills}}\n", {"install": "INSTALL", "skills": "TABLE\n"})
-    assert out == "# Title\n\nINSTALL\n\ntext\n\nTABLE\n", out
+    out = br.render_readme("# Title\n\n{{start}}\n\n{{install}}\n\ntext\n\n{{skills}}\n", {"start": "START", "install": "INSTALL", "skills": "TABLE\n"})
+    assert out == "# Title\n\nSTART\n\nINSTALL\n\ntext\n\nTABLE\n", out
     assert "{{" not in out and "<!--" not in out
 
 
 def test_missing_slot_refused() -> None:
     try:
-        br.render_readme("# Title\n\n{{skills}}\n", {"install": "x", "skills": "y"})
+        br.render_readme("# Title\n\n{{start}}\n\n{{skills}}\n", {"start": "START", "install": "x", "skills": "y"})
     except SystemExit as e:
         assert "{{install}}" in str(e)
     else:
@@ -36,7 +36,7 @@ def test_missing_slot_refused() -> None:
 
 def test_slot_must_be_its_own_line() -> None:
     try:
-        br.render_readme("see {{install}} here\n{{skills}}\n", {"install": "x", "skills": "y"})
+        br.render_readme("{{start}}\nsee {{install}} here\n{{skills}}\n", {"start": "START", "install": "x", "skills": "y"})
     except SystemExit:
         return
     raise AssertionError("an inline {{install}} must be refused")
@@ -44,7 +44,7 @@ def test_slot_must_be_its_own_line() -> None:
 
 def test_html_comment_refused() -> None:
     try:
-        br.render_readme("<!-- x -->\n{{install}}\n{{skills}}\n", {"install": "x", "skills": "y"})
+        br.render_readme("<!-- x -->\n{{start}}\n{{install}}\n{{skills}}\n", {"start": "START", "install": "x", "skills": "y"})
     except SystemExit as e:
         assert "HTML comments" in str(e)
     else:
@@ -59,6 +59,17 @@ def test_repo_readme_clean_and_current() -> None:
     r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "build_readme.py"), "--check"],
                        capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stderr
+
+
+def test_one_count_and_the_start_first() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    n = len(br.live(br.load_catalog()))
+    assert readme.index("## Five jobs to start with") < readme.index("## What you get") < readme.index("## Install everything")
+    assert readme.count("and work as that agent. ") == 5
+    for f in ("README.md", "llms.txt", "CITATION.cff", ".github/repo-meta.json"):
+        text = (ROOT / f).read_text(encoding="utf-8")
+        assert "plus Frontier Mode" not in text and "Plus Frontier Mode" not in text, f
+        assert f"{n - 1} are" not in text and f"{n - 1} agent" not in text and f"{n} " in text, f
 
 
 if __name__ == "__main__":

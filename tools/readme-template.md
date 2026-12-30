@@ -19,9 +19,11 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**The AI Crew** is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job. {{skills_n}} are AI agent skills with a job
-title each (Copy Editor, QA Lead, Head of SEO and many more). Frontier Mode is the operating mode any agent can run
-in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
+{{start}}
+
+**The AI Crew** is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job:
+Copy Editor, QA Lead, Head of SEO and {{more_n}} more. One of them, Frontier Mode, is the operating mode the others can
+run in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
 also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
 agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
@@ -232,7 +234,7 @@ the marketplace add command and every skill repo's link back all point there; un
 
 ### What is The AI Crew?
 
-The AI Crew is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job: {{skills_n}} agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
+The AI Crew is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job. One of them, Frontier Mode, is the operating mode the others can run in. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 

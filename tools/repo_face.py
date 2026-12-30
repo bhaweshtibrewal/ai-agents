@@ -295,7 +295,7 @@ def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, a
         foot = 12 if kind == "row" and stem != "demo-phone" else 0
         for still in (False, True):
             if block.get("runs"):
-                svg = cf.term_svg(steps(block["runs"]), named(block["runs"]), accent, cols, font, not still, foot)
+                svg = cf.term_svg(steps(block["runs"]), named(block["runs"]), accent, cols, font, not still and stem.startswith("demo"), foot)  # one moving picture a page: the rows stand still
             elif still:
                 continue
             else:

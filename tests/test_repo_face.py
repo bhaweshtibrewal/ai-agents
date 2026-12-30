@@ -78,6 +78,7 @@ def test_window_title_never_meets_its_label():
 
 def test_only_the_first_cursor_waits_on_screen():
     svg = cf.term_svg([{"note": "n", "cmd": "ls", "out": ["a"], "exit": 0}, {"cmd": "pwd", "out": ["b"], "exit": 0}], "t", "#fff", 30, 14)
+    assert "animation-delay:-" in svg and svg.index("animation-delay") < svg.index("prefers-reduced-motion")  # first frame = the finished run
     frames = rf.re.findall(r"@keyframes c\d+\{0%,[\d.]+%\{transform:translateX\(0\);opacity:(\d)", svg)
     assert frames == ["1", "0"], frames
 

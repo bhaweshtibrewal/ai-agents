@@ -605,7 +605,7 @@ def term_svg(steps: list[dict], title: str, accent: str, cols=84, font=15.0, ani
         if si < len(steps) - 1:
             rows.append(("gap", "", t, 0))
             t += .9
-    total = t + 5.0
+    total = t + 11.0  # the finished run stays on screen for 11 seconds before it plays again
     w = pad * 2 + cols * cw
     h = bar + pad * .7 + len(rows) * lh + pad * .6
     mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -630,6 +630,8 @@ def term_svg(steps: list[dict], title: str, accent: str, cols=84, font=15.0, ani
                 css.append(f".c{i}{{animation:c{i} {total:.2f}s linear infinite}}@keyframes c{i}{{{wait or '0%,'}{p + (.01 if wait else 0):.3f}%{{transform:translateX(0);opacity:1;animation-timing-function:steps({len(text)},end)}}"
                            f"{p2:.3f}%{{transform:translateX({n(tw)}px);opacity:1}}{p2 + .01:.3f}%,100%{{transform:translateX({n(tw)}px);opacity:0}}}}")
     if animated:
+        # start on the finished run: a reader who scrolls past must never meet an empty box
+        css.append(f"[class^=r],[class^=c]{{animation-delay:-{t + .3:.2f}s}}")
         css.append("@media (prefers-reduced-motion:reduce){[class^=r]{animation:none;opacity:1}[class^=c]{display:none}}")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(w)}" height="{n(h + foot)}" viewBox="0 0 {n(w)} {n(h + foot)}" role="img" aria-label="{escape(title)}: a captured terminal run">'
             f'<style>text{{font-family:{mono};font-size:{n(font)}px}}{"".join(css)}</style>'

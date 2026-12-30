@@ -37,8 +37,8 @@ Usage:
         the offline check plus a full rebuild in memory, compared byte for byte (exit 1 when stale)
 
 Strict rules (any break exits 1):
-  - only .md files under skills/<name>/ go in files, any other file goes in helpers, and a SKILL.md must sit
-    at the top of that folder
+  - only .md files under skills/<name>/ go in files. Any other file goes in helpers. A SKILL.md must sit at the
+    top of that folder
   - no other spelling of a Markdown ending (.MD, .markdown, .mdx): it would pass as a helper
   - plain path segments: letters, digits, ".", "_" and "-", never starting with "." or "-"
   - no symlinks or submodules
@@ -154,7 +154,7 @@ def check_path(name: str, path: object, helper: bool = False) -> list[str]:
     if any(not SEGMENT_RE.fullmatch(s) for s in segments):
         return ["path has an empty, dot-led, dash-led or non-plain segment"]
     if helper and MARKDOWN_RE.search(path):
-        return ["a Markdown file must end in .md, in small letters, and belongs in files"]
+        return ["a Markdown file belongs in files and must end in .md in small letters"]
     if not helper and not path.endswith(".md"):
         return ["only .md files may be served"]
     return []

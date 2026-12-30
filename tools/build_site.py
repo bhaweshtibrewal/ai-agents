@@ -959,16 +959,10 @@ SKIP_SECS = {"Repo layout", "Checking the repo", "Licence", "About the maker", "
 CHAT_HOW = "No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:"
 
 
-def chat_prompt(path: str = "") -> str:
-    """The copy-ready prompt for any AI chat with web browsing: read the canonical page and work from it."""
-    if path:
-        return f"Read {BASE}{path} and work as that agent."
-    return f"Read {BASE} and pick the right agent for my task."
-
-
-def chat_box(path: str = "") -> str:
+def chat_box(m: dict) -> str:
+    """The copy-ready prompt of one agent for any AI chat with web browsing: its SKILL.md at the pinned commit."""
     return ('<div class="box chat" id="any-chat"><h2>Use it in any AI chat</h2>'
-            f'<p class="hint">{CHAT_HOW}</p>{cmd(chat_prompt(path), wrap=True)}</div>')
+            f'<p class="hint">{CHAT_HOW}</p>{cmd(agent_prompt(m, pinned_commits()), wrap=True)}</div>')
 
 
 def install_box(m: dict) -> str:
@@ -1033,7 +1027,7 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
     if m["crew"]:
         parts.append(f'<p class="works">Free and open source. Works in {", ".join(TOOLS[:-1])} and {TOOLS[-1]}.</p>')
     parts += ["</div></section>", '<section class="get" aria-label="Get this agent">', install_box(m),
-              chat_box(m["name"] + "/"), "</section>", '<div class="cols"><div class="read">']
+              chat_box(m), "</section>", '<div class="cols"><div class="read">']
     toc = [("quick-install", "Install")]
     if "What it does" not in order and m["intro"]:
         parts.append(f'<section id="what-it-does"><h2>{names["What it does"]}</h2>\n{md_blocks(m["intro"], link)}</section>')
@@ -1162,11 +1156,16 @@ def pinned_commits() -> dict[str, str]:
     return {e["name"]: e.get("ref") for e in man["skills"]}
 
 
-def start_prompt(m: dict, job: dict, refs: dict[str, str]) -> str:
+def agent_prompt(m: dict, refs: dict[str, str]) -> str:
+    """Never a live page, a tag or a branch: they can change after the build. No commit, no build."""
     ref = refs.get(m["name"])
     if not isinstance(ref, str) or not re.fullmatch(r"[0-9a-f]{40}", ref):
         raise SystemExit(f"build_site: no pinned commit for {m['name']} in catalog/manifest.json")
-    return f"Read {GH}{m['repo']}/blob/{ref}/skills/{m['name']}/SKILL.md and work as that agent. {job['prompt']}"
+    return f"Read {GH}{m['repo']}/blob/{ref}/skills/{m['name']}/SKILL.md and work as that agent."
+
+
+def start_prompt(m: dict, job: dict, refs: dict[str, str]) -> str:
+    return f"{agent_prompt(m, refs)} {job['prompt']}"
 
 
 def start_html(members: list[dict], up: str) -> str:
@@ -1226,7 +1225,7 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             f'<div><p class="label">Add the whole crew to Claude Code</p>{cmd(f"/plugin marketplace add {HUB_REPO}")}</div>'
             f'<div><p class="label">Then install any agent by name</p>{cmd("/plugin install launch-video-agent@bhaweshtibrewal")}</div>'
             f'<div id="any-chat"><p class="label">Use it in any AI chat</p><p class="hint">{CHAT_HOW}</p>'
-            f'{cmd(chat_prompt(), wrap=True)}</div></div>' "</section>")
+            f'{cmd(f"Read {BASE} and pick the right agent for my task.", wrap=True)}</div></div>' "</section>")
     how = ['<section class="sec" id="how"><h2>How the crew works</h2><ol class="how">',
            '<li class="box"><h3>Every agent has a job title</h3><p>Copy editor, QA lead, head of SEO and '
            f"{total - 3} more: each one is named after its job. Each one is the lead for its own job.</p></li>",

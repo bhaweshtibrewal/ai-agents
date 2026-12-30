@@ -236,10 +236,12 @@ def test_forms_when_signup_open() -> None:
 
 
 def test_any_chat_prompt() -> None:
-    """Every member page carries the no-install chat prompt with its own canonical URL, right under the install line."""
+    """Every member page carries the no-install chat prompt, right under the install line. It names the SKILL.md at
+    the commit the manifest pins, never a live page."""
+    refs = {e["name"]: e["ref"] for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]}
     for s in CATALOG["skills"]:
         page = FILES[f"{s['name']}/index.html"]
-        want = f"<pre><code>Read {bs.BASE}{s['name']}/ and work as that agent.</code></pre>"
+        want = f"<pre><code>Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent.</code></pre>"
         assert want in page, s["name"]
         assert f'<link rel="canonical" href="{bs.BASE}{s["name"]}/">' in page, s["name"]
         assert page.index('id="quick-install"') < page.index('id="any-chat"') < page.index('class="cols"'), s["name"]
@@ -272,11 +274,14 @@ def test_every_link_to_a_skill_file_is_pinned() -> None:
         for ref, name in re.findall(r"Read https://(?:github\.com|raw\.githubusercontent\.com)/[\w.-]+/[\w.-]+/(?:blob/|raw/)?([^/\s]+)/skills/([a-z0-9-]+)/SKILL\.md", text):
             assert ref == refs[name], (rel, name, ref)
             seen += 1
-    assert seen >= 10, seen
+    assert seen >= 10 + len(CATALOG["skills"]), seen
+    for rel, text in [*FILES.items(), ("README.md", readme)]:
+        for url in re.findall(r"Read (\S+) and work as", text):
+            assert re.fullmatch(r"https://github\.com/[\w./-]+/blob/[0-9a-f]{40}/skills/[a-z0-9-]+/SKILL\.md", url), (rel, url)
     row = {"name": "ux-writer-agent", "repo": "o/r", "version": "1.0.0"}
     for bad in ({}, {"ux-writer-agent": None}, {"ux-writer-agent": "main"}, {"ux-writer-agent": "v1.0.0"}, {"ux-writer-agent": "a" * 39}):
         try:
-            bs.start_prompt(row, {"prompt": "x"}, bad)
+            bs.agent_prompt(row, bad)
         except SystemExit as e:
             assert "no pinned commit" in str(e)
         else:

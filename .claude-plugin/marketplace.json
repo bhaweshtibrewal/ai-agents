@@ -400,7 +400,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/data-analyst-agent",
-        "sha": "de2a59562b82edc68a6549910c1e8c73f2d18b8b"
+        "sha": "54dd48d37858a962090d338cb630cb45a183a60f"
       },
       "description": "Writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI report with a leader summary.",
       "category": "product"

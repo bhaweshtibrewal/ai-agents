@@ -1625,14 +1625,14 @@
     {
       "name": "data-analyst-agent",
       "repo": "bhaweshtibrewal/data-analyst-agent",
-      "version": "0.1.0",
-      "ref": "de2a59562b82edc68a6549910c1e8c73f2d18b8b",
+      "version": "0.1.1",
+      "ref": "54dd48d37858a962090d338cb630cb45a183a60f",
       "kind": "instructions",
-      "bundle_sha256": "1eaef7092fd64490c8557538f69fd9d9f4389f4e9af42b17848713610f19ad48",
+      "bundle_sha256": "770f4ae5b3d7567548b479da851a85dad763e8db0249df5c424151a0ac96044c",
       "files": [
         {
           "path": "skills/data-analyst-agent/SKILL.md",
-          "sha256": "28df06b1008088bdfea3a8a2fbc92cfb0095f1198193848fb53514ef079d133e",
+          "sha256": "0783f53705f346d2f7185cf81a759aa0d0e5989344c5017451aece1a6906e021",
           "bytes": 12095
         },
         {

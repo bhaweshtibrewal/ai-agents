@@ -1647,7 +1647,7 @@
       "description": "Writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI report with a leader summary.",
       "area": "product",
       "status": "live",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "keywords": [
         "AI data analyst",
         "read-only SQL",

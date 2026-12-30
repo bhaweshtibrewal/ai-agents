@@ -216,7 +216,11 @@ def test_forms_when_signup_open() -> None:
     for text in (home, page):
         assert text.count('href="https://example.com/privacy/"') >= 1
         assert 'name="consent" required' in text and 'name="website"' in text
-        assert "<script src" not in text, "no external scripts"
+        # the one outside script: Cloudflare Turnstile, exactly once, only on pages with a form
+        assert text.count(bs.TURNSTILE_TAG) == 1, "Turnstile script once"
+        assert "<script src" not in text.replace(bs.TURNSTILE_TAG, ""), "no other external scripts"
+        assert text.count('class="cf-turnstile"') == text.count("<form"), "a Turnstile check in every form"
+        assert "o.turnstile=o['cf-turnstile-response']" in text and "turnstile.reset(w)" in text
         assert len(text.encode()) <= 80 * 1024
         assert EM not in text and "border-left" not in text
     # a half-open config (endpoint but no privacy notice) still renders nothing
@@ -248,8 +252,10 @@ def test_design_pieces() -> None:
     for rel, page in FILES.items():
         if not rel.endswith(".html"):
             continue
+        if "<form" not in page:
+            assert bs.TURNSTILE_TAG not in page, (rel, "Turnstile only on pages with a form")
         for b in banned:
-            assert b not in page, (rel, b)
+            assert b not in page.replace(bs.TURNSTILE_TAG, "", 1), (rel, b)
         assert page.count("<style>") <= 2 and "prefers-color-scheme:dark" in page, rel
         if rel == "privacy/index.html":
             continue  # a plain document: no swarm, no maker block

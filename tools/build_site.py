@@ -64,6 +64,10 @@ def url_patterns() -> list[str]:
 MAKER_HTML = ""  # set by build() from README.md
 # Opt-in sign-up and the help form (his ask 30 Dec 11:59: opt-in only; privacy notice approved 30 Dec 13:31, "privacy
 # ok"). While either is empty the site renders no form at all.
+# Cloudflare Turnstile (managed mode, widget "AI agents forms", hostnames bhaweshtibrewal.com + bhaweshtibrewal.github.io).
+# The site key is public. Its script is the one outside script the site loads, and only on pages with a form.
+TURNSTILE_SITE_KEY = "0x4AAAAAAHJNrl0sUdFnrGQz"
+TURNSTILE_TAG = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
 SIGNUP_URL = "https://signup.xtarvrse.com"  # the crew-signup Worker on its custom domain (https only)
 PRIVACY_PATH = "privacy/"
 PRIVACY_URL = DEFAULT_BASE + PRIVACY_PATH    # the published notice the consent boxes link to; follows --base
@@ -391,14 +395,15 @@ FORM_CSS = """.crew-form{border:1px solid var(--line);border-radius:12px;backgro
 CSS += _min(FORM_CSS)
 
 FORM_JS = """<script>
-(function(){var ep=%s;[].forEach.call(document.querySelectorAll('form[data-crew]'),function(f){f.addEventListener('submit',function(e){
+(function(){var ep=%s;function rs(w){try{if(w&&window.turnstile)window.turnstile.reset(w)}catch(e){}}[].forEach.call(document.querySelectorAll('form[data-crew]'),function(f){f.addEventListener('submit',function(e){
 e.preventDefault();var o={},m=f.querySelector('.msg'),k=f.getAttribute('data-crew');
 [].forEach.call(f.elements,function(x){if(x.name)o[x.name]=x.type==='checkbox'?x.checked:x.value});
+var w=f.querySelector('.cf-turnstile');if(w){o.turnstile=o['cf-turnstile-response']||'';delete o['cf-turnstile-response']}
 if(k==='lead')o.source_repo=f.getAttribute('data-repo');else o.source='site';m.textContent='Sending';
 fetch(ep+'/'+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)})
 .then(function(r){return r.json().catch(function(){return {}})})
-.then(function(j){m.textContent=j.message||j.error||'Something went wrong. Try again later.';if(j.ok)f.reset()})
-.catch(function(){m.textContent='Could not send. Try again later.'})});
+.then(function(j){m.textContent=j.message||j.error||'Something went wrong. Try again later.';if(j.ok)f.reset();rs(w)})
+.catch(function(){m.textContent='Could not send. Try again later.';rs(w)})});
 var b=f.querySelector('button[type=submit]');if(b)b.disabled=false})})();
 </script>"""
 
@@ -409,7 +414,18 @@ def signup_open() -> bool:
 
 
 def form_js() -> str:
-    return FORM_JS % json.dumps(SIGNUP_URL.rstrip("/")) if signup_open() else ""
+    """The form script, plus the Turnstile script when a site key is set (only pages with a form call this)."""
+    if not signup_open():
+        return ""
+    tag = TURNSTILE_TAG + "\n" if TURNSTILE_SITE_KEY else ""
+    return tag + FORM_JS % json.dumps(SIGNUP_URL.rstrip("/"))
+
+
+def turnstile_box() -> str:
+    """The Turnstile check inside a form (empty without a site key). Tokens are single use: FORM_JS resets it after each send."""
+    if not TURNSTILE_SITE_KEY:
+        return ""
+    return f'<div class="cf-turnstile" data-sitekey="{html.escape(TURNSTILE_SITE_KEY)}" data-size="flexible"></div>'
 
 
 # With JavaScript off the buttons stay disabled (FORM_JS enables them once its handler is on), so a browser never sends
@@ -441,7 +457,7 @@ def join_box() -> str:
             '<label>Company (optional) <input type="text" name="company" maxlength="120" autocomplete="organization"></label>'
             f'{_hp()}<label class="consent"><input type="checkbox" name="consent" required>I agree to get emails about new '
             f'AI agents and to the <a href="{priv}">privacy notice</a>. I can unsubscribe at any time.</label>'
-            '<button type="submit" disabled>Get new agents first</button>'
+            f'{turnstile_box()}<button type="submit" disabled>Get new agents first</button>'
             f'{NOSCRIPT}<p class="msg" aria-live="polite"></p></form></section>')
 
 
@@ -464,7 +480,7 @@ def lead_box(repo: str) -> str:
             '<label>What do you need? <textarea name="need" required maxlength="2000" rows="4"></textarea></label>'
             f'{_hp()}<label class="consent"><input type="checkbox" name="consent" required>I agree that my details are used '
             f'to reply to me, as the <a href="{priv}">privacy notice</a> says.</label>'
-            '<button type="submit" disabled>Send</button>'
+            f'{turnstile_box()}<button type="submit" disabled>Send</button>'
             f'{NOSCRIPT}<p class="msg" aria-live="polite"></p></form></section>')
 
 

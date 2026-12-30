@@ -38,6 +38,7 @@ After you sign up we send one email with a link. You are on the list only after 
 - Stored in a Cloudflare D1 database run by Cloudflare, Inc. on our behalf. The database is set to Cloudflare's European Union jurisdiction, which keeps where it runs and stores data within the European Union.
 - Emails are sent through Resend from an xtarvrse.com address. Resend receives your email address and the email text so it can deliver it.
 - Help requests may be forwarded by email to {FIRST} so he can reply.
+- To stop automated sign-ups, the forms on our site may run a Cloudflare Turnstile check, which Cloudflare, Inc. processes under its own privacy policy.
 No one else receives your details.
 
 ## How long we keep it

@@ -226,7 +226,7 @@ def test_validate_offline():
 
 
 def test_unicode_gate():
-    for ch in ("\ufe0f", "\U000e0100", "\U000e0041", "\u202e", "\x07", "\ufeff", "\ue000", "\u200b"):
+    for ch in ("\ufe0f", "\U000e0100", "\U000e0041", "\u202e", "\x07", "\ufeff", "\ue000", "\u200b", "\u3164", "\uffa0", "\u034f", "\u115f", "\u17b4", "\U000e01f0"):
         assert bm.gate_problems("u.md", f"text{ch}text\n".encode()), repr(ch)
     assert bm.gate_problems("u.md", "tab\tand line\r\nok, caf\u00e9, \u2713 done\n".encode()) == []
     repo = make_repo(files={"SKILL.md": "# x\n", "bad.md": "hidden\U000e0041\U000e0042 tag text\n"})

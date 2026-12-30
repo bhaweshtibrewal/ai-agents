@@ -185,6 +185,7 @@ tools/build_readme.py             rebuilds the table, the install line and the m
 tools/build_manifest.py           builds and checks catalog/manifest.json from the skill repos
 tools/pin_release.py              puts released versions of the agents into catalog/skills.json
 tools/auto_publish.py             brings new agent releases into this hub every hour (.github/workflows/auto-publish.yml)
+catalog/approved.txt              releases with changed code that the maintainer approved by hand, one commit a line
 tools/new_skill.py                scaffolds a new skill repo from templates/skill-repo/
 tools/apply_seo.py                applies the README design and search skin (--seo-only: search blocks only)
 tools/check_repo.py               lint: leaks, ids, contact details, house style

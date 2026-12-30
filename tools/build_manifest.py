@@ -41,12 +41,12 @@ Strict rules (any break exits 1):
   - no two paths that differ only by case
   - the repo's .claude-plugin/plugin.json name and version equal to the catalogue
   - a plugin-with-hooks skill must carry an install_note
-  - the content gate below
+  - the content gate below, on the served files and on the repo's README.md: the hub's pages are built from it
 
 Content gate (the MCP build runs its own copy too): no invisible, control, private-use or unassigned
 character (Unicode categories Cf, Co, Cn and Cc other than tab, newline and carriage return; this covers
-zero-width and bidi controls, tag characters U+E0000 to U+E007F and the BOM), no variation selector
-(U+FE00 to U+FE0F, U+E0100 to U+E01EF), no HTML comments, no <script, no base64-like run over 200
+zero-width and bidi controls, tag characters U+E0000 to U+E007F and the BOM), no other default-ignorable
+character (variation selectors, the Hangul fillers and the like, which show nothing), no HTML comments, no <script, no base64-like run over 200
 characters, no download piped or substituted into a shell or interpreter and no "ignore previous
 instructions" style phrase. A hit names the file and the rule, never the text.
 
@@ -140,12 +140,17 @@ def check_path(name: str, path: object) -> list[str]:
     return []
 
 
+# Unicode's Default_Ignorable_Code_Point outside the categories below: they show nothing, whatever their category says.
+IGNORABLE = ((0x034F, 0x034F), (0x115F, 0x1160), (0x17B4, 0x17B5), (0x180B, 0x180F), (0x3164, 0x3164), (0xFE00, 0xFE0F),
+             (0xFFA0, 0xFFA0), (0xE0000, 0xE0FFF))
+
+
 def bad_char(ch: str) -> bool:
-    """True for a character the gate refuses: invisible, control, private-use, unassigned or a variation selector."""
+    """True for a character the gate refuses: invisible, control, private-use, unassigned or default-ignorable."""
     o = ord(ch)
     if ch in "\n\t\r":
         return False
-    if 0xFE00 <= o <= 0xFE0F or 0xE0100 <= o <= 0xE01EF or 0xE0000 <= o <= 0xE007F:
+    if any(a <= o <= b for a, b in IGNORABLE):
         return True
     return unicodedata.category(ch) in ("Cf", "Co", "Cn", "Cc", "Cs")
 
@@ -263,6 +268,10 @@ def read_entry(skill: dict, roots: list[pathlib.Path]) -> dict:
         problems.append(f"skill is {total} bytes, over the {MAX_SKILL} byte cap")
     if len(files) > MAX_FILES:
         problems.append(f"skill has {len(files)} files, over the {MAX_FILES} file cap")
+
+    # Not served and not hashed, but the hub's pages carry its text and its install lines.
+    if _git(repo, "ls-tree", "--name-only", ref, "--", "README.md"):
+        problems.extend(gate_problems("README.md", _git(repo, "cat-file", "blob", f"{ref}:README.md")))
 
     try:
         plugin = json.loads(_git(repo, "show", f"{ref}:.claude-plugin/plugin.json"))

@@ -5,8 +5,10 @@ name: auto-publish
 # OFF switch: the repo variable AUTO_PUBLISH. Only the word "on" lets a run commit, tag or write an issue. With anything
 # else every run just reports what it would do. A run by hand is a dry run unless its box is unticked.
 #
-# What it may take in, and what it never does, is written at the top of tools/auto_publish.py. In short: only a release
-# whose own CI is green and whose files pass the content checks. No code from another repo runs here, in any job.
+# What it may take in, and what it never does, is written at the top of tools/auto_publish.py. In short: only a release on
+# the main branch whose own CI is green, whose files pass the content checks and in which only text and pictures changed. A
+# release that changes anything that can run waits in the one issue until its commit stands in catalog/approved.txt. No code
+# from another repo runs here, in any job.
 # Text from other repos travels in files between the jobs. The only outputs are a word, a tag and a hash.
 
 on:
@@ -33,7 +35,7 @@ jobs:
   look:
     if: github.repository == 'bhaweshtibrewal/ai-agents' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
     outputs:

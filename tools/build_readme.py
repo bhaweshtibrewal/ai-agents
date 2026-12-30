@@ -100,6 +100,8 @@ def load_catalog() -> dict:
                 problems.append(f"{where}: {f} must be one line of text")
         if "type" in s and s["type"] not in TYPES:
             problems.append(f"{where}: type must be one of {sorted(TYPES)}")
+        if "install_cmd" in s and not install_ok(s):
+            problems.append(f"{where}: install_cmd must be 'npx skills add <its repo>' or '/plugin marketplace add <its repo>' and '/plugin install <its name>@<marketplace>'")
         if "owner" in s and not ok(re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}"), s["owner"], 39):
             problems.append(f"{where}: owner must be a GitHub user or organisation name")
         if "job_title" in s and (not isinstance(s["job_title"], str) or "\n" in s["job_title"] or "|" in s["job_title"]):
@@ -113,6 +115,12 @@ def load_catalog() -> dict:
     if problems:
         sys.exit("build_readme: catalog problems:\n  " + "\n  ".join(problems))
     return data
+
+
+def install_ok(s: dict) -> bool:
+    """True when install_cmd names this member and its own repo, and holds nothing else."""
+    repo, name = re.escape(str(s.get("repo"))), re.escape(str(s.get("name")))
+    return ok(re.compile(rf"npx skills add {repo}|/plugin marketplace add {repo}\n/plugin install {name}@{NAME_RE.pattern}"), s["install_cmd"], 400)
 
 
 def ok(pattern: re.Pattern, value: object, max_len: int = 200) -> bool:

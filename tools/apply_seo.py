@@ -295,7 +295,7 @@ def gather(repo: pathlib.Path, catalog: dict[str, dict], date: str | None) -> di
         tagline = short.split(":")[0] if 20 <= len(short.split(":")[0]) <= 90 else first_sentence(short)
         tagline = tagline.rstrip(".")
         derived.append("tagline")
-    install_cmd = entry.get("install_cmd") or f"npx skills add {owner}/{name}"
+    install_cmd = (entry.get("install_cmd") or f"npx skills add {owner}/{name}").splitlines()[0]
 
     old = {k: b for k, b in sections(readme).items() if "{{" not in b}
     skill_sec = sections(skill)

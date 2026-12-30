@@ -733,9 +733,10 @@ def crew_dir(crew_root: pathlib.Path, name: str) -> pathlib.Path | None:
 
 def load(crew_root: pathlib.Path) -> tuple[dict, list[dict]]:
     cat = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
-    names = {s["name"] for s in cat["skills"]}
+    live = [s for s in cat["skills"] if s["status"] == "live"]  # a coming-soon member has no page yet
+    names = {s["name"] for s in live}
     members, missing = [], []
-    for s in cat["skills"]:
+    for s in live:
         d = crew_dir(crew_root, s["name"])
         if d is None:
             missing.append(s["name"])
@@ -750,7 +751,7 @@ def load(crew_root: pathlib.Path) -> tuple[dict, list[dict]]:
             for n in re.findall(r"`([a-z0-9-]+)`", src):
                 if n in names and n != s["name"] and n not in hand:
                     hand.append(n)
-        install = first_code(secs.get("Quick install", "")) or (s.get("install_cmd") or "") or f"npx skills add {s['repo']}"
+        install = s.get("install_cmd") or f"npx skills add {s['repo']}"  # from the catalogue, which checks it. Never README text
         role = s.get("job_title") or re.sub(r" Agent$", "", s["title"])
         crew = s.get("type", "crew") == "crew"
         if crew:
@@ -939,16 +940,15 @@ def chat_box(path: str = "") -> str:
 
 
 def install_box(m: dict) -> str:
-    """The install lines as tabs, one per tool family. Every line is taken from the member's own README."""
-    secs, name = m["secs"], m["name"]
+    """The install lines as tabs, one per tool family. Every line is made from the catalogue, none from the member's README."""
+    secs, name, repo = m["secs"], m["name"], m["repo"]
     tabs = [("npx" if m["install"].startswith("npx") else "Claude Code", "Install in one line", m["install"])]
-    line = f"/plugin install {name}@bhaweshtibrewal"
-    if line in secs.get("Install", "") and line not in m["install"]:
-        tabs.append(("Claude Code", "Add the crew marketplace, then install this agent",
-                     f"/plugin marketplace add {HUB_REPO}\n{line}"))
-    shared = first_code(secs.get("Use it with", ""))
-    if ".agents/skills" in shared:
-        tabs.append(("Codex, Cursor, Copilot", "One copy into the shared .agents/skills folder", shared))
+    if m["install"].startswith("npx"):
+        folder = repo.split("/")[1]
+        tabs += [("Claude Code", "Add the crew marketplace, then install this agent",
+                  f"/plugin marketplace add {HUB_REPO}\n/plugin install {name}@bhaweshtibrewal"),
+                 ("Codex, Cursor, Copilot", "One copy into the shared .agents/skills folder",
+                  f"git clone https://github.com/{repo}\nmkdir -p ~/.agents/skills && cp -R {folder}/skills/{name} ~/.agents/skills/")]
     out = ['<div class="box tabs" id="quick-install">', "<h2>Install it</h2>"]
     for i, (lab, _, _) in enumerate(tabs, 1):
         out.append(f'<input type="radio" name="tab" id="t{i}"{" checked" if i == 1 else ""}><label for="t{i}">{lab}</label>')

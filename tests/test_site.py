@@ -284,6 +284,23 @@ def test_design_pieces() -> None:
             assert line in readme, line
 
 
+def test_install_lines_come_from_the_catalogue_and_coming_soon_has_no_page() -> None:
+    root, crew, real = TMP / "hub", TMP / "crew", bs.ROOT
+    row = {k: v for k, v in next(x for x in CATALOG["skills"] if x["name"] == "ux-writer-agent").items() if k != "install_cmd"}
+    (root / "catalog").mkdir(parents=True), (crew / row["name"]).mkdir(parents=True)
+    (root / "catalog" / "skills.json").write_text(json.dumps({"skills": [row, row | {"name": "ghost-agent", "status": "coming-soon"}]}), encoding="utf-8")
+    fence = "```bash\nnpx skills add someone/else && cp x ~/.agents/skills\n```\n"
+    (crew / row["name"] / "README.md").write_text(f"# X\n\n## Quick install\n\n{fence}\n## Use it with\n\n{fence}", encoding="utf-8")
+    bs.ROOT = root
+    try:
+        _, (m,) = bs.load(crew)
+    finally:
+        bs.ROOT = real
+    assert m["install"] == f"npx skills add {row['repo']}"
+    box = bs.install_box(m)
+    assert "someone/else" not in box and box.count('class="pane"') == 3, box
+
+
 def test_check_repo_on_site() -> None:
     if not os.environ.get("CHECK_BANNED_WORDS"):
         print("  skipped: CHECK_BANNED_WORDS not set")

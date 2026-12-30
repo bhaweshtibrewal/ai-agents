@@ -8,11 +8,19 @@
     python3 -I tools/auto_publish.py issue --state DIR [--dry-run]         # the one open issue: open, update or close
 
 look reads the tags of every live member with git ls-remote (no API call) and asks the API for the CI only of a tag that
-is newer than the pin. A member is left at its old pin when the tag of its pin moved, when the CI of the new tag is not
-green on main or when the new release fails the content checks of tools/build_manifest.py. The others go on.
+is newer than the pin. A member is left at its old pin when the tag of its pin moved, when its repo has a tag called
+main, when the new commit is not in the history of its main branch, when its CI there is not green or when the new
+release fails the content checks of tools/build_manifest.py, README.md included. The others go on.
 
-A new member comes in only by a person: a commit that sets it live in catalog/skills.json. It has no old pin to stay
-at, so nothing is built until its first release is good.
+A release goes in by itself only when every file that differs between the old and the new commit is text or a picture
+(TEXT below, plus the version alone in plugin.json), none of that text can run anything and no install line is new. All
+else is held for the owner: scripts, hooks, tests, workflows, links, new kinds of files, every member of the kind
+plugin-with-hooks and every new member. The one issue lists it with the compare link. The owner says yes with one line
+in catalog/approved.txt, the member and the full commit. That opens this gate for that very commit and no other gate. A
+build can not change that file.
+
+A new member is one the catalogue has and the manifest has not. It joins, and turns live, when its release is approved
+and good. Until then the others are built without it, and one that was set live by hand goes back to coming-soon.
 
 No code of a member is ever run and no member is ever checked out: files are read as git objects at the exact commit,
 and only README.md and SKILL.md are written to disk, as plain files. All text of a member is data. What reaches a report
@@ -34,6 +42,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -56,6 +65,19 @@ TITLE = "Auto publish needs a look"
 MAY_CHANGE = re.compile(r"(catalog/(skills|manifest)\.json|README\.md|llms\.txt|CITATION\.cff|\.github/repo-meta\.json|"
                         r"\.claude-plugin/marketplace\.json|docs/[A-Za-z0-9._/-]+|assets/[A-Za-z0-9._-]+\.(svg|png)|tools/hub-face/drawn\.json)")
 PAGE_MAX = 1024 * 1024
+APPROVED = ROOT / "catalog" / "approved.txt"
+# what a release may change without the owner, {name} is the member. An allowlist: a file that is not named here waits.
+_SEG = r"[A-Za-z0-9][A-Za-z0-9._-]*"
+TEXT = rf"(?:{_SEG}\.md|CHANGELOG|llms\.txt|CITATION\.cff|(?:skills/{{name}}|docs|examples)/(?:{_SEG}/)*{_SEG}\.md)"
+PICTURE = re.compile(rf"assets/(?:{_SEG}/)*{_SEG}\.(svg|png|jpg|jpeg|gif|webp)")
+MAGIC = {"png": b"\x89PNG\r\n\x1a\n", "jpg": b"\xff\xd8\xff", "jpeg": b"\xff\xd8\xff", "gif": b"GIF8", "webp": b"RIFF"}
+HELD_MAX = 40  # an issue holds 65,536 characters
+PLUGIN = ".claude-plugin/plugin.json"
+SVG = "{http://www.w3.org/2000/svg}"
+SVG_TAGS = set("svg g defs title desc style rect circle ellipse line polyline polygon path text tspan clipPath mask pattern use linearGradient radialGradient stop".split())
+# Claude Code runs these when it loads a skill, before any model reads it: !`command` and a ```! block
+RUNS = re.compile(r"(?:^|[\s(])!`[^`\n]|^\s*(?:```|~~~)\s*!", re.M)
+INSTALLS = re.compile(r"\b(?:npx|npm|pnpm|yarn|bunx?|uvx?|pipx?3?|brew|apt|apt-get|cargo|docker|gh|git|curl|wget|iwr|irm)\s+\S|/plugin\b|\bplugin\s+(?:marketplace|install)\b|\bcp\s+-|\bsudo\b", re.I)
 
 
 class Stop(Exception):
@@ -120,8 +142,22 @@ def api(path: str, body: dict | None = None, method: str | None = None):
         time.sleep(2 * (i + 1))
 
 
+def on_main(repo: str, sha: str, crew: pathlib.Path) -> bool:
+    """True when this commit is in the history of the branch refs/heads/main. Only commits are read, in a folder of their own."""
+    d = crew / ".main" / repo.split("/")[1]
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", "--bare", "--template=", str(d)], env=git_env(), check=True, capture_output=True)
+    if remote_git("fetch", "-q", "--no-tags", "--filter=tree:0", f"{GITHUB}{repo}", "+refs/heads/main:refs/heads/main", cwd=d) is None:
+        raise BM.ManifestError("its main branch could not be read")
+    r = subprocess.run(["git", "-C", str(d), "rev-list", "refs/heads/main"], env=git_env(), check=True, capture_output=True, text=True)
+    return sha in r.stdout.split()
+
+
 def ci_state(repo: str, sha: str) -> str:
-    """green, red, running or none: the newest run of the member's own check.yml for a push of this commit to main."""
+    """green, red, running or none: the newest run of the member's own check.yml for a push of this commit to main. GitHub writes
+    a tag called main in head_branch too, so on_main() is the proof of the branch."""
     runs = api(f"repos/{repo}/actions/runs?head_sha={sha}&event=push&per_page=100").get("workflow_runs", [])
     mine = [r for r in runs if r.get("path") == CI_FILE and r.get("head_branch") == "main" and r.get("head_sha") == sha and r.get("event") == "push"]
     if not mine:
@@ -168,12 +204,108 @@ def checked(entry: dict, version: str, sha: str, crew: pathlib.Path) -> dict:
     return new
 
 
+# ---------- what may go in without the owner ----------
+
+def approvals(names: set[str]) -> tuple[dict[str, set[str]], list[int]]:
+    """catalog/approved.txt: member -> the commits the owner approved, and the numbers of the lines that are not one."""
+    yes, odd = {}, []
+    for i, line in enumerate(APPROVED.read_text(encoding="utf-8").splitlines() if APPROVED.is_file() else [], 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        name, _, sha = line.strip().partition(" ")
+        if name in names and BM.REF_RE.fullmatch(sha.strip()):
+            yes.setdefault(name, set()).add(sha.strip())
+        else:
+            odd.append(i)
+    return yes, odd
+
+
+def _once(pairs):
+    if len({k for k, _ in pairs}) != len(pairs):
+        raise ValueError("a key twice")
+    return dict(pairs)
+
+
+def _picture_ok(path: str, data: bytes) -> bool:
+    """A picture that is what its name says. An SVG holds drawing elements only: no script, no handler, nothing from outside."""
+    kind = path.rpartition(".")[2]
+    if kind != "svg":
+        return data.startswith(MAGIC[kind])
+    try:
+        text = data.decode("utf-8")
+        if "<!" in text.replace("<!--", "") or "<?" in re.sub(r"\A<\?xml [^<>]*\?>", "", text):
+            return False
+        for e in xml.etree.ElementTree.fromstring(text).iter():
+            if not isinstance(e.tag, str) or not e.tag.startswith(SVG) or e.tag.removeprefix(SVG) not in SVG_TAGS:
+                return False
+            css = " ".join([*e.attrib.values(), e.text or ""] if e.tag == SVG + "style" else e.attrib.values())
+            if re.search(r"@import|\\|url\(\s*[\"']?(?!#)|javascript:", css, re.I):
+                return False
+            if any((k := a.rpartition("}")[2].lower()).startswith("on") or k in ("href", "src") and not v.startswith("#") for a, v in e.attrib.items()):
+                return False
+    except (UnicodeDecodeError, xml.etree.ElementTree.ParseError):
+        return False
+    return True
+
+
+def held(d: pathlib.Path, name: str, old: str, new: str) -> list[str]:
+    """Why the step from old to new needs the owner, one line for each file. Empty when all of it is text and pictures. d holds both."""
+    why = []
+    rows = BM._git(d, "diff-tree", "-r", "-z", "--raw", "--no-renames", "--no-abbrev", old, new).decode("utf-8", "replace").split("\0")
+    for meta, path in zip(rows[::2], rows[1::2]):
+        was, now, _, blob, what = meta.removeprefix(":").split(" ")
+        if not {was, now} <= {"100644", "000000"}:
+            why.append(f"{path}: a program, a link or a changed file mode")
+        elif path == PLUGIN and what == "M":
+            try:
+                a, b = (json.loads(BM._git(d, "cat-file", "blob", f"{c}:{path}"), object_pairs_hook=_once) for c in (old, new))
+                same = a | {"version": 0} == b | {"version": 0}
+            except (ValueError, TypeError):
+                same = False
+            if not same:
+                why.append(f"{path}: more than the version changed")
+        elif PICTURE.fullmatch(path):
+            if what != "D" and not _picture_ok(path, BM._git(d, "cat-file", "blob", blob)):
+                why.append(f"{path}: not a plain picture")
+        elif not re.fullmatch(TEXT.replace("{name}", re.escape(name)), path):
+            why.append(f"{path}: not a text file")
+        elif what != "D":
+            data = BM._git(d, "cat-file", "blob", blob)
+            if bad := BM.gate_problems(path, data):
+                why += bad
+            elif RUNS.search(data.decode("utf-8")):
+                why.append(f"{path}: a command that runs when the skill loads")
+            elif path == "README.md":
+                before = {" ".join(l.split()) for l in BM._git(d, "cat-file", "blob", f"{old}:{path}").decode("utf-8", "replace").splitlines()} if was != "000000" else set()
+                if any(INSTALLS.search(l) and " ".join(l.split()) not in before for l in data.decode("utf-8").splitlines()):
+                    why.append(f"{path}: a new or changed command line")
+    return why
+
+
+def needs_owner(entry: dict, pin: dict | None, sha: str, crew: pathlib.Path) -> list[str]:
+    """Why this release waits for the owner, empty when it goes in by itself. checked() has put the new commit into crew."""
+    if not pin:
+        return ["a new member: nothing of it was checked before"]
+    d = crew / entry["repo"].split("/")[1]
+    version = json.loads(BM._git(d, "cat-file", "blob", f"{sha}:{PLUGIN}"))["version"]
+    kinds = {pin.get("kind"), BM.read_entry(entry | {"version": version}, [crew])["kind"]}
+    why = [] if kinds == {"instructions"} else ["it ships hooks or other parts that run"]
+    if remote_git("fetch", "-q", "--depth", "1", "--no-tags", f"{GITHUB}{entry['repo']}", pin["ref"], cwd=d) is None:
+        return why + ["the old commit is gone, so the two can not be compared"]
+    return why + held(d, entry["name"], pin["ref"], sha)
+
+
 def look(catalog: dict, manifest: dict, tags: dict[str, dict | None], crew: pathlib.Path) -> dict:
     """What a build would do. tags: member -> its tags on GitHub."""
     pins = {e["name"]: e for e in manifest["skills"]}
-    updates, refused, waiting, blocked = [], [], [], False
-    for s in BR.live(catalog):
-        name, pin, on = s["name"], pins.get(s["name"]), tags.get(s["name"])
+    yes, odd = approvals({s["name"] for s in catalog["skills"]})
+    bad_lines = [{"name": "catalog/approved.txt", "version": f"line {i}", "why": "is not one agent of the catalogue, a space and a full commit"} for i in odd]
+
+    def member(s: dict) -> tuple[list, ...]:
+        updates, refused, waiting, hold, blocked = found_all = [], [], [], [], []
+        name, pin, on, live = s["name"], pins.get(s["name"]), tags.get(s["name"]), s["status"] == "live"
+        if not live and (pin or not on):
+            return found_all  # just taken off the list, or coming soon without any release: nothing to say
 
         def no(version, why, where=refused, name=name):
             where.append({"name": name, "version": version, "why": safe(why)})
@@ -181,10 +313,12 @@ def look(catalog: dict, manifest: dict, tags: dict[str, dict | None], crew: path
         found = False
         if on is None:
             no(have, "its repo did not answer")
+        elif bad := {"main", "refs/heads/main"} & set(on):
+            no(have, f"its repo has a tag called {min(bad)}, which can pass for the branch. Delete that tag")
         elif pin and on.get("v" + have) != pin["ref"]:
             no(have, f"its tag v{have} no longer points at the commit that was checked. Nothing newer is taken until a person has looked")
         else:
-            floor = PR.number(have or s["version"])
+            floor = PR.number(have or s.get("version") or "0.0.0")
             newer = sorted((t for t in on if PR.TAG.fullmatch(t) and (PR.number(t) > floor or (not pin and PR.number(t) == floor))), key=PR.number, reverse=True)
             for tag in newer:
                 version, sha = tag[1:], on[tag]
@@ -195,19 +329,31 @@ def look(catalog: dict, manifest: dict, tags: dict[str, dict | None], crew: path
                     no(version, "its CI is red" if state == "red" else "it has no CI run on main for this commit")
                 else:
                     try:
+                        if not on_main(s["repo"], sha, crew):
+                            no(version, "its commit is not in the history of its main branch")
+                            continue
                         checked(s, version, sha, crew)
+                        if sha not in yes.get(name, ()) and (why := needs_owner(s, pin, sha, crew)):
+                            hold.append({"name": name, "version": version, "from": have, "repo": s["repo"], "ref": sha, "old": pin and pin["ref"],
+                                         "why": [safe(w, 160) for w in why[:5]] + ([f"and {len(why) - 5} more"] if len(why) > 5 else [])})
+                            continue
                     except BM.ManifestError as e:
                         no(version, e)
                         break
                     updates.append({"name": name, "from": have, "to": version, "ref": sha})
                     found = True
                     break
-            if not pin and not newer:
+            if live and not pin and not newer:
                 no(s["version"], "a new member without a release at or above this version")
-        blocked |= not pin and not found
+        if live and not pin and not found:
+            blocked.append(name)
+        return found_all
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        updates, refused, waiting, hold, blocked = ([x for part in parts for x in part] for parts in zip(*pool.map(member, catalog["skills"])))
+    refused = bad_lines + refused
     gone = sorted(set(pins) - {s["name"] for s in BR.live(catalog)})
-    return {"updates": updates, "gone": gone, "refused": refused, "waiting": waiting, "blocked": blocked, "red": [],
-            "changed": bool(updates or gone) and not blocked}
+    return {"updates": updates, "gone": gone, "refused": refused, "waiting": waiting, "held": hold, "blocked": blocked, "red": [],
+            "changed": bool(updates or gone)}
 
 
 def next_tag() -> str:
@@ -251,7 +397,11 @@ def build(plan: dict, state: pathlib.Path, work: pathlib.Path, full=False) -> bo
             except BM.ManifestError as e:
                 why = e
         raise Stop(f"{s['name']} at its pin: {safe(why)}")
-    live = [i for i, s in enumerate(catalog["skills"]) if s["status"] == "live"]
+    for s in catalog["skills"]:
+        if s["name"] in plan["blocked"]:
+            s["status"] = "coming-soon"  # it has no commit to build from, and the others do not wait for it
+    joins = {u["name"] for u in plan["updates"]}
+    live = [i for i, s in enumerate(catalog["skills"]) if s["status"] == "live" or s["name"] in joins]
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         for i, new in zip(live, pool.map(one, [catalog["skills"][i] for i in live])):
             catalog["skills"][i] = new
@@ -340,8 +490,18 @@ def lines(plan: dict) -> list[str]:
     for key, head in (("refused", "Kept at the old version"), ("waiting", "Waiting for the next run")):
         if plan.get(key):
             out += [f"**{head}**", "", *(f"- {r['name']} {r['version'] or ''}: `{r['why']}`" for r in plan[key]), ""]
+    if hold := plan.get("held"):
+        out += [f"**Waits for your yes: {len(hold)}**", ""]
+        for r in hold[:HELD_MAX]:
+            link = f"{GITHUB}{r['repo']}/" + (f"compare/{r['old']}...{r['ref']}" if r["old"] else f"tree/{r['ref']}")
+            out += [f"- {r['name']} {r['from'] or 'new'} to {r['version']}: {link}", *(f"  - `{w}`" for w in r["why"])]
+        if len(hold) > HELD_MAX:
+            out += [f"- and {len(hold) - HELD_MAX} more, shown when these are done"]
+        out += ["", "Read the link. To approve exactly that commit, add its line to `catalog/approved.txt` and commit. The next hourly run takes it in.",
+                f"Edit the file here: {GITHUB}{BR.load_catalog()['hub']}/edit/main/catalog/approved.txt", "", "```", *(f"{r['name']} {r['ref']}" for r in hold[:HELD_MAX]), "```", ""]
     if plan.get("blocked"):
-        out += ["**Nothing is built: a new live member has no good release yet.** Release it or set it back to coming-soon.", ""]
+        out += ["**Left out, the others go on:** " + ", ".join(plan["blocked"]) + ". The catalogue says live, but there is no approved and good release. "
+                "The next build sets it back to coming-soon. It turns live by itself once its release is good and approved.", ""]
     if plan.get("red"):
         out += ["**Red, nothing published**", "", *(f"- {r['gate']}: `{r['why']}`" for r in plan["red"]), ""]
     return out
@@ -350,12 +510,12 @@ def lines(plan: dict) -> list[str]:
 def issue_text(plan: dict, jobs: dict[str, str], run_url: str) -> str | None:
     """The body of the one issue, None when all is well."""
     bad = [f"- job {j}: {r}" for j, r in sorted(jobs.items()) if r not in ("success", "skipped")]
-    if not (plan.get("refused") or plan.get("red") or plan.get("blocked") or bad):
+    if not any(plan.get(k) for k in ("refused", "red", "blocked", "held")) and not bad:
         return None
     body = [l for l in lines({k: v for k, v in plan.items() if k != "waiting"})]
     if bad:
         body += ["**Stopped jobs, nothing published**", "", *bad, ""]
-    state = hashlib.sha256("\n".join(body).encode()).hexdigest()[:16]
+    state = hashlib.sha256(json.dumps([body, plan.get("held")]).encode()).hexdigest()[:16]
     return "\n".join(["The hourly job that brings new agent releases into this hub needs a person.", "", *body,
                       f"Last run with a change: {run_url}", "", "This issue is updated by the job and closes by itself when all is well.", "", f"State {state}"])
 
@@ -411,10 +571,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if a.action == "look":
             catalog, manifest = BR.load_catalog(), json.loads(BM.MANIFEST.read_text(encoding="utf-8"))
-            live = BR.live(catalog)
+            crew = catalog["skills"]
             with concurrent.futures.ThreadPoolExecutor(12) as pool:
-                tags = dict(zip([s["name"] for s in live], pool.map(lambda s: remote_tags(s["repo"]), live)))
-            if (quiet := sum(t is None for t in tags.values())) > 5:
+                tags = dict(zip([s["name"] for s in crew], pool.map(lambda s: remote_tags(s["repo"]), crew)))
+            if (quiet := sum(tags[s["name"]] is None for s in BR.live(catalog))) > 5:
                 raise Stop(f"{quiet} repos did not answer, GitHub has a bad moment")
             plan = look(catalog, manifest, tags, a.state.resolve() / "candidates")
             shutil.rmtree(a.state / "candidates", ignore_errors=True)

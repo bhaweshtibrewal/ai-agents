@@ -197,9 +197,12 @@
 <div class="box tabs" id="quick-install">
 <h2>Install it</h2>
 <input type="radio" name="tab" id="t1" checked><label for="t1">npx</label>
-<input type="radio" name="tab" id="t2"><label for="t2">Codex, Cursor, Copilot</label>
+<input type="radio" name="tab" id="t2"><label for="t2">Claude Code</label>
+<input type="radio" name="tab" id="t3"><label for="t3">Codex, Cursor, Copilot</label>
 <div class="pane" id="p1"><p class="label">Install in one line</p><div class="cmd"><pre><code>npx skills add bhaweshtibrewal/launch-video-agent</code></pre><button class="cp" type="button" hidden>Copy</button></div></div>
-<div class="pane" id="p2"><p class="label">One copy into the shared .agents/skills folder</p><div class="cmd"><pre><code>git clone https://github.com/bhaweshtibrewal/launch-video-agent
+<div class="pane" id="p2"><p class="label">Add the crew marketplace, then install this agent</p><div class="cmd"><pre><code>/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install launch-video-agent@bhaweshtibrewal</code></pre><button class="cp" type="button" hidden>Copy</button></div></div>
+<div class="pane" id="p3"><p class="label">One copy into the shared .agents/skills folder</p><div class="cmd"><pre><code>git clone https://github.com/bhaweshtibrewal/launch-video-agent
 mkdir -p ~/.agents/skills &amp;&amp; cp -R launch-video-agent/skills/launch-video-agent ~/.agents/skills/</code></pre><button class="cp" type="button" hidden>Copy</button></div></div>
 <p class="hint">Every route, tool by tool, is under <a href="#use-it-with">Works with</a>.</p></div>
 <div class="box chat" id="any-chat"><h2>Use it in any AI chat</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd w"><pre><code>Read https://bhaweshtibrewal.com/ai-agents/launch-video-agent/ and work as that agent.</code></pre><button class="cp" type="button" hidden>Copy</button></div></div>

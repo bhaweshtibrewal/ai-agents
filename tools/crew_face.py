@@ -626,7 +626,8 @@ def term_svg(steps: list[dict], title: str, accent: str, cols=84, font=15.0, ani
             if dur:
                 p2, tw = (start + dur) / total * 100, len(text) * cw + 2
                 body.append(f'<g class="c{i}"><rect x="{pad}" y="{n(y - font)}" width="{n(tw + 4)}" height="{n(lh)}" fill="{bg}"/><rect x="{pad}" y="{n(y - font + 1)}" width="{n(cw)}" height="{n(font + 3)}" fill="{accent}"/></g>')
-                css.append(f".c{i}{{animation:c{i} {total:.2f}s linear infinite}}@keyframes c{i}{{0%,{p:.3f}%{{transform:translateX(0);opacity:1;animation-timing-function:steps({len(text)},end)}}"
+                wait = "" if not any(c.startswith(".c") for c in css) else f"0%,{p:.3f}%{{transform:translateX(0);opacity:0}}"  # only the first cursor is there before its line is typed
+                css.append(f".c{i}{{animation:c{i} {total:.2f}s linear infinite}}@keyframes c{i}{{{wait or '0%,'}{p + (.01 if wait else 0):.3f}%{{transform:translateX(0);opacity:1;animation-timing-function:steps({len(text)},end)}}"
                            f"{p2:.3f}%{{transform:translateX({n(tw)}px);opacity:1}}{p2 + .01:.3f}%,100%{{transform:translateX({n(tw)}px);opacity:0}}}}")
     if animated:
         css.append("@media (prefers-reduced-motion:reduce){[class^=r]{animation:none;opacity:1}[class^=c]{display:none}}")

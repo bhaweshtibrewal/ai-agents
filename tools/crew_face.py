@@ -652,6 +652,9 @@ def before_after_svg(panes: list[dict], title: str, accent: str, pane_w: float, 
     foot: clear space under the picture, because GitHub drops every margin a README asks for."""
     bg, fg, muted, bar, pad, gap = "#0F1319", "#E3E8EE", "#97A1AD", 40, 16, 12
     lh, ins = round(size * 1.42), 20
+    # a red panel reads as a failure, so the red department (security) shows its good result in green
+    tone = "#5FD68B" if accent == AREA["security"] else accent
+
     def height(p):
         return 54 + sum(len(e["lines"]) * lh for e in p["entries"]) + (len(p["entries"]) - 1) * 10 + 14
     hs = [height(p) for p in panes]
@@ -670,11 +673,11 @@ def before_after_svg(panes: list[dict], title: str, accent: str, pane_w: float, 
     x, y = pad, bar + pad
     for p, ph in zip(panes, hs):
         good = p["side"] == "after"
-        e.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(pane_w)}" height="{n(ph)}" rx="9" fill="{mix(bg, accent, .13) if good else "#171C24"}" stroke="{mix(bg, accent, .5) if good else "#2B323C"}"/>')
+        e.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(pane_w)}" height="{n(ph)}" rx="9" fill="{mix(bg, tone, .13) if good else "#171C24"}" stroke="{mix(bg, tone, .5) if good else "#2B323C"}"/>')
         cx, cy = x + ins + 8, y + 26
         mark = f'M {n(cx - 4)},{n(cy)} l 3,3.5 l 5.5,-7' if good else f'M {n(cx - 3.2)},{n(cy - 3.2)} l 6.4,6.4 m 0,-6.4 l -6.4,6.4'
-        e.append(f'<circle cx="{n(cx)}" cy="{n(cy)}" r="9" fill="{accent if good else "#4A5360"}"/><path d="{mark}" fill="none" stroke="{INK if good else "#FFFFFF"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
-        e.append(f'<text x="{n(cx + 18)}" y="{n(cy + 5.5)}" font-family="{SANS}" font-size="16" font-weight="700" fill="{accent if good else "#C3CAD3"}">{escape(p["label"])}</text>')
+        e.append(f'<circle cx="{n(cx)}" cy="{n(cy)}" r="9" fill="{tone if good else "#4A5360"}"/><path d="{mark}" fill="none" stroke="{INK if good else "#FFFFFF"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        e.append(f'<text x="{n(cx + 18)}" y="{n(cy + 5.5)}" font-family="{SANS}" font-size="16" font-weight="700" fill="{tone if good else "#C3CAD3"}">{escape(p["label"])}</text>')
         ty = y + 54 + size * .82
         for ent in p["entries"]:
             for l in ent["lines"]:

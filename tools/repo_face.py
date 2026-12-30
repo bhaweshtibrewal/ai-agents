@@ -25,6 +25,7 @@ import datetime
 import filecmp
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -431,13 +432,18 @@ def hub(folder: pathlib.Path) -> dict:
 def hub_gates(src: pathlib.Path) -> dict:
     """The same checks for the finished hub: its README, its pages, its lint, its tests and its secret scan. They read a copy of
     the files git would commit, so a worktree's own .git file is never looked at."""
-    files = subprocess.run(["git", "-C", str(src), "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True).stdout.splitlines()
+    # -z: git quotes odd names otherwise, and a quoted name would be left out of the secret scan without a word
+    def listed(*flags):
+        out = subprocess.run(["git", "-C", str(src), "ls-files", "-z", *flags], capture_output=True, check=True).stdout
+        return {os.fsdecode(f) for f in out.split(b"\0") if f}
+    files = sorted(listed("-co", "--exclude-standard") - listed("-d"))
     with tempfile.TemporaryDirectory() as t:
         repo = pathlib.Path(t) / "hub"
         for f in files:
-            if (src / f).is_file():
-                (repo / f).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src / f, repo / f)
+            if not (src / f).is_file():
+                raise SystemExit(f"hub_gates: cannot copy {f!r}, so it cannot be scanned")
+            (repo / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src / f, repo / f)
         return _hub_gates(repo)
 
 

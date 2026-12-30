@@ -46,7 +46,7 @@ No one else receives your details. The only exception is an improvement you choo
 - Confirmed sign-ups: until you unsubscribe or ask us to delete them.
 - Help requests: deleted 365 days after you send them, or sooner if you ask.
 - Rate-limit records: deleted after one day.
-- Improvements you send are kept while the suggestion is open or part of the crew. Write to {CONTACT} to have one removed. Once merged into the public open-source files, it may stay in their history.
+- Improvements you send are public on GitHub, and stay visible there even if we close them. Write to {CONTACT} to ask for one to be removed. Once merged into the public open-source files, it may stay in their history.
 
 ## Stopping and deleting
 - Every news email has an unsubscribe link, and the page you see after confirming has one too. Unsubscribing deletes your email address, your name, your company and any help requests sent from the same email address. It is not just a "do not send" flag.

@@ -37,7 +37,7 @@ pre code{background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:a
 .lead{font-size:1.1rem;color:var(--soft);margin:0 0 18px}
 .chip{display:inline-flex;align-items:center;gap:8px;font-size:.85em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 10px;text-decoration:none}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
-.install{margin:0 0 14px}.install pre{margin:6px 0 0}.label{font-size:.85em;color:var(--muted);margin:0}
+.install{margin:0 0 14px}.install pre{margin:6px 0 0}.install.chat pre code{white-space:pre-wrap;overflow-wrap:anywhere}.label{font-size:.85em;color:var(--muted);margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
 .btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
 .btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -184,6 +184,7 @@ details summary{cursor:pointer;color:var(--link)}
 <p class="lead">On-brand covers, banners and post images at exact platform sizes.</p>
 <p><b>Brand Designer Agent</b> is a free, open-source AI agent skill. It turns a design brief into on-brand covers, banners, post images, link previews, kit exports and figures at exact platform sizes, checked by eye. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see <a href="#use-it-with">Use it with</a>). An <code>AGENTS.md</code> copy covers other coding agents.</p>
 <div class="install" id="quick-install"><p class="label">Install in one line</p><pre><code>npx skills add bhaweshtibrewal/brand-designer-agent</code></pre></div>
+<div class="install chat" id="any-chat"><p class="label">Use it in any AI chat</p><p class="label">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><pre><code>Read https://bhaweshtibrewal.com/ai-agents/brand-designer-agent/ and work as that agent.</code></pre></div>
 <div class="btns"><a class="btn main" href="https://github.com/bhaweshtibrewal/brand-designer-agent">View the repo on GitHub</a><a class="btn" href="#use-it-with">Other agents</a></div></section>
 <section id="what-it-does"><h2>What it does</h2>
 <p>The agent works like a brand designer on a marketing team. It:</p>

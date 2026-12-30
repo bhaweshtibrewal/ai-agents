@@ -82,7 +82,7 @@ pre code{background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:a
 .lead{font-size:1.1rem;color:var(--soft);margin:0 0 18px}
 .chip{display:inline-flex;align-items:center;gap:8px;font-size:.85em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 10px;text-decoration:none}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
-.install{margin:0 0 14px}.install pre{margin:6px 0 0}.label{font-size:.85em;color:var(--muted);margin:0}
+.install{margin:0 0 14px}.install pre{margin:6px 0 0}.install.chat pre code{white-space:pre-wrap;overflow-wrap:anywhere}.label{font-size:.85em;color:var(--muted);margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
 .btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
 .btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -479,6 +479,21 @@ SKIP_SECS = {"Repo layout", "Checking the repo", "Licence", "About the maker", "
              "Rules it follows", "Changelog", "Test", "Use", "Rebuilding the catalogue"}
 
 
+CHAT_HOW = "No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:"
+
+
+def chat_prompt(path: str = "") -> str:
+    """The copy-ready prompt for any AI chat with web browsing: read the canonical page and work from it."""
+    if path:
+        return f"Read {BASE}{path} and work as that agent."
+    return f"Read {BASE} and pick the right agent for my task."
+
+
+def chat_box(path: str = "") -> str:
+    return ('<div class="install chat" id="any-chat"><p class="label">Use it in any AI chat</p>'
+            f'<p class="label">{CHAT_HOW}</p><pre><code>{html.escape(chat_prompt(path), quote=False)}</code></pre></div>')
+
+
 def member_page(m: dict, by_name: dict, depts: dict) -> str:
     depth = 1
     up = "../"
@@ -489,7 +504,7 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
     order += [h for h in secs if h.endswith("does not do")]
     order = [h for h in order if h in secs]
     names = {"Use it with": "Works with", "Install": "Install routes"}
-    anchors = {slug(h) for h in order} | {"quick-install", "about-the-maker"}
+    anchors = {slug(h) for h in order} | {"quick-install", "any-chat", "about-the-maker"}
     link = Linker(repo, anchors)
     label = dept_label(m["area"])
     crumb_items = [(SITE, "")] + ([(label, m["area"] + "/")] if m["crew"] else []) + [(m["title"], m["name"] + "/")]
@@ -503,6 +518,7 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
     parts.append(md_blocks(m["intro"], link))
     parts.append(f'<div class="install" id="quick-install"><p class="label">Install in one line</p>'
                  f'<pre><code>{html.escape(m["install"], quote=False)}</code></pre></div>')
+    parts.append(chat_box(m["name"] + "/"))
     parts.append(f'<div class="btns"><a class="btn main" href="{GH}{repo}">View the repo on GitHub</a>'
                  f'<a class="btn" href="#{slug("Use it with") if "Use it with" in secs else "install"}">'
                  f'{"Other agents" if "Use it with" in secs else "All install routes"}</a></div></section>')
@@ -612,6 +628,7 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             f'<pre><code>/plugin marketplace add {HUB_REPO}</code></pre>'
             '<p class="label" style="margin-top:10px">Then install any member by name</p>'
             '<pre><code>/plugin install launch-video-agent@xtarvrse-skills</code></pre></div>',
+            chat_box(),
             f'<div class="btns"><a class="btn main" href="#crew">Find an agent</a><a class="btn" href="{GH}{HUB_REPO}">'
             f"View the hub on GitHub</a></div>", "</section>",
             '<section id="crew" aria-labelledby="crew-h"><h2 id="crew-h">The crew</h2>',

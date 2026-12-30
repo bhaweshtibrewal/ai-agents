@@ -189,6 +189,20 @@ def test_forms_when_signup_open() -> None:
     assert not any("<form" in t for t in half.values())
 
 
+def test_any_chat_prompt() -> None:
+    """Every member page carries the no-install chat prompt with its own canonical URL, right under the install line."""
+    for s in CATALOG["skills"]:
+        page = FILES[f"{s['name']}/index.html"]
+        want = f"<pre><code>Read {bs.BASE}{s['name']}/ and work as that agent.</code></pre>"
+        assert want in page, s["name"]
+        assert f'<link rel="canonical" href="{bs.BASE}{s["name"]}/">' in page, s["name"]
+        assert page.index('id="quick-install"') < page.index('id="any-chat"') < page.index('class="btns"'), s["name"]
+        assert page.count('id="any-chat"') == 1, s["name"]
+    home = FILES["index.html"]
+    assert f"<pre><code>Read {bs.BASE} and pick the right agent for my task.</code></pre>" in home
+    assert bs.CHAT_HOW in home and "Use it in any AI chat" in home
+
+
 def test_check_repo_on_site() -> None:
     if not os.environ.get("CHECK_BANNED_WORDS"):
         print("  skipped: CHECK_BANNED_WORDS not set")

@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Tests for tools/build_site.py. Plain asserts, standard library only.
+
+Run: python3 -I tests/test_site.py   (exit 0 when every test passes)
+
+Builds the site twice into temporary folders and checks: every catalogue member has a page, the build is
+deterministic, titles and descriptions are unique and within length, every JSON-LD block parses, the sitemap lists
+every page, pages stay under the size budget, no em dash and no Oxford comma in the site's own copy. When
+CHECK_BANNED_WORDS (and optionally CHECK_ALLOW_PATTERNS) are set, it also runs tools/check_repo.py on the built site.
+"""
+from __future__ import annotations
+
+import filecmp
+import html
+import importlib.util
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("build_site", ROOT / "tools" / "build_site.py")
+bs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bs)
+
+if bs.crew_dir(ROOT.parent, json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))["skills"][0]["name"]) is None:
+    print("skipped: the crew repos are not next to this checkout (the site builds from ../workers)")
+    sys.exit(0)
+TMP = pathlib.Path(tempfile.mkdtemp(prefix="site-test-"))
+OUT = TMP / "a"
+FILES = bs.build(OUT, ROOT.parent)
+CATALOG = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
+PAGES = {k: v for k, v in FILES.items() if k.endswith("index.html")}
+EM = chr(0x2014)
+
+
+def test_every_member_has_a_page() -> None:
+    missing = [s["name"] for s in CATALOG["skills"] if f"{s['name']}/index.html" not in FILES]
+    assert not missing, missing
+    for s in CATALOG["skills"]:
+        page = FILES[f"{s['name']}/index.html"]
+        assert f"<h1>{html.escape(s['title'])}:" in page, s["name"]
+        assert f'href="https://github.com/{s["repo"]}"' in page, s["name"]
+        assert 'id="about-the-maker"' in page, s["name"]
+
+
+def test_deterministic() -> None:
+    second = TMP / "b"
+    bs.build(second, ROOT.parent)
+    cmp = filecmp.dircmp(OUT, second)
+    stack, diffs = [cmp], []
+    while stack:
+        c = stack.pop()
+        diffs += c.left_only + c.right_only
+        diffs += [f for f in c.common_files if not filecmp.cmp(pathlib.Path(c.left) / f, pathlib.Path(c.right) / f, shallow=False)]
+        stack += c.subdirs.values()
+    assert not diffs, diffs
+    again = bs.build(OUT, ROOT.parent)  # building over an existing folder writes the same set
+    assert sorted(again) == sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file())
+
+
+def meta(page: str) -> tuple[str, str]:
+    t = html.unescape(re.search(r"<title>(.*?)</title>", page).group(1))
+    d = html.unescape(re.search(r'<meta name="description" content="([^"]*)">', page).group(1))
+    return t, d
+
+
+def test_titles_and_descriptions() -> None:
+    titles, descs = [], []
+    for rel, page in PAGES.items():
+        t, d = meta(page)
+        assert 10 <= len(t) <= 60, (rel, t)
+        assert 50 <= len(d) <= 155, (rel, d)
+        assert page.count("<h1>") == 1, rel
+        assert f'<link rel="canonical" href="{bs.BASE}{rel[:-len("index.html")]}">' in page, rel
+        for tag in ("og:title", "og:description", "og:image", "og:url"):
+            assert f'property="{tag}"' in page, (rel, tag)
+        assert 'name="twitter:card" content="summary_large_image"' in page, rel
+        titles.append(t)
+        descs.append(d)
+    assert len(set(titles)) == len(titles), "duplicate titles"
+    assert len(set(descs)) == len(descs), "duplicate descriptions"
+
+
+def test_json_ld_parses() -> None:
+    for rel, page in FILES.items():
+        if not rel.endswith(".html"):
+            continue
+        for block in re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', page, re.S):
+            data = json.loads(block.replace("<\\/", "</"))
+            assert data["@context"] == "https://schema.org", rel
+    for s in CATALOG["skills"]:
+        page = FILES[f"{s['name']}/index.html"]
+        types = [json.loads(b.replace("<\\/", "</"))["@type"]
+                 for b in re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', page, re.S)]
+        assert "SoftwareSourceCode" in types and "BreadcrumbList" in types, (s["name"], types)
+    # the FAQPage questions are the visible FAQ questions
+    page = FILES["account-executive-agent/index.html"]
+    faq = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', page, re.S)]
+    faq = next(x for x in faq if x["@type"] == "FAQPage")
+    for q in faq["mainEntity"]:
+        assert f"<h3>{html.escape(q['name'], quote=False)}</h3>" in page, q["name"]
+
+
+def test_sitemap_lists_every_page() -> None:
+    locs = re.findall(r"<loc>(.*?)</loc>", FILES["sitemap.xml"])
+    want = sorted(bs.BASE + rel[:-len("index.html")] for rel in PAGES)
+    assert sorted(locs) == want, set(want) ^ set(locs)
+    assert f"Sitemap: {bs.BASE}sitemap.xml" in FILES["robots.txt"]
+    for f in ("404.html", ".nojekyll", "llms.txt", "llms-full.txt"):
+        assert f in FILES, f
+    for s in CATALOG["skills"]:
+        assert f"{bs.BASE}{s['name']}/" in FILES["llms.txt"], s["name"]
+
+
+def test_size_budget() -> None:
+    big = {rel: len(p.encode()) for rel, p in FILES.items() if rel.endswith(".html") and len(p.encode()) > 50 * 1024}
+    assert not big, big
+
+
+def test_house_style() -> None:
+    for rel, text in FILES.items():
+        assert EM not in text, rel
+        assert "<em>" not in text and "<i>" not in text, rel
+        assert "border-left" not in text, rel
+    # the site's own framing copy: no Oxford comma
+    oxford = re.compile(r"[^,.;:!?()\n|]+,[^,.;:!?()\n|]+,\s+(and|or)\s", re.I)
+    for name in ("index.html", "engineering/index.html", "404.html"):
+        flat = re.sub(r"<[^>]+>", " ", FILES[name])
+        assert not oxford.search(flat), (name, oxford.search(flat).group(0)[-80:])
+    # the Xtarvrse MCP is not published yet: the site never offers it as a route
+    for rel, text in FILES.items():
+        assert not re.search(r"xtarvrse mcp|mcp\.xtarvrse|xtarvrse-mcp|mcp server from xtarvrse", text, re.I), rel
+
+
+def test_markdown_render() -> None:
+    link = bs.Linker("o/r", {"faq"})
+    out = bs.md_blocks("Some **bold** and `<paste>` with [a](#faq), [b](#x) and [c](LICENSE).\n\n- one\n  more\n- two", link)
+    assert "<b>bold</b>" in out and "<code>&lt;paste&gt;</code>" in out, out
+    assert 'href="#faq"' in out and 'href="https://github.com/o/r#x"' in out, out
+    assert 'href="https://github.com/o/r/blob/main/LICENSE"' in out, out
+    assert "<li>one more</li>" in out, out
+
+
+def test_allow_patterns_are_exact_lines() -> None:
+    lines = bs.maker_lines()
+    pats = [re.compile(p) for p in bs.allow_patterns()]
+    for line in lines:
+        if line not in ("<ul>", "</ul>"):
+            assert any(p.fullmatch(line) for p in pats), line
+            assert line in FILES["index.html"], line
+    assert not any(p.search("someone else " + lines[0]) for p in pats[:-2])
+
+
+def test_check_repo_on_site() -> None:
+    if not os.environ.get("CHECK_BANNED_WORDS"):
+        print("  skipped: CHECK_BANNED_WORDS not set")
+        return
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "check_repo.py"), "--generic", "--root", str(OUT)],
+                       capture_output=True, text=True, env=os.environ.copy())
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-500:]
+
+
+if __name__ == "__main__":
+    failed = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"ok   {name}")
+            except AssertionError as e:
+                failed += 1
+                print(f"FAIL {name}: {str(e)[:600]}")
+    sys.exit(1 if failed else 0)

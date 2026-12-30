@@ -1,11 +1,21 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="Xtarvrse Skills: a free, open-source AI crew of 114 crew members plus Frontier Mode." width="100%">
-  </picture>
-</p>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img src="assets/banner-light.png" alt="The AI Crew: 114 free, open-source AI agents with job titles, plus Frontier Mode." width="100%">
+</picture>
 
 # Xtarvrse Skills: free AI agent skills for Claude, ChatGPT and Gemini
+
+[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![crew: 114 members](https://img.shields.io/badge/crew-114%20members-E8B25B?style=flat-square)](#the-crew) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](#the-crew) [![Claude Code: marketplace](https://img.shields.io/badge/Claude%20Code-marketplace-D97757?style=flat-square&logo=claude&logoColor=white)](.claude-plugin/marketplace.json) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/xtarvrse-skills/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/xtarvrse-skills/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/xtarvrse-skills?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/xtarvrse-skills/stargazers)
+
+**Works with**
+
+![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+
+[Install](#install-everything) · [Which agents](#which-ai-agents-can-use-these-skills) · [The crew](#the-crew) · [Is it safe?](#is-it-safe) · [Make your own](#make-your-own) · [FAQ](#faq) · [Connect with Bhawesh](#about-the-maker)
+
+</div>
 
 **Xtarvrse Skills** is a free, open-source library of 114 AI agent skills, each with a job title (Copy Editor, QA Lead,
 Head of SEO and many more), plus Frontier Mode, the operating mode the crew runs in. Every skill is one folder in the
@@ -13,11 +23,6 @@ open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill 
 also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
 agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
 whole crew by department and installs it in Claude Code in one line.
-
-[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-30363d)](LICENSE)
-[![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-30363d)](#the-crew)
-[![Claude Code marketplace](https://img.shields.io/badge/Claude%20Code-marketplace-30363d)](.claude-plugin/marketplace.json)
-[![Checks](https://github.com/bhaweshtibrewal/xtarvrse-skills/actions/workflows/check.yml/badge.svg)](https://github.com/bhaweshtibrewal/xtarvrse-skills/actions/workflows/check.yml)
 
 ## Install everything
 

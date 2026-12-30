@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Mode: free Claude Code plugin for AI agents</title>
+<meta name="description" content="Frontier mode for your AI coding agent: plan, delegate, save and keep going. A free, open-source Claude Code plugin.">
+<link rel="canonical" href="https://bhaweshtibrewal.github.io/xtarvrse-skills/frontier-mode/">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhawesh Tibrewal's AI Crew">
+<meta property="og:title" content="Frontier Mode: free Claude Code plugin for AI agents">
+<meta property="og:description" content="Frontier mode for your AI coding agent: plan, delegate, save and keep going. A free, open-source Claude Code plugin.">
+<meta property="og:url" content="https://bhaweshtibrewal.github.io/xtarvrse-skills/frontier-mode/">
+<meta property="og:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/frontier-mode/main/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Frontier Mode: free Claude Code plugin for AI agents">
+<meta name="twitter:description" content="Frontier mode for your AI coding agent: plan, delegate, save and keep going. A free, open-source Claude Code plugin.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/frontier-mode/main/assets/social-preview.png">
+<style>:root{--bg:#FBFAF7;--fg:#0E0E11;--soft:#45433F;--muted:#6B675F;--panel:#F1EFEA;--line:#E2DED6;--link:#1F5FC4;--a:#9A6A14;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#09090B;--fg:#F6F3EC;--soft:#B9B4AA;--muted:#8C877E;--panel:#15151A;--line:#2A2A31;--link:#8DBBFF;--a:#E8B25B}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Geist,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+code,pre{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}.install pre code{white-space:pre;overflow-wrap:normal}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}.read{max-width:780px}
+.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.top nav a{color:var(--soft);text-decoration:none;margin-left:16px;font-size:.95em}
+.crumbs{font-size:.88em;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
+.hero{padding:28px 0 8px}.hero h1{font-size:clamp(1.75rem,5.2vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px}
+.lead{font-size:1.1rem;color:var(--soft);margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 10px;text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
+.install{margin:0 0 14px}.install pre{margin:6px 0 0}.label{font-size:.85em;color:var(--muted);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
+.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main h2{font-size:1.35rem;letter-spacing:-.01em;margin:40px 0 10px;padding-top:8px}main h3{font-size:1.05rem;margin:22px 0 6px}
+main li{margin:4px 0}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9em}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel)}tr:last-child td{border-bottom:0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:12px 0 0}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0;min-width:0}
+.card a{display:block;padding:14px 16px;color:var(--fg);text-decoration:none;height:100%;border-radius:12px}.card a:hover{background:var(--line)}
+.card b{display:flex;align-items:center;gap:8px}.card span{display:block;color:var(--soft);font-size:.9em;margin-top:4px}
+.dept h2{display:flex;align-items:center;gap:10px}.dept h2 a{color:var(--fg);text-decoration:none}.count{color:var(--muted);font-weight:400;font-size:.8em}
+.search{margin:22px 0 4px}.search input{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.search p{margin:6px 0 0;font-size:.88em;color:var(--muted)}
+.maker,.foot{border-top:1px solid var(--line);margin-top:48px}.foot{padding:18px 0 40px;color:var(--muted);font-size:.88em}
+details summary{cursor:pointer;color:var(--link)}
+</style>
+<style>:root{--a:#0E8273}@media (prefers-color-scheme:dark){:root{--a:#4FD8C6}}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "author": {
+  "@type": "Person",
+  "name": "Bhawesh Tibrewal",
+  "url": "https://github.com/bhaweshtibrewal"
+ },
+ "codeRepository": "https://github.com/bhaweshtibrewal/frontier-mode",
+ "description": "Frontier Mode puts your AI coding agent in frontier mode: plan, delegate, save and keep going. One skill and ten standard-library hooks size every ask, brief helper agents with short task cards, keep limits, save state on disk, survive compaction and never end a turn idle. For Claude Code. Apache-2.0.",
+ "image": "https://raw.githubusercontent.com/bhaweshtibrewal/frontier-mode/main/assets/social-preview.png",
+ "isAccessibleForFree": true,
+ "isPartOf": {
+  "@type": "CreativeWork",
+  "name": "Bhawesh Tibrewal's AI Crew",
+  "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/"
+ },
+ "keywords": "frontier mode for AI coding agents, Claude Code plugin, subagent orchestration, task cards for subagents, context compaction survival, Claude Code hooks, multi-agent workflow, AI coding agent workflow",
+ "license": "https://www.apache.org/licenses/LICENSE-2.0",
+ "name": "Frontier Mode",
+ "programmingLanguage": "Markdown",
+ "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/frontier-mode/",
+ "version": "0.2.0"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/",
+   "name": "Bhawesh Tibrewal's AI Crew",
+   "position": 1
+  },
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/frontier-mode/",
+   "name": "Frontier Mode",
+   "position": 2
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Frontier Mode is a free, open-source plugin for Claude Code published as part of Xtarvrse Skills. It is one skill and ten hooks that give a session working habits: size every ask, brief subagents with short task cards, keep call and context limits, save state to disk, recover after a compaction and never end a turn idle."
+   },
+   "name": "What is Frontier Mode?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Install Frontier Mode and end turns with a Next block. When the Next (me): line lists unstarted work and there is no BLOCKED: line, the no_idle_stop.py hook blocks the stop once and tells the agent to start that work. A reply without that label is never blocked. The hook is turned off with FM_NO_IDLE=0."
+   },
+   "name": "How do I stop Claude Code ending a turn with a plan it never started?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two hooks cover it. context_guard.py reads the end of the transcript and, once per climb past FM_WRAP_AT tokens (default 140000), adds a reminder to save state and keep working. after_compact.py runs right after a compaction and adds a reminder to re-read Memory.md, handoff.md and updates.md before carrying on."
+   },
+   "name": "How does Frontier Mode handle context compaction in Claude Code?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The fewest that fit the size of the ask. Frontier Mode sizes every ask first: S is handled inline, M gets one helper, L gets a plan and then helpers, R gets parallel readers. A helper checkpoints at about 40 calls and stops hard at 75 calls or any compaction."
+   },
+   "name": "How many subagents should a Claude Code task use?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A task card is the brief a helper agent gets: goal, context to read first, read-only paths, write-only paths, done checks, tests, limits and the hand-back format. It stays under about 6,000 characters and uses paths, not pastes. The template is in skills/frontier-mode/references/templates/task-card.md."
+   },
+   "name": "What is a task card?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The hooks use only the Python standard library and make no network calls. The plugin changes no settings files and no git config. It writes only to the project's task folders and to one small state folder, and every hook has an off switch."
+   },
+   "name": "Does Frontier Mode change settings or send data anywhere?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The repo ships AGENTS.md, which carries the same method without the hooks. Copy it to the root of a repo or merge its sections into an existing one. The hooks are for Claude Code."
+   },
+   "name": "Does it work with Codex, Cursor or other coding agents?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
+   },
+   "name": "Is Frontier Mode free?"
+  }
+ ]
+}
+</script>
+<style>.d-customer-success{background:#0B6E9E}.d-design{background:#B03A6B}.d-engineering{background:#1F5FC4}.d-finance{background:#8F6A00}.d-legal{background:#475569}.d-marketing{background:#9A6A14}.d-operations{background:#0E8273}.d-people{background:#B4510F}.d-product{background:#5B3FD1}.d-sales{background:#17803F}.d-security{background:#B42323}@media (prefers-color-scheme:dark){.d-customer-success{background:#5CC8FA}.d-design{background:#F08BB4}.d-engineering{background:#6EA8FE}.d-finance{background:#F6C744}.d-legal{background:#A9B8CC}.d-marketing{background:#E8B25B}.d-operations{background:#4FD8C6}.d-people{background:#FFA066}.d-product{background:#B39CFF}.d-sales{background:#5EDB8F}.d-security{background:#FF7D7D}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Bhawesh Tibrewal's AI Crew</a><nav aria-label="Site"><a href="../#crew">All agents</a><a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">GitHub</a></nav></div></header>
+<main class="wrap read"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Bhawesh Tibrewal&#x27;s AI Crew</a> / <span aria-current="page">Frontier Mode</span></nav>
+<section class="hero">
+<a class="chip" href="../#crew"><span class="dot" aria-hidden="true"></span>Operating mode</a>
+<h1>Frontier Mode: free, open-source Claude Code plugin to plan, delegate, save and keep going</h1>
+<p class="lead">Frontier mode for your AI coding agent: plan, delegate, save and keep going.</p>
+<p><b>Frontier Mode</b> is a free, open-source plugin that puts your AI coding agent in frontier mode: plan, delegate, save and keep going. One skill and ten small hooks make a single session work like a disciplined multi-agent team: right-sized work, short task cards for subagents, hard limits, state on disk and no turn that ends with a plan nobody started. It is for developers and teams who run long Claude Code sessions with helper agents.</p>
+<p>Part of <a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">Xtarvrse Skills</a>.</p>
+<div class="install" id="quick-install"><p class="label">Install in one line</p><pre><code>/plugin marketplace add bhaweshtibrewal/frontier-mode
+/plugin install frontier-mode@frontier-mode</code></pre></div>
+<div class="btns"><a class="btn main" href="https://github.com/bhaweshtibrewal/frontier-mode">View the repo on GitHub</a><a class="btn" href="#install">All install routes</a></div></section>
+<section id="what-it-does"><h2>What it does</h2>
+<div class="tw"><table><thead><tr><th>Habit</th><th>In short</th></tr></thead><tbody><tr><td>Size every ask</td><td>S inline, M one helper, L plan then helpers, R parallel readers</td></tr><tr><td>Short task cards</td><td>Under about 6,000 characters. Paths, not pastes. One tag per deliverable chain.</td></tr><tr><td>Limits and checkpoints</td><td>About 40 calls then hand back. Hard stop at 75 calls or any compaction.</td></tr><tr><td>Hand-back means done</td><td>Read the handoff. Never message a finished helper. Fresh helper for the next step.</td></tr><tr><td>Ship fast, then test</td><td>First version fast. Touched tests only. Full suite once per branch.</td></tr><tr><td>Lean review</td><td>Builder self-checks, then one independent reviewer given the code, never the builder's own verdict. <code>FILE:LINE | severity | problem | fix</code> findings, one fix round, no audit of an audit. Ordinary work ships first. Full checks for money, legal, security and migrations.</td></tr><tr><td>Ask only real questions</td><td>Money, legal, messages to people, pushes and deploys, real choices. One recommended option.</td></tr><tr><td>Save as you go</td><td>Decisions and state go to disk the moment they happen. Nine-file folder standard.</td></tr><tr><td>Wrap up and keep going</td><td>At a context threshold: save state, then continue.</td></tr><tr><td>Survive compaction</td><td>State files come before the summary after a compaction.</td></tr><tr><td>Never end idle</td><td>Every turn ends with <code>Next (me)</code> and <code>Next (you)</code>. Own items start now.</td></tr><tr><td>Self-setup</td><td>On first use it detects your project, asks at most 5 questions with defaults and writes <code>.crew/</code> (never a secret, never over your edits).</td></tr><tr><td>Context management</td><td>Saved knowledge in <code>.crew/context/</code>: state, resume point, decisions with your words, lessons, dated updates. Split at a cap, never trimmed.</td></tr><tr><td>Crew check</td><td>Say "crew check": which crew members are set up, which files are stale, missing or over the cap.</td></tr><tr><td>Away mode and "again"</td><td>Say "away" and it builds unblocked work but never pushes or deploys. Say "again" to reprint the last commands and questions word for word.</td></tr></tbody></table></div>
+</section>
+<section id="example-prompts"><h2>Example prompts</h2>
+<pre><code>Use frontier-mode for this. Add CSV export to the reports page and cover it with tests.</code></pre>
+<pre><code>Wrap up: save the state of this task so another session can pick it up.</code></pre>
+<pre><code>The session just compacted. Re-read the task's state files and carry on from the handoff.</code></pre>
+</section>
+<section id="what-this-plugin-changes"><h2>What this plugin changes</h2>
+<p>Install it only if you want these changes. Each one has an off switch.</p>
+<p><b>The skill</b> (<code>skills/frontier-mode/SKILL.md</code>) loads when you launch or brief helper agents, plan work across several helpers or sessions, wrap up, recover from a compaction or ask for it by name. It is not meant for quick questions or small edits. While it is loaded it tells your agent to:</p>
+<ul><li>size each ask and use the fewest helpers, with call and context limits;</li><li>write state files in a task folder in your project (<code>README.md</code> and <code>updates.md</code> on the first turn, up to nine files such as <code>Memory.md</code> and <code>handoff.md</code> at wrap-up);</li><li>decide ordinary work itself and ask you about money, legal wording, messages to people, public statements and real choices between options;</li><li>never push, deploy, release or commit to a shared branch unless you told it to (or your project's own written rules say so), and commit work in progress only on a local branch you own when your project's rules allow it;</li><li>keep working after a wrap-up instead of suggesting a new session, and end each turn with a <code>Next (me)</code> and <code>Next (you)</code> block.</li></ul>
+<p>To turn the skill off, disable the plugin (run <code>/plugin</code> and disable <code>frontier-mode</code>), or delete the skill folder if you copied it by hand.</p>
+<p><b>The hooks</b> (in <code>hooks/</code>, Python standard library, no network calls, every one fails open):</p>
+<div class="tw"><table><thead><tr><th>Hook</th><th>When it runs</th><th>What it does</th><th>Off switch</th></tr></thead><tbody><tr><td><code>context_guard.py</code></td><td>Every prompt and after every tool call</td><td>Starts a short Python process each time (a small, constant cost per tool call) that reads the end of the transcript. Once per climb past <code>FM_WRAP_AT</code> tokens it adds a reminder to save state and keep working. Keeps one small marker file per session in <code>FM_STATE_DIR</code>.</td><td><code>FM_CONTEXT_GUARD=0</code></td></tr><tr><td><code>skill_router.py</code></td><td>Every prompt</td><td>Adds a line naming up to two installed skills that match the message.</td><td><code>FM_SKILL_ROUTER=0</code></td></tr><tr><td><code>no_idle_stop.py</code></td><td>When the agent tries to end its turn</td><td>If the reply has a <code>Next (me):</code> line with unstarted work and no <code>BLOCKED:</code>, it blocks the stop once and tells the agent to start that work (or move anything that needs your yes to <code>Next (you)</code>). A reply without that label is never blocked.</td><td><code>FM_NO_IDLE=0</code></td></tr><tr><td><code>after_compact.py</code></td><td>Right after a compaction</td><td>Adds a reminder to re-read <code>Memory.md</code>, <code>handoff.md</code> and <code>updates.md</code> before carrying on.</td><td><code>FM_AFTER_COMPACT=0</code></td></tr><tr><td><code>agent_tag_guard.py</code></td><td>Before each helper launch</td><td>Off by default. When on, refuses a helper launch whose description does not start with <code>[task:&lt;id&gt;]</code>.</td><td>On only with <code>FM_TAG_GUARD=1</code></td></tr><tr><td><code>context_guard.py</code> (launch check)</td><td>Before each helper launch</td><td>Refuses a fork above <code>FM_FORK_MAX</code> (a fork carries the whole history). When <code>FM_BLOCK_AT</code> is set, refuses a launch above it until a fresh resume point is written.</td><td><code>FM_CONTEXT_BLOCK=0</code></td></tr><tr><td><code>wrap_trigger.py</code></td><td>Every prompt</td><td>Adds the wrap-up protocol only when your whole message is the wrap phrase (default "wrap up everything").</td><td><code>FM_WRAP_TRIGGER=0</code></td></tr><tr><td><code>pre_compact.py</code></td><td>Before a compaction</td><td>Asks the summary to keep the resume pointers, helper states and your decisions in full.</td><td><code>FM_PRE_COMPACT=0</code></td></tr><tr><td><code>last_asks.py</code></td><td>End of turn and every prompt</td><td>Saves commands and questions handed to you in one per-session file in <code>FM_STATE_DIR</code>. When your whole message is "again", shows that file word for word without a model call.</td><td><code>FM_LAST_ASKS=0</code></td></tr><tr><td><code>away_guard.py</code></td><td>Every prompt and before shell commands</td><td>After you say the away word, refuses push, merge, deploy, release, publish and migrate commands until your next message.</td><td><code>FM_AWAY_GUARD=0</code></td></tr><tr><td><code>heavy_job_gate.py</code></td><td>Before heavy shell commands and helper launches</td><td>Prints how many heavy jobs the machine can take now (<code>tools/capacity.py</code>). Warns only.</td><td><code>FM_HEAVY_GATE=0</code></td></tr></tbody></table></div>
+<p>Set these variables in your shell or in the <code>env</code> block of your Claude Code <code>settings.json</code>. The plugin changes nothing else on your machine: no settings files, no git config and no files outside your project's task folders, its <code>.crew/</code> folder and the state folder. The <code>git-hooks/pre-push</code> template is opt-in: copy it into one repo's <code>.git/hooks/</code> yourself.</p>
+</section>
+<section id="faq"><h2>FAQ</h2>
+<h3>What is Frontier Mode?</h3>
+<p>Frontier Mode is a free, open-source plugin for Claude Code published as part of Xtarvrse Skills. It is one skill and ten hooks that give a session working habits: size every ask, brief subagents with short task cards, keep call and context limits, save state to disk, recover after a compaction and never end a turn idle.</p>
+<h3>How do I stop Claude Code ending a turn with a plan it never started?</h3>
+<p>Install Frontier Mode and end turns with a Next block. When the <code>Next (me):</code> line lists unstarted work and there is no <code>BLOCKED:</code> line, the <code>no_idle_stop.py</code> hook blocks the stop once and tells the agent to start that work. A reply without that label is never blocked. The hook is turned off with <code>FM_NO_IDLE=0</code>.</p>
+<h3>How does Frontier Mode handle context compaction in Claude Code?</h3>
+<p>Two hooks cover it. <code>context_guard.py</code> reads the end of the transcript and, once per climb past <code>FM_WRAP_AT</code> tokens (default 140000), adds a reminder to save state and keep working. <code>after_compact.py</code> runs right after a compaction and adds a reminder to re-read <code>Memory.md</code>, <code>handoff.md</code> and <code>updates.md</code> before carrying on.</p>
+<h3>How many subagents should a Claude Code task use?</h3>
+<p>The fewest that fit the size of the ask. Frontier Mode sizes every ask first: S is handled inline, M gets one helper, L gets a plan and then helpers, R gets parallel readers. A helper checkpoints at about 40 calls and stops hard at 75 calls or any compaction.</p>
+<h3>What is a task card?</h3>
+<p>A task card is the brief a helper agent gets: goal, context to read first, read-only paths, write-only paths, done checks, tests, limits and the hand-back format. It stays under about 6,000 characters and uses paths, not pastes. The template is in <code>skills/frontier-mode/references/templates/task-card.md</code>.</p>
+<h3>Does Frontier Mode change settings or send data anywhere?</h3>
+<p>No. The hooks use only the Python standard library and make no network calls. The plugin changes no settings files and no git config. It writes only to the project's task folders and to one small state folder, and every hook has an off switch.</p>
+<h3>Does it work with Codex, Cursor or other coding agents?</h3>
+<p>The repo ships <code>AGENTS.md</code>, which carries the same method without the hooks. Copy it to the root of a repo or merge its sections into an existing one. The hooks are for Claude Code.</p>
+<h3>Is Frontier Mode free?</h3>
+<p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p>
+</section>
+<section id="install"><h2>Install routes</h2>
+<h3>Claude Code plugin marketplace</h3>
+<pre><code>/plugin marketplace add bhaweshtibrewal/frontier-mode
+/plugin install frontier-mode@frontier-mode</code></pre>
+<p>From a local clone instead:</p>
+<pre><code>git clone https://github.com/bhaweshtibrewal/frontier-mode
+/plugin marketplace add ./frontier-mode
+/plugin install frontier-mode@frontier-mode</code></pre>
+<h3>Manual copy</h3>
+<ol><li>Copy <code>skills/frontier-mode/</code> to <code>~/.claude/skills/frontier-mode/</code> (or to <code>.claude/skills/</code> in a project).</li><li>Copy the hook scripts from <code>hooks/</code> and the <code>tools/</code> folder to <code>~/.claude/hooks/frontier-mode/</code>.</li><li>Add the hooks to <code>~/.claude/settings.json</code>. Use <code>hooks/hooks.json</code> as the model and replace <code>${CLAUDE_PLUGIN_ROOT}/hooks</code> with <code>~/.claude/hooks/frontier-mode</code>.</li></ol>
+<h3>Other agents (Codex, Cursor and more)</h3>
+<p>Copy <code>AGENTS.md</code> to the root of your repo, or merge its sections into the one you have. It carries the same method without the hooks.</p>
+</section>
+<section id="what-frontier-mode-does-not-do"><h2>What Frontier Mode does not do</h2>
+<ul><li>It is not meant for quick questions or small edits. The skill loads for work that runs through helper agents.</li><li>The hooks make no network calls. They are plain Python on the standard library and every one fails open.</li><li>It does not push, deploy, release or commit to a shared branch unless the user said so or the project's own written rules say so.</li><li>It does not touch settings files or git config. It writes only to the project's task folders and its state folder.</li><li>The <code>AGENTS.md</code> route for other coding agents carries the method without the hooks.</li></ul>
+</section>
+<section id="related"><h2>Related crew members</h2><ul class="grid">
+<li class="card" data-k="operations ai operations manager"><a href="../operations-manager-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>Operations Manager Agent</b><span>Morning health checks, a true accounts map and safe cleanups</span></a></li>
+<li class="card" data-k="operations ai spreadsheet automation engineer"><a href="../spreadsheet-automation-engineer-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>Spreadsheet Automation Engineer Agent</b><span>Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet</span></a></li>
+<li class="card" data-k="operations task brief writer ai agent"><a href="../task-brief-writer-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>Task Brief Writer Agent</b><span>Short checkable briefs for coding sub-agents</span></a></li>
+<li class="card" data-k="operations ai token cost optimization agent"><a href="../token-optimization-lead-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>Token Optimization Lead Agent</b><span>Cut agent token spend without dropping a review or a test</span></a></li>
+<li class="card" data-k="operations ai token usage tracker"><a href="../token-usage-analyst-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>Token Usage Analyst Agent</b><span>A read-only token meter and weekly counts by role and task</span></a></li>
+<li class="card" data-k="operations usage metering engineer ai agent"><a href="../usage-metering-engineer-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>Usage Metering Engineer Agent</b><span>Calls, peak context and tokens per run, day and task tag</span></a></li>
+<li class="card" data-k="operations agent fleet dispatcher ai agent"><a href="../agent-fleet-dispatcher-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>Agent Fleet Dispatcher Agent</b><span>Size every request and run it with the fewest agents</span></a></li>
+<li class="card" data-k="operations ai agent performance review"><a href="../ai-performance-coach-agent/"><b><span class="dot d-operations" aria-hidden="true"></span>AI Performance Coach Agent</b><span>Weekly retros and monthly scorecards that make AI agents better</span></a></li>
+</ul></section>
+<p>All 115 skills are listed on the <a href="../">Bhawesh Tibrewal's AI Crew home page</a> and in the <a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">hub repo</a>.</p>
+<section class="maker" id="about-the-maker" aria-labelledby="maker-h">
+<h2 id="maker-h">About the maker</h2>
+<p>Built by <b>Bhawesh Tibrewal</b>, an AI entrepreneur helping the world adapt to AI. His ventures:</p>
+<ul>
+<li><b><a href="https://xtarvrse.com">Xtarvrse</a></b>: starts and runs AI companies, one for each problem people face with AI.</li>
+<li><b><a href="https://quayutec.com">Quayutec</a></b>: one room where AI agents, tools and people work together.</li>
+<li><b><a href="https://xtarwall.com">Xtarwall</a></b>: agentic security for everything you ship.</li>
+</ul>
+<p>Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+<a href="https://www.linkedin.com/in/bhaweshtibrewal">LinkedIn</a>, <a href="https://github.com/bhaweshtibrewal">GitHub</a> or
+<a href="https://bhaweshtibrewal.com">bhaweshtibrewal.com</a>.</p>
+</section></main>
+<footer class="foot"><div class="wrap">Free and open source under Apache-2.0.
+Bhawesh Tibrewal's AI Crew, Copyright 2026 Bhawesh Tibrewal.
+<a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">Source on GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Content Creator Agent: free Claude and ChatGPT skill</title>
+<meta name="description" content="Platform-ready posts, threads and captions from a brief. A free, open-source agent skill for Claude, ChatGPT, Gemini and Codex.">
+<link rel="canonical" href="https://bhaweshtibrewal.github.io/xtarvrse-skills/social-content-creator-agent/">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhawesh Tibrewal's AI Crew">
+<meta property="og:title" content="Social Content Creator Agent: free Claude and ChatGPT skill">
+<meta property="og:description" content="Platform-ready posts, threads and captions from a brief. A free, open-source agent skill for Claude, ChatGPT, Gemini and Codex.">
+<meta property="og:url" content="https://bhaweshtibrewal.github.io/xtarvrse-skills/social-content-creator-agent/">
+<meta property="og:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/social-content-creator-agent/main/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Social Content Creator Agent: free Claude and ChatGPT skill">
+<meta name="twitter:description" content="Platform-ready posts, threads and captions from a brief. A free, open-source agent skill for Claude, ChatGPT, Gemini and Codex.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/social-content-creator-agent/main/assets/social-preview.png">
+<style>:root{--bg:#FBFAF7;--fg:#0E0E11;--soft:#45433F;--muted:#6B675F;--panel:#F1EFEA;--line:#E2DED6;--link:#1F5FC4;--a:#9A6A14;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#09090B;--fg:#F6F3EC;--soft:#B9B4AA;--muted:#8C877E;--panel:#15151A;--line:#2A2A31;--link:#8DBBFF;--a:#E8B25B}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Geist,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+code,pre{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}.install pre code{white-space:pre;overflow-wrap:normal}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}.read{max-width:780px}
+.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.top nav a{color:var(--soft);text-decoration:none;margin-left:16px;font-size:.95em}
+.crumbs{font-size:.88em;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
+.hero{padding:28px 0 8px}.hero h1{font-size:clamp(1.75rem,5.2vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px}
+.lead{font-size:1.1rem;color:var(--soft);margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 10px;text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
+.install{margin:0 0 14px}.install pre{margin:6px 0 0}.label{font-size:.85em;color:var(--muted);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
+.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main h2{font-size:1.35rem;letter-spacing:-.01em;margin:40px 0 10px;padding-top:8px}main h3{font-size:1.05rem;margin:22px 0 6px}
+main li{margin:4px 0}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9em}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel)}tr:last-child td{border-bottom:0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:12px 0 0}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0;min-width:0}
+.card a{display:block;padding:14px 16px;color:var(--fg);text-decoration:none;height:100%;border-radius:12px}.card a:hover{background:var(--line)}
+.card b{display:flex;align-items:center;gap:8px}.card span{display:block;color:var(--soft);font-size:.9em;margin-top:4px}
+.dept h2{display:flex;align-items:center;gap:10px}.dept h2 a{color:var(--fg);text-decoration:none}.count{color:var(--muted);font-weight:400;font-size:.8em}
+.search{margin:22px 0 4px}.search input{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.search p{margin:6px 0 0;font-size:.88em;color:var(--muted)}
+.maker,.foot{border-top:1px solid var(--line);margin-top:48px}.foot{padding:18px 0 40px;color:var(--muted);font-size:.88em}
+details summary{cursor:pointer;color:var(--link)}
+</style>
+<style>:root{--a:#9A6A14}@media (prefers-color-scheme:dark){:root{--a:#E8B25B}}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "author": {
+  "@type": "Person",
+  "name": "Bhawesh Tibrewal",
+  "url": "https://github.com/bhaweshtibrewal"
+ },
+ "codeRepository": "https://github.com/bhaweshtibrewal/social-content-creator-agent",
+ "description": "Turns a sourced brief into publish-ready posts: five hooks then the best one, a main post, then a rewrite per platform (LinkedIn posts, carousels and first comments, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions, Reddit fact sheets) with alt text, counted characters, a punctuation check and a self-check.",
+ "image": "https://raw.githubusercontent.com/bhaweshtibrewal/social-content-creator-agent/main/assets/social-preview.png",
+ "isAccessibleForFree": true,
+ "isPartOf": {
+  "@type": "CreativeWork",
+  "name": "Bhawesh Tibrewal's AI Crew",
+  "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/"
+ },
+ "keywords": "AI social media post writer, LinkedIn post writer, X thread writer, Instagram caption writer, social media hooks, sourced social posts, Claude Code skill for content",
+ "license": "https://www.apache.org/licenses/LICENSE-2.0",
+ "name": "Social Content Creator Agent",
+ "programmingLanguage": "Markdown",
+ "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/social-content-creator-agent/",
+ "version": "0.1.0"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/",
+   "name": "Bhawesh Tibrewal's AI Crew",
+   "position": 1
+  },
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/marketing/",
+   "name": "Marketing",
+   "position": 2
+  },
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/social-content-creator-agent/",
+   "name": "Social Content Creator Agent",
+   "position": 3
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Social Content Creator Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts."
+   },
+   "name": "What is Social Content Creator Agent?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Social Content Creator Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load SKILL.md folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace."
+   },
+   "name": "Is Social Content Creator Agent a Claude skill?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a SKILL.md, folder or .zip upload. On a ChatGPT plan without skills, attach SKILL.md to a project or a custom GPT and ask it to follow the file. Every route is under Use it with."
+   },
+   "name": "Does Social Content Creator Agent work with ChatGPT and Gemini?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each of them loads Agent Skills folders, per its own docs. Copy skills/social-content-creator-agent/ into .agents/skills/ in your project, or into ~/.agents/skills/ for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow AGENTS.md."
+   },
+   "name": "Does Social Content Creator Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into ~/.agents/skills/, then start the agent on a local model, for example with ollama launch opencode."
+   },
+   "name": "Can Social Content Creator Agent run with a local model?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Run npx skills add bhaweshtibrewal/social-content-creator-agent. The other routes are under Install: the Claude Code plugin marketplace, a manual copy or AGENTS.md."
+   },
+   "name": "How is Social Content Creator Agent installed?"
+  },
+  {
+   "@type": "Question",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
+   },
+   "name": "Is Social Content Creator Agent free?"
+  }
+ ]
+}
+</script>
+<style>.d-customer-success{background:#0B6E9E}.d-design{background:#B03A6B}.d-engineering{background:#1F5FC4}.d-finance{background:#8F6A00}.d-legal{background:#475569}.d-marketing{background:#9A6A14}.d-operations{background:#0E8273}.d-people{background:#B4510F}.d-product{background:#5B3FD1}.d-sales{background:#17803F}.d-security{background:#B42323}@media (prefers-color-scheme:dark){.d-customer-success{background:#5CC8FA}.d-design{background:#F08BB4}.d-engineering{background:#6EA8FE}.d-finance{background:#F6C744}.d-legal{background:#A9B8CC}.d-marketing{background:#E8B25B}.d-operations{background:#4FD8C6}.d-people{background:#FFA066}.d-product{background:#B39CFF}.d-sales{background:#5EDB8F}.d-security{background:#FF7D7D}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Bhawesh Tibrewal's AI Crew</a><nav aria-label="Site"><a href="../#crew">All agents</a><a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">GitHub</a></nav></div></header>
+<main class="wrap read"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Bhawesh Tibrewal&#x27;s AI Crew</a> / <a href="../marketing/">Marketing</a> / <span aria-current="page">Social Content Creator Agent</span></nav>
+<section class="hero">
+<a class="chip" href="../marketing/"><span class="dot" aria-hidden="true"></span>Marketing crew</a>
+<h1>Social Content Creator Agent: free, open-source AI agent skill for social content creator work</h1>
+<p class="lead">Platform-ready posts, threads and captions from a brief.</p>
+<p><b>Social Content Creator Agent</b> is a free, open-source AI agent skill. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see <a href="#use-it-with">Use it with</a>). An <code>AGENTS.md</code> copy covers other coding agents.</p>
+<div class="install" id="quick-install"><p class="label">Install in one line</p><pre><code>npx skills add bhaweshtibrewal/social-content-creator-agent</code></pre></div>
+<div class="btns"><a class="btn main" href="https://github.com/bhaweshtibrewal/social-content-creator-agent">View the repo on GitHub</a><a class="btn" href="#use-it-with">Other agents</a></div></section>
+<section id="what-it-does"><h2>What it does</h2>
+<p>The agent works like a social content creator. It:</p>
+<ol><li>Reads the brief and opens every source before writing.</li><li>Writes five hooks and picks the most specific true one.</li><li>Writes the main post, then rewrites it for each platform: first comment, X thread, Instagram caption and reshare caption.</li><li>Picks an approved visual template or writes a request for a designer.</li><li>Re-checks changeable numbers the day before.</li><li>Runs a self-check (truth, one idea, character counts, alt text, links, banned words) and fills the content tracker row.</li><li>Covers LinkedIn posts and carousels, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions. For Reddit it writes a fact sheet for a person, never a ready post.</li><li>Counts characters with <code>scripts/count_chars.py</code>: X with URLs as 23, and the LinkedIn hook against the see-more cut.</li><li><b>Short video scripts.</b> Voiceover scripts for reels and shorts: a first-second hook, one promise, a numbered body, proof on screen, an ending that loops into the start and one call to action, judged on saves and shares.</li><li><b>Punctuation house style.</b> <code>count_chars.py</code> flags em dashes and possible serial commas as warnings. Each rule can be switched off per project.</li></ol>
+<p>It uses only the brief's facts and never posts. Hook patterns, platform formats, the carousel template, the self-check and one invented worked example are in <code>skills/social-content-creator-agent/references/</code>.</p>
+</section>
+<section id="when-to-use-it"><h2>When to use it</h2>
+<p>The skill loads when a request looks like one of these:</p>
+<ul><li>"Write the LinkedIn post and first comment from this brief."</li><li>"Turn this blog article into an X thread."</li><li>"Write the Instagram caption and request the image."</li><li>"Draft a reshare caption for our founder."</li><li>"Adapt this article as a native LinkedIn article."</li><li>"Re-check the numbers in tomorrow's post."</li><li>"Turn this guide into a LinkedIn carousel."</li></ul>
+</section>
+<section id="example-prompts"><h2>Example prompts</h2>
+<pre><code>Write the LinkedIn post, first comment and a three-post X thread from the brief in social/briefs/export-feature.md.
+
+Turn our article at blog/why-we-rebuilt-search.md into a LinkedIn post that sells the read, plus an Instagram caption.
+
+Here is a draft that failed review twice. Rewrite the hook and keep every fact from the brief.
+
+Turn docs/setup-guide.md into an 8-slide LinkedIn carousel with alt text, then count the X thread with count_chars.py.
+
+Write a 40-second reel script from this brief with a hook, a numbered body and a loop ending.</code></pre>
+</section>
+<section id="how-it-works"><h2>How it works</h2>
+<ol><li>The skill is one folder: <code>skills/social-content-creator-agent/SKILL.md</code> plus 6 reference files that load only when a step needs them.</li><li>The agent loads it when a request matches the skill's description, or when it is asked for by name.</li><li>It follows the written workflow step by step and asks only for what is missing.</li><li>The skill is Markdown plus one standard-library script (<code>scripts/count_chars.py</code>) that only reads the files you give it. No binary, no background process and no account.</li></ol>
+</section>
+<section id="use-it-with"><h2>Works with</h2>
+<p>Social Content Creator Agent is one folder in the open Agent Skills format (<code>skills/social-content-creator-agent/SKILL.md</code>), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.</p>
+<div class="tw"><table><thead><tr><th>Where</th><th>How to add it</th><th>Docs</th></tr></thead><tbody><tr><td>Claude Code</td><td>Run <code>/plugin marketplace add bhaweshtibrewal/xtarvrse-skills</code> then <code>/plugin install social-content-creator-agent@xtarvrse-skills</code> or copy <code>skills/social-content-creator-agent/</code> into <code>~/.claude/skills/</code></td><td><a href="https://code.claude.com/docs/en/skills">Skills</a></td></tr><tr><td>Claude apps (web, desktop, mobile)</td><td>Zip <code>skills/social-content-creator-agent/</code> and upload it as a skill, with code execution on</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Using skills</a></td></tr><tr><td>Claude API</td><td>Upload the folder with the Skills API (<code>/v1/skills</code>)</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills</a></td></tr><tr><td>ChatGPT (Business, Enterprise, Healthcare and Edu)</td><td>Skills, then Add, then Upload from your computer</td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">Skills in ChatGPT</a></td></tr><tr><td>ChatGPT (other plans)</td><td>Attach <code>SKILL.md</code> to a project or a custom GPT and ask it to follow the file</td><td>n/a</td></tr><tr><td>Gemini app (web, Mac, mobile; 18 or over)</td><td>Upload <code>SKILL.md</code>, the folder or a <code>.zip</code> of it on the Skills page</td><td><a href="https://support.google.com/gemini/answer/17094296">Skills for Gemini Apps</a></td></tr><tr><td>Codex (CLI, IDE extension, app)</td><td>Copy the folder into <code>.agents/skills/</code> in the repo or <code>~/.agents/skills/</code></td><td><a href="https://learn.chatgpt.com/docs/build-skills">Codex skills</a></td></tr><tr><td>Antigravity and Gemini CLI</td><td>Copy the folder into <code>.agents/skills/</code> in the workspace or <code>~/.agents/skills/</code></td><td><a href="https://antigravity.google/docs/skills">Antigravity skills</a>, <a href="https://geminicli.com/docs/cli/skills/">Gemini CLI skills</a></td></tr><tr><td>Cursor (now Grok Build)</td><td>Copy the folder into <code>.agents/skills/</code> or <code>~/.cursor/skills/</code></td><td><a href="https://docs.grok.com/build/agents-window/skills">Skills</a></td></tr><tr><td>GitHub Copilot (VS Code, CLI, cloud agent, JetBrains)</td><td>Copy the folder into <code>.github/skills/</code>, <code>.agents/skills/</code> or <code>~/.copilot/skills/</code></td><td><a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills">About agent skills</a></td></tr><tr><td>Windsurf (now Devin Desktop)</td><td>Copy the folder into <code>.agents/skills/</code> or <code>~/.agents/skills/</code></td><td><a href="https://docs.devin.ai/desktop/cascade/skills">Skills</a></td></tr><tr><td>OpenCode, goose and other local agents</td><td>Copy the folder into <code>.agents/skills/</code> or <code>~/.agents/skills/</code>; on a local model run <code>ollama launch opencode</code></td><td><a href="https://opencode.ai/docs/skills/">OpenCode skills</a>, <a href="https://goose-docs.ai/docs/guides/context-engineering/using-skills">goose skills</a>, <a href="https://docs.ollama.com/integrations">Ollama</a></td></tr><tr><td>Any other agent</td><td>Point it at <code>AGENTS.md</code>, or paste <code>SKILL.md</code> into its instructions</td><td><a href="https://agents.md">AGENTS.md</a></td></tr></tbody></table></div>
+<p>One copy into the shared <code>.agents/skills/</code> folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose:</p>
+<pre><code>git clone https://github.com/bhaweshtibrewal/social-content-creator-agent
+mkdir -p ~/.agents/skills &amp;&amp; cp -R social-content-creator-agent/skills/social-content-creator-agent ~/.agents/skills/</code></pre>
+<p>Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.</p>
+</section>
+<section id="faq"><h2>FAQ</h2>
+<h3>What is Social Content Creator Agent?</h3>
+<p>Social Content Creator Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts.</p>
+<h3>Is Social Content Creator Agent a Claude skill?</h3>
+<p>Yes. Social Content Creator Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load <code>SKILL.md</code> folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.</p>
+<h3>Does Social Content Creator Agent work with ChatGPT and Gemini?</h3>
+<p>Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a <code>SKILL.md</code>, folder or <code>.zip</code> upload. On a ChatGPT plan without skills, attach <code>SKILL.md</code> to a project or a custom GPT and ask it to follow the file. Every route is under <a href="#use-it-with">Use it with</a>.</p>
+<h3>Does Social Content Creator Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?</h3>
+<p>Yes. Each of them loads Agent Skills folders, per its own docs. Copy <code>skills/social-content-creator-agent/</code> into <code>.agents/skills/</code> in your project, or into <code>~/.agents/skills/</code> for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow <code>AGENTS.md</code>.</p>
+<h3>Can Social Content Creator Agent run with a local model?</h3>
+<p>Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into <code>~/.agents/skills/</code>, then start the agent on a local model, for example with <code>ollama launch opencode</code>.</p>
+<h3>How is Social Content Creator Agent installed?</h3>
+<p>Run <code>npx skills add bhaweshtibrewal/social-content-creator-agent</code>. The other routes are under <a href="#install">Install</a>: the Claude Code plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p>
+<h3>Is Social Content Creator Agent free?</h3>
+<p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p>
+</section>
+<section id="install"><h2>Install routes</h2>
+<h3>1. From the Xtarvrse marketplace (all skills)</h3>
+<pre><code>/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
+/plugin install social-content-creator-agent@xtarvrse-skills</code></pre>
+<h3>2. From this repo alone</h3>
+<pre><code>/plugin marketplace add bhaweshtibrewal/social-content-creator-agent
+/plugin install social-content-creator-agent@social-content-creator-agent</code></pre>
+<h3>3. <code>npx skills add</code></h3>
+<pre><code>npx skills add bhaweshtibrewal/social-content-creator-agent</code></pre>
+<h3>4. Manual copy</h3>
+<pre><code>git clone https://github.com/bhaweshtibrewal/social-content-creator-agent
+cp -R social-content-creator-agent/skills/social-content-creator-agent ~/.claude/skills/</code></pre>
+<p>For one project only, copy into <code>&lt;project&gt;/.claude/skills/</code> instead.</p>
+<h3>5. Codex, Gemini CLI, Cursor, Copilot and other agents</h3>
+<p>Copy <code>skills/social-content-creator-agent/</code> into <code>.agents/skills/</code> (one project) or <code>~/.agents/skills/</code> (all projects). The route for each tool is under <a href="#use-it-with">Use it with</a>. An agent that does not load skills can follow <code>AGENTS.md</code>.</p>
+<p>Installer commands change between versions. If one fails, check it against your tool's docs.</p>
+</section>
+<section id="related"><h2>Related crew members</h2><ul class="grid">
+<li class="card" data-k="marketing ai social media manager"><a href="../social-media-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Social Media Manager Agent</b><span>Plan channels, brief posts, review drafts and read results</span></a></li>
+<li class="card" data-k="design ai brand design agent"><a href="../brand-designer-agent/"><b><span class="dot d-design" aria-hidden="true"></span>Brand Designer Agent</b><span>On-brand covers, banners and post images at exact platform sizes</span></a></li>
+<li class="card" data-k="marketing ai content writer with sources"><a href="../content-writer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Content Writer Agent</b><span>Sourced articles and guides with every product claim proved</span></a></li>
+<li class="card" data-k="marketing ai writer for company announcements"><a href="../communications-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Communications Manager Agent</b><span>Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender&#x27;s voice</span></a></li>
+<li class="card" data-k="marketing launch video planner"><a href="../launch-video-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Launch Video Producer Agent</b><span>Plan a product launch video: format, beat sheet, shot list and QA</span></a></li>
+<li class="card" data-k="marketing ai website strategist"><a href="../website-strategist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Website Strategist Agent</b><span>Plans a website before anyone designs it</span></a></li>
+<li class="card" data-k="marketing ai reviewer for agency deliverables"><a href="../agency-work-reviewer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Agency Work Reviewer Agent</b><span>Reviews an outside agency&#x27;s copy, creatives and campaign sheets and returns one clear fix list</span></a></li>
+<li class="card" data-k="marketing ai search strategist ai agent"><a href="../ai-search-strategist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>AI Search Strategist Agent</b><span>Map buyer questions to answer-first pages that AI engines cite</span></a></li>
+</ul></section>
+<p>All 115 skills are listed on the <a href="../">Bhawesh Tibrewal's AI Crew home page</a> and in the <a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">hub repo</a>.</p>
+<section class="maker" id="about-the-maker" aria-labelledby="maker-h">
+<h2 id="maker-h">About the maker</h2>
+<p>Built by <b>Bhawesh Tibrewal</b>, an AI entrepreneur helping the world adapt to AI. His ventures:</p>
+<ul>
+<li><b><a href="https://xtarvrse.com">Xtarvrse</a></b>: starts and runs AI companies, one for each problem people face with AI.</li>
+<li><b><a href="https://quayutec.com">Quayutec</a></b>: one room where AI agents, tools and people work together.</li>
+<li><b><a href="https://xtarwall.com">Xtarwall</a></b>: agentic security for everything you ship.</li>
+</ul>
+<p>Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+<a href="https://www.linkedin.com/in/bhaweshtibrewal">LinkedIn</a>, <a href="https://github.com/bhaweshtibrewal">GitHub</a> or
+<a href="https://bhaweshtibrewal.com">bhaweshtibrewal.com</a>.</p>
+</section></main>
+<footer class="foot"><div class="wrap">Free and open source under Apache-2.0.
+Bhawesh Tibrewal's AI Crew, Copyright 2026 Bhawesh Tibrewal.
+<a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">Source on GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

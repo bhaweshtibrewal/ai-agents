@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bhaweshtibrewal.github.io/xtarvrse-skills/sitemap.xml

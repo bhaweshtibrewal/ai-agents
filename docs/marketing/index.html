@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Claude skills for marketing: 30 AI agent skills</title>
+<meta name="description" content="30 free, open-source AI agent skills for marketing. They work as Claude skills and in ChatGPT, Gemini and Codex.">
+<link rel="canonical" href="https://bhaweshtibrewal.github.io/xtarvrse-skills/marketing/">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhawesh Tibrewal's AI Crew">
+<meta property="og:title" content="Free Claude skills for marketing: 30 AI agent skills">
+<meta property="og:description" content="30 free, open-source AI agent skills for marketing. They work as Claude skills and in ChatGPT, Gemini and Codex.">
+<meta property="og:url" content="https://bhaweshtibrewal.github.io/xtarvrse-skills/marketing/">
+<meta property="og:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/xtarvrse-skills/main/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Claude skills for marketing: 30 AI agent skills">
+<meta name="twitter:description" content="30 free, open-source AI agent skills for marketing. They work as Claude skills and in ChatGPT, Gemini and Codex.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/xtarvrse-skills/main/assets/social-preview.png">
+<style>:root{--bg:#FBFAF7;--fg:#0E0E11;--soft:#45433F;--muted:#6B675F;--panel:#F1EFEA;--line:#E2DED6;--link:#1F5FC4;--a:#9A6A14;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#09090B;--fg:#F6F3EC;--soft:#B9B4AA;--muted:#8C877E;--panel:#15151A;--line:#2A2A31;--link:#8DBBFF;--a:#E8B25B}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Geist,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+code,pre{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}.install pre code{white-space:pre;overflow-wrap:normal}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}.read{max-width:780px}
+.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.top nav a{color:var(--soft);text-decoration:none;margin-left:16px;font-size:.95em}
+.crumbs{font-size:.88em;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
+.hero{padding:28px 0 8px}.hero h1{font-size:clamp(1.75rem,5.2vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px}
+.lead{font-size:1.1rem;color:var(--soft);margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 10px;text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
+.install{margin:0 0 14px}.install pre{margin:6px 0 0}.label{font-size:.85em;color:var(--muted);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
+.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main h2{font-size:1.35rem;letter-spacing:-.01em;margin:40px 0 10px;padding-top:8px}main h3{font-size:1.05rem;margin:22px 0 6px}
+main li{margin:4px 0}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9em}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel)}tr:last-child td{border-bottom:0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:12px 0 0}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0;min-width:0}
+.card a{display:block;padding:14px 16px;color:var(--fg);text-decoration:none;height:100%;border-radius:12px}.card a:hover{background:var(--line)}
+.card b{display:flex;align-items:center;gap:8px}.card span{display:block;color:var(--soft);font-size:.9em;margin-top:4px}
+.dept h2{display:flex;align-items:center;gap:10px}.dept h2 a{color:var(--fg);text-decoration:none}.count{color:var(--muted);font-weight:400;font-size:.8em}
+.search{margin:22px 0 4px}.search input{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.search p{margin:6px 0 0;font-size:.88em;color:var(--muted)}
+.maker,.foot{border-top:1px solid var(--line);margin-top:48px}.foot{padding:18px 0 40px;color:var(--muted);font-size:.88em}
+details summary{cursor:pointer;color:var(--link)}
+</style>
+<style>:root{--a:#9A6A14}@media (prefers-color-scheme:dark){:root{--a:#E8B25B}}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "description": "30 free, open-source AI agent skills for marketing. They work as Claude skills and in ChatGPT, Gemini and Codex.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Bhawesh Tibrewal's AI Crew",
+  "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/"
+ },
+ "mainEntity": {
+  "@type": "ItemList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "name": "Agency Work Reviewer Agent",
+    "position": 1,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/agency-work-reviewer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "AI Search Strategist Agent",
+    "position": 2,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/ai-search-strategist-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "AI Visibility Analyst Agent",
+    "position": 3,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/ai-visibility-analyst-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Brand Entity Specialist Agent",
+    "position": 4,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/brand-entity-specialist-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Chief Marketing Officer Agent",
+    "position": 5,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/chief-marketing-officer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Communications Manager Agent",
+    "position": 6,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/communications-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Community Manager Agent",
+    "position": 7,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/community-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Content Consistency Manager Agent",
+    "position": 8,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/content-consistency-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Content Writer Agent",
+    "position": 9,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/content-writer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Copy Editor Agent",
+    "position": 10,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/copy-editor-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Customer Story Writer Agent",
+    "position": 11,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/customer-story-writer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Demand Generation Manager Agent",
+    "position": 12,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/demand-generation-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Developer Relations Lead Agent",
+    "position": 13,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/developer-relations-lead-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Event Highlight Editor Agent",
+    "position": 14,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/event-highlight-editor-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Event Marketing Manager Agent",
+    "position": 15,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/event-marketing-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Head of Content Agent",
+    "position": 16,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/head-of-content-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Head of SEO Agent",
+    "position": 17,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/head-of-seo-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Homepage Messaging Strategist Agent",
+    "position": 18,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/homepage-messaging-strategist-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Launch Planner Agent",
+    "position": 19,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/launch-planner-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Launch Video Producer Agent",
+    "position": 20,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/launch-video-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Lifecycle Messaging Manager Agent",
+    "position": 21,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/lifecycle-messaging-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Marketing Measurement Engineer Agent",
+    "position": 22,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/marketing-measurement-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Paid Media Manager Agent",
+    "position": 23,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/paid-media-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Positioning Strategist Agent",
+    "position": 24,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/positioning-strategist-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Product Marketing Manager Agent",
+    "position": 25,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/product-marketing-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "SEO Implementation Engineer Agent",
+    "position": 26,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/seo-implementation-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "SEO Specialist Agent",
+    "position": 27,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/seo-specialist-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Social Content Creator Agent",
+    "position": 28,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/social-content-creator-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Social Media Manager Agent",
+    "position": 29,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/social-media-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Website Strategist Agent",
+    "position": 30,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/website-strategist-agent/"
+   }
+  ],
+  "numberOfItems": 30
+ },
+ "name": "Free Claude skills for marketing: 30 open-source AI agent skills",
+ "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/marketing/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/",
+   "name": "Bhawesh Tibrewal's AI Crew",
+   "position": 1
+  },
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/marketing/",
+   "name": "Marketing",
+   "position": 2
+  }
+ ]
+}
+</script>
+<style>.d-customer-success{background:#0B6E9E}.d-design{background:#B03A6B}.d-engineering{background:#1F5FC4}.d-finance{background:#8F6A00}.d-legal{background:#475569}.d-marketing{background:#9A6A14}.d-operations{background:#0E8273}.d-people{background:#B4510F}.d-product{background:#5B3FD1}.d-sales{background:#17803F}.d-security{background:#B42323}@media (prefers-color-scheme:dark){.d-customer-success{background:#5CC8FA}.d-design{background:#F08BB4}.d-engineering{background:#6EA8FE}.d-finance{background:#F6C744}.d-legal{background:#A9B8CC}.d-marketing{background:#E8B25B}.d-operations{background:#4FD8C6}.d-people{background:#FFA066}.d-product{background:#B39CFF}.d-sales{background:#5EDB8F}.d-security{background:#FF7D7D}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Bhawesh Tibrewal's AI Crew</a><nav aria-label="Site"><a href="../#crew">All agents</a><a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">GitHub</a></nav></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Bhawesh Tibrewal&#x27;s AI Crew</a> / <span aria-current="page">Marketing</span></nav><section class="hero read">
+<span class="chip"><span class="dot" aria-hidden="true"></span>Marketing crew</span>
+<h1>Free Claude skills for marketing: 30 open-source AI agent skills</h1>
+<p class="lead">Each one is a free crew member with a marketing job title, in the open Agent Skills format. It works as a Claude skill in Claude Code and the Claude apps. It also works in ChatGPT and Gemini on the plans that have skills, and in Codex, Cursor and GitHub Copilot.</p>
+<div class="install"><p class="label">Add the whole crew to Claude Code, then install any member</p><pre><code>/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
+/plugin install &lt;name&gt;@xtarvrse-skills</code></pre></div>
+</section>
+<ul class="grid">
+<li class="card" data-k="marketing ai reviewer for agency deliverables"><a href="../agency-work-reviewer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Agency Work Reviewer Agent</b><span>Reviews an outside agency&#x27;s copy, creatives and campaign sheets and returns one clear fix list</span></a></li>
+<li class="card" data-k="marketing ai search strategist ai agent"><a href="../ai-search-strategist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>AI Search Strategist Agent</b><span>Map buyer questions to answer-first pages that AI engines cite</span></a></li>
+<li class="card" data-k="marketing ai visibility analyst ai agent"><a href="../ai-visibility-analyst-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>AI Visibility Analyst Agent</b><span>Score how AI answer engines name and cite your brand each month</span></a></li>
+<li class="card" data-k="marketing brand entity specialist ai agent"><a href="../brand-entity-specialist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Brand Entity Specialist Agent</b><span>Make your brand the first answer for its own name</span></a></li>
+<li class="card" data-k="marketing ai cmo agent"><a href="../chief-marketing-officer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Chief Marketing Officer Agent</b><span>Plan marketing, assign owners, review work and report weekly</span></a></li>
+<li class="card" data-k="marketing ai writer for company announcements"><a href="../communications-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Communications Manager Agent</b><span>Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender&#x27;s voice</span></a></li>
+<li class="card" data-k="marketing ai community manager"><a href="../community-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Community Manager Agent</b><span>Run an online community day to day in the host&#x27;s voice</span></a></li>
+<li class="card" data-k="marketing ai checker for changed facts"><a href="../content-consistency-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Content Consistency Manager Agent</b><span>When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line</span></a></li>
+<li class="card" data-k="marketing ai content writer with sources"><a href="../content-writer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Content Writer Agent</b><span>Sourced articles and guides with every product claim proved</span></a></li>
+<li class="card" data-k="marketing copy editor ai agent"><a href="../copy-editor-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Copy Editor Agent</b><span>Find stock AI phrasing and fix only what you approve</span></a></li>
+<li class="card" data-k="marketing ai case study writer"><a href="../customer-story-writer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Customer Story Writer Agent</b><span>Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer&#x27;s written yes to the exact version</span></a></li>
+<li class="card" data-k="marketing ai demand generation manager for lead programmes"><a href="../demand-generation-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Demand Generation Manager Agent</b><span>Runs lead programmes for cold, in-funnel and existing-customer audiences</span></a></li>
+<li class="card" data-k="marketing ai developer relations agent"><a href="../developer-relations-lead-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Developer Relations Lead Agent</b><span>Test every quickstart and back every tested label with proof</span></a></li>
+<li class="card" data-k="marketing ai event highlight video editor"><a href="../event-highlight-editor-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Event Highlight Editor Agent</b><span>Cuts a highlight film from hours of event footage or photos without downloading it all</span></a></li>
+<li class="card" data-k="marketing ai event marketing manager"><a href="../event-marketing-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Event Marketing Manager Agent</b><span>Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city</span></a></li>
+<li class="card" data-k="marketing ai content strategy agent"><a href="../head-of-content-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Head of Content Agent</b><span>Run an editorial engine from calendar to monthly audit</span></a></li>
+<li class="card" data-k="marketing ai seo strategy agent"><a href="../head-of-seo-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Head of SEO Agent</b><span>Plan search and AI visibility by evidence, then report monthly</span></a></li>
+<li class="card" data-k="marketing ai homepage messaging strategist"><a href="../homepage-messaging-strategist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Homepage Messaging Strategist Agent</b><span>Writes the message a homepage carries</span></a></li>
+<li class="card" data-k="marketing launch planner ai agent"><a href="../launch-planner-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Launch Planner Agent</b><span>Turn a launch date into a dated four-rung launch plan</span></a></li>
+<li class="card" data-k="marketing launch video planner"><a href="../launch-video-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Launch Video Producer Agent</b><span>Plan a product launch video: format, beat sheet, shot list and QA</span></a></li>
+<li class="card" data-k="marketing ai lifecycle messaging writer"><a href="../lifecycle-messaging-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Lifecycle Messaging Manager Agent</b><span>Writes the status-led and re-engagement messages that move a person from drop-off to done</span></a></li>
+<li class="card" data-k="marketing ai marketing measurement engineer"><a href="../marketing-measurement-engineer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Marketing Measurement Engineer Agent</b><span>Sets up and checks campaign measurement so every lead can be traced to its source</span></a></li>
+<li class="card" data-k="marketing ai paid ads manager"><a href="../paid-media-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Paid Media Manager Agent</b><span>Plans and audits search, display and social ad accounts, triages disapproved ads and hands ready-to-upload files to the people who run the account</span></a></li>
+<li class="card" data-k="marketing ai positioning strategist for b2b products"><a href="../positioning-strategist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Positioning Strategist Agent</b><span>Decides where a product stands before anyone writes a page</span></a></li>
+<li class="card" data-k="marketing ai product marketing agent"><a href="../product-marketing-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Product Marketing Manager Agent</b><span>Positioning, claims tied to proof and release briefs</span></a></li>
+<li class="card" data-k="marketing seo implementation engineer ai agent"><a href="../seo-implementation-engineer-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>SEO Implementation Engineer Agent</b><span>Ship robots.txt, sitemap, llms.txt and JSON-LD from one config</span></a></li>
+<li class="card" data-k="marketing ai seo agent for technical audits"><a href="../seo-specialist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>SEO Specialist Agent</b><span>Weekly technical SEO checks and a monthly AI-answer run</span></a></li>
+<li class="card" data-k="marketing ai social media post writer"><a href="../social-content-creator-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Social Content Creator Agent</b><span>Platform-ready posts, threads and captions from a brief</span></a></li>
+<li class="card" data-k="marketing ai social media manager"><a href="../social-media-manager-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Social Media Manager Agent</b><span>Plan channels, brief posts, review drafts and read results</span></a></li>
+<li class="card" data-k="marketing ai website strategist"><a href="../website-strategist-agent/"><b><span class="dot d-marketing" aria-hidden="true"></span>Website Strategist Agent</b><span>Plans a website before anyone designs it</span></a></li>
+</ul>
+<p>See all 115 skills on the <a href="../">Bhawesh Tibrewal's AI Crew home page</a>.</p>
+<section class="maker" id="about-the-maker" aria-labelledby="maker-h">
+<h2 id="maker-h">About the maker</h2>
+<p>Built by <b>Bhawesh Tibrewal</b>, an AI entrepreneur helping the world adapt to AI. His ventures:</p>
+<ul>
+<li><b><a href="https://xtarvrse.com">Xtarvrse</a></b>: starts and runs AI companies, one for each problem people face with AI.</li>
+<li><b><a href="https://quayutec.com">Quayutec</a></b>: one room where AI agents, tools and people work together.</li>
+<li><b><a href="https://xtarwall.com">Xtarwall</a></b>: agentic security for everything you ship.</li>
+</ul>
+<p>Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+<a href="https://www.linkedin.com/in/bhaweshtibrewal">LinkedIn</a>, <a href="https://github.com/bhaweshtibrewal">GitHub</a> or
+<a href="https://bhaweshtibrewal.com">bhaweshtibrewal.com</a>.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">Free and open source under Apache-2.0.
+Bhawesh Tibrewal's AI Crew, Copyright 2026 Bhawesh Tibrewal.
+<a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">Source on GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

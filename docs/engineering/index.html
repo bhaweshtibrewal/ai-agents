@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Claude skills for engineering: 23 AI agent skills</title>
+<meta name="description" content="23 free, open-source AI agent skills for engineering. They work as Claude skills and in ChatGPT, Gemini and Codex.">
+<link rel="canonical" href="https://bhaweshtibrewal.github.io/xtarvrse-skills/engineering/">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhawesh Tibrewal's AI Crew">
+<meta property="og:title" content="Free Claude skills for engineering: 23 AI agent skills">
+<meta property="og:description" content="23 free, open-source AI agent skills for engineering. They work as Claude skills and in ChatGPT, Gemini and Codex.">
+<meta property="og:url" content="https://bhaweshtibrewal.github.io/xtarvrse-skills/engineering/">
+<meta property="og:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/xtarvrse-skills/main/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Claude skills for engineering: 23 AI agent skills">
+<meta name="twitter:description" content="23 free, open-source AI agent skills for engineering. They work as Claude skills and in ChatGPT, Gemini and Codex.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/bhaweshtibrewal/xtarvrse-skills/main/assets/social-preview.png">
+<style>:root{--bg:#FBFAF7;--fg:#0E0E11;--soft:#45433F;--muted:#6B675F;--panel:#F1EFEA;--line:#E2DED6;--link:#1F5FC4;--a:#9A6A14;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#09090B;--fg:#F6F3EC;--soft:#B9B4AA;--muted:#8C877E;--panel:#15151A;--line:#2A2A31;--link:#8DBBFF;--a:#E8B25B}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Geist,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+code,pre{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}.install pre code{white-space:pre;overflow-wrap:normal}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}.read{max-width:780px}
+.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.top nav a{color:var(--soft);text-decoration:none;margin-left:16px;font-size:.95em}
+.crumbs{font-size:.88em;color:var(--muted);margin:18px 0 0}.crumbs a{color:var(--muted)}
+.hero{padding:28px 0 8px}.hero h1{font-size:clamp(1.75rem,5.2vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px}
+.lead{font-size:1.1rem;color:var(--soft);margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 10px;text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a);display:inline-block;flex:none}
+.install{margin:0 0 14px}.install pre{margin:6px 0 0}.label{font-size:.85em;color:var(--muted);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
+.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main h2{font-size:1.35rem;letter-spacing:-.01em;margin:40px 0 10px;padding-top:8px}main h3{font-size:1.05rem;margin:22px 0 6px}
+main li{margin:4px 0}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9em}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel)}tr:last-child td{border-bottom:0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:12px 0 0}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0;min-width:0}
+.card a{display:block;padding:14px 16px;color:var(--fg);text-decoration:none;height:100%;border-radius:12px}.card a:hover{background:var(--line)}
+.card b{display:flex;align-items:center;gap:8px}.card span{display:block;color:var(--soft);font-size:.9em;margin-top:4px}
+.dept h2{display:flex;align-items:center;gap:10px}.dept h2 a{color:var(--fg);text-decoration:none}.count{color:var(--muted);font-weight:400;font-size:.8em}
+.search{margin:22px 0 4px}.search input{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.search p{margin:6px 0 0;font-size:.88em;color:var(--muted)}
+.maker,.foot{border-top:1px solid var(--line);margin-top:48px}.foot{padding:18px 0 40px;color:var(--muted);font-size:.88em}
+details summary{cursor:pointer;color:var(--link)}
+</style>
+<style>:root{--a:#1F5FC4}@media (prefers-color-scheme:dark){:root{--a:#6EA8FE}}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "description": "23 free, open-source AI agent skills for engineering. They work as Claude skills and in ChatGPT, Gemini and Codex.",
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Bhawesh Tibrewal's AI Crew",
+  "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/"
+ },
+ "mainEntity": {
+  "@type": "ItemList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "name": "Agent Runtime Engineer Agent",
+    "position": 1,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/agent-runtime-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "App Frontend Engineer Agent",
+    "position": 2,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/app-frontend-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Backend Engineer Agent",
+    "position": 3,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/backend-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Chief Technology Officer Agent",
+    "position": 4,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/chief-technology-officer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Code Reviewer Agent",
+    "position": 5,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/code-reviewer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Database Cost Strategist Agent",
+    "position": 6,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/database-cost-strategist-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Database Engineer Agent",
+    "position": 7,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/database-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Embeddable Tool Engineer Agent",
+    "position": 8,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/embeddable-tool-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Frontend Lead Agent",
+    "position": 9,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/frontend-lead-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Integrations Engineer Agent",
+    "position": 10,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/integrations-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Integrations Lead Agent",
+    "position": 11,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/integrations-lead-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Knowledge Base Engineer Agent",
+    "position": 12,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/knowledge-base-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Localization Engineer Agent",
+    "position": 13,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/localization-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Open Source Program Manager Agent",
+    "position": 14,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/open-source-program-manager-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Platform Engineering Lead Agent",
+    "position": 15,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/platform-engineering-lead-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "QA Engineer Agent",
+    "position": 16,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/qa-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "QA Lead Agent",
+    "position": 17,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/qa-lead-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Site Reliability Engineer Agent",
+    "position": 18,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/site-reliability-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Site Reliability Lead Agent",
+    "position": 19,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/site-reliability-lead-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Technical Writer Agent",
+    "position": 20,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/technical-writer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "UI Engineer Agent",
+    "position": 21,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/ui-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Website Frontend Engineer Agent",
+    "position": 22,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/website-frontend-engineer-agent/"
+   },
+   {
+    "@type": "ListItem",
+    "name": "Website Migration Specialist Agent",
+    "position": 23,
+    "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/website-migration-specialist-agent/"
+   }
+  ],
+  "numberOfItems": 23
+ },
+ "name": "Free Claude skills for engineering: 23 open-source AI agent skills",
+ "url": "https://bhaweshtibrewal.github.io/xtarvrse-skills/engineering/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/",
+   "name": "Bhawesh Tibrewal's AI Crew",
+   "position": 1
+  },
+  {
+   "@type": "ListItem",
+   "item": "https://bhaweshtibrewal.github.io/xtarvrse-skills/engineering/",
+   "name": "Engineering",
+   "position": 2
+  }
+ ]
+}
+</script>
+<style>.d-customer-success{background:#0B6E9E}.d-design{background:#B03A6B}.d-engineering{background:#1F5FC4}.d-finance{background:#8F6A00}.d-legal{background:#475569}.d-marketing{background:#9A6A14}.d-operations{background:#0E8273}.d-people{background:#B4510F}.d-product{background:#5B3FD1}.d-sales{background:#17803F}.d-security{background:#B42323}@media (prefers-color-scheme:dark){.d-customer-success{background:#5CC8FA}.d-design{background:#F08BB4}.d-engineering{background:#6EA8FE}.d-finance{background:#F6C744}.d-legal{background:#A9B8CC}.d-marketing{background:#E8B25B}.d-operations{background:#4FD8C6}.d-people{background:#FFA066}.d-product{background:#B39CFF}.d-sales{background:#5EDB8F}.d-security{background:#FF7D7D}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Bhawesh Tibrewal's AI Crew</a><nav aria-label="Site"><a href="../#crew">All agents</a><a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">GitHub</a></nav></div></header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Bhawesh Tibrewal&#x27;s AI Crew</a> / <span aria-current="page">Engineering</span></nav><section class="hero read">
+<span class="chip"><span class="dot" aria-hidden="true"></span>Engineering crew</span>
+<h1>Free Claude skills for engineering: 23 open-source AI agent skills</h1>
+<p class="lead">Each one is a free crew member with a engineering job title, in the open Agent Skills format. It works as a Claude skill in Claude Code and the Claude apps. It also works in ChatGPT and Gemini on the plans that have skills, and in Codex, Cursor and GitHub Copilot.</p>
+<div class="install"><p class="label">Add the whole crew to Claude Code, then install any member</p><pre><code>/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
+/plugin install &lt;name&gt;@xtarvrse-skills</code></pre></div>
+</section>
+<ul class="grid">
+<li class="card" data-k="engineering ai agent runtime engineer"><a href="../agent-runtime-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Agent Runtime Engineer Agent</b><span>Agent runs that wake on time, run once and can be observed</span></a></li>
+<li class="card" data-k="engineering ai frontend engineer for web apps"><a href="../app-frontend-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>App Frontend Engineer Agent</b><span>Signed-in app screens: tokens, both themes, phone-safe and tested</span></a></li>
+<li class="card" data-k="engineering ai backend engineer"><a href="../backend-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Backend Engineer Agent</b><span>API routes with auth first, safe writes and failing-first tests</span></a></li>
+<li class="card" data-k="engineering ai cto agent"><a href="../chief-technology-officer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Chief Technology Officer Agent</b><span>Turn a business goal into an engineering plan with gates</span></a></li>
+<li class="card" data-k="engineering code reviewer ai agent"><a href="../code-reviewer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Code Reviewer Agent</b><span>One independent read-only review per diff and one fix round</span></a></li>
+<li class="card" data-k="engineering database cost strategist ai agent"><a href="../database-cost-strategist-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Database Cost Strategist Agent</b><span>Keep each app&#x27;s data inside free plans with no surprise bills</span></a></li>
+<li class="card" data-k="engineering ai database engineer for postgres"><a href="../database-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Database Engineer Agent</b><span>Forward-only Postgres migrations with a proof and rollback SQL</span></a></li>
+<li class="card" data-k="engineering ai builder for embeddable web tools"><a href="../embeddable-tool-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Embeddable Tool Engineer Agent</b><span>Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads</span></a></li>
+<li class="card" data-k="engineering ai frontend lead"><a href="../frontend-lead-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Frontend Lead Agent</b><span>Plan frontend cards, review branches and check design parity</span></a></li>
+<li class="card" data-k="engineering ai integrations engineer for mcp"><a href="../integrations-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Integrations Engineer Agent</b><span>MCP tools, OAuth sign-in and setup guides that are tested</span></a></li>
+<li class="card" data-k="engineering ai integrations lead"><a href="../integrations-lead-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Integrations Lead Agent</b><span>Plan MCP and plugin work and label every claim proven or not</span></a></li>
+<li class="card" data-k="engineering ai knowledge base builder for ai tools"><a href="../knowledge-base-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Knowledge Base Engineer Agent</b><span>Serves one git knowledge corpus to several AI tools through a read-only MCP server</span></a></li>
+<li class="card" data-k="engineering ai localization engineer for app and site translation"><a href="../localization-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Localization Engineer Agent</b><span>Translates a site or app&#x27;s strings with a language model and proves every answer landed on the right key</span></a></li>
+<li class="card" data-k="engineering ai open source program manager"><a href="../open-source-program-manager-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Open Source Program Manager Agent</b><span>Takes internal skills, tools and code to public repos safely</span></a></li>
+<li class="card" data-k="engineering ai platform engineering lead"><a href="../platform-engineering-lead-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Platform Engineering Lead Agent</b><span>Break platform work into briefs and review every diff</span></a></li>
+<li class="card" data-k="engineering ai qa testing agent"><a href="../qa-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>QA Engineer Agent</b><span>Run a proof plan step by step with evidence anyone can check</span></a></li>
+<li class="card" data-k="engineering ai qa lead"><a href="../qa-lead-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>QA Lead Agent</b><span>Turn features into proof plans and judge when work is verified</span></a></li>
+<li class="card" data-k="engineering ai sre agent"><a href="../site-reliability-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Site Reliability Engineer Agent</b><span>Read-only health checks and deploy watches with evidence</span></a></li>
+<li class="card" data-k="engineering ai sre lead"><a href="../site-reliability-lead-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Site Reliability Lead Agent</b><span>Keep production up with change cards, tested backups and clocks</span></a></li>
+<li class="card" data-k="engineering ai technical writer for docs"><a href="../technical-writer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Technical Writer Agent</b><span>Product docs written from the code and kept free of drift</span></a></li>
+<li class="card" data-k="engineering ai design system engineer"><a href="../ui-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>UI Engineer Agent</b><span>Own the design system layer: tokens, primitives and guards</span></a></li>
+<li class="card" data-k="engineering ai website builder agent"><a href="../website-frontend-engineer-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Website Frontend Engineer Agent</b><span>Marketing pages from a kit, then a whole-site finish audit</span></a></li>
+<li class="card" data-k="engineering ai website migration specialist"><a href="../website-migration-specialist-agent/"><b><span class="dot d-engineering" aria-hidden="true"></span>Website Migration Specialist Agent</b><span>Moves a site to a new platform or host without losing pages, redirects or rankings</span></a></li>
+</ul>
+<p>See all 115 skills on the <a href="../">Bhawesh Tibrewal's AI Crew home page</a>.</p>
+<section class="maker" id="about-the-maker" aria-labelledby="maker-h">
+<h2 id="maker-h">About the maker</h2>
+<p>Built by <b>Bhawesh Tibrewal</b>, an AI entrepreneur helping the world adapt to AI. His ventures:</p>
+<ul>
+<li><b><a href="https://xtarvrse.com">Xtarvrse</a></b>: starts and runs AI companies, one for each problem people face with AI.</li>
+<li><b><a href="https://quayutec.com">Quayutec</a></b>: one room where AI agents, tools and people work together.</li>
+<li><b><a href="https://xtarwall.com">Xtarwall</a></b>: agentic security for everything you ship.</li>
+</ul>
+<p>Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+<a href="https://www.linkedin.com/in/bhaweshtibrewal">LinkedIn</a>, <a href="https://github.com/bhaweshtibrewal">GitHub</a> or
+<a href="https://bhaweshtibrewal.com">bhaweshtibrewal.com</a>.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">Free and open source under Apache-2.0.
+Bhawesh Tibrewal's AI Crew, Copyright 2026 Bhawesh Tibrewal.
+<a href="https://github.com/bhaweshtibrewal/xtarvrse-skills">Source on GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

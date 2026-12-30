@@ -12,7 +12,7 @@
       "description": "Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction.",
       "area": "operations",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "install_note": "adds ten hooks (on each prompt, after each tool call, before helper launches and shell commands, at each stop, before a compaction and after one) and a skill with standing work habits and saved context (.crew/) for helper agents. Read \"What this plugin changes\" in its README first. Each hook has an off switch.",
       "keywords": [
         "frontier mode for AI coding agents",
@@ -59,7 +59,7 @@
       "description": "Writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and keeps a sourced objection answer table.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI account executive",
         "sales call brief",
@@ -104,7 +104,7 @@
       "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI reviewer for agency deliverables",
         "agency feedback fix list",
@@ -137,7 +137,7 @@
       "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Agent Fleet Dispatcher",
       "keywords": [
@@ -180,7 +180,7 @@
       "description": "Makes background jobs, queues, cron jobs, webhooks and always-on AI agent runs wake on the right event, run exactly once, post the right result and stay observable.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI agent runtime engineer",
         "background jobs",
@@ -224,7 +224,7 @@
       "description": "Makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after instruction edits that fix repeated mistakes at the source.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI agent performance review",
         "AI agent KPIs",
@@ -268,7 +268,7 @@
       "description": "Plans content that gets a brand quoted and linked by AI answer engines: a buyer question map, answer-first page briefs, first-party facts, page types with matching schema, a quality gate for pages at scale and fixes ranked by distance to being named.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "AI Search Strategist",
       "keywords": [
@@ -312,7 +312,7 @@
       "description": "Builds a fixed question set that tests whether AI answer engines name, cite and describe a brand correctly, then scores the saved answers into share of voice, citation rate and accuracy figures that compare month to month.",
       "area": "marketing",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "type": "crew",
       "job_title": "AI Visibility Analyst",
       "keywords": [
@@ -356,7 +356,7 @@
       "description": "Builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI frontend engineer for web apps",
         "dashboard UI",
@@ -400,7 +400,7 @@
       "description": "Runs a consented read-only audit of what anyone on the internet can read from your own sites, repos, preview links and shared files, with paced probes, control-page comparison, bot challenge detection and masked evidence.",
       "area": "security",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Attack Surface Auditor",
       "keywords": [
@@ -443,7 +443,7 @@
       "description": "Checks auth and tenant access in every handler, writes rows safely, bounds reads with cursor pagination, handles races and idempotency, receives signed webhooks, sets rate limits and safe logs and proves each bug with a failing test.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI backend engineer",
         "API route builder",
@@ -487,7 +487,7 @@
       "description": "Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads.",
       "area": "security",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Backend Hardening Engineer",
       "keywords": [
@@ -531,7 +531,7 @@
       "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs.",
       "area": "design",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI brand design agent",
         "social media banner sizes",
@@ -575,7 +575,7 @@
       "description": "Diagnoses why a brand does not come up first for its own name, then fixes the entity with one frozen fact sheet, matching profiles, a linked JSON-LD graph, corroborating listings and a realistic knowledge panel path.",
       "area": "marketing",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "type": "crew",
       "job_title": "Brand Entity Specialist",
       "keywords": [
@@ -618,7 +618,7 @@
       "description": "Keeps a brand consistent across site, product, social images, covers, slides and link previews.",
       "area": "design",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI brand management agent",
         "brand guidelines",
@@ -662,7 +662,7 @@
       "description": "Owns a cleanup sweep that plans a dry run unless told to apply and moves project files to the trash, never deletes them, with safety checks before every removal.",
       "area": "operations",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI build machine maintenance agent",
         "disk cleanup",
@@ -706,7 +706,7 @@
       "description": "Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks).",
       "area": "finance",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI CFO agent for startups",
         "startup spend control",
@@ -750,7 +750,7 @@
       "description": "Plans the quarter and the week, turns goals into one owner per task, scores channels and fixes a test budget with a stop line, frames spend decisions with options and a pick, reviews marketing work for truth, fit and voice before it ships, acts on the monthly AI-answer table and writes the weekly marketing review.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI CMO agent",
         "marketing plan",
@@ -794,7 +794,7 @@
       "description": "Turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work journal and hand-off notes and closes the session so the next one can resume.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI chief of staff",
         "multi-agent orchestration",
@@ -838,7 +838,7 @@
       "description": "Runs the weekly ops review, writes process changes into one owning file, settles conflicts between teams, checks monthly OKRs and leads blameless post-incident reviews.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI COO agent",
         "weekly ops review",
@@ -882,7 +882,7 @@
       "description": "Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief.",
       "area": "product",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI CPO agent",
         "roadmap prioritization",
@@ -926,7 +926,7 @@
       "description": "Plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue review.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI CRO agent",
         "revenue strategy",
@@ -970,7 +970,7 @@
       "description": "Turns a business goal into an engineering plan of lanes with owners, order and gates, writes architecture decision records (ADR) with trade-offs, licence and cost of reversal, keeps a tech-debt and risk register, runs the release go or no-go, keeps the production switch register and ties every technical claim to evidence in the code.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI CTO agent",
         "engineering plan",
@@ -1014,7 +1014,7 @@
       "description": "Reads how much of each free-plan allowance you have used (CI minutes, deploys per day and any metered count you add) and warns before a limit blocks you. Also reviews a monthly cloud bill with a numeric why for each rise. Read only.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Cloud Cost Controller",
       "keywords": [
@@ -1057,7 +1057,7 @@
       "description": "Runs one independent, read-only code review of a diff or pull request. Findings are FILE:LINE with Critical, Major or Minor severity and a fix.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Code Reviewer",
       "keywords": [
@@ -1101,7 +1101,7 @@
       "description": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI writer for company announcements",
         "AI internal and founder communications writer",
@@ -1135,7 +1135,7 @@
       "description": "Runs the daily life of an online community (Slack, Discord or a forum): the join funnel, channel pins and topics, the weekly discussion question, ship notes, moderation by severity tier, routing questions to the right team, five weekly health numbers and a weekly digest.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI community manager",
         "online community management",
@@ -1179,7 +1179,7 @@
       "description": "Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review.",
       "area": "legal",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI compliance tracking agent",
         "compliance calendar",
@@ -1224,7 +1224,7 @@
       "description": "When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI checker for changed facts",
         "AI content consistency checker for changed facts",
@@ -1258,7 +1258,7 @@
       "description": "Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI content writer with sources",
         "blog post writer",
@@ -1302,7 +1302,7 @@
       "description": "Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI context engineering agent",
         "context window management",
@@ -1346,7 +1346,7 @@
       "description": "Splits an always-loaded instruction file into a short loader plus topic parts word for word, then proves no line was lost or duplicated.",
       "area": "operations",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "type": "crew",
       "job_title": "Context Librarian",
       "keywords": [
@@ -1389,7 +1389,7 @@
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "area": "legal",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI contract review agent",
         "contract register",
@@ -1433,7 +1433,7 @@
       "description": "Finds stock AI phrasing in drafts and unposted posts, suggests plain rewrites and applies only the fixes you approve, never touching anything already published.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Copy Editor",
       "keywords": [
@@ -1476,7 +1476,7 @@
       "description": "Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags.",
       "area": "product",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI product manager",
         "product spec writer",
@@ -1521,7 +1521,7 @@
       "description": "Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer's written yes to the exact version.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI case study writer",
         "customer story template",
@@ -1554,7 +1554,7 @@
       "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest.",
       "area": "customer-success",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI customer success lead",
         "customer onboarding",
@@ -1598,7 +1598,7 @@
       "description": "Covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you set, a one-page QBR built only from customer-shared figures, event-triggered offers, win-back for quiet one-time buyers, a reply ladder that grades urgency, expansion and clean stops.",
       "area": "customer-success",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI customer success manager",
         "account health notes",
@@ -1642,7 +1642,7 @@
       "description": "Triages a batch of support requests: logs each with its kind and deadline, escalates urgent cases first, drafts sourced answers, writes bug reports and prepares deletion or data requests for a person to run.",
       "area": "customer-success",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI customer support agent",
         "support ticket triage",
@@ -1686,7 +1686,7 @@
       "description": "Writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI report with a leader summary.",
       "area": "product",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI data analyst",
         "read-only SQL",
@@ -1730,7 +1730,7 @@
       "description": "Picks where each app keeps its data so it stays inside free plans: sorts providers by how they bill, checks headroom against your own limits, lists the guards that stop surprise bills and plans the step past free with 2x and 10x costs.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Database Cost Strategist",
       "keywords": [
@@ -1773,7 +1773,7 @@
       "description": "Writes forward-only migrations, row level security (RLS) policies, grants and indexes for multi-tenant data, plans zero-downtime changes, proves each change in a throwaway Postgres with a standard-library proof runner, writes rollback SQL with a schema diff and hands a human a read-only-first apply sheet.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI database engineer for Postgres",
         "Postgres migrations",
@@ -1818,7 +1818,7 @@
       "description": "Runs lead programmes for cold, in-funnel and existing-customer audiences.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI demand generation manager for lead programmes",
         "lead nurturing programme",
@@ -1851,7 +1851,7 @@
       "description": "Owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships.",
       "area": "design",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI design lead",
         "design system documentation",
@@ -1895,7 +1895,7 @@
       "description": "Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs.",
       "area": "design",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Design QA Reviewer",
       "keywords": [
@@ -1938,7 +1938,7 @@
       "description": "Owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the quickstarts, the technical truth of every command in the docs, listing accuracy, developer questions turned into docs fixes and fact sheets for developer communities.",
       "area": "marketing",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI developer relations agent",
         "developer experience",
@@ -1983,7 +1983,7 @@
       "description": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI builder for embeddable web tools",
         "AI builder for free embeddable web tools",
@@ -2018,7 +2018,7 @@
       "description": "Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI event highlight video editor",
         "event highlight reel",
@@ -2052,7 +2052,7 @@
       "description": "Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI event marketing manager",
         "event invite and RSVP page",
@@ -2085,7 +2085,7 @@
       "description": "Keeps one short decision list of what only the leader can do and walks it one item at a time, triages forwarded email, drafts replies, writes meeting recaps from the transcript and notes, keeps a waiting-on list, proposes meeting times in both time zones, reviews next week's calendar and writes one-page call briefs.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI executive assistant",
         "decision list",
@@ -2129,7 +2129,7 @@
       "description": "Marks every claim in a research report Verified, Unverified or Wrong against its source before the report is merged, then blocks the merge while weak claims sit in the evidence. Owns the crew's claim ledger format.",
       "area": "product",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Fact Checker",
       "keywords": [
@@ -2172,7 +2172,7 @@
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "area": "finance",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI finance manager",
         "vendor ledger",
@@ -2216,7 +2216,7 @@
       "description": "Plans frontend work into small task cards linted the same way across the crew, reviews frontend branches against a written checklist with a performance budget and runs side-by-side parity reviews when a design is ported to code.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI frontend lead",
         "frontend code review",
@@ -2261,7 +2261,7 @@
       "description": "Gets consistent, on-brief images out of image models for ads, print and social.",
       "area": "design",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI art director for image models",
         "AI art director for image generation prompts",
@@ -2295,7 +2295,7 @@
       "description": "Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI GTM strategy agent",
         "customer segments",
@@ -2339,7 +2339,7 @@
       "description": "Owns the first hour and the loops that bring new users: sign-up, onboarding, activation, invites, referral, lifecycle email and the free tier as users feel it.",
       "area": "product",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI growth product manager",
         "activation funnel",
@@ -2383,7 +2383,7 @@
       "description": "Runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI content strategy agent",
         "editorial calendar",
@@ -2427,7 +2427,7 @@
       "description": "Answers legal questions by quoting the governing text, then gives options, one recommendation and the risk in one line.",
       "area": "legal",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI legal operations agent",
         "legal research with sources",
@@ -2471,7 +2471,7 @@
       "description": "Holds every AI agent role to one charter standard with measurable KPIs, runs a weekly ownership check for gaps and overlaps and drafts the first human hiring material.",
       "area": "people",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI agent org design",
         "AI agent roles",
@@ -2515,7 +2515,7 @@
       "description": "Designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI sales manager agent",
         "sales pipeline stages",
@@ -2559,7 +2559,7 @@
       "description": "Plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards, an earned-mentions ladder and a repeatable monthly AI-answer check.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI SEO strategy agent",
         "AI search visibility",
@@ -2604,7 +2604,7 @@
       "description": "Writes the message a homepage carries: the block order, the first screen, the capability lines and where each lives, the page set by segment, copy briefs per section, a messaging scorecard and an audit of an existing homepage, with a stdlib checker for the homepage plan and its copy.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI homepage messaging strategist",
         "homepage section order",
@@ -2637,7 +2637,7 @@
       "description": "Builds MCP tools and their output, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted proof runs for how outside tools and AI clients connect to a product.",
       "area": "engineering",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI integrations engineer for MCP",
         "MCP server development",
@@ -2681,7 +2681,7 @@
       "description": "Maps every way AI clients connect (MCP, OAuth, webhooks, plugins, REST), plans task briefs, reviews integration diffs, runs tool versioning and deprecation, keeps any published tool list in sync and labels every connection claim as proven, documented or untested.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI integrations lead",
         "MCP server planning",
@@ -2725,7 +2725,7 @@
       "description": "Keeps an early-stage company ready for investors: a readiness checklist, a metrics pack from real data, a sourced narrative, the monthly update, a data room index, a public-source investor research tracker, honest answers to hard questions and round terms in plain words.",
       "area": "finance",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI investor relations agent",
         "investor readiness checklist",
@@ -2770,7 +2770,7 @@
       "description": "Builds and serves a team's knowledge base for AI tools: one note per lesson with topic indexes, exact copies of pasted sources and retrieval that agents can use.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI knowledge base builder for AI tools",
         "team knowledge base",
@@ -2803,7 +2803,7 @@
       "description": "Plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Launch Planner",
       "keywords": [
@@ -2847,7 +2847,7 @@
       "description": "Plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service).",
       "area": "marketing",
       "status": "live",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "keywords": [
         "launch video planner",
         "product launch video",
@@ -2896,7 +2896,7 @@
       "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI lifecycle messaging writer",
         "drip campaign",
@@ -2930,7 +2930,7 @@
       "description": "Translates a site or app's strings with a language model and proves every answer landed on the right key.",
       "area": "engineering",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI localization engineer for app and site translation",
         "i18n setup",
@@ -2963,7 +2963,7 @@
       "description": "Answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output and keeps a dated competitor register.",
       "area": "product",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI market research agent",
         "fact-checking",
@@ -3008,7 +3008,7 @@
       "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI marketing measurement engineer",
         "conversion tracking plan",
@@ -3042,7 +3042,7 @@
       "description": "Takes internal skills, tools and code to public repos safely: proves what is yours versus third-party, flags non-commercial and no-licence material, rewrites fresh instead of sanitizing, runs a leak grep, a secret scan and one independent review, then ships each repo with licence, notice, citation, llms.txt, topics and catalogue entry.",
       "area": "engineering",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI open source program manager",
         "open source release checklist",
@@ -3075,7 +3075,7 @@
       "description": "Confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs vendor intake before any sign-up.",
       "area": "operations",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI operations manager",
         "morning health check",
@@ -3120,7 +3120,7 @@
       "description": "Designs and runs a safe cold outbound engine: test mode by default, per-sender and per-domain caps, local send windows, a suppression list and a stop on any reply. It never sends by itself.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI cold email automation engineer",
         "AI outbound email automation engineer",
@@ -3155,7 +3155,7 @@
       "description": "Plans and audits search, display and social ad accounts, builds the creative test grid, judges creatives on qualified leads joined to sales outcome, triages disapproved ads and hands ready-to-upload files to the people who run the account.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI paid ads manager",
         "paid media plan",
@@ -3188,7 +3188,7 @@
       "description": "Keeps marketplace, directory and registry listings true today with rule checks and timestamped proof. Runs partner programmes scored for fit with one-page briefs and a joint launch checklist.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI marketplace listing agent",
         "app marketplace listing",
@@ -3232,7 +3232,7 @@
       "description": "Breaks a plan line into small task briefs for the backend, database and job engineers, reviews their diffs against a strict checklist, gates every schema change behind a proof and a rollback and keeps platform performance measured.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI platform engineering lead",
         "backend task briefs",
@@ -3277,7 +3277,7 @@
       "description": "Decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters, a graded proof ledger, one promise in the buyer's own unit, a Proof Card, a Reader Path and a pass or fail scorecard.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI positioning strategist for B2B products",
         "product positioning",
@@ -3311,7 +3311,7 @@
       "description": "Builds slide decks from code on a brand kit and checks the rendered file. Text sits left and pictures right, live shared decks are guarded by a fresh read and a fingerprint before each edit and slides are named by title.",
       "area": "design",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI presentation designer",
         "slide deck design",
@@ -3344,7 +3344,7 @@
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI pricing strategy agent",
         "SaaS pricing",
@@ -3388,7 +3388,7 @@
       "description": "Writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts, writes cohort retention and ordered funnel queries, specs dashboards and reads results honestly, with counts for small groups and no invented numbers.",
       "area": "product",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI product analytics agent",
         "metric definitions",
@@ -3432,7 +3432,7 @@
       "description": "Turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from.",
       "area": "design",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI product designer",
         "UI states",
@@ -3476,7 +3476,7 @@
       "description": "Owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI product marketing agent",
         "product positioning",
@@ -3520,7 +3520,7 @@
       "description": "Runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as it was found.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI QA testing agent",
         "regression tests",
@@ -3564,7 +3564,7 @@
       "description": "Turns each feature's acceptance criteria into a proof plan, sizes proof by risk (money, sign-in, data loss, public pages), judges evidence clause by clause as VERIFIED, PARTIAL or FAILED, ranks bugs as Blocker, Major or Minor, designs release gates you can trust (prove each gate red once, check the deployed product) and keeps a flaky-test register.",
       "area": "engineering",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI QA lead",
         "test plan",
@@ -3608,7 +3608,7 @@
       "description": "Splits a research question into narrow reader briefs run in parallel, caps each answer, checks every cited link and builds a claim ledger so only verified findings are merged.",
       "area": "product",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Research Coordinator",
       "keywords": [
@@ -3652,7 +3652,7 @@
       "description": "Keeps every inbound lead routed once, owned by one person, stamped with its audience and stage at entry and traceable to its source.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI revenue operations analyst",
         "CRM hygiene",
@@ -3685,7 +3685,7 @@
       "description": "Researches target companies from public sources within a fixed budget, scores them against your ideal customer, turns warm signals into account rows and drafts short first messages and follow-ups for a person to send.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI SDR agent",
         "account research",
@@ -3730,7 +3730,7 @@
       "description": "Turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI sales enablement manager",
         "sales playbook",
@@ -3763,7 +3763,7 @@
       "description": "Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI sales engineer",
         "demo planning",
@@ -3807,7 +3807,7 @@
       "description": "Keeps secret values and raw personal data out of chats, logs, files and commits.",
       "area": "security",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Secrets Security Engineer",
       "keywords": [
@@ -3850,7 +3850,7 @@
       "description": "Threat-models a web app design (data flow, trust boundaries, STRIDE, abuse cases, testable requirements) and reviews a design or diff against a ten-point secure-by-design checklist and a five-layer defence model, then reports holes with severity and the fix.",
       "area": "security",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Security Architect",
       "keywords": [
@@ -3894,7 +3894,7 @@
       "description": "Reads a diff line by line for who can reach what, writes probe tests that fail before a fix and pass after, checks database grants and row security on a throwaway Postgres, works dependency alerts with scoped upgrades, runs read-only exposure and header checks and scans for secret-shaped strings with masked output.",
       "area": "security",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI security engineer",
         "security regression tests",
@@ -3938,7 +3938,7 @@
       "description": "Plans and judges security reviews of code changes that touch auth, access control, database grants, webhooks, uploads, payments, headers or dependencies. It returns a severity-rated verdict with a clear safe-to-merge line.",
       "area": "security",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI security review agent",
         "security code review",
@@ -3982,7 +3982,7 @@
       "description": "Checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files and the published advisories, verifies signatures, looks inside without running anything and gives one verdict with what was not checked.",
       "area": "security",
       "status": "live",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "keywords": [
         "AI supply chain security analyst",
         "software supply chain security",
@@ -4026,7 +4026,7 @@
       "description": "Makes a website readable by search engines and AI answer engines, then proves it.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "SEO Implementation Engineer",
       "keywords": [
@@ -4072,7 +4072,7 @@
       "description": "Runs the repeatable checks behind search and AI visibility: a weekly technical check (robots.txt, sitemap, llms.txt, canonicals, metadata, structured data, internal links), a monthly AI-answer run on the crew's shared schema, Search Console and Bing reads, per-publish checks and small metadata fixes, with standard-library scripts.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI SEO agent for technical audits",
         "technical SEO audit",
@@ -4116,7 +4116,7 @@
       "description": "Runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs with error budgets and burn-rate alerts, drafts change cards with every command dry-run first, keeps runbooks current and runs restore rehearsals.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI SRE agent",
         "health checks",
@@ -4160,7 +4160,7 @@
       "description": "Keeps production up and recoverable: plans the daily health check and the deploy watch, writes production changes as change cards with before, proof and rollback, runs backups and restore tests, leads incident response on fixed clocks with a timed record, sequences launch days and region moves and watches free-tier capacity.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI SRE lead",
         "incident management",
@@ -4204,7 +4204,7 @@
       "description": "Turns a sourced brief into publish-ready posts: five hooks then the best one, a main post, then a rewrite per platform (LinkedIn posts, carousels and first comments, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions, Reddit fact sheets) with alt text, counted characters, a punctuation check and a self-check.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI social media post writer",
         "LinkedIn post writer",
@@ -4248,7 +4248,7 @@
       "description": "Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI social media manager",
         "social media planning",
@@ -4293,7 +4293,7 @@
       "description": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI spreadsheet automation engineer",
         "Google Sheets automation",
@@ -4326,7 +4326,7 @@
       "description": "Writes and edits agent role files and playbooks from an agreed brief, keeps the roster in step, validates every change with a dry run and prints a Mermaid org chart from the roster.",
       "area": "people",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI agent role builder",
         "subagent files",
@@ -4370,7 +4370,7 @@
       "description": "Writes short briefs for coding sub-agents with a goal, read paths, write paths, a checkable finish line and save points, then lints them against a size cap.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Task Brief Writer",
       "keywords": [
@@ -4413,7 +4413,7 @@
       "description": "Writes and maintains product docs from the code and tests: concepts, quickstarts, how-to pages, API references, integration guides and release notes with migration steps.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI technical writer for docs",
         "documentation from code",
@@ -4457,7 +4457,7 @@
       "description": "Owns the rules that let agents do the same work on far fewer tokens without dropping a review or test: checkpoint and hard-stop thresholds, a model routing table, brief and card rules and the team's own budget.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI token cost optimization agent",
         "LLM cost reduction",
@@ -4501,7 +4501,7 @@
       "description": "Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools.",
       "area": "operations",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI token usage tracker",
         "Claude Code token usage",
@@ -4546,7 +4546,7 @@
       "description": "Builds onboarding and training for new joiners, interns and partner staff: a day-one guide, a 30-60-90 plan with clear delegation lines, a give-and-withhold list for context packs and partner training run on a countdown from the session day.",
       "area": "people",
       "status": "live",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "keywords": [
         "AI onboarding and training planner",
         "AI training and onboarding designer",
@@ -4580,7 +4580,7 @@
       "description": "Owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI design system engineer",
         "design tokens",
@@ -4624,7 +4624,7 @@
       "description": "Reads agent session logs and reports calls, peak context and the four token types per run, per day and per task tag, with optional estimated cost. Read-only; never prints message text.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "type": "crew",
       "job_title": "Usage Metering Engineer",
       "keywords": [
@@ -4667,7 +4667,7 @@
       "description": "Writes every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, product emails and the API and tool error messages people or AI agents read.",
       "area": "design",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI UX writing agent",
         "microcopy",
@@ -4711,7 +4711,7 @@
       "description": "Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list.",
       "area": "sales",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI go-to-market agent",
         "go-to-market plan",
@@ -4755,7 +4755,7 @@
       "description": "Builds and audits marketing site pages: sections from a component kit, light and dark tones, accessible motion and charts, share images, search metadata and a whole-site finish audit for contrast, overflow and console errors.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI website builder agent",
         "landing page builder",
@@ -4800,7 +4800,7 @@
       "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings.",
       "area": "engineering",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI website migration specialist",
         "site migration plan",
@@ -4834,7 +4834,7 @@
       "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped.",
       "area": "marketing",
       "status": "live",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "keywords": [
         "AI website strategist",
         "website structure plan",

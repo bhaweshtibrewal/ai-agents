@@ -9,7 +9,8 @@ installer, a person with shasum). For each live skill in catalog/skills.json it 
                  never handed out for writing: install the plugin instead)
   files          every .md file under skills/<name>/ at that commit: path, sha256 and bytes
   helpers        every other file under skills/<name>/ (scripts, tables, templates): path, sha256, bytes and
-                 kind, "script" or "data". Listed so a reader knows what exists and can check it. Never part of
+                 kind. "data" is a plain table or text file (.csv .tsv .json .txt .yaml .yml, not executable,
+                 no "#!"), anything else is a "script". Listed so a reader knows what exists and can check it. Never part of
                  files or of bundle_sha256, so a program that reads files alone goes on as before. A manifest
                  built before 31 December 2026 has no helpers key: that means not known, not none.
   bundle_sha256  one hash over files (rule below)
@@ -38,6 +39,7 @@ Usage:
 Strict rules (any break exits 1):
   - only .md files under skills/<name>/ go in files, any other file goes in helpers, and a SKILL.md must sit
     at the top of that folder
+  - no other spelling of a Markdown ending (.MD, .markdown, .mdx): it would pass as a helper
   - plain path segments: letters, digits, ".", "_" and "-", never starting with "." or "-"
   - no symlinks or submodules
   - at most 128 KiB per file, 512 KiB and 200 files per skill, helpers included
@@ -46,8 +48,9 @@ Strict rules (any break exits 1):
   - a plugin-with-hooks skill must carry an install_note
   - the content gate below, on the served files and on the repo's README.md: the hub's pages are built from it
 
-Helpers are not run through the content gate: a page checker has to name a script tag. One with an invisible
-character, or that is not UTF-8, is named on stderr. The MCP server refuses to write such a file.
+Text helpers (the data endings above) go through the content gate too. Scripts do not: a page checker has to name a
+script tag. A script with an invisible character, or that is not UTF-8, is named on stderr. The MCP server refuses to
+write such a file.
 
 Content gate (the MCP build runs its own copy too): no invisible, control, private-use or unassigned
 character (Unicode categories Cf, Co, Cn and Cc other than tab, newline and carriage return; this covers
@@ -85,8 +88,8 @@ MAX_FILES = 200
 MAX_PATH = 200
 KINDS = ("instructions", "plugin-with-hooks")
 HELPER_KINDS = ("script", "data")
-SCRIPT_ENDINGS = (".py", ".sh", ".bash", ".zsh", ".fish", ".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".rb", ".pl", ".php",
-                  ".lua", ".r", ".ps1", ".bat", ".cmd", ".vbs", ".applescript", ".command")
+DATA_ENDINGS = (".csv", ".tsv", ".json", ".txt", ".yaml", ".yml")
+MARKDOWN_RE = re.compile(r"\.(md|mdx|markdown|mdown|mkdn?)$", re.I)
 
 SHA_RE = re.compile(r"[0-9a-f]{64}")
 REF_RE = re.compile(r"[0-9a-f]{40}")
@@ -133,9 +136,9 @@ def bundle_sha256(files: list[dict]) -> str:
 
 
 def helper_kind(path: str, mode: str, data: bytes) -> str:
-    """'script' for anything that can be run: by its ending, its executable bit or its first two bytes."""
-    runs = path.lower().endswith(SCRIPT_ENDINGS) or mode == "100755" or data.startswith(b"#!")
-    return "script" if runs else "data"
+    """Fails closed: 'data' only for a known plain ending that is not executable and has no '#!', else 'script'."""
+    inert = path.lower().endswith(DATA_ENDINGS) and mode == "100644" and not data.startswith(b"#!")
+    return "data" if inert else "script"
 
 
 def check_path(name: str, path: object, helper: bool = False) -> list[str]:
@@ -150,8 +153,8 @@ def check_path(name: str, path: object, helper: bool = False) -> list[str]:
     segments = path[len(prefix):].split("/")
     if any(not SEGMENT_RE.fullmatch(s) for s in segments):
         return ["path has an empty, dot-led, dash-led or non-plain segment"]
-    if helper and path.endswith(".md"):
-        return ["a .md file belongs in files, not in helpers"]
+    if helper and MARKDOWN_RE.search(path):
+        return ["a Markdown file must end in .md, in small letters, and belongs in files"]
     if not helper and not path.endswith(".md"):
         return ["only .md files may be served"]
     return []
@@ -287,7 +290,9 @@ def read_entry(skill: dict, roots: list[pathlib.Path]) -> dict:
         entry = {"path": path, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
         if helper:
             helpers.append({**entry, "kind": helper_kind(path, mode, data)})
-            if hidden_or_binary(data):
+            if path.lower().endswith(DATA_ENDINGS):
+                problems.extend(gate_problems(path, data))
+            elif hidden_or_binary(data):
                 print(f"build_manifest: note: {path}: invisible character or not UTF-8, installers refuse it", file=sys.stderr)
         else:
             files.append(entry)
@@ -408,6 +413,8 @@ def validate(manifest: object, catalog: dict) -> list[str]:
             p.extend(f"{name}: {f.get('path')!r}: {b}" for b in check_path(name, f["path"], helper))
             if helper and f["kind"] not in HELPER_KINDS:
                 p.append(f"{name}: {f['path']!r}: kind must be one of {', '.join(HELPER_KINDS)}")
+            elif helper and f["kind"] == "data" and not str(f["path"]).lower().endswith(DATA_ENDINGS):
+                p.append(f"{name}: {f['path']!r}: kind data is only for {' '.join(DATA_ENDINGS)}")
             if not isinstance(f["sha256"], str) or not SHA_RE.fullmatch(f["sha256"]):
                 p.append(f"{name}: {f['path']!r}: sha256 must be 64 lowercase hex")
             if type(f["bytes"]) is not int or not 0 <= f["bytes"] <= MAX_FILE:

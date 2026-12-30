@@ -6,14 +6,14 @@
       "name": "account-executive-agent",
       "repo": "bhaweshtibrewal/account-executive-agent",
       "version": "0.1.0",
-      "ref": "e7c67c5cf78dc348ea83ae098e6f0a3f29327fe7",
+      "ref": "281bca0e90a787d22d90dc6dc1ed50f44c8ab05e",
       "kind": "instructions",
-      "bundle_sha256": "a536deba4d36f103e8fa07ba65b675363bdf104b86598ce86397c94e69cfc1bc",
+      "bundle_sha256": "0e433b6ae73ddba84bdeb5b26af0634a7f3b407ab491e452b0a5860889cbdc54",
       "files": [
         {
           "path": "skills/account-executive-agent/SKILL.md",
-          "sha256": "d38c51ca8153acb34cf7df25503637f284b5ff930c2f76740996a025247ef1d1",
-          "bytes": 12008
+          "sha256": "66cc962010527dbd398cf9db07b4c1f1617998b802a4ca71f3bb24b7a7a0d56f",
+          "bytes": 12152
         },
         {
           "path": "skills/account-executive-agent/references/answer-table.md",
@@ -51,14 +51,14 @@
       "name": "agency-work-reviewer-agent",
       "repo": "bhaweshtibrewal/agency-work-reviewer-agent",
       "version": "0.1.0",
-      "ref": "9a8ccee3c69b11f76f50ed1c7be4f8a812899cc5",
+      "ref": "4577dad8fb840894f3db7df03903817b5d648438",
       "kind": "instructions",
-      "bundle_sha256": "2e8f67babb85dc91c60c9e1c9818b2f6972efb225846e922411c5cb06225eef9",
+      "bundle_sha256": "33d44d34fc39d6e2bf63beb2710152cf4c6dec459da4b8d5116705d427f86e16",
       "files": [
         {
           "path": "skills/agency-work-reviewer-agent/SKILL.md",
-          "sha256": "663073f96dc59597f38c62c95117aab14e2f68d33e9dae5996f4c2ad3fe083cb",
-          "bytes": 9777
+          "sha256": "0552b2eb96e13a870f3b8cf7031efae7462352f14a35329b61d72f0119c1966a",
+          "bytes": 9921
         },
         {
           "path": "skills/agency-work-reviewer-agent/references/agency-onboarding.md",
@@ -91,14 +91,14 @@
       "name": "agent-fleet-dispatcher-agent",
       "repo": "bhaweshtibrewal/agent-fleet-dispatcher-agent",
       "version": "0.1.0",
-      "ref": "f1d384aba1677e4063556b034567dc4bc77f2091",
+      "ref": "d68cddd31a7c010225ffa3f2aba0da069761448e",
       "kind": "instructions",
-      "bundle_sha256": "71cd36c3b47569720746121976f73941ae1642682700b023d7615212b4968fef",
+      "bundle_sha256": "c4e98a3a3a3557ad52dd87168294eb0817a9c2c6c3c5b2d24feb0e94a730e7ac",
       "files": [
         {
           "path": "skills/agent-fleet-dispatcher-agent/SKILL.md",
-          "sha256": "3a9452d317c189b9357952b991e6e687dd6088b54f5139b7dce331bdc43fdfde",
-          "bytes": 12654
+          "sha256": "f05f0356d71d97405b5856580503f0f30e480b206e84cd2b2599b63982524d0f",
+          "bytes": 12798
         },
         {
           "path": "skills/agent-fleet-dispatcher-agent/references/plan-format.md",
@@ -126,14 +126,14 @@
       "name": "agent-runtime-engineer-agent",
       "repo": "bhaweshtibrewal/agent-runtime-engineer-agent",
       "version": "0.1.0",
-      "ref": "17e31b8390ddb374f1b8b4bd3e1d091a77f4d166",
+      "ref": "ebb15e4a61b25d1e1a5b468fad58b6290b4d85cf",
       "kind": "instructions",
-      "bundle_sha256": "ed345c7eded50840977c4a3e7b93cc02c992ee37a5e6024d6cec05d484ae2b60",
+      "bundle_sha256": "ce4715d562c60508b2d898d998042ef60e0c8c95c61c4ebff29c242d1dc0098e",
       "files": [
         {
           "path": "skills/agent-runtime-engineer-agent/SKILL.md",
-          "sha256": "bfff456c644cb9629d0e90af2f5172d9d4b8493cf1dbca584376b28e8b8026fc",
-          "bytes": 14298
+          "sha256": "157ce81480ef282aac0c594927c6f0cf927316801667eebe947eac5614d1c50d",
+          "bytes": 14442
         },
         {
           "path": "skills/agent-runtime-engineer-agent/references/act-time-checks.md",
@@ -181,14 +181,14 @@
       "name": "ai-performance-coach-agent",
       "repo": "bhaweshtibrewal/ai-performance-coach-agent",
       "version": "0.1.0",
-      "ref": "3565e5289d9deb18fdd4a791c7029b30bca53542",
+      "ref": "20404cd49f4c428713c4fcc6ed3a8e617aa1a9d5",
       "kind": "instructions",
-      "bundle_sha256": "fb369c8d6d832e541bfd80bc28e3f4aaf2d8488c56f3231029a26f79fb8023cf",
+      "bundle_sha256": "241b8fa4a5ea3fdba0bf439d814f1d4c8cbd45b6f206992849418e894dbb1de5",
       "files": [
         {
           "path": "skills/ai-performance-coach-agent/SKILL.md",
-          "sha256": "a2336822f7548981bd56950b409d3025f95e3a72d89b622765eed67ac4258443",
-          "bytes": 12614
+          "sha256": "5e38747eb743269e8049ff11c919c3d561d153c73554697a2dc7eae14b4993bb",
+          "bytes": 12758
         },
         {
           "path": "skills/ai-performance-coach-agent/references/kpi-scorecard.md",
@@ -216,14 +216,14 @@
       "name": "ai-search-strategist-agent",
       "repo": "bhaweshtibrewal/ai-search-strategist-agent",
       "version": "0.1.0",
-      "ref": "7eeb9894ed456ebc48ecdbffcb1aee3d5ec9aec9",
+      "ref": "0e6234ba830da64481b400e62acd148f0ece5287",
       "kind": "instructions",
-      "bundle_sha256": "624747e1f6ea85c32e4ecf79209dd970eed013960f43f1f501b59206d4a98249",
+      "bundle_sha256": "403dd6d1fc3091eed10b3b98832a4e8936f45ec87edf8caf00a5226a2966e823",
       "files": [
         {
           "path": "skills/ai-search-strategist-agent/SKILL.md",
-          "sha256": "fad5f17eae6db6d2fd3a56c127e4f3673ad8dbf83c0f4c5256dc2663872df030",
-          "bytes": 10751
+          "sha256": "c4144fe5f946a6062110596b61c7bfd86f008392135fcecec4c51895f39f9b07",
+          "bytes": 10895
         },
         {
           "path": "skills/ai-search-strategist-agent/references/citation-assets.md",
@@ -261,14 +261,14 @@
       "name": "ai-visibility-analyst-agent",
       "repo": "bhaweshtibrewal/ai-visibility-analyst-agent",
       "version": "0.1.0",
-      "ref": "e1c8c66faa2ffd7341b9fb5d064baffda486fe5b",
+      "ref": "b14d104f362a8446692e70c39ef1921cbff1e32f",
       "kind": "instructions",
-      "bundle_sha256": "f37304a31a34a1b460db0118e38ba02283c04c64bcd0ddc001a3059bd506f0ba",
+      "bundle_sha256": "1c5ff2dea6c978fbfa10852b0268568675564164e39d26b0761ab0bf6b140845",
       "files": [
         {
           "path": "skills/ai-visibility-analyst-agent/SKILL.md",
-          "sha256": "9dac02565e7b5023892b28126c627633c95dbab86a591b05bef9ca1424ad44a6",
-          "bytes": 9946
+          "sha256": "43a42d43bb438ed1e035dedab8f3728d4269c0711e3ba752bd1201d1296e8251",
+          "bytes": 10090
         },
         {
           "path": "skills/ai-visibility-analyst-agent/references/fact-sheet.md",
@@ -301,14 +301,14 @@
       "name": "app-frontend-engineer-agent",
       "repo": "bhaweshtibrewal/app-frontend-engineer-agent",
       "version": "0.1.0",
-      "ref": "4e6cf653abb47ed3dfbe323347077459a5440d07",
+      "ref": "a799929781e058e11bd40dc98a50670e69613205",
       "kind": "instructions",
-      "bundle_sha256": "bebd210d38da2c30c2100167e830768c7b467655ebf8000c3e8297f03595c0a1",
+      "bundle_sha256": "9319727bf45f504513194ce07c6cdaa2a541e5372c105928fac51183ed508e33",
       "files": [
         {
           "path": "skills/app-frontend-engineer-agent/SKILL.md",
-          "sha256": "84ad587a446653c4c3288984c68b438d9e651e1516ea41334e42fe0255f4c28c",
-          "bytes": 10055
+          "sha256": "770b62d84361ffd25914baa3ec9a24ab9bbf2cd5053f8f9911b204777932bdaa",
+          "bytes": 10199
         },
         {
           "path": "skills/app-frontend-engineer-agent/references/hand-back-template.md",
@@ -341,14 +341,14 @@
       "name": "attack-surface-auditor-agent",
       "repo": "bhaweshtibrewal/attack-surface-auditor-agent",
       "version": "0.1.0",
-      "ref": "5b7a9381c83514ca7604acc90fce723a1eef66e1",
+      "ref": "2f81b15615719ba370a0b756424414a891a646fc",
       "kind": "instructions",
-      "bundle_sha256": "0995501114704aaa7ecf1158371f8ad5d2051df66806b95e74086b5b31ca1876",
+      "bundle_sha256": "e12a536cbc44472a870ecb38b3cf0a4534e7f65297fe09b999b0aba80413b8aa",
       "files": [
         {
           "path": "skills/attack-surface-auditor-agent/SKILL.md",
-          "sha256": "ea4934102cd1a93d0ff832080c33827d8f5c56e82f6baaabfb3277320817e077",
-          "bytes": 11542
+          "sha256": "cd3eb7953a417374305ae4c9ded060b4fb7eea6d03b92c4867e9668b5d6298cc",
+          "bytes": 11686
         },
         {
           "path": "skills/attack-surface-auditor-agent/references/probe-list.md",
@@ -376,14 +376,14 @@
       "name": "backend-engineer-agent",
       "repo": "bhaweshtibrewal/backend-engineer-agent",
       "version": "0.1.0",
-      "ref": "311ff1b143512cbb239def8527705a83abdd7713",
+      "ref": "25deb65491a9d5c31e890bed99ad6186f83042fe",
       "kind": "instructions",
-      "bundle_sha256": "9506582c629e5514c3c6dfdcd965c65e471a636ac44a971f21e77f60ad8e413f",
+      "bundle_sha256": "3bf1018cc3606f501f05f13b8ffed3c36a66f6b4744d0673ad590e71ca1ec94f",
       "files": [
         {
           "path": "skills/backend-engineer-agent/SKILL.md",
-          "sha256": "8a81432aa52f45a1ba71f3957fe7c86cb2fa108ac9fa5ff36e3c645654ff56c0",
-          "bytes": 12050
+          "sha256": "ec45dabf2859491dd422ee8987fe9576385c4da53dd80fe8ae98247fb476f34c",
+          "bytes": 12194
         },
         {
           "path": "skills/backend-engineer-agent/references/backend-traps.md",
@@ -426,14 +426,14 @@
       "name": "backend-hardening-engineer-agent",
       "repo": "bhaweshtibrewal/backend-hardening-engineer-agent",
       "version": "0.1.0",
-      "ref": "d5099f7d74b933a55aa7394221359cdd90dfb3fc",
+      "ref": "1fc06d6facfa2d49b249174d19e1a125b6f11336",
       "kind": "instructions",
-      "bundle_sha256": "f70cfa34c8ccee1f53f9c1a87b949b90085da36cc89a1f9a2340b8f46630abc2",
+      "bundle_sha256": "7febbbc5d435ddc5a56d65260b97937ca0d83ae654964576c9411a0c4ca2aded",
       "files": [
         {
           "path": "skills/backend-hardening-engineer-agent/SKILL.md",
-          "sha256": "e0c2ffa75b5b27683d7a868879d97de0910c0d60dfbdfe13bf19c32aece0fd43",
-          "bytes": 10515
+          "sha256": "8b4d42715a1bb4b593b79b930b1d8dacc56f06e6b15b83c5581aab1410e2197d",
+          "bytes": 10659
         },
         {
           "path": "skills/backend-hardening-engineer-agent/references/claims-and-evidence.md",
@@ -471,14 +471,14 @@
       "name": "brand-designer-agent",
       "repo": "bhaweshtibrewal/brand-designer-agent",
       "version": "0.1.0",
-      "ref": "45d8140969e98964b4bcf7205edb90c6dd62ea32",
+      "ref": "76f1758cb79094052632e863be2f5f0fb0ade099",
       "kind": "instructions",
-      "bundle_sha256": "2a47ae41d8b2971172db8f6028d74de0f774cbcea73fed82a7a78e24ac4bef27",
+      "bundle_sha256": "079ea58359b619e4567b7210c33e0bb498f8dec55c3f907ce0a0c1bc81be0bf6",
       "files": [
         {
           "path": "skills/brand-designer-agent/SKILL.md",
-          "sha256": "e597fb89d47702098e524c1a1d40b591b07170fcbc369cf53f5efb30c99b0d57",
-          "bytes": 14423
+          "sha256": "b2e48c94818b58849e1d213d3bc0d73fdd7c7ddca47b3b6e63de787f2a01c4fe",
+          "bytes": 14567
         },
         {
           "path": "skills/brand-designer-agent/references/asset-checklist.md",
@@ -521,14 +521,14 @@
       "name": "brand-entity-specialist-agent",
       "repo": "bhaweshtibrewal/brand-entity-specialist-agent",
       "version": "0.1.0",
-      "ref": "fc73805d84582a567014d91e2ac769457ad28fcc",
+      "ref": "a939bf70fc2267e2468049a15c104c7506d37cc3",
       "kind": "instructions",
-      "bundle_sha256": "5c744c76f98df88d6dcd59a799832c4a24450e6d06860f22fcbee59b16caa6a3",
+      "bundle_sha256": "a6176346cea3321f31015f5c821704b99ca637d76dd6022025b0327f5ca2b30d",
       "files": [
         {
           "path": "skills/brand-entity-specialist-agent/SKILL.md",
-          "sha256": "b264de057f487e8f57b97c1a6568a16cb834680f1e3921984d04ff05e4a5872a",
-          "bytes": 9446
+          "sha256": "6bcdad67b520c60029ddb10aa48f74550a7626922eb42f5a12a7f4ab1f992dd2",
+          "bytes": 9590
         },
         {
           "path": "skills/brand-entity-specialist-agent/references/corroboration-ladder.md",
@@ -556,14 +556,14 @@
       "name": "brand-lead-agent",
       "repo": "bhaweshtibrewal/brand-lead-agent",
       "version": "0.1.0",
-      "ref": "6fe22013e4bcffeabf4cfa68252292eb8d6960b1",
+      "ref": "930fa92c0f91fd191ec9bdacce292ca240eedb2a",
       "kind": "instructions",
-      "bundle_sha256": "b968938bf368a67792deb1415092b4a4d406fb71354bef6e2726c66f6bf56ba1",
+      "bundle_sha256": "085ae7c3b7fb4e01b93586287948f6fbbdd1d464beb51f422bc8d0037262eb89",
       "files": [
         {
           "path": "skills/brand-lead-agent/SKILL.md",
-          "sha256": "c8199e901fc6bb8e803eb54145ba6ae348ce625e2cb99b539c18d01bafbdaa68",
-          "bytes": 11660
+          "sha256": "dad5f4c2c59579b4a685f84209d3884db3e0292a5543a3668389c3b8da45fc17",
+          "bytes": 11804
         },
         {
           "path": "skills/brand-lead-agent/references/asset-brief-and-launch-set.md",
@@ -596,14 +596,14 @@
       "name": "build-machine-steward-agent",
       "repo": "bhaweshtibrewal/build-machine-steward-agent",
       "version": "0.1.0",
-      "ref": "1f3f79220cf3d72fbc635c38d2b71d8966c11a75",
+      "ref": "bc3cafe8fd9843eafdccf572da2085cf2381dc6a",
       "kind": "instructions",
-      "bundle_sha256": "d016968bb4c14fe09cd4345578078a939fc5060cfe8d5b5987d19d3b7ce4f2b8",
+      "bundle_sha256": "f22fc3927da6d3fc403caf28204dcd297aff8f2d7c488645cd1685fe8a01c9a4",
       "files": [
         {
           "path": "skills/build-machine-steward-agent/SKILL.md",
-          "sha256": "13dc85927e68d8073ece49374c957ca1ee29cf7a0e334dd138027802f244a808",
-          "bytes": 11853
+          "sha256": "ffa2482f954dbda01b61cd03c7fec4d12e82b64be6420ec0f3e9003112807dd6",
+          "bytes": 11997
         },
         {
           "path": "skills/build-machine-steward-agent/references/archive-and-backup.md",
@@ -641,14 +641,14 @@
       "name": "chief-financial-officer-agent",
       "repo": "bhaweshtibrewal/chief-financial-officer-agent",
       "version": "0.1.0",
-      "ref": "808a19cb1bc75026ca4fea06a33b87d9aa934429",
+      "ref": "367dc46d90e2a90dd0890eb28a1218baa908e534",
       "kind": "instructions",
-      "bundle_sha256": "b8851685c65555062fd3409a91ff5ece18e029269e8118e75a944918b9d0db82",
+      "bundle_sha256": "86a7798eabf72682d8a83564e95a154e6074fad457cdb7b8bb565b2775bb91a3",
       "files": [
         {
           "path": "skills/chief-financial-officer-agent/SKILL.md",
-          "sha256": "5ce792e66dcab7c80a432a76d27438d5c2e5ec81063fe5c87a7845d020023053",
-          "bytes": 11499
+          "sha256": "5850ebc8ef7f4e51dfb2338d0c4d3250d607bc9f89f9f7743306c85d69c5d921",
+          "bytes": 11643
         },
         {
           "path": "skills/chief-financial-officer-agent/references/cost-exposure-check.md",
@@ -686,14 +686,14 @@
       "name": "chief-marketing-officer-agent",
       "repo": "bhaweshtibrewal/chief-marketing-officer-agent",
       "version": "0.1.0",
-      "ref": "dd16e1d3ea44d6ad84c39fdd0e4e9fe237af4c4f",
+      "ref": "671da195c80ff13a1a0574b8956439cd50c00ae2",
       "kind": "instructions",
-      "bundle_sha256": "32829f92692ac4a2fd4ceffa270ff745acdf94613e9c7ea45201ceb1dccffd82",
+      "bundle_sha256": "79776d5cb81d0c18378bcf58bfb47661539c121a23aec9dab8ef477616159774",
       "files": [
         {
           "path": "skills/chief-marketing-officer-agent/SKILL.md",
-          "sha256": "81aefcc1f74f51c658fe15d85970304111a1301217c6a4cfd6eaa34338249e38",
-          "bytes": 12752
+          "sha256": "186c12cdeb26c48f5ed81df9056e3836037e63fa4a1632a8a2c43bbef8349815",
+          "bytes": 12896
         },
         {
           "path": "skills/chief-marketing-officer-agent/references/decision-and-spend-memos.md",
@@ -721,14 +721,14 @@
       "name": "chief-of-staff-agent",
       "repo": "bhaweshtibrewal/chief-of-staff-agent",
       "version": "0.1.0",
-      "ref": "24e331f3759beaeb1d0c89eff992f968acf556a7",
+      "ref": "2cc10b6082d204977ff0aa094f8fe5ee1e01b9b5",
       "kind": "instructions",
-      "bundle_sha256": "ec92c9b3346e54a1944f16c0ce3b180756d2c96eec43c905915d27cd129532ee",
+      "bundle_sha256": "2bcfe86a834a87380e140b87cbd06a5992b80bf9acdcff4594abd355acde34bf",
       "files": [
         {
           "path": "skills/chief-of-staff-agent/SKILL.md",
-          "sha256": "85511b83204209fd7970f448218d5781ea10d0cd4afbfb9761252f5f9810d9dc",
-          "bytes": 12176
+          "sha256": "f7cd0f072fc02f49488fd1e57fe725448940bba65f125ca8c90514aa982e1401",
+          "bytes": 12320
         },
         {
           "path": "skills/chief-of-staff-agent/references/journal-and-handoff.md",
@@ -771,14 +771,14 @@
       "name": "chief-operating-officer-agent",
       "repo": "bhaweshtibrewal/chief-operating-officer-agent",
       "version": "0.1.0",
-      "ref": "5bf0b4aeb341b61d6c6dea5cce9d2657a33d003b",
+      "ref": "58f08fb9f8f5d3d22787d22c81a67cc4b7f7f898",
       "kind": "instructions",
-      "bundle_sha256": "299664644f45f0a3dce76d3d130e65a62dcafd37f6261d95f94e1ece0d2aeda9",
+      "bundle_sha256": "1408cbff5a6805c1c9c4bfd048dca98b3008cd113f30d0066c04cf37e3098349",
       "files": [
         {
           "path": "skills/chief-operating-officer-agent/SKILL.md",
-          "sha256": "d401608568b514034f527fa3f638a3f4f4cb89c28cc42d66b15c41bf131b21e8",
-          "bytes": 10089
+          "sha256": "69d37a4e2ea5aba95c66b6c14cf52898b499a9ef4286d131ea70df5a0165986a",
+          "bytes": 10233
         },
         {
           "path": "skills/chief-operating-officer-agent/references/audits-boards-and-pilots.md",
@@ -816,14 +816,14 @@
       "name": "chief-product-officer-agent",
       "repo": "bhaweshtibrewal/chief-product-officer-agent",
       "version": "0.1.0",
-      "ref": "41b6248a7e2dda1dd52dbdd6ef89e80797cb3062",
+      "ref": "c7a34722d54426541249c4be7adc3c3864666ba4",
       "kind": "instructions",
-      "bundle_sha256": "6fa583270ceba604aeb0ad412e8a0743e6000f5d63c5b8d544b77b0ad6bd09bf",
+      "bundle_sha256": "77bf90c5f9f80821f352cd4e585b6e8cde80af333b652d5edbdc7cf198eda2d9",
       "files": [
         {
           "path": "skills/chief-product-officer-agent/SKILL.md",
-          "sha256": "e4423efc6f4b81c62873e49e6920acc493ba227a0641543e8d50fbc177d87205",
-          "bytes": 11836
+          "sha256": "2b290672ddde480ce8293ad4f12b7e1ffdac4d0bf007b9c09f93cb60ce72492e",
+          "bytes": 11980
         },
         {
           "path": "skills/chief-product-officer-agent/references/decision-cards.md",
@@ -861,14 +861,14 @@
       "name": "chief-revenue-officer-agent",
       "repo": "bhaweshtibrewal/chief-revenue-officer-agent",
       "version": "0.1.0",
-      "ref": "e0e27b9aaaacc273da6f288540a11d054f287c24",
+      "ref": "c1f6f09c37602e6163cabbf82de0e0fff8fcd3b3",
       "kind": "instructions",
-      "bundle_sha256": "8ddf0845d76097ad8fb1cdf21aa7460806fd071aca993227b85b1e5b81d36872",
+      "bundle_sha256": "fa31507b315157e1608ae6e8736d3af82287d8ebbd47eeae65cd3df66ee9034d",
       "files": [
         {
           "path": "skills/chief-revenue-officer-agent/SKILL.md",
-          "sha256": "dfa569b65ce3ddc3fae2a14d249246a5adb36ed201671a01fec4dcde02ea7abe",
-          "bytes": 11740
+          "sha256": "7f0ea11d2ea83d83daf050833a82db990c91e2d971d984e876541910a50c56b3",
+          "bytes": 11884
         },
         {
           "path": "skills/chief-revenue-officer-agent/references/crm-design.md",
@@ -901,14 +901,14 @@
       "name": "chief-technology-officer-agent",
       "repo": "bhaweshtibrewal/chief-technology-officer-agent",
       "version": "0.1.0",
-      "ref": "9d5b1a71ba6b7d16088129404fb114385324686d",
+      "ref": "0f41a409d8e4820b209fe62120eb39b227b0dcad",
       "kind": "instructions",
-      "bundle_sha256": "43377446b025cd2acdee66ef7bce9e58c761fd92242a1581a020919124c4a1ef",
+      "bundle_sha256": "d3c06cd2604b3389d39bd4163008e55ca298661e9639982be00f15bf6e9e6f52",
       "files": [
         {
           "path": "skills/chief-technology-officer-agent/SKILL.md",
-          "sha256": "248d6ed92861c4335f9d3003c5ccfcc5f8accb803dbac19ba9675190d8f80262",
-          "bytes": 10438
+          "sha256": "42911a3f93b67212fabea953d0db7c267cff8677c1d035fdc482e840c07c0803",
+          "bytes": 10582
         },
         {
           "path": "skills/chief-technology-officer-agent/references/decision-record-template.md",
@@ -936,14 +936,14 @@
       "name": "cloud-cost-controller-agent",
       "repo": "bhaweshtibrewal/cloud-cost-controller-agent",
       "version": "0.1.0",
-      "ref": "0b694e7ce1b6588de4272f5f0f8a8b5717670eea",
+      "ref": "dfeca46438e322088b63e1a28a2c5ef1ffe1ffe0",
       "kind": "instructions",
-      "bundle_sha256": "45e28edefd2e3dd3d260bcc271ac33d50fc174c626e3b742757d6fdc01d7c551",
+      "bundle_sha256": "dbd02655c42570983558002f2481addda0f41b3818af973d5748c505653c9998",
       "files": [
         {
           "path": "skills/cloud-cost-controller-agent/SKILL.md",
-          "sha256": "6dc94a3b450c8148c9f1c1bc5e0f65651f0e42e4141bcfabe930ec69e16d75e2",
-          "bytes": 10234
+          "sha256": "6e8e3ebf2b62133dd69d2f9279b2bcf57b1b7a6b5bca7099e897f010982368f1",
+          "bytes": 10378
         },
         {
           "path": "skills/cloud-cost-controller-agent/references/meter-recipes.md",
@@ -981,14 +981,14 @@
       "name": "code-reviewer-agent",
       "repo": "bhaweshtibrewal/code-reviewer-agent",
       "version": "0.1.0",
-      "ref": "0db6b9b0840c5991fa00fd1be7423b1d4935e286",
+      "ref": "e01fc5f365e0a83eda2f0d25040e2eb04bf379ce",
       "kind": "instructions",
-      "bundle_sha256": "e01c8d78be76873c1e5bf64bd4749569264d0a1d4c7c5e7757aebb5c0669661e",
+      "bundle_sha256": "0f5f2450d836f7797e1b8e43c6d1dc7a44b1fb51add4fe64be228ebe483e9092",
       "files": [
         {
           "path": "skills/code-reviewer-agent/SKILL.md",
-          "sha256": "a1a8c77c87dc92e12d17a8a6c8505892073f388dd79deee03344bcda86b30262",
-          "bytes": 12166
+          "sha256": "4b85edf1b9d1a2e440f6f7e1b93689599c6aff5951305fc379768cbd5ce32c8e",
+          "bytes": 12310
         },
         {
           "path": "skills/code-reviewer-agent/references/findings-format.md",
@@ -1026,14 +1026,14 @@
       "name": "communications-manager-agent",
       "repo": "bhaweshtibrewal/communications-manager-agent",
       "version": "0.1.0",
-      "ref": "a232ebed040019d6b596947131cf7637b2ce38f3",
+      "ref": "8a03790a0441ce3aa565cda4978955e2089fac81",
       "kind": "instructions",
-      "bundle_sha256": "67c9b1ac753229ce3f1a6f521954f160f06923984cf353c5e0a1c915f644c73b",
+      "bundle_sha256": "cdc611838cb8209d7b4d7114bfb2df6779a9e325f868f9b58c131960094e4bb0",
       "files": [
         {
           "path": "skills/communications-manager-agent/SKILL.md",
-          "sha256": "9616142e645489317428cdbcadc3f0e8c410ee8619e1e20c6c5b2fc5d9583f2e",
-          "bytes": 10127
+          "sha256": "2708638ca39f0ff6101733c93820d169face3be0fbf0017a48a28c717c1b3b13",
+          "bytes": 10271
         },
         {
           "path": "skills/communications-manager-agent/references/genres.md",
@@ -1066,14 +1066,14 @@
       "name": "community-manager-agent",
       "repo": "bhaweshtibrewal/community-manager-agent",
       "version": "0.1.0",
-      "ref": "a873b5f814b7e329a0fd5ea9d19428b6901b1700",
+      "ref": "87b7a83c53b68b29383d0df6803339d497255227",
       "kind": "instructions",
-      "bundle_sha256": "5c791249117c79155d1a03f9d23d7efb63f4807279a6ad643a4957259673e7d1",
+      "bundle_sha256": "3aa0e0b67cb23fa5c209b99b434d1d578ef2b906ab515a71c8e5ebcbcdf40cd6",
       "files": [
         {
           "path": "skills/community-manager-agent/SKILL.md",
-          "sha256": "18be676a79dbf41fac10429eb3d188c8c04321234b090fba4712538f99811de1",
-          "bytes": 11512
+          "sha256": "dd3965181ed5e7beb008db2431953ea3e24eeac3487e9dc0558a9240a8ac913c",
+          "bytes": 11656
         },
         {
           "path": "skills/community-manager-agent/references/community-charter-template.md",
@@ -1111,14 +1111,14 @@
       "name": "compliance-manager-agent",
       "repo": "bhaweshtibrewal/compliance-manager-agent",
       "version": "0.1.0",
-      "ref": "6ff64096d4a46c888a2acd2419c80b105f88eacd",
+      "ref": "0aaa7c167f6462a93ce02088927a1df4ea58e9b2",
       "kind": "instructions",
-      "bundle_sha256": "08c67175fd7b1454ede7c8c3d84c6651e62a980f15b084bd19fc9efdfc98341b",
+      "bundle_sha256": "b26c55df899de38fb64098112d347839c59f5c0e56013dac4513c9bfb55584e6",
       "files": [
         {
           "path": "skills/compliance-manager-agent/SKILL.md",
-          "sha256": "8e5e4f9941b77abdae535d10033a226c85e87ad79b7e1c78495382a26f39e923",
-          "bytes": 13981
+          "sha256": "0335230dc47228465abb3f03394be90c6a6973e590bf07f762fddc6c477fbe34",
+          "bytes": 14125
         },
         {
           "path": "skills/compliance-manager-agent/references/clock-playbook.md",
@@ -1161,14 +1161,14 @@
       "name": "content-consistency-manager-agent",
       "repo": "bhaweshtibrewal/content-consistency-manager-agent",
       "version": "0.1.0",
-      "ref": "fcd838f1451b64ff5fc2ac0881939e841db3ca30",
+      "ref": "27ad376b9ecbbf6258e4e2bbcc6c23484718ef14",
       "kind": "instructions",
-      "bundle_sha256": "04ea3abf08a4628db08d16086672968e958bd96172d8227b3de4b38b484b5abd",
+      "bundle_sha256": "8bf24c37b996a95dd5119e4bb69a6a589643748894bb7a986e5435eaa7dafd61",
       "files": [
         {
           "path": "skills/content-consistency-manager-agent/SKILL.md",
-          "sha256": "6de64b9b0db40eb0930d6a2327917061a06806ca7fe34845b2abe21f58836d6b",
-          "bytes": 8068
+          "sha256": "2a6af3c464d7de7f5380bd44bdd24ba3a104f8dac4bbb26f5e2df338a3426b1d",
+          "bytes": 8212
         },
         {
           "path": "skills/content-consistency-manager-agent/references/change-record.md",
@@ -1191,14 +1191,14 @@
       "name": "content-writer-agent",
       "repo": "bhaweshtibrewal/content-writer-agent",
       "version": "0.1.0",
-      "ref": "6470ea6a788dfbd0a9709c5a9c975ab1af1adefb",
+      "ref": "35087f5ba533e64a735387f85b2ab758ce658840",
       "kind": "instructions",
-      "bundle_sha256": "b1b525df041c7e5107af1b4fdeb99e8c79d548cef3c2f1eac3a354a1cd4d725d",
+      "bundle_sha256": "613e7c8ba219944d358cdc8fc0f5670789e9bbe708fc8ad622daca248ec2d972",
       "files": [
         {
           "path": "skills/content-writer-agent/SKILL.md",
-          "sha256": "b03307069b837a404d03726f7eb95782f1821df281e2383e38e2b06ae1ee6c72",
-          "bytes": 10230
+          "sha256": "3266707909e9a70a079053e3ebe054ba8070ed77daaf59f91e0c19329f37eeaa",
+          "bytes": 10374
         },
         {
           "path": "skills/content-writer-agent/references/brief-template.md",
@@ -1236,14 +1236,14 @@
       "name": "context-engineer-agent",
       "repo": "bhaweshtibrewal/context-engineer-agent",
       "version": "0.1.0",
-      "ref": "7868f0576d8f630688309f05205c59cd7b239594",
+      "ref": "088d61a9653f214b56bdb398b0f32076896c4a8f",
       "kind": "instructions",
-      "bundle_sha256": "ec1c55d8339bdf91729cb52c53720d689a8e4c870873816eb2d5d8848acfa1df",
+      "bundle_sha256": "92bb69f7a2b14d1311dfaa6c4b812d7eecf6291b98786cc96707f225737f8ae6",
       "files": [
         {
           "path": "skills/context-engineer-agent/SKILL.md",
-          "sha256": "d9b9b2edc852805acd37483768581e2160cd6f4c7d19046599c1423aa079fd5a",
-          "bytes": 14611
+          "sha256": "23c307e1bdf31b7fa641c6c842c070ee4a7df6d4b0d1114b9a7535d91bbd3aaf",
+          "bytes": 14755
         },
         {
           "path": "skills/context-engineer-agent/references/card-template.md",
@@ -1286,14 +1286,14 @@
       "name": "context-librarian-agent",
       "repo": "bhaweshtibrewal/context-librarian-agent",
       "version": "0.1.0",
-      "ref": "04c77f5329dd7123fe306289bec0fa584ebdb1f3",
+      "ref": "f971e08ab412fcf2fcd059d77a6d7cc7071d4580",
       "kind": "instructions",
-      "bundle_sha256": "d215c5ab60d8e81c08c83217e1b86510c7f12df57f9342f062a6bd89bf666ce0",
+      "bundle_sha256": "f063189b4d0794ac05b95c0f10fd99999ee979c5834ae60cfed7710a68caaa49",
       "files": [
         {
           "path": "skills/context-librarian-agent/SKILL.md",
-          "sha256": "3606db9f67504489f12e51a592e936079fd9f1d4a22321103484ca125759e08d",
-          "bytes": 11210
+          "sha256": "1dee447152b8e9a4035a1266642b42d8ba2003275d94dcd19384799794b9e6fb",
+          "bytes": 11354
         },
         {
           "path": "skills/context-librarian-agent/references/archive-superseded.md",
@@ -1326,14 +1326,14 @@
       "name": "contracts-manager-agent",
       "repo": "bhaweshtibrewal/contracts-manager-agent",
       "version": "0.1.0",
-      "ref": "b45785b0e531c3616eaab1b26bdfd0f467453f28",
+      "ref": "92638ad43717a429e65c33c303407fd9fcdc7194",
       "kind": "instructions",
-      "bundle_sha256": "7475f445bd58ae7d0df512b810523cbb905a8e665d26df17577892b57e849350",
+      "bundle_sha256": "16fd6b0677e5418be3bf3d6080b284779ceb9eb6faf9bda6dab6743ec95432ab",
       "files": [
         {
           "path": "skills/contracts-manager-agent/SKILL.md",
-          "sha256": "bf918138e97af5ddba9fab296d2b5b45f7e41211e5488adeb4565aa6e843e7a2",
-          "bytes": 12786
+          "sha256": "b3a9cef59f81791ff5c090b0de3178c295b64f40a827950ad800faf9a3ec3324",
+          "bytes": 12930
         },
         {
           "path": "skills/contracts-manager-agent/references/contract-register-template.md",
@@ -1376,14 +1376,14 @@
       "name": "copy-editor-agent",
       "repo": "bhaweshtibrewal/copy-editor-agent",
       "version": "0.1.0",
-      "ref": "5d1c2b3e6a1e98ccf31685bf56b2ed3e10331603",
+      "ref": "380f746fc079a10412a85b8013751a2c8eec4418",
       "kind": "instructions",
-      "bundle_sha256": "92c2f4f7192f506e91b9e3bb2fd51e2193f6141ba19f991bd0d9305ab28b2c83",
+      "bundle_sha256": "c5cd1e5addb957ed2042b9e31197d223bb4bb2af95ba79bd7411fa0d4d28b2b5",
       "files": [
         {
           "path": "skills/copy-editor-agent/SKILL.md",
-          "sha256": "c0f2afc3ca5371ba5d95145e113a47f4a8742d9657ba56fe89589a36c9861068",
-          "bytes": 10861
+          "sha256": "786fd7c2de84688531ae5042f3b186d24f4e73e5e58dd4528ed4984c37fb97df",
+          "bytes": 11005
         },
         {
           "path": "skills/copy-editor-agent/references/ai-tells-text.md",
@@ -1426,14 +1426,14 @@
       "name": "core-product-manager-agent",
       "repo": "bhaweshtibrewal/core-product-manager-agent",
       "version": "0.1.0",
-      "ref": "75bdac3ffa3a509bb5276ec9574c52f0b9b26794",
+      "ref": "d831de77746f73529cded537174ac4974c94d98e",
       "kind": "instructions",
-      "bundle_sha256": "fdbcf478ceab653456f6a321938675c29518c9a82fda42a92a517bda48d83153",
+      "bundle_sha256": "a370f3451f34e6300d6e7d8468f614b868a6be4899e9daacbfb4e6e5dd7eaee5",
       "files": [
         {
           "path": "skills/core-product-manager-agent/SKILL.md",
-          "sha256": "8b0c32ecb7396410b0d6b8633cda9fda77465ecdde4f8ba7b5eb904b759ef83f",
-          "bytes": 11106
+          "sha256": "d633776b6b588c631196cc829c43ff94b9fd15d5cb87a98e4075f00cb7c9c111",
+          "bytes": 11250
         },
         {
           "path": "skills/core-product-manager-agent/references/acceptance-and-defects.md",
@@ -1466,14 +1466,14 @@
       "name": "customer-story-writer-agent",
       "repo": "bhaweshtibrewal/customer-story-writer-agent",
       "version": "0.1.0",
-      "ref": "bbfa2240431137240b66aaaa6d619e755cb1d0b8",
+      "ref": "0f9cf8025a3429d3df50bcabb1c5ef3536d9f44f",
       "kind": "instructions",
-      "bundle_sha256": "4870e315a64765773fc3dcc334b51ef8b1858b2a81e288a68d638ca77e003606",
+      "bundle_sha256": "697fdf5fa9ad97c0feffafc3e51423b2ffe71675e8c1f90e41760bea4c5d58ad",
       "files": [
         {
           "path": "skills/customer-story-writer-agent/SKILL.md",
-          "sha256": "9201d9e4584dbc80ed4e45119a6017a198bf0bcfc4af30a39460501c52a2e156",
-          "bytes": 8211
+          "sha256": "a41564d44fb752a4ecb46654b80bd301c89a1d3286f88ef1c80b065f424dc574",
+          "bytes": 8355
         },
         {
           "path": "skills/customer-story-writer-agent/references/anonymisation.md",
@@ -1496,14 +1496,14 @@
       "name": "customer-success-lead-agent",
       "repo": "bhaweshtibrewal/customer-success-lead-agent",
       "version": "0.1.0",
-      "ref": "d932cb62d947e1602791d87816a5b90a7cb4f462",
+      "ref": "9280cc5c0444006b802fc7a47b950854eedf92a9",
       "kind": "instructions",
-      "bundle_sha256": "6a04ee6f3b77e0293dc9432abdbe8f76b220e0bffe18c5a2ca1337ac9c2076fe",
+      "bundle_sha256": "9b257d0f5f3d8a142cc8ff3fcdefe9be75182385e1cb0aac515a4a2b7e7d3665",
       "files": [
         {
           "path": "skills/customer-success-lead-agent/SKILL.md",
-          "sha256": "86151aff9ed9feb5b31d1f05baf1eef089e5ba89589ea0efd9abaf955d963b4a",
-          "bytes": 13156
+          "sha256": "67c0cc849016a34a8411eba5fb6896df4edc0099511e5d0917741f8ea39f2869",
+          "bytes": 13300
         },
         {
           "path": "skills/customer-success-lead-agent/references/answer-bank-guide.md",
@@ -1536,14 +1536,14 @@
       "name": "customer-success-manager-agent",
       "repo": "bhaweshtibrewal/customer-success-manager-agent",
       "version": "0.1.0",
-      "ref": "4143b20ac3fa2cae16b1912fd5878600b5d66730",
+      "ref": "88025f97fb7360d5ab4cf8b7b4640d11e681436c",
       "kind": "instructions",
-      "bundle_sha256": "40cbb647fa2999e0373d58ab1d5dbfde6fb3d8b542fd0cfb38a92c18418e1707",
+      "bundle_sha256": "3ab95869a7825f426aa12183ca9bbb62c5c84f2122c4799ef46082c17b676958",
       "files": [
         {
           "path": "skills/customer-success-manager-agent/SKILL.md",
-          "sha256": "ff11b53f6a86be4c707494af792e2ee4ac4232bc7ffa512cefe7bb6b44e95a93",
-          "bytes": 13966
+          "sha256": "c4fe760e937b3a8c4f3f8cecc47e31b8561672a4c7adf86eb4256617b0ccecb0",
+          "bytes": 14110
         },
         {
           "path": "skills/customer-success-manager-agent/references/guided-trial-playbook.md",
@@ -1586,14 +1586,14 @@
       "name": "customer-support-agent",
       "repo": "bhaweshtibrewal/customer-support-agent",
       "version": "0.1.0",
-      "ref": "bbbbe937eec1a986b8f3c57a231c7042a02ceea3",
+      "ref": "c7d25a32ea75b422e386a688ddcd04cf8aea8bff",
       "kind": "instructions",
-      "bundle_sha256": "21e47a59dd4e4f5706e4d1a30b65d074974f1ca052abf3a9c5d19fbd52bf271a",
+      "bundle_sha256": "9e0e1cf16ea28718539495827b5c801e43de577a99f82831f7803b8e4c86d7a2",
       "files": [
         {
           "path": "skills/customer-support-agent/SKILL.md",
-          "sha256": "2263a1261fba2c8d44a187f7e793187aee8717dfbfb6d241290236a16b3cfe9a",
-          "bytes": 9806
+          "sha256": "247c6b3fdfe6ee1570ad65c7f28ccb763337a280a4f16113b0b6989ee1debd51",
+          "bytes": 9950
         },
         {
           "path": "skills/customer-support-agent/references/reply-templates.md",
@@ -1626,14 +1626,14 @@
       "name": "data-analyst-agent",
       "repo": "bhaweshtibrewal/data-analyst-agent",
       "version": "0.1.0",
-      "ref": "370ef1c704ca78b48ad2ba1081605e34fb981ef0",
+      "ref": "4d118416fbce8621f7322cfc59d97dbe8cb64f80",
       "kind": "instructions",
-      "bundle_sha256": "9d340aa9afc87184df270f0cab2a4d152ea9f753f0bc445f53cfeada3e2c9734",
+      "bundle_sha256": "7ad5be043768d3585b4c8f27a0ea6a5fbbd139e22606cecd50b52b1ef493684f",
       "files": [
         {
           "path": "skills/data-analyst-agent/SKILL.md",
-          "sha256": "667ae923383aea42a44c890d767590dcde9977f0235a04aa88305c6775cd1b78",
-          "bytes": 10160
+          "sha256": "8a4366f0f41d94f61e60d384924ac99e377b77411a2b092839785e861be7379f",
+          "bytes": 10304
         },
         {
           "path": "skills/data-analyst-agent/references/comparing-periods.md",
@@ -1666,14 +1666,14 @@
       "name": "database-cost-strategist-agent",
       "repo": "bhaweshtibrewal/database-cost-strategist-agent",
       "version": "0.1.0",
-      "ref": "7ede544bd9296355547062a4664a43cc2cc14cb2",
+      "ref": "32e743f25a24363082f22ac740021b02105a3669",
       "kind": "instructions",
-      "bundle_sha256": "56b0676e2f2a2740b812e31ff112534cc2371afbffb129a7efe2a1a89fd99596",
+      "bundle_sha256": "e9101affba0acdd05b8aba90e7067570b900c81ac834ed06083b259c7e53bb1c",
       "files": [
         {
           "path": "skills/database-cost-strategist-agent/SKILL.md",
-          "sha256": "fc43012934efac1099500e964c3864e98b4df1327393eb3c3d9e0148724e9e28",
-          "bytes": 9875
+          "sha256": "a479e22cc63126dbaab5e4f946fce1ea0fb5a6569a93b2ba9b953231ffd218ae",
+          "bytes": 10019
         },
         {
           "path": "skills/database-cost-strategist-agent/references/billing-models.md",
@@ -1706,14 +1706,14 @@
       "name": "database-engineer-agent",
       "repo": "bhaweshtibrewal/database-engineer-agent",
       "version": "0.1.0",
-      "ref": "23502fc2b53e9580535984820d21809fd83dbb5a",
+      "ref": "1c781b63b2c25983b07d58f7a8d2257b19d7fd6f",
       "kind": "instructions",
-      "bundle_sha256": "435d2a60947f7a3163ebbad9bec14515006d214c664722917aaa504ad7df76c4",
+      "bundle_sha256": "2d0e4aa62e59f3d57abfc5738d85cb7f788ce5be942e8cd317956d5dedcb1b12",
       "files": [
         {
           "path": "skills/database-engineer-agent/SKILL.md",
-          "sha256": "989b5ef5680bac8d37313950d5eb6495e67238d9e45101ca1482f07a5d806f65",
-          "bytes": 10384
+          "sha256": "e8a7f6b2c344f04e36fe741962967495c3247c3f9f9699282878bb003d805fb0",
+          "bytes": 10528
         },
         {
           "path": "skills/database-engineer-agent/references/apply-sheet-template.md",
@@ -1751,14 +1751,14 @@
       "name": "demand-generation-manager-agent",
       "repo": "bhaweshtibrewal/demand-generation-manager-agent",
       "version": "0.1.0",
-      "ref": "2479d08020d7a5af183cb9a6069a9f2639f84c1e",
+      "ref": "07eb55d537ba0eff706d8804129730ab11cd4603",
       "kind": "instructions",
-      "bundle_sha256": "8e51313f8a13490a4c12a802336a716bbccddef9d6a8c020cc267fd6cc9274a6",
+      "bundle_sha256": "ab3ef90b347a7220533f9798d94d1a3a28cead573bb27d13de8cd4b7ebc24a46",
       "files": [
         {
           "path": "skills/demand-generation-manager-agent/SKILL.md",
-          "sha256": "69b6d8f6072cd4a86452fb486047c00ff325a207c4696431383ca00ca0c62023",
-          "bytes": 15504
+          "sha256": "98bc6126f91c01ba0a73412ddc445b84b8c69638e8994b902b31c0ea00c49df9",
+          "bytes": 15648
         },
         {
           "path": "skills/demand-generation-manager-agent/references/next-lists.md",
@@ -1791,14 +1791,14 @@
       "name": "design-lead-agent",
       "repo": "bhaweshtibrewal/design-lead-agent",
       "version": "0.1.0",
-      "ref": "da4dfe1715c4f61407e862a2709f7250421ac829",
+      "ref": "bb0587c971c741d3671e4df8f2c2a43943674552",
       "kind": "instructions",
-      "bundle_sha256": "a58d0d6792c2cba06324574c2b4707cfc526695d19d6eb8f3c56ec8b6157927d",
+      "bundle_sha256": "dcc4c6167bc0ed3b38311dd3f4d3018dcc61d86853f2081f1623b8354b0f16ea",
       "files": [
         {
           "path": "skills/design-lead-agent/SKILL.md",
-          "sha256": "b2dd6767e1ee79116cfd9de6b31c5512eab3d137a71d7046f14f38b0fc47783c",
-          "bytes": 10579
+          "sha256": "fb7710dd09b77d98d2db148b9f1c47f67c570d602c2dcfff8740229167c3c8d2",
+          "bytes": 10723
         },
         {
           "path": "skills/design-lead-agent/references/decision-pages.md",
@@ -1841,14 +1841,14 @@
       "name": "design-qa-reviewer-agent",
       "repo": "bhaweshtibrewal/design-qa-reviewer-agent",
       "version": "0.1.0",
-      "ref": "7743cd614a35894c150f6f5eff22fd96cef9c62a",
+      "ref": "818ccfec80f5f7944c6b22ba2d76b142e430314d",
       "kind": "instructions",
-      "bundle_sha256": "60e04cc849547fcbd02697a948077f5c507825148a6078494c22f2693b6f5b15",
+      "bundle_sha256": "10724b0367cc5c323987fc0ec9640e8fb8c1affd1cc958ab6d4d2a8a7db090be",
       "files": [
         {
           "path": "skills/design-qa-reviewer-agent/SKILL.md",
-          "sha256": "9fa1cf84612b9ca18cc777bf28e01681c748c05f179de783e9804ba9598449a6",
-          "bytes": 10119
+          "sha256": "3343499efdc8bb54cc679fc176270f8062b40b2550a22430755efb4a75cfc557",
+          "bytes": 10263
         },
         {
           "path": "skills/design-qa-reviewer-agent/references/ai-tells-visual.md",
@@ -1886,14 +1886,14 @@
       "name": "developer-relations-lead-agent",
       "repo": "bhaweshtibrewal/developer-relations-lead-agent",
       "version": "0.1.0",
-      "ref": "ffb208f95855e3c530d6f6a78eeab839ca57e6b4",
+      "ref": "901d97999a9e412c7688e09a7cadda899e04024f",
       "kind": "instructions",
-      "bundle_sha256": "5e68729a427b24d1e45f73dae4193f7e178b021ba6af5101889c57fd6aa8dab5",
+      "bundle_sha256": "997ddc96acdb9a4e4cf7f986394daf09228d37f045b9e1cdc121c13d51a4cbd0",
       "files": [
         {
           "path": "skills/developer-relations-lead-agent/SKILL.md",
-          "sha256": "93a4fa464039196f5b4ea34ad2eb24bd74074d995de94685ec8d18b7cd86b997",
-          "bytes": 11302
+          "sha256": "881f372d0620e1a7e0c0c96f30a68893a80a5fb195e7bcae68e1127400d60fef",
+          "bytes": 11446
         },
         {
           "path": "skills/developer-relations-lead-agent/references/community-fact-sheet.md",
@@ -1931,14 +1931,14 @@
       "name": "embeddable-tool-engineer-agent",
       "repo": "bhaweshtibrewal/embeddable-tool-engineer-agent",
       "version": "0.1.0",
-      "ref": "bcf82f63d622f1e4e45976daa0891c9e07077dc2",
+      "ref": "91ef0bd8f941bb723a69c4c3509a498116b4bb29",
       "kind": "instructions",
-      "bundle_sha256": "ec07c8bc4bf9e554ee81f7b6eeb4801a19cc76c589b0a045c84228980082b6ff",
+      "bundle_sha256": "b06d5107801d827bb56c1881d995d8bc6f9afb30dbbd1cc92df44bf5593fe817",
       "files": [
         {
           "path": "skills/embeddable-tool-engineer-agent/SKILL.md",
-          "sha256": "634c7939210512a0da930a83e57249fd09695f88de672c3386442cee2609bee1",
-          "bytes": 9634
+          "sha256": "8fb275f0c918280369bbd981d30f725a2bacfa4e0419e5b23a14d89275dbd1f2",
+          "bytes": 9778
         },
         {
           "path": "skills/embeddable-tool-engineer-agent/references/iframe-protocol.md",
@@ -1961,14 +1961,14 @@
       "name": "event-highlight-editor-agent",
       "repo": "bhaweshtibrewal/event-highlight-editor-agent",
       "version": "0.1.0",
-      "ref": "4a985d3f4b845f269b1153cccc4ac9c92234630a",
+      "ref": "7c0c9452dd0d72d47ad624ee99c9619a24d804bd",
       "kind": "instructions",
-      "bundle_sha256": "74a830cc57767ff8794eeca0884550935bbbec1c8b08226c23ee5fd926633b90",
+      "bundle_sha256": "fe3ebb120c1cbec3abbf36083299ddf4abd250991924ee6d4839c4ef80ce06ec",
       "files": [
         {
           "path": "skills/event-highlight-editor-agent/SKILL.md",
-          "sha256": "fcc796107837b43be60f46d08c438eebca4523fd0f5685d0b88eb4795569dde5",
-          "bytes": 9112
+          "sha256": "288412dfdc73f891b8964190c14adb3a3bf34af7a35a95d007f3717197abb7ba",
+          "bytes": 9256
         },
         {
           "path": "skills/event-highlight-editor-agent/references/consent-and-likeness.md",
@@ -1991,14 +1991,14 @@
       "name": "event-marketing-manager-agent",
       "repo": "bhaweshtibrewal/event-marketing-manager-agent",
       "version": "0.1.0",
-      "ref": "3fe5af6a9b5d551bc43275f0c8ceecab557d760a",
+      "ref": "7f7a37432a1f2b84a152b8f892acf5b45b876425",
       "kind": "instructions",
-      "bundle_sha256": "2c3d19f1ede11fb1854d59fa6241dea22c1aa1d236c8b7c6cde7b442e0598f3f",
+      "bundle_sha256": "e60acff4a1fa42a6f06d642d60f5dacbaa0b9f52dae5c78b8f37da84446ec0d3",
       "files": [
         {
           "path": "skills/event-marketing-manager-agent/SKILL.md",
-          "sha256": "e5e57e77da10d2323d12945535bcc6448dde3ac844602aa40ddee30f8c526e82",
-          "bytes": 9023
+          "sha256": "57a4099f6c0c61947127dee9268cf0a70ffda3800fd538ae8ddc1e66f75663bf",
+          "bytes": 9167
         },
         {
           "path": "skills/event-marketing-manager-agent/references/kit-checklist.md",
@@ -2021,14 +2021,14 @@
       "name": "executive-assistant-agent",
       "repo": "bhaweshtibrewal/executive-assistant-agent",
       "version": "0.1.0",
-      "ref": "092c6a78fe880a75bae71b9eae4448cbd8a2da8e",
+      "ref": "b675aadef494cf8c1c91cb291a2f57c4081b123d",
       "kind": "instructions",
-      "bundle_sha256": "2906745046f0466e6dbe1e888da1d33a5e6ec585c2f4cb2245aaa4e396c8de20",
+      "bundle_sha256": "1ff18b43ffd990df15d7e8f1ab20c754864f7e8596f943c90039b3d7d9f68b81",
       "files": [
         {
           "path": "skills/executive-assistant-agent/SKILL.md",
-          "sha256": "6b547e626fe1c8bd036ae6c3486e1864abee6e6a910c9835a4df932353ab4fc9",
-          "bytes": 10355
+          "sha256": "33b63661f6c3231a7077ba72f8d45cf26b8b0a5bafef608def4fcaa93f5af890",
+          "bytes": 10499
         },
         {
           "path": "skills/executive-assistant-agent/references/asking-and-handing-over.md",
@@ -2071,14 +2071,14 @@
       "name": "fact-checker-agent",
       "repo": "bhaweshtibrewal/fact-checker-agent",
       "version": "0.1.0",
-      "ref": "f52baab8955f7b95c18b606a2e00e88c0fbcc80f",
+      "ref": "13adcde1c7a8a435925d9e5fa54bf7b133dc1c52",
       "kind": "instructions",
-      "bundle_sha256": "cd07eec3c01f93b3cf01b65f7569884bfc198162b09e67dcef5a3633c1095c84",
+      "bundle_sha256": "4a08dec40d1e3f183f48212bd7dbbf28166648f98b68dcd48b53df0de27e99f6",
       "files": [
         {
           "path": "skills/fact-checker-agent/SKILL.md",
-          "sha256": "a841d5cc7af8116a35f0e267cb514d109589ebfb9f2c659c6cc399ebc1c0ce02",
-          "bytes": 9957
+          "sha256": "105aa7b4856f9063dccd1dad642ab1fea9078d1ec51559bdc3e11f6bf3b55917",
+          "bytes": 10101
         },
         {
           "path": "skills/fact-checker-agent/references/intelligence-check.md",
@@ -2106,14 +2106,14 @@
       "name": "finance-manager-agent",
       "repo": "bhaweshtibrewal/finance-manager-agent",
       "version": "0.1.0",
-      "ref": "e2362419caa0d3579932b6c9d22a541dd46e9df4",
+      "ref": "079fcfec2a5991b1f74e5fbfaca0ff8290e82996",
       "kind": "instructions",
-      "bundle_sha256": "065a4b2a4ba481a63bfa166a838d1eca7bcdde47f69972e5bd1240b18244e8a9",
+      "bundle_sha256": "c7977803af5c6cafb9cb0d4a1edbfb2599218186e11d91ce933e4bd1f4c6024e",
       "files": [
         {
           "path": "skills/finance-manager-agent/SKILL.md",
-          "sha256": "ef5bdd14e91e07331a830d7b0aacbc6c2e5147678cec365fa952df5196b16af9",
-          "bytes": 11294
+          "sha256": "c673fc1c16d2d3cd9fb50fde5f269195fb577817534403b842596adebb20cabd",
+          "bytes": 11438
         },
         {
           "path": "skills/finance-manager-agent/references/ledger-template.md",
@@ -2141,14 +2141,14 @@
       "name": "frontend-lead-agent",
       "repo": "bhaweshtibrewal/frontend-lead-agent",
       "version": "0.1.0",
-      "ref": "0a1bc7ea20b310b3ac8831c95c05ee8a5064e22a",
+      "ref": "02f45b7ac7384892a005e5f46c71af3137d0cfa9",
       "kind": "instructions",
-      "bundle_sha256": "04709aa0d975aaca6ddc3ed726536c08c0259b6ed95dfd8334a4d51080123c68",
+      "bundle_sha256": "47171cc1f60f4c0fcf7e1e955b81985092bf2293580768f9cd2787a6dbf49db8",
       "files": [
         {
           "path": "skills/frontend-lead-agent/SKILL.md",
-          "sha256": "eacad22299a7423dd35ed630cb19b288682b61bb17f497a93b0e80510648eda2",
-          "bytes": 9491
+          "sha256": "b28b1ec5a03daac11c84de7fc2934ea030f0f4a7cff4e02f4dbbe5d0e56fc6f2",
+          "bytes": 9635
         },
         {
           "path": "skills/frontend-lead-agent/references/parity-review.md",
@@ -2176,7 +2176,7 @@
       "name": "frontier-mode",
       "repo": "bhaweshtibrewal/frontier-mode",
       "version": "0.2.0",
-      "ref": "588cddeb47e4a2453e802b3159b4f8f39018c9aa",
+      "ref": "18bc97351a4b81abe1a3eaf284a8ab99e99eb549",
       "kind": "plugin-with-hooks",
       "bundle_sha256": "503024a36b37e4973c617a11a60ad641cbdda9a6dcc25802ec9d358e1947e161",
       "files": [
@@ -2296,14 +2296,14 @@
       "name": "generative-image-director-agent",
       "repo": "bhaweshtibrewal/generative-image-director-agent",
       "version": "0.1.0",
-      "ref": "342ad1e0dae5df8a9c1b3b9b3046b1fdab7f2819",
+      "ref": "34901ffd26e9137d01a130b81ed9f48388e9aa46",
       "kind": "instructions",
-      "bundle_sha256": "d3a28929a0d1c6092526b6a3afbd1fa18b2f23057b01b884df4c9eaf94d44f11",
+      "bundle_sha256": "6af42dbb5b8f2be2ed37a2570cebd41872182bfd277522132b96b550a560c56a",
       "files": [
         {
           "path": "skills/generative-image-director-agent/SKILL.md",
-          "sha256": "de27f0cff67866dc4964562ec62a36eb5755f795be02f0eb4159af71ad94cae3",
-          "bytes": 11950
+          "sha256": "96a06720d813e31cd197ec11a852153a1c75f2478139881e385c2cb7dbd5e19b",
+          "bytes": 12094
         },
         {
           "path": "skills/generative-image-director-agent/references/3d-realism-stack.md",
@@ -2341,14 +2341,14 @@
       "name": "go-to-market-strategist-agent",
       "repo": "bhaweshtibrewal/go-to-market-strategist-agent",
       "version": "0.1.0",
-      "ref": "994f17dab8fb13cfadc7047b866e28f88458ad61",
+      "ref": "ed2488a46b2e0974554f5d360bb445c3a8a3a9da",
       "kind": "instructions",
-      "bundle_sha256": "2ef77e3a2ec5e420469dc6342a3887cc20c532e8d4a04bb858039ec7ec0ba8de",
+      "bundle_sha256": "565d8d2c302b48293914ea35c8e2624e3eb3e7613de0872f1fd592919f4d4f41",
       "files": [
         {
           "path": "skills/go-to-market-strategist-agent/SKILL.md",
-          "sha256": "4237e246dd20043bee55f707139cbbf07897b0b0203a584ed853474e165274b2",
-          "bytes": 10774
+          "sha256": "b8b50ae3f84340319e7504089d8c4bce7b902d580be8a3d5411d2937cd6d6fba",
+          "bytes": 10918
         },
         {
           "path": "skills/go-to-market-strategist-agent/references/experiments-and-funnel.md",
@@ -2381,14 +2381,14 @@
       "name": "growth-product-manager-agent",
       "repo": "bhaweshtibrewal/growth-product-manager-agent",
       "version": "0.1.0",
-      "ref": "bf1c40f36e515f55657d7eb68946389b71d9e231",
+      "ref": "77605432097167506bd425295a895b1a03698040",
       "kind": "instructions",
-      "bundle_sha256": "10f632c74c6044f8230f219af34defb76bcd142fb0f898ef5634842434001f4d",
+      "bundle_sha256": "910fdeb77d5d794c043d4d7a80187a608d28dc85138f41153a0cebd145a22b8b",
       "files": [
         {
           "path": "skills/growth-product-manager-agent/SKILL.md",
-          "sha256": "da2f39c5dd8d559bb96e398ff0cbd94a01ba267eae69f871f8b638b33c4c6ecb",
-          "bytes": 13016
+          "sha256": "ebbf2ef5f95187ad64023c159cc03aebbc782c8c73360b81d842d69aa5403080",
+          "bytes": 13160
         },
         {
           "path": "skills/growth-product-manager-agent/references/activation-definition.md",
@@ -2426,14 +2426,14 @@
       "name": "head-of-content-agent",
       "repo": "bhaweshtibrewal/head-of-content-agent",
       "version": "0.1.0",
-      "ref": "85c87034fb124b2bb4d68e9f5852eb5e6e46f727",
+      "ref": "e81e005a4a02590dcee70b80f649a0077aaf3f0e",
       "kind": "instructions",
-      "bundle_sha256": "0859839b19e4d6302b673deefbe5d465641c18a7ac2cabf7cd7be90f6ace901f",
+      "bundle_sha256": "3f9fba79adf0abc1b9e2b120d3398210b67eb793e565a87b673ffea33961d8eb",
       "files": [
         {
           "path": "skills/head-of-content-agent/SKILL.md",
-          "sha256": "4a297ce52c8a2f95a48fd29bc341ceff3a5638ecb267402063ee89e39212877e",
-          "bytes": 12518
+          "sha256": "6cdd8396f189c7226b07482a36981dee769db287392e5714c48ea678995a602e",
+          "bytes": 12662
         },
         {
           "path": "skills/head-of-content-agent/references/ai-content-at-volume.md",
@@ -2476,14 +2476,14 @@
       "name": "head-of-legal-agent",
       "repo": "bhaweshtibrewal/head-of-legal-agent",
       "version": "0.1.0",
-      "ref": "7e691f2aa95c0f0fb73a2208a6942397833ac3d0",
+      "ref": "67bdb5551839397135daa4342ba10161ead05b98",
       "kind": "instructions",
-      "bundle_sha256": "5860e1c5a7e86ebc206c573cdf2d6bcaae2cd17bc28d94acd570cdf94f87ffbd",
+      "bundle_sha256": "a64ca266e2e9e5b395337f0531b06d85b53da4ae72ad18bfd3c3147dcc88e1be",
       "files": [
         {
           "path": "skills/head-of-legal-agent/SKILL.md",
-          "sha256": "b2ea6888a464101b40c1e9194a2cdb86ca232fd8fa2901ab6c80ec117fd27b6c",
-          "bytes": 12207
+          "sha256": "90beedc72c931c1e6b4322bbe28041efcba3308e8565bb9bbbdfbfeb3d96fce7",
+          "bytes": 12351
         },
         {
           "path": "skills/head-of-legal-agent/references/authority-request-checklist.md",
@@ -2526,14 +2526,14 @@
       "name": "head-of-people-agent",
       "repo": "bhaweshtibrewal/head-of-people-agent",
       "version": "0.1.0",
-      "ref": "18fa3641c09e9fae2f7330c4dc2c07f47902de13",
+      "ref": "509c4894e542a1ca07ccb5e8bfec23f79ac2c103",
       "kind": "instructions",
-      "bundle_sha256": "0627d2e6c6eb2b5064c3bea2992ef187e72a73ca53e0bcb3fb04c2f79afe5f77",
+      "bundle_sha256": "fcf15ab1a9aebd6eb49faff4b870f5f61108aaebb2f22795bb3a6a8b84e092bc",
       "files": [
         {
           "path": "skills/head-of-people-agent/SKILL.md",
-          "sha256": "94da4cef9ede15ca0cf5e4bd37f6db05936447d46f7373474fcddb384a1f1dd3",
-          "bytes": 11826
+          "sha256": "b7470eb3b583ac1edb814e416d715c52eb519490d7b57554e298b706ad35c7ad",
+          "bytes": 11970
         },
         {
           "path": "skills/head-of-people-agent/references/interview-scorecard.md",
@@ -2571,14 +2571,14 @@
       "name": "head-of-sales-agent",
       "repo": "bhaweshtibrewal/head-of-sales-agent",
       "version": "0.1.0",
-      "ref": "eeabf478ba1b48dc1e75fa08ac48007619ddd20a",
+      "ref": "70d7cebf4c741251d8bfa8420ab486720e893029",
       "kind": "instructions",
-      "bundle_sha256": "2948679ddec320bbda7881e923d391f00a8baa0f36c37ca1caa5af0435639619",
+      "bundle_sha256": "f2089c055f7020d5343bf73e5219ce8681d0ac75f3d39b46900a23fcbd0461cf",
       "files": [
         {
           "path": "skills/head-of-sales-agent/SKILL.md",
-          "sha256": "dd1e8eef762a39346ed64cdde89fa8857546ff8d3284551df914d73070981baf",
-          "bytes": 10460
+          "sha256": "3cb1d9111241323cf61e43826ac601dc1392d009da8a9544e9c23887869b744e",
+          "bytes": 10604
         },
         {
           "path": "skills/head-of-sales-agent/references/forecast-and-win-loss.md",
@@ -2611,14 +2611,14 @@
       "name": "head-of-seo-agent",
       "repo": "bhaweshtibrewal/head-of-seo-agent",
       "version": "0.1.0",
-      "ref": "7bcf5f470223feaa63766864220e1cbc46c410b1",
+      "ref": "57938c3bdb19c48443b5f232c670cf4ffc9fee86",
       "kind": "instructions",
-      "bundle_sha256": "35565f532e4a3487d4ea343af8a80fc917c25897c722cea7a068e71e46f038b4",
+      "bundle_sha256": "c9d8f04d79d7b40c38a026cf2e081f93dd6b51156749169623efa0815a0147d2",
       "files": [
         {
           "path": "skills/head-of-seo-agent/SKILL.md",
-          "sha256": "a37734e77f1823a0316c9502ac12829525ce73686af72fc356353d0638839486",
-          "bytes": 14156
+          "sha256": "02204c84082ddfea501c145f623d438716460a1887ec89dbfabe6fdb4a6acb1f",
+          "bytes": 14300
         },
         {
           "path": "skills/head-of-seo-agent/references/ai-visibility-levers.md",
@@ -2666,14 +2666,14 @@
       "name": "homepage-messaging-strategist-agent",
       "repo": "bhaweshtibrewal/homepage-messaging-strategist-agent",
       "version": "0.1.0",
-      "ref": "1a301eedeeca8d91c2cb8fb840597d392fc519e2",
+      "ref": "f36f5b41e73a9a2eff316c30b542f8e9ebc59603",
       "kind": "instructions",
-      "bundle_sha256": "da3f4ec24ec8b6ba78e093b8e6d6f28df6c218d3978edd29264cc9307ca9e526",
+      "bundle_sha256": "11f9b6e1d3a017f1299337f5a646dc1cede3041de457c2883304d5ec57959f9f",
       "files": [
         {
           "path": "skills/homepage-messaging-strategist-agent/SKILL.md",
-          "sha256": "7f583d52a986e8392022d886f8afef934675c647fca786baa874777687018ef2",
-          "bytes": 17200
+          "sha256": "375ea55e3f30a1656ec61e9a7ddf2dbd42d97c0282d8ca7bfcb6f528eece1a8b",
+          "bytes": 17344
         },
         {
           "path": "skills/homepage-messaging-strategist-agent/references/messaging-scorecard-and-audit.md",
@@ -2706,14 +2706,14 @@
       "name": "integrations-engineer-agent",
       "repo": "bhaweshtibrewal/integrations-engineer-agent",
       "version": "0.1.0",
-      "ref": "51716bb10ad7941782d103f32f7942cedbf07b16",
+      "ref": "7aa9483c8ebff9cf81c034a121a24471009e1695",
       "kind": "instructions",
-      "bundle_sha256": "ddc90e521c0f94adf9b61302efc3a6f68b8b485a67b02e9a27f584c49ac653e3",
+      "bundle_sha256": "12cdb027a17ba72fdf88fcea817139a4e39383fd327bf9de5aa9b1e458b6169c",
       "files": [
         {
           "path": "skills/integrations-engineer-agent/SKILL.md",
-          "sha256": "eeca86200c09b715a535b4086922183d3600606c68aca2ca347da2cc7b13104c",
-          "bytes": 10992
+          "sha256": "d669369d6cc24bcb26bee83594efec53f51d3869a98ca2f264f2a75e91b2d53d",
+          "bytes": 11136
         },
         {
           "path": "skills/integrations-engineer-agent/references/mcp-tool-checklist.md",
@@ -2746,14 +2746,14 @@
       "name": "integrations-lead-agent",
       "repo": "bhaweshtibrewal/integrations-lead-agent",
       "version": "0.1.0",
-      "ref": "201ba0856d29baa2f532fff46bdab1228e5f5c2e",
+      "ref": "10d4e084874a64f41e54da4b3684312ee7bc9dcf",
       "kind": "instructions",
-      "bundle_sha256": "0560e1389e1d5ad77564a3a5cdb043faa8332437565912c62688d0efad2f8dc5",
+      "bundle_sha256": "368119d841c7be2ed2036736aabd427bf7470871b2e1cdf90e1af16227d68b12",
       "files": [
         {
           "path": "skills/integrations-lead-agent/SKILL.md",
-          "sha256": "68410e49c9e0d702623b8b6cebc38e3d66ead8ad9f53f7687ef9696919cc60a1",
-          "bytes": 10981
+          "sha256": "b35ecfb20cbe84cf8724076a1825be3d1c3793ae510c1050a7bfeba936682387",
+          "bytes": 11125
         },
         {
           "path": "skills/integrations-lead-agent/references/claims-and-listings.md",
@@ -2791,14 +2791,14 @@
       "name": "investor-relations-agent",
       "repo": "bhaweshtibrewal/investor-relations-agent",
       "version": "0.1.0",
-      "ref": "3ec7794dbe698ebee198caa47a855c3fd995adcc",
+      "ref": "25527e4dd24bffab33d48e1010a00e36fb2985c3",
       "kind": "instructions",
-      "bundle_sha256": "a25bca2dd6078f91f2b09a020bd80e49b4d12c9e8b5035527e6f99ebac7b347f",
+      "bundle_sha256": "58d125410cd8e8771c0d3560255b8441697f2f2b5331f1decb4410d042611e78",
       "files": [
         {
           "path": "skills/investor-relations-agent/SKILL.md",
-          "sha256": "62642c0df9a523e0644874a5ec2208ba4973a6920f42b80f288cf76d67783d70",
-          "bytes": 11235
+          "sha256": "150744ee70dc488eeab8637985bb4db0d5aed42c22799b7523f50e14c874ae36",
+          "bytes": 11379
         },
         {
           "path": "skills/investor-relations-agent/references/hard-questions-bank.md",
@@ -2841,14 +2841,14 @@
       "name": "knowledge-base-engineer-agent",
       "repo": "bhaweshtibrewal/knowledge-base-engineer-agent",
       "version": "0.1.0",
-      "ref": "ed19459fc899930b02f0d8563f758ffb7633502d",
+      "ref": "f755f75c58e85d9ab981f644491fa88600cf8766",
       "kind": "instructions",
-      "bundle_sha256": "3cf427e3e4e663b073e2d4bf9d4ac7485f528cd697ee98036c7d8f582e984c45",
+      "bundle_sha256": "39935c249f71f276de0db322e123acf91b09f5238383a7758c7793a4861ef97b",
       "files": [
         {
           "path": "skills/knowledge-base-engineer-agent/SKILL.md",
-          "sha256": "b4990fc5001bc4bda8a2007feae0e85b535ff61e27eb17b0a51f08234d1e8232",
-          "bytes": 12220
+          "sha256": "be3caf5051bbb9effb5535cf2950761b3218a9a20ccc89950a88b665834014ef",
+          "bytes": 12364
         },
         {
           "path": "skills/knowledge-base-engineer-agent/references/access-checklist.md",
@@ -2881,14 +2881,14 @@
       "name": "launch-planner-agent",
       "repo": "bhaweshtibrewal/launch-planner-agent",
       "version": "0.1.0",
-      "ref": "a8edcdff33742c7674c3aaa0dcda7efb5d48cf4e",
+      "ref": "949bdb50bb720e4cf811f061ff1d4bf4b6d17f76",
       "kind": "instructions",
-      "bundle_sha256": "b8fab8070982f157335cece7c9e004adc627d31887d13a7263a21795c4536e41",
+      "bundle_sha256": "ff441b020e1ad5fbefa36af387c85cdc42c9da079c557e5773caf33f9bd99d05",
       "files": [
         {
           "path": "skills/launch-planner-agent/SKILL.md",
-          "sha256": "a46fe2b2a0911f071c32f8dfd33f1d5b1b332263d3c168bcf600f4bfe11a60a5",
-          "bytes": 11081
+          "sha256": "b43c3e66e34ca461a7c935d38de7c743d21b38a002f4e8895eb5a6cb881f3eed",
+          "bytes": 11225
         },
         {
           "path": "skills/launch-planner-agent/references/launch-day-run-of-show.md",
@@ -2921,14 +2921,14 @@
       "name": "launch-video-agent",
       "repo": "bhaweshtibrewal/launch-video-agent",
       "version": "2.0.0",
-      "ref": "913a99ad4c10a25683ad7ffeb5f6c00b013f6f6d",
+      "ref": "54cb9505643e8c7cdaf34f996017f9a6e804fb15",
       "kind": "instructions",
-      "bundle_sha256": "6272eec0700d2ec37b1acadc9f764287162daacc099fc9dc12ff6aa8cef1aa22",
+      "bundle_sha256": "f47f1919f2f84ea008a0e05b51cd142fb3117085dd430f3e9ecd0caebcec3caf",
       "files": [
         {
           "path": "skills/launch-video-agent/SKILL.md",
-          "sha256": "38d80685d9b6a81ec58ebab6dc565c0e0a78b5477438ea41b42e000071bdcfa5",
-          "bytes": 16478
+          "sha256": "498ae6e69d10276ed91082481e0064d6964bfc0e3e2a562b115c037d6ac771e6",
+          "bytes": 16622
         },
         {
           "path": "skills/launch-video-agent/references/camera-and-framing.md",
@@ -3036,14 +3036,14 @@
       "name": "lifecycle-messaging-manager-agent",
       "repo": "bhaweshtibrewal/lifecycle-messaging-manager-agent",
       "version": "0.1.0",
-      "ref": "d403268cf7ae6a65a4264d11fe404026fb55394c",
+      "ref": "9f5412252dcc966ddc51d89d37fda5ed4c1b7e10",
       "kind": "instructions",
-      "bundle_sha256": "a8512aef6b9d196a60fbfc6cc1db1e4ba2081109784d78e08167464f4735d4ae",
+      "bundle_sha256": "2712a7669aae26f6ce4cf134c39378fbeae2f3e3228333137438248c7af91840",
       "files": [
         {
           "path": "skills/lifecycle-messaging-manager-agent/SKILL.md",
-          "sha256": "8fa9b9396e62514aca13680b6d9ccbbd6b936d3e5803795a45f3516897956cdc",
-          "bytes": 14968
+          "sha256": "222beeb79d520f39074615a13ec63e612713284d86cdce722c62783e31269da6",
+          "bytes": 15112
         },
         {
           "path": "skills/lifecycle-messaging-manager-agent/references/drip-angles.md",
@@ -3076,14 +3076,14 @@
       "name": "localization-engineer-agent",
       "repo": "bhaweshtibrewal/localization-engineer-agent",
       "version": "0.1.0",
-      "ref": "f342c5b5a26743a7c89270b4181790b5ade9b04e",
+      "ref": "3ffc35dbcd41704aff55e223772f6baead211280",
       "kind": "instructions",
-      "bundle_sha256": "75090b21c82be273fee530be9b0a8a6bab73bdd311492e2b90418d6066bc959a",
+      "bundle_sha256": "a84283394ea07869a3fd81544a06b8839872c3d11e1b420ae35efa4fc829325a",
       "files": [
         {
           "path": "skills/localization-engineer-agent/SKILL.md",
-          "sha256": "5108060b30c195d858df62a1393a6911db19e1b827daa18d74f507e33b5249c2",
-          "bytes": 9114
+          "sha256": "fe3bd02be3e642d5843fa66ca020bf7baf34c72e9f8f1c077de1b66aadf5e28a",
+          "bytes": 9258
         },
         {
           "path": "skills/localization-engineer-agent/references/key-strategy.md",
@@ -3106,14 +3106,14 @@
       "name": "market-research-analyst-agent",
       "repo": "bhaweshtibrewal/market-research-analyst-agent",
       "version": "0.1.0",
-      "ref": "8cc0cd900a78ba141f37a6d4d19add08db0a781c",
+      "ref": "cd1ad0f59d3944afa7b847a08029542b0e2b1453",
       "kind": "instructions",
-      "bundle_sha256": "ba32b7e375667de9e099717305ede0a0e6f45e2981ac3ec054f2a140e5de35c5",
+      "bundle_sha256": "4f5f1ab259cc7dffcc707e906be393b0aeb9af9cdbe6f8ff462a54ee45b8b229",
       "files": [
         {
           "path": "skills/market-research-analyst-agent/SKILL.md",
-          "sha256": "7767eed10001b29047f1f082797b9597114860307519d5b8ba1bf9e5db283a69",
-          "bytes": 13813
+          "sha256": "cdef07cf7d4ab73c4589eb124740d03e7c61b94a47643655a938054b679f912d",
+          "bytes": 13957
         },
         {
           "path": "skills/market-research-analyst-agent/references/deep-research-audit.md",
@@ -3156,14 +3156,14 @@
       "name": "marketing-measurement-engineer-agent",
       "repo": "bhaweshtibrewal/marketing-measurement-engineer-agent",
       "version": "0.1.0",
-      "ref": "a89116519dc452aa600ec8c513ebbf1064a232c7",
+      "ref": "744049ed07cdb1aba9485ad176e499fa5b4965c6",
       "kind": "instructions",
-      "bundle_sha256": "31a52388a05e9aae90a01fb19cd29e26f9d3c6b2134ccd7567a022b76f982456",
+      "bundle_sha256": "bfebf23a53277e56c25babe158368afd26c984b9d365f5f2af4f52c2a7084895",
       "files": [
         {
           "path": "skills/marketing-measurement-engineer-agent/SKILL.md",
-          "sha256": "2a1a6ed63ac7fd475e648221296af39f08fbe40b7fc965dbe6c6c04dea10914c",
-          "bytes": 13587
+          "sha256": "8d6cf741618e47af60c4307358690b7678c0455f83c6753c2e6907ae3669a2c2",
+          "bytes": 13731
         },
         {
           "path": "skills/marketing-measurement-engineer-agent/references/asset-code-chain.md",
@@ -3201,14 +3201,14 @@
       "name": "open-source-program-manager-agent",
       "repo": "bhaweshtibrewal/open-source-program-manager-agent",
       "version": "0.1.0",
-      "ref": "f0c77805cdd707487d60969ef3ac3574c80c6a8f",
+      "ref": "af2ff9b75103925d4b5ce98555ba6865224fd25e",
       "kind": "instructions",
-      "bundle_sha256": "b7e7292401c081dafeb7a7b54bd243447f44dde8b9a76625f60834d95452009b",
+      "bundle_sha256": "f2bdc16e99db294627e722a0052d7ab30e0a541cac1313f48e6a4c0ff3b53c40",
       "files": [
         {
           "path": "skills/open-source-program-manager-agent/SKILL.md",
-          "sha256": "088820bd7247631fe1d38faa643e65aed6d46fd46a10788f7dfbaffdcafeb34e",
-          "bytes": 12368
+          "sha256": "b5b52242746833ee1fd3d602396f24fdcccf9fe1f45c8d06329ed12847b51dc0",
+          "bytes": 12512
         },
         {
           "path": "skills/open-source-program-manager-agent/references/independent-review.md",
@@ -3246,14 +3246,14 @@
       "name": "operations-manager-agent",
       "repo": "bhaweshtibrewal/operations-manager-agent",
       "version": "0.1.0",
-      "ref": "3eba46986825b0b058907fca0a4a4c7c0a70cd22",
+      "ref": "ce84e697d7bb8e755b93851d278fdd7ee2eb5f91",
       "kind": "instructions",
-      "bundle_sha256": "05c99a0ea840619082d9e534dd887f6d52d8a5c6826baa6f7d4133f1c84e8791",
+      "bundle_sha256": "856b6728a7cb3f7344d9a066de43f3fbf87488151307b05065fee69d0bde1613",
       "files": [
         {
           "path": "skills/operations-manager-agent/SKILL.md",
-          "sha256": "066493fb544eba95c54ba32e8ab1e4d5aa8f57d11717c4634a6c4e824230b785",
-          "bytes": 9966
+          "sha256": "8f555d9d247b23690f85d7d53c1fede17684a0e939b4296ed1e4cc4de54cfd3d",
+          "bytes": 10110
         },
         {
           "path": "skills/operations-manager-agent/references/access-review.md",
@@ -3286,14 +3286,14 @@
       "name": "outbound-automation-engineer-agent",
       "repo": "bhaweshtibrewal/outbound-automation-engineer-agent",
       "version": "0.1.0",
-      "ref": "e50830390cda7010257d32ce8cd308f9a594c4d0",
+      "ref": "284c406ea7d55b6fca9878694731fe825461d678",
       "kind": "instructions",
-      "bundle_sha256": "756898a75277e25f1bb0bfea31cde72aa3eedde802596c4203319e1d43f56e7e",
+      "bundle_sha256": "7ef2565e01516cecd0ed8b3755a9dc0828a15a96a4d8b276a528006178796816",
       "files": [
         {
           "path": "skills/outbound-automation-engineer-agent/SKILL.md",
-          "sha256": "9147a300e5de32c87f37b73e224c475181dea9506099eb20e8457ff449a852db",
-          "bytes": 14411
+          "sha256": "fd58f84fc41f0a40fb08621fe3c1d8f7888d87e3a24fe97a6822b6767a735520",
+          "bytes": 14555
         },
         {
           "path": "skills/outbound-automation-engineer-agent/references/assembly-rules.md",
@@ -3326,14 +3326,14 @@
       "name": "paid-media-manager-agent",
       "repo": "bhaweshtibrewal/paid-media-manager-agent",
       "version": "0.1.0",
-      "ref": "685a5cffd9450f77895fa9c3be2d1650a8692116",
+      "ref": "809f0458e0b04aa0f1123f4f695bb58705cdaa31",
       "kind": "instructions",
-      "bundle_sha256": "1c0476c5eb95be73a36a52f79910814569e3bd46017066ed31def8333e2b322a",
+      "bundle_sha256": "900dc86f3358055142d00ffb46f68e4f48390407112323040f1992dc6d13cc50",
       "files": [
         {
           "path": "skills/paid-media-manager-agent/SKILL.md",
-          "sha256": "8d4ba8145fc280548113c1abdc3e282bf22e73433134ded1f42a681f30f57de9",
-          "bytes": 14111
+          "sha256": "c3ba3c3bdef597f4c91ff58bd3c92ac630870200cd81c55d2a27d920ff7cbed0",
+          "bytes": 14255
         },
         {
           "path": "skills/paid-media-manager-agent/references/creative-test-grid.md",
@@ -3366,14 +3366,14 @@
       "name": "partnerships-manager-agent",
       "repo": "bhaweshtibrewal/partnerships-manager-agent",
       "version": "0.1.0",
-      "ref": "cc86733a586631469792a7c58015302aeeaf98a1",
+      "ref": "ac568911987b05a7f52a60c77a8acf11dcbc1e3f",
       "kind": "instructions",
-      "bundle_sha256": "aa03f90d1fe2aaa267d7447731d715cf4b1a08b525b7c7a464492f48b7b21bf0",
+      "bundle_sha256": "fc8739f19c55e299cb06a57f96cfca7292af6fb06af7cf69058881b06395ed36",
       "files": [
         {
           "path": "skills/partnerships-manager-agent/SKILL.md",
-          "sha256": "3810381079cfde84f731b77ff57c465e86ab18bfaebaab0d261f8d5ff4602e4e",
-          "bytes": 11374
+          "sha256": "910065e01b59cec68633817e2ebd4f16771d9e6f313507c725d7f4116fd09434",
+          "bytes": 11518
         },
         {
           "path": "skills/partnerships-manager-agent/references/listing-procedures.md",
@@ -3406,14 +3406,14 @@
       "name": "platform-engineering-lead-agent",
       "repo": "bhaweshtibrewal/platform-engineering-lead-agent",
       "version": "0.1.0",
-      "ref": "37b900c210c349e9fa1dc3282fe207f0258a5e3c",
+      "ref": "e4ddcc40da49afacd124d35802a1b2db7393093f",
       "kind": "instructions",
-      "bundle_sha256": "37b81438b3d4de08a95c355a639caa59cda0d99073a88fe52fd629d82e7476ea",
+      "bundle_sha256": "bee6dc328eba92d04c760c7f460c0e8ffddee7e60537e9b5258c2747252be3da",
       "files": [
         {
           "path": "skills/platform-engineering-lead-agent/SKILL.md",
-          "sha256": "d9ed2d0197f205b4cfc384b56b976345d8d46c3c80ad8e54f866c9d852710082",
-          "bytes": 11849
+          "sha256": "a65d4e8d4c4b32fff1b4dab413aba0884bf1c1ad9651c18c2add0a5c413d25c4",
+          "bytes": 11993
         },
         {
           "path": "skills/platform-engineering-lead-agent/references/api-performance-dependencies.md",
@@ -3451,14 +3451,14 @@
       "name": "positioning-strategist-agent",
       "repo": "bhaweshtibrewal/positioning-strategist-agent",
       "version": "0.1.0",
-      "ref": "584312480e3317e3de17a77ff59a5f2a5478d974",
+      "ref": "4290e79b09efd0df7d6b11d426f2274e1fbce607",
       "kind": "instructions",
-      "bundle_sha256": "73db355a6b31cfddf871aff8dcbf5cff25c069efe0b374a85a20aa7db25113c8",
+      "bundle_sha256": "f3ff7574aa5f8a92739ae30d37153282380b3e617c8efe493aed8c4a8b94fb8e",
       "files": [
         {
           "path": "skills/positioning-strategist-agent/SKILL.md",
-          "sha256": "ffa8887f09da6c6eb2e5b400130a48948afd4fb43db52ef12e8d745fd17f67cb",
-          "bytes": 15708
+          "sha256": "a0d4d3b29d3e4bb2a3fbf541d575a00a8cc637caef7080f6b17fd165aa40339b",
+          "bytes": 15852
         },
         {
           "path": "skills/positioning-strategist-agent/references/proof-card.md",
@@ -3491,14 +3491,14 @@
       "name": "presentation-designer-agent",
       "repo": "bhaweshtibrewal/presentation-designer-agent",
       "version": "0.1.0",
-      "ref": "db2ccb16cdce6b9d57269b95b59de4ef067f4321",
+      "ref": "0331bf88e41f575b250bb7175b15d1df90973578",
       "kind": "instructions",
-      "bundle_sha256": "31e30a1ac5c18a9b1db8a1a41f5819c1c268e288c272e92205adbdec48d1d632",
+      "bundle_sha256": "2a3a0fab95ac97ab04abb547fad20e6ceb8b98060afc13057b85d58f8593a8fb",
       "files": [
         {
           "path": "skills/presentation-designer-agent/SKILL.md",
-          "sha256": "512d00065e2d2629b885ef3c18053b0f2db4d0d1e9ea054dbc2a644489e11faf",
-          "bytes": 9763
+          "sha256": "a230bb218c3078ede92f417cd7ba0a8a9cf7ab04b68b173485c8873d813dc530",
+          "bytes": 9907
         },
         {
           "path": "skills/presentation-designer-agent/references/brand-kit.md",
@@ -3536,14 +3536,14 @@
       "name": "pricing-analyst-agent",
       "repo": "bhaweshtibrewal/pricing-analyst-agent",
       "version": "0.1.0",
-      "ref": "9fd8c14d8597bb8f60c2562f066bc0e45aaa2faf",
+      "ref": "ed08c7033f933ed5c9623f21e95e7bfa1a773b78",
       "kind": "instructions",
-      "bundle_sha256": "dd71b8126d83178df8009544f67854e68efdb0286f039e9074986ff3c616a7da",
+      "bundle_sha256": "7f1771d52a3c2994764c95b9efcd54ca82afd063e565e460fcdc3115a6557076",
       "files": [
         {
           "path": "skills/pricing-analyst-agent/SKILL.md",
-          "sha256": "77265611727c0f9ae2dd11d81fe69911e4adddfbb5463fe5eda1b68848f9c87f",
-          "bytes": 13099
+          "sha256": "c5d89ed2e4646ed36e3c04b318005340d16674bd9f38c79734924c9f490c1a6a",
+          "bytes": 13243
         },
         {
           "path": "skills/pricing-analyst-agent/references/consistency-and-allowance-review.md",
@@ -3581,14 +3581,14 @@
       "name": "product-analyst-agent",
       "repo": "bhaweshtibrewal/product-analyst-agent",
       "version": "0.1.0",
-      "ref": "832a536b7c01568b39155329fcbb0f4a50bffa4e",
+      "ref": "4da16127de3c3f378ae5945f0c1720ff333d36ef",
       "kind": "instructions",
-      "bundle_sha256": "848da1cd80728eeee5fce1b2c0ba0adf88c63bb1db97854f987db30d3e6ca538",
+      "bundle_sha256": "bbaf6c7d77b58e3055700be3b53b5a04fdc11db48e3cefa6ab5a2409f9be2070",
       "files": [
         {
           "path": "skills/product-analyst-agent/SKILL.md",
-          "sha256": "478fe670afc2084f62f24b730e5cf4d681910d678db2059851eee66e8137ff6a",
-          "bytes": 10413
+          "sha256": "2800ed243b3f6dcedb23c041e8d4264ee01bc06f86f1e0c6b99090d10908e5b3",
+          "bytes": 10557
         },
         {
           "path": "skills/product-analyst-agent/references/dashboard-spec.md",
@@ -3631,14 +3631,14 @@
       "name": "product-designer-agent",
       "repo": "bhaweshtibrewal/product-designer-agent",
       "version": "0.1.0",
-      "ref": "58a26bde910b22a56a2d0a2a543ff8e5b4fbfcef",
+      "ref": "470a031380e3849b9cc762d200490dc2d8b91206",
       "kind": "instructions",
-      "bundle_sha256": "4b4d645df9c50e8eb67dae30d720ab4c51ba9c62a5b90d4be1bbad5991636597",
+      "bundle_sha256": "cf52451c64b4c2414ba2a94feefe9bde5c1fea3468b2e60329c8ef53006fe7eb",
       "files": [
         {
           "path": "skills/product-designer-agent/SKILL.md",
-          "sha256": "f6bdb57ed70e8f30461c8679930a3fb9b302d86d06d7a7ad78d869a834015476",
-          "bytes": 10494
+          "sha256": "4c2830a75e15f028437b9f819a95bcaed1ed47faa06f04ec413843219cc3b3b8",
+          "bytes": 10638
         },
         {
           "path": "skills/product-designer-agent/references/capture-and-galleries.md",
@@ -3691,14 +3691,14 @@
       "name": "product-marketing-manager-agent",
       "repo": "bhaweshtibrewal/product-marketing-manager-agent",
       "version": "0.1.0",
-      "ref": "47cf903e34d5260038154061272a42b31cd1979d",
+      "ref": "606f38a245750a4e507834eb1e4e6ce7eb08be34",
       "kind": "instructions",
-      "bundle_sha256": "5cf6ea323c624f9ec2d8e095ebddede2a3667d93828469ea43816c4e0ec3947c",
+      "bundle_sha256": "7ee5025c5482784fdf0036bb0967e34c3c95a99d272c2341d6069a2cc1b1efea",
       "files": [
         {
           "path": "skills/product-marketing-manager-agent/SKILL.md",
-          "sha256": "026de2ca60b3ea16256b752448c3c20bf47accf3c54444fe9bdabc57e412f07d",
-          "bytes": 18349
+          "sha256": "76855c4f8eb694470165b95d18f3128f182e24906005bb55358269652c35738b",
+          "bytes": 18493
         },
         {
           "path": "skills/product-marketing-manager-agent/references/boilerplate-pack.md",
@@ -3751,14 +3751,14 @@
       "name": "qa-engineer-agent",
       "repo": "bhaweshtibrewal/qa-engineer-agent",
       "version": "0.1.0",
-      "ref": "64bd7ea047d68f94dba241966484e190fec5cd10",
+      "ref": "15299e29c4c88a35a971dcb4c62410d92d6e77ef",
       "kind": "instructions",
-      "bundle_sha256": "97b884136ba305659e1f89b6fbfe69ccbe7c1e118511a9f275e683429eec3334",
+      "bundle_sha256": "90eb291af8282def2b658b53a8940d6a9d1d251fb3db6a9b16397f6a4f693600",
       "files": [
         {
           "path": "skills/qa-engineer-agent/SKILL.md",
-          "sha256": "1c8ba0d42277131ba127a3d8173988d6ef0b33832151c1e082024d8a438ec361",
-          "bytes": 9405
+          "sha256": "009b78f32e0be58816b26f22c260a763190c9450995d28998b044fabceab01a8",
+          "bytes": 9549
         },
         {
           "path": "skills/qa-engineer-agent/references/browser-and-timing-traps.md",
@@ -3796,14 +3796,14 @@
       "name": "qa-lead-agent",
       "repo": "bhaweshtibrewal/qa-lead-agent",
       "version": "0.1.0",
-      "ref": "fe7f3559e141d593e3e48fd3bcb1a5efd9d667a5",
+      "ref": "6852b2838ad8dba26cc425846b02174775a9d34d",
       "kind": "instructions",
-      "bundle_sha256": "90e9e7e81fe1185b04657b37840e059ab1bb6b355054a475c7bedc8768b1442d",
+      "bundle_sha256": "c574c23faa5a305e4c788bc2a9972f982c782e1ee85d6093c8c702b4fcb571b0",
       "files": [
         {
           "path": "skills/qa-lead-agent/SKILL.md",
-          "sha256": "26fd133491174dcf0007fde30b471f4cd8229adc6d9a4d552667a7eae0ded9ee",
-          "bytes": 13022
+          "sha256": "40dd84ebdf4d381e41028e7a85880dec79a1917b1c9838421c38daf1bff13c76",
+          "bytes": 13166
         },
         {
           "path": "skills/qa-lead-agent/references/evidence-judging.md",
@@ -3861,14 +3861,14 @@
       "name": "research-coordinator-agent",
       "repo": "bhaweshtibrewal/research-coordinator-agent",
       "version": "0.1.0",
-      "ref": "42bc4659e957c179ac8d1a4287435adcf87e27c3",
+      "ref": "15aed19f76479653b46a91295988aaf291a02968",
       "kind": "instructions",
-      "bundle_sha256": "816aa83aac946f3fdeaccbdf5835e6568b847247d447ea2740024fcf5892f558",
+      "bundle_sha256": "8397717fce853126eb78ddd0d74977cc1a535a64520d9d78ca42a745d046fb74",
       "files": [
         {
           "path": "skills/research-coordinator-agent/SKILL.md",
-          "sha256": "cb203b0fd10b77d3c9d00c8fa48d8aa0e00aaded9db2b9ffc739e6594ccfb07d",
-          "bytes": 9420
+          "sha256": "c24ce6aa9efd08cd4c7dc5defc27c70866b32f5e9e022411fe02535f3fbf58ab",
+          "bytes": 9564
         },
         {
           "path": "skills/research-coordinator-agent/references/merging.md",
@@ -3896,14 +3896,14 @@
       "name": "revenue-operations-analyst-agent",
       "repo": "bhaweshtibrewal/revenue-operations-analyst-agent",
       "version": "0.1.0",
-      "ref": "e6d6e4ac9235ecd8701bcb95d98aae5a33345dad",
+      "ref": "f7367513e2625c42d8eecf4257216eed1fd75704",
       "kind": "instructions",
-      "bundle_sha256": "31589408de545ae3027b04a4b68ad344c9fd8a6d815f3c4b3ccf43133a5bc19d",
+      "bundle_sha256": "1308cf7f6f04baeceaef76d890fcad2ab8734e9eee211ebce28dbf5b11b9108a",
       "files": [
         {
           "path": "skills/revenue-operations-analyst-agent/SKILL.md",
-          "sha256": "e21023663d8f953368b0d8fce1eb17af040d0ec0f0ca29e5663a4e7472a970a8",
-          "bytes": 14791
+          "sha256": "6dd793c58517f24f39a1cf727d3927d4e2f9c907f4c4203ab996c02499890f00",
+          "bytes": 14935
         },
         {
           "path": "skills/revenue-operations-analyst-agent/references/entry-stamp-and-ledger.md",
@@ -3936,14 +3936,14 @@
       "name": "sales-development-representative-agent",
       "repo": "bhaweshtibrewal/sales-development-representative-agent",
       "version": "0.1.0",
-      "ref": "68d7e4a1644ee0178f95533df0d5daec69fc4b9e",
+      "ref": "e3c75f4347c498663221c8e8a3947ce0a5cfc3ec",
       "kind": "instructions",
-      "bundle_sha256": "d8780cb2d8d68bf6cbb8c494fa055846670b3bc9daf100e73e9ccdb7b4dbf2d6",
+      "bundle_sha256": "64bc4133230cfd3d18f05a4a486fd08cbf32c56f906ffce5cea17cef44bd2f4b",
       "files": [
         {
           "path": "skills/sales-development-representative-agent/SKILL.md",
-          "sha256": "f9bf55709ac9263fb698a05c3d47358ac79e1c5e190f2b73d5ce2615e26ae4ee",
-          "bytes": 12832
+          "sha256": "aa96866a70c8f83ba054581accfe7eca580554758cc05ec3d1504e75b7e68e49",
+          "bytes": 12976
         },
         {
           "path": "skills/sales-development-representative-agent/references/cold-copy-craft.md",
@@ -3986,14 +3986,14 @@
       "name": "sales-enablement-manager-agent",
       "repo": "bhaweshtibrewal/sales-enablement-manager-agent",
       "version": "0.1.0",
-      "ref": "d04d3b1f6b96af863c5cadf382176e5842b33e87",
+      "ref": "7832c3addc0ec2b3d1f0e9bdb62c55aa79ba69df",
       "kind": "instructions",
-      "bundle_sha256": "26fe35f1bb34ec784dca36600e3413aace822897a2da0f02e2d72b9c1f2b352b",
+      "bundle_sha256": "f8060523578cc6a66b025b19580b44131b1500cd19ce91510f597fd5f996534e",
       "files": [
         {
           "path": "skills/sales-enablement-manager-agent/SKILL.md",
-          "sha256": "d02fa3938a9ff97a09648f3f712edca2bfde44aaf9e454e66b13a590f6cd925f",
-          "bytes": 13502
+          "sha256": "40ab7eb586e5c77fee623992d6aa0ef9e85db147611853e78af39fd33a019ab6",
+          "bytes": 13646
         },
         {
           "path": "skills/sales-enablement-manager-agent/references/leave-behind-template.md",
@@ -4026,14 +4026,14 @@
       "name": "sales-engineer-agent",
       "repo": "bhaweshtibrewal/sales-engineer-agent",
       "version": "0.1.0",
-      "ref": "2c3a398d7e58755c27a54d1264165de92e9d8989",
+      "ref": "377563cb9890747ea36aa6585a38988a481f5f90",
       "kind": "instructions",
-      "bundle_sha256": "bb006a3b5fb9eca245acd5322ec238af295598d6e9c7155398e37a4139803a82",
+      "bundle_sha256": "24fc994cdc8d81e8b9381b9907865ba1204b065f91977fdb259f7e6af84dce9c",
       "files": [
         {
           "path": "skills/sales-engineer-agent/SKILL.md",
-          "sha256": "83a2dd5df7505e46560a3d6cb0a59d6bc3f7a8742c668ccd316995316b1f2ca9",
-          "bytes": 10051
+          "sha256": "3f0f9475fa5451b08902e974ec5a3e551b43169e1c478addd7bf94cf463932c4",
+          "bytes": 10195
         },
         {
           "path": "skills/sales-engineer-agent/references/demo-run-sheets.md",
@@ -4071,14 +4071,14 @@
       "name": "secrets-security-engineer-agent",
       "repo": "bhaweshtibrewal/secrets-security-engineer-agent",
       "version": "0.1.0",
-      "ref": "75a0edbfce08f41be5682e2e79f797789c7ffa94",
+      "ref": "f683d3d76903ce30a68b2e01c972f47ab3b273ae",
       "kind": "instructions",
-      "bundle_sha256": "c30c4711e86d9a46d066245c63290223d519f41a048c57acd5bdadf0c695fa12",
+      "bundle_sha256": "1a1e5aca5c7befc6e1c7adcbf23a7d46f6312a574c6cb6811b12e68cda9f7eef",
       "files": [
         {
           "path": "skills/secrets-security-engineer-agent/SKILL.md",
-          "sha256": "a1681002fd872bc8c1a83453cad317141660deaf4daf9037910156a3c824baaa",
-          "bytes": 12507
+          "sha256": "f21fe742348cb0e50f919108119c0b8fa4663a5add69bb2d6b9fd00d2559f3d5",
+          "bytes": 12651
         },
         {
           "path": "skills/secrets-security-engineer-agent/references/handling-patterns.md",
@@ -4106,14 +4106,14 @@
       "name": "security-architect-agent",
       "repo": "bhaweshtibrewal/security-architect-agent",
       "version": "0.1.0",
-      "ref": "4bb73b9a13ef76f3d184578adfb2c2d87cffc543",
+      "ref": "d196913f4adf45451299d3b15ba4d602ebe394d5",
       "kind": "instructions",
-      "bundle_sha256": "74845efcb0f66c1c021adaf212acada8bf13ed3df883b18384e02f8454966d3e",
+      "bundle_sha256": "2b7ba4fb399d82b7ee6c879473b0fd5d187a2307186717377e091ba1fdc7f888",
       "files": [
         {
           "path": "skills/security-architect-agent/SKILL.md",
-          "sha256": "272de13985115160723a7a423fe3f7fcea3739ff62208818a06767ef50752362",
-          "bytes": 11744
+          "sha256": "f42e95bc23260b78fc3859f2dbb6805f992009e2351ea8c1e931a19bf7640633",
+          "bytes": 11888
         },
         {
           "path": "skills/security-architect-agent/references/audit-methods.md",
@@ -4151,14 +4151,14 @@
       "name": "security-engineer-agent",
       "repo": "bhaweshtibrewal/security-engineer-agent",
       "version": "0.1.0",
-      "ref": "4d4b0dbdf781372b91219e26d7234fc73497d94b",
+      "ref": "604a94d576520b485fd741d60e29312c0aa9ef10",
       "kind": "instructions",
-      "bundle_sha256": "3952471e59e5dbd7e96120c0549cb4694574728539064dfb35bdea020b802867",
+      "bundle_sha256": "dc1adadf3c73d0bd6b4350bbc1738c868c6ecaaf53d1e658635cdd1408b535b5",
       "files": [
         {
           "path": "skills/security-engineer-agent/SKILL.md",
-          "sha256": "df989fbb2eb42d5a92e5f53907ee6ebf0e6a2475fe85a5efb560610383c6b881",
-          "bytes": 11069
+          "sha256": "7ddd175ace93d3da5bb1f49d8a21d6dc1680c2d66552f915f951b18bdcbfd271",
+          "bytes": 11213
         },
         {
           "path": "skills/security-engineer-agent/references/dependency-alerts.md",
@@ -4211,14 +4211,14 @@
       "name": "security-lead-agent",
       "repo": "bhaweshtibrewal/security-lead-agent",
       "version": "0.1.0",
-      "ref": "0de5ff182771dbbadd9399281b08a422da1ff6c7",
+      "ref": "3a658e1186a46abb2ea90043d9fa52268aa779de",
       "kind": "instructions",
-      "bundle_sha256": "1feada2d15451bfd73186818b2429279edae7f6e6586eb91ca459bf26ddcb66e",
+      "bundle_sha256": "adff7eb359fd70b6ffe30a316a5362514389ff17386ef07069797b90557040ef",
       "files": [
         {
           "path": "skills/security-lead-agent/SKILL.md",
-          "sha256": "4744886897190432898c85d7bdcf676877448ba3e68ebb090429609093a72c9b",
-          "bytes": 13060
+          "sha256": "692b47f24ee442b269277970898367e6598355cf301fee77b1616d67b093f2d1",
+          "bytes": 13204
         },
         {
           "path": "skills/security-lead-agent/references/dependency-triage.md",
@@ -4251,14 +4251,14 @@
       "name": "seo-implementation-engineer-agent",
       "repo": "bhaweshtibrewal/seo-implementation-engineer-agent",
       "version": "0.1.0",
-      "ref": "c0e8df4032b399f94267b175b7f479d80950d1d8",
+      "ref": "fc0196612a4437b06a4c8cdc73e9b2f298d7028f",
       "kind": "instructions",
-      "bundle_sha256": "ddf406eef2cb8ea8796c373f646bd9aac8e573dbc60aa4e9ff924af867d45ebd",
+      "bundle_sha256": "8d99cec4fe2da3277f7bbf0f115e81afdd0800a520c50e4e63d9ba07ee6550e1",
       "files": [
         {
           "path": "skills/seo-implementation-engineer-agent/SKILL.md",
-          "sha256": "6834d425db699d4c457cc640a1ca97b3fd76fb83dc275c9629296982ff77f5a4",
-          "bytes": 12043
+          "sha256": "9b5d65556d59b36ffc9a39714a93c2d9c86b27462925e79df650e4ae693dcb4a",
+          "bytes": 12187
         },
         {
           "path": "skills/seo-implementation-engineer-agent/references/crawler-policy.md",
@@ -4291,14 +4291,14 @@
       "name": "seo-specialist-agent",
       "repo": "bhaweshtibrewal/seo-specialist-agent",
       "version": "0.1.0",
-      "ref": "966c8715aeb62a1f3384b976c50c2ea9c9472fb7",
+      "ref": "bea70a61c6b170d648d55d001834727ca7055733",
       "kind": "instructions",
-      "bundle_sha256": "607a89c4534daf0b620a86bae4fb32e99df78786dc5e326034e4f1d76411abb1",
+      "bundle_sha256": "589d468f3ddc133857ffff74502ff154fe936ea3eee780fbad9d646b643d0a58",
       "files": [
         {
           "path": "skills/seo-specialist-agent/SKILL.md",
-          "sha256": "7c75018e62da9445db86e2796f7d7c5d016b43606768062da37b109c7fc65c30",
-          "bytes": 11541
+          "sha256": "91ab975be4863104d1921c66d565c32f559856d6e141e5a886c7d1587b33e799",
+          "bytes": 11685
         },
         {
           "path": "skills/seo-specialist-agent/references/ai-answer-run.md",
@@ -4336,14 +4336,14 @@
       "name": "site-reliability-engineer-agent",
       "repo": "bhaweshtibrewal/site-reliability-engineer-agent",
       "version": "0.1.0",
-      "ref": "6866e7020b7e2e0f56ffc7f0d240a3f9278f5acd",
+      "ref": "464763d8e26561455e6180f8367f967d111db772",
       "kind": "instructions",
-      "bundle_sha256": "f9bc1c99f54c4dcaf4155e3755a7b11225049efb481183779cf74fe0195c0feb",
+      "bundle_sha256": "7b644f544d4716b02f55a6a292a3e13121dd49b16e768440c16488053e0dbe05",
       "files": [
         {
           "path": "skills/site-reliability-engineer-agent/SKILL.md",
-          "sha256": "40682c768979711c294427a9ad26e92c127bb36fc9e2df09e58053f32b721485",
-          "bytes": 12113
+          "sha256": "d1883ac8cff840ec9b6a03182aa1e6cf2b7bb8ba4c2a2053feb378935d05c026",
+          "bytes": 12257
         },
         {
           "path": "skills/site-reliability-engineer-agent/references/change-card.md",
@@ -4391,14 +4391,14 @@
       "name": "site-reliability-lead-agent",
       "repo": "bhaweshtibrewal/site-reliability-lead-agent",
       "version": "0.1.0",
-      "ref": "ebe5577400ba444708c9b01ce41cec9952e9187f",
+      "ref": "8b6cd545ae1342be3be9d659314db2ffe0b3de9e",
       "kind": "instructions",
-      "bundle_sha256": "ec4cd6a41c673c1cdca7c2bb53334dee82913e062a13f092e51af9ddb0ac3acf",
+      "bundle_sha256": "1b6032673d7e22295c716dbc286fa3e5704913818099bede750581e95276c490",
       "files": [
         {
           "path": "skills/site-reliability-lead-agent/SKILL.md",
-          "sha256": "82dddc507833d26e76d7e7a8b96661d89de981484d3d41e55b5dabbb79a0f85e",
-          "bytes": 11945
+          "sha256": "9a655b798808d6d53db264240815bba31d82ba4fb9ac497e66ed40e96caa7dc8",
+          "bytes": 12089
         },
         {
           "path": "skills/site-reliability-lead-agent/references/backup-and-restore.md",
@@ -4441,14 +4441,14 @@
       "name": "social-content-creator-agent",
       "repo": "bhaweshtibrewal/social-content-creator-agent",
       "version": "0.1.0",
-      "ref": "207aa810f80dbb9966f728df5c74618e3b011ac2",
+      "ref": "b2e01b364682ae9e5be62a90beac0f2c41da7c4d",
       "kind": "instructions",
-      "bundle_sha256": "fcb0346df6866649658d7113f6bad47c219b54792e8a66d8962b75d8651aec07",
+      "bundle_sha256": "aeaa83efa53a3d0002b857a56089fe120412546999d67f751b344f73ffb1aad8",
       "files": [
         {
           "path": "skills/social-content-creator-agent/SKILL.md",
-          "sha256": "1f7f204ec1cf2cc742b70e185b864a11c8142082461792b7dfa09b24c2a9a79b",
-          "bytes": 12471
+          "sha256": "f1cf4a111c4c16078d47f6b375f4b17baaec22272f07f6d65f9e1c15aab38990",
+          "bytes": 12615
         },
         {
           "path": "skills/social-content-creator-agent/references/carousel-template.md",
@@ -4486,14 +4486,14 @@
       "name": "social-media-manager-agent",
       "repo": "bhaweshtibrewal/social-media-manager-agent",
       "version": "0.1.0",
-      "ref": "a11853182848791660f964fcd400d0762116f4c2",
+      "ref": "3f8c8750fcf510f72c9c0822ce59f0f6d3a0915b",
       "kind": "instructions",
-      "bundle_sha256": "1985c34563994212749e244a07965d1b4ed579ea1b08f2ad38307f234125e143",
+      "bundle_sha256": "57372b20f0606ca1c9be04ff0bbefe24315a2cf394f3bda424028c20e9fa0797",
       "files": [
         {
           "path": "skills/social-media-manager-agent/SKILL.md",
-          "sha256": "6793aff10ec5331261ea5085e2991b2925e62f3c01a8512f65cca3fed819d7a8",
-          "bytes": 12034
+          "sha256": "7114468694a67cdb299c37a44d6acc3a6bd49c03f822044a5a475b8cf4879adb",
+          "bytes": 12178
         },
         {
           "path": "skills/social-media-manager-agent/references/content-calendar.md",
@@ -4536,14 +4536,14 @@
       "name": "spreadsheet-automation-engineer-agent",
       "repo": "bhaweshtibrewal/spreadsheet-automation-engineer-agent",
       "version": "0.1.0",
-      "ref": "b943b8f074cc76e6b1fbc28788e72cc5dd778445",
+      "ref": "fa1796a87d9695747e07de01e2125717cd091917",
       "kind": "instructions",
-      "bundle_sha256": "9fb68f3613e04062959aeee013eb2c1082c5125e2cd5ff6660d89b92381092d2",
+      "bundle_sha256": "ec773385ec6687232b6e90fc31fd63058daef9666cf1693a2e304ea68fa9bc37",
       "files": [
         {
           "path": "skills/spreadsheet-automation-engineer-agent/SKILL.md",
-          "sha256": "651cfb8ca201ada990bffd3201db271c10709d74cac33920451596d3c081ec41",
-          "bytes": 9380
+          "sha256": "23aded7a3e0d61e4b8aae4b47a04b5afe4e3dc3908e069936fb28c9ca4290fe5",
+          "bytes": 9524
         },
         {
           "path": "skills/spreadsheet-automation-engineer-agent/references/feasibility-check.md",
@@ -4566,14 +4566,14 @@
       "name": "talent-operations-agent",
       "repo": "bhaweshtibrewal/talent-operations-agent",
       "version": "0.1.0",
-      "ref": "85968b8d350660988280b7380f1cf5f468a79891",
+      "ref": "0918fcdcb4bd5f3179a6f0bac7225269c23fd78e",
       "kind": "instructions",
-      "bundle_sha256": "a3547a10137f408f5d482c7365d8f442f2d67cc61542a86b260d867176ebca73",
+      "bundle_sha256": "dfa5bc9cc30cb5e5ede767fa22e66458627e3a42df5a9ed99c3d050d3bc7100d",
       "files": [
         {
           "path": "skills/talent-operations-agent/SKILL.md",
-          "sha256": "c860367e437b342d9b0822f25de84bf0aeee19c7da963a960cd89a217d641edf",
-          "bytes": 12502
+          "sha256": "e4c360db47fd9237e18e6076c6c0ec556d502156d31195ae60deff455399dfe8",
+          "bytes": 12646
         },
         {
           "path": "skills/talent-operations-agent/references/agent-file-template.md",
@@ -4616,14 +4616,14 @@
       "name": "task-brief-writer-agent",
       "repo": "bhaweshtibrewal/task-brief-writer-agent",
       "version": "0.1.0",
-      "ref": "d3be1684f4bb33bbf8c4d2807524a0ae92fe4eca",
+      "ref": "880ba942a94f55e58eda392ccb22f9522c4c5585",
       "kind": "instructions",
-      "bundle_sha256": "b82fc8748c2467ed2a44654958d02d0e54b364a0f27b07cfaef3b95958d7468c",
+      "bundle_sha256": "ec811cc8c450b9b5aa72e846f416a5b342a5f38bedd91fe09c87c5db7726cd5e",
       "files": [
         {
           "path": "skills/task-brief-writer-agent/SKILL.md",
-          "sha256": "c6b3f0e2c1a53a5942cc7345038b3390bff27b72dbac0848b9268b8010f205ba",
-          "bytes": 9947
+          "sha256": "326fa6be13997d2bc91ed87ac9ba9bc3edf0577470e8f43c0120fa5db0497bdc",
+          "bytes": 10091
         },
         {
           "path": "skills/task-brief-writer-agent/references/examples.md",
@@ -4651,14 +4651,14 @@
       "name": "technical-writer-agent",
       "repo": "bhaweshtibrewal/technical-writer-agent",
       "version": "0.1.0",
-      "ref": "488ed0c6d6507e3409b65b0b23ee16c92e4a806c",
+      "ref": "48ffee5c3571142cbb87ca25d306a6cf4f1cf3f9",
       "kind": "instructions",
-      "bundle_sha256": "2f591f9d5bd93402b3398b0b2fa4a3edcbd0ef3f62e387b62394ced0ff12ceda",
+      "bundle_sha256": "39eef1ac0b1ceffd3a1a2ee6addf837b60eb0b7d63e16adb0c3633511b9e3c78",
       "files": [
         {
           "path": "skills/technical-writer-agent/SKILL.md",
-          "sha256": "0dc474ca81cf686b010e7fb10dc618b5368059a751082c973a6e9b6bc8c0df79",
-          "bytes": 11793
+          "sha256": "c35d8d7c71d10df443b9eccd4a691ddc012ffc176dff3800c38dfad035c4fddc",
+          "bytes": 11937
         },
         {
           "path": "skills/technical-writer-agent/references/change-to-pages-map.md",
@@ -4706,14 +4706,14 @@
       "name": "token-optimization-lead-agent",
       "repo": "bhaweshtibrewal/token-optimization-lead-agent",
       "version": "0.1.0",
-      "ref": "bf1827ee238d4c1e669a331b4c8b2a884a30e29d",
+      "ref": "d0f088082d275b2da08775d89032153054355be8",
       "kind": "instructions",
-      "bundle_sha256": "b729d19e2e5a31e292d33b83c60eb4c4783e24fae9b94b362f483beb125f42ec",
+      "bundle_sha256": "d2bd40bae96a6802e0777238dcb304fba139e2527f33f35d3368c37104071c5f",
       "files": [
         {
           "path": "skills/token-optimization-lead-agent/SKILL.md",
-          "sha256": "1ce240692d4d369571523551f83aefe589f6966602c319fb935a32b828d4338a",
-          "bytes": 12384
+          "sha256": "988a4a711d61ded40bff8d0ae9ca80b60c370005e3b58c430b03b30a64c06eb2",
+          "bytes": 12528
         },
         {
           "path": "skills/token-optimization-lead-agent/references/decision-block.md",
@@ -4746,14 +4746,14 @@
       "name": "token-usage-analyst-agent",
       "repo": "bhaweshtibrewal/token-usage-analyst-agent",
       "version": "0.1.0",
-      "ref": "b52b8d700df092eb3eabf54fef7faaac4dbb8597",
+      "ref": "bf0217bb6c87d4b1cc8487efce7d7faec95209ba",
       "kind": "instructions",
-      "bundle_sha256": "05c5762e22488b18444ae196a8b7ce3aa95c541425f91a2552cbd81f55ca5fb4",
+      "bundle_sha256": "bf37536c7ce1fd83d25f03f1bd3a2af0f2ce4db4660b51bf06e79818783e49a4",
       "files": [
         {
           "path": "skills/token-usage-analyst-agent/SKILL.md",
-          "sha256": "849bf108be37cc11c79704b86c6edb8b3ed209d25009daddea97ccf1bbb0afa0",
-          "bytes": 11236
+          "sha256": "628e657b5b014362cca30838f7d411f3fe3431d98ca5c38575d08e6aeae12975",
+          "bytes": 11380
         },
         {
           "path": "skills/token-usage-analyst-agent/references/meter-spec.md",
@@ -4781,14 +4781,14 @@
       "name": "training-onboarding-designer-agent",
       "repo": "bhaweshtibrewal/training-onboarding-designer-agent",
       "version": "0.1.0",
-      "ref": "bc318899b38e28f645751f384665cc46ddf8e659",
+      "ref": "5a9c76a72410892a9ba4e3b606be90b8b7de5a0d",
       "kind": "instructions",
-      "bundle_sha256": "85adbb11caf53de58da373ef73a96eee5bb7fe7b3014d1c2ee25aa3715d0bc95",
+      "bundle_sha256": "7d69602ac470ad2833bf77ead8136d75ed9f1636eb779ba0e2df6ec9627da278",
       "files": [
         {
           "path": "skills/training-onboarding-designer-agent/SKILL.md",
-          "sha256": "158647968a849b22ada386277086b38446b1afa7686ed81a423d3b924badca8e",
-          "bytes": 8072
+          "sha256": "ecdde4abb5ddf3d7141f318ff3a494aa0a9e916e41a8c8106ee253b5dd5b1d8d",
+          "bytes": 8216
         },
         {
           "path": "skills/training-onboarding-designer-agent/references/30-60-90.md",
@@ -4816,14 +4816,14 @@
       "name": "ui-engineer-agent",
       "repo": "bhaweshtibrewal/ui-engineer-agent",
       "version": "0.1.0",
-      "ref": "2cc1e90e8cf032e84044e33a9df91b5b14b7b7c3",
+      "ref": "b6d9cb6ebc3c0f303a92a483ec98084cc8940351",
       "kind": "instructions",
-      "bundle_sha256": "d79b127c2f20abb3d2eb77c4dd83d20de3fd7c0766b57439581a0801538b2e46",
+      "bundle_sha256": "cede02bc751f0a580dc1570a5dc89b1a38c255af5a867262cd10ec3dab139ae6",
       "files": [
         {
           "path": "skills/ui-engineer-agent/SKILL.md",
-          "sha256": "2fa01eb827f7dc154de5646895f75909d7808ff1711fc026c6ba4d8ab97eb104",
-          "bytes": 9472
+          "sha256": "2c75f211e11eb1c0f6dd73962fd3bd3ed96c9b8a1e1be4f61c6e1944102cc4f4",
+          "bytes": 9616
         },
         {
           "path": "skills/ui-engineer-agent/references/house-look-defaults.md",
@@ -4866,14 +4866,14 @@
       "name": "usage-metering-engineer-agent",
       "repo": "bhaweshtibrewal/usage-metering-engineer-agent",
       "version": "0.1.0",
-      "ref": "6ab15777d020b2384e7db7be7e11fbf8d19a7d54",
+      "ref": "cf1c6f8681778576452d84873e33a731e53e9fd0",
       "kind": "instructions",
-      "bundle_sha256": "8f257f11e42486fd2db22c3bfafb9f86e95308f228a775a83024b1cf4b123885",
+      "bundle_sha256": "ac209cf74175c6d403e6f5d2a31b65ac0720f98cf38d435816abfe04aa430a6b",
       "files": [
         {
           "path": "skills/usage-metering-engineer-agent/SKILL.md",
-          "sha256": "165946f733e63a849fe9188553ac054e8ed0075da8deae5dd2c7e59c570bbdc2",
-          "bytes": 11004
+          "sha256": "1e20554816cf09bbc36558d59a025891e725fd3119ca1df5e66f11396cbbed63",
+          "bytes": 11148
         },
         {
           "path": "skills/usage-metering-engineer-agent/references/counting-rules.md",
@@ -4901,14 +4901,14 @@
       "name": "ux-writer-agent",
       "repo": "bhaweshtibrewal/ux-writer-agent",
       "version": "0.1.0",
-      "ref": "964c02119f52636960f2b0de9facfac0936c9bce",
+      "ref": "3bc8cb405c4ab7899e3fd58cf462445682e6f12a",
       "kind": "instructions",
-      "bundle_sha256": "42c058bea13e2f98a8d40ac9f77c2bb3d6c63fe5ae485d82e144274b6062d675",
+      "bundle_sha256": "30881fed068e9a4cc739db04d146021cd8453df2ac7461b27255e0ed7f80a933",
       "files": [
         {
           "path": "skills/ux-writer-agent/SKILL.md",
-          "sha256": "2cae37e95157144eff2c4099fc22755811dd85d2b04284300010f6ceb5713ff9",
-          "bytes": 10459
+          "sha256": "8f9465d89dfcd9db919c72f5b6bfe11945f4916b56f5b4913e902377c97e69fc",
+          "bytes": 10603
         },
         {
           "path": "skills/ux-writer-agent/references/accessibility-text.md",
@@ -4946,14 +4946,14 @@
       "name": "vp-go-to-market-agent",
       "repo": "bhaweshtibrewal/vp-go-to-market-agent",
       "version": "0.1.0",
-      "ref": "b0b461c5b00409342d63c21e0ee6c4dc947c7f8b",
+      "ref": "248c31973e06f29fff2fe68c2bdcfb710fa9f378",
       "kind": "instructions",
-      "bundle_sha256": "87df9cac38b2dc92673c9b62a4139ee1031af6669bbf4973212d4ca66e627b6c",
+      "bundle_sha256": "0a989007dd196025bff69aba28d9971b7055dcddd189c5dabcc5d46806a799ba",
       "files": [
         {
           "path": "skills/vp-go-to-market-agent/SKILL.md",
-          "sha256": "170beb48f8408120ff7e2aaa02bad48563803584c7ed66629d4f64dce67982d5",
-          "bytes": 13396
+          "sha256": "1ba36a1bb4f0a7428a1873e1f0d2e789d063bdbd187eea2a7e93eb14ec5adcb4",
+          "bytes": 13540
         },
         {
           "path": "skills/vp-go-to-market-agent/references/gtm-reviews.md",
@@ -4981,14 +4981,14 @@
       "name": "website-frontend-engineer-agent",
       "repo": "bhaweshtibrewal/website-frontend-engineer-agent",
       "version": "0.1.0",
-      "ref": "2881cf4708a2738ac427d2b61731874c72e0c268",
+      "ref": "163adbc931a22f30be2b67c4cf1ee47a02feaf77",
       "kind": "instructions",
-      "bundle_sha256": "61286698f6da3d133ec59dd6253c37fe53e146904e0e43288d4cbaa83cd5b9f8",
+      "bundle_sha256": "4e5886d6dc12c92b7c5f8ea826914ed9a30e8e2f8fec273fbf91a13d54dde445",
       "files": [
         {
           "path": "skills/website-frontend-engineer-agent/SKILL.md",
-          "sha256": "6468cd1994a8c51b356513ee505870a3afc70bdec2fdce7a4dac64f93d57c690",
-          "bytes": 11234
+          "sha256": "2729a0300538a62ae230473b540ecc3d655db6a595625287d6d9113571bd99c9",
+          "bytes": 11378
         },
         {
           "path": "skills/website-frontend-engineer-agent/references/finish-audit.md",
@@ -5036,14 +5036,14 @@
       "name": "website-migration-specialist-agent",
       "repo": "bhaweshtibrewal/website-migration-specialist-agent",
       "version": "0.1.0",
-      "ref": "e1fe38dd7367e2e94bb216c5411ee6af8ced437d",
+      "ref": "2e35e726ba4e0f4d1211b2a6de8ec7c8aba840ab",
       "kind": "instructions",
-      "bundle_sha256": "c6efbd0ade38c8771995697b4feb181247d7906543e6fb5bf62dedf52e1b9e28",
+      "bundle_sha256": "9019ad8b92401b62b69092a93a7d73198d0956843c6c7cd814e7770fa51a5210",
       "files": [
         {
           "path": "skills/website-migration-specialist-agent/SKILL.md",
-          "sha256": "2a42b097dfa3c0b9d44f901a376b52d75a078c9e8c1db7208a59c9027ffa936c",
-          "bytes": 11063
+          "sha256": "b89261deebf8e15c76efa218db035e51e9ccb428586eae3a065e59108d330994",
+          "bytes": 11207
         },
         {
           "path": "skills/website-migration-specialist-agent/references/cutover-checklist.md",
@@ -5076,14 +5076,14 @@
       "name": "website-strategist-agent",
       "repo": "bhaweshtibrewal/website-strategist-agent",
       "version": "0.1.0",
-      "ref": "649c6e96150b84db20ccf38b9cb9b1253dc9710c",
+      "ref": "17317352a5cb946800a00be307ffd78b096d24c4",
       "kind": "instructions",
-      "bundle_sha256": "ce9a55c6c638fe1b585248225f9a4a74f96e404f5d73f5999d30fcdad9da012d",
+      "bundle_sha256": "fcf4536cdc8dfe1fddd65c965a9e6574b1036bc0a39350e1f6c00524f59ba7eb",
       "files": [
         {
           "path": "skills/website-strategist-agent/SKILL.md",
-          "sha256": "ca8ac4d23d7c2bb6cb2eaa1c714adc5d7f978e2c7f34a8ccf69a08cff47d21da",
-          "bytes": 15160
+          "sha256": "d240ed340b5778f8cc815d5e529ae318841524906450e291114d1a432893a2b4",
+          "bytes": 15304
         },
         {
           "path": "skills/website-strategist-agent/references/comparison-pages.md",

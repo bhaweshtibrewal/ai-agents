@@ -13,7 +13,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
 
-[Install](#install-everything) · [Which agents](#which-ai-agents-can-use-these-skills) · [The crew](#the-crew) · [Is it safe?](#is-it-safe) · [Make your own](#make-your-own) · [FAQ](#faq) · [Connect with Bhawesh](#about-the-maker)
+[Install](#install-everything) · [MCP](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew) · [Which agents](#which-ai-agents-can-use-these-skills) · [The crew](#the-crew) · [Is it safe?](#is-it-safe) · [Make your own](#make-your-own) · [FAQ](#faq) · [Connect with Bhawesh](#about-the-maker)
 
 </div>
 
@@ -31,6 +31,14 @@ adds instructions. A skill that also changes how your agent behaves (hooks, stan
 line with a note and is never installed by it:
 
 {{install}}
+
+Or load the whole crew into any MCP client (Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI and more) with the
+free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew), listed on the
+official MCP registry. It runs on your own machine; add `--only <agent>` to load one agent:
+
+```bash
+claude mcp add crew -- npx -y bhaweshtibrewal-crew
+```
 
 Or pick skills one at a time from inside a Claude Code session:
 

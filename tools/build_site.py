@@ -192,8 +192,9 @@ h2{font-size:clamp(1.45rem,2.6vw,1.85rem);line-height:1.2;letter-spacing:-.025em
   .art{position:absolute;height:auto;margin:0;inset:0 -24px 0 44%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%,#000 88%,transparent);
     mask-image:linear-gradient(90deg,transparent,#000 36%,#000 88%,transparent)}
   .hero.home .hero-in{max-width:660px;padding:56px 0 44px}
-  .hero.panel .art{inset:0 0 0 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
-  .hero.panel .hero-in{max-width:66%;padding:48px 48px 50px;margin:0}
+  .hero.panel .art{inset:0 0 0 46%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
+  .hero.panel .hero-in{max-width:64%;padding:48px 48px 50px;margin:0}
+  .hero.panel .lead{max-width:50ch}
 }
 
 /* proof strip */

@@ -428,16 +428,29 @@ def hub(folder: pathlib.Path) -> dict:
 
 
 
-def hub_gates(repo: pathlib.Path) -> dict:
-    """The same checks for a finished copy of the hub: its README, its pages, its lint, its tests and its secret scan."""
+def hub_gates(src: pathlib.Path) -> dict:
+    """The same checks for the finished hub: its README, its pages, its lint, its tests and its secret scan. They read a copy of
+    the files git would commit, so a worktree's own .git file is never looked at."""
+    files = subprocess.run(["git", "-C", str(src), "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True).stdout.splitlines()
+    with tempfile.TemporaryDirectory() as t:
+        repo = pathlib.Path(t) / "hub"
+        for f in files:
+            if (src / f).is_file():
+                (repo / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src / f, repo / f)
+        return _hub_gates(repo)
+
+
+def _hub_gates(repo: pathlib.Path) -> dict:
     g, new = {}, (repo / "README.md").read_text(encoding="utf-8")
     texts = {p.relative_to(repo).as_posix(): p.read_text(encoding="utf-8") for p in repo.rglob("*") if p.is_file() and p.suffix in TEXT | {".svg", ".html", ".xml"} and p.name != "LICENSE"}
     g["long dash"] = [k for k, t in texts.items() if chr(0x2014) in t]
-    g["old names"] = [k for k, t in texts.items() if re.search(rf"{OLD_HUB}|{OLD_BRAND}|Xtarvrse marketplace", t)]
+    g["old names"] = [k for k, t in texts.items() if k != "tools/repo_face.py" and re.search(rf"{OLD_HUB}|{OLD_BRAND}|Xtarvrse marketplace", t)]
     g["links"] = [u for u in re.findall(r'(?:src|srcset|href)="([^"#]+)"', new) if not u.startswith("http") and not (repo / u).exists()]
     g["request link"] = [] if "issues/new?template=request-an-agent.yml" in new else ["no Request an agent link"]
     g["sizes"] = [p.name for p in repo.glob("assets/header-*.png") if p.stat().st_size > 300_000]
     g["lint"] = fs.house_style(repo, own=True)
+    g["gitleaks"] = gitleaks(repo)
     with tempfile.TemporaryDirectory() as t:
         copy = pathlib.Path(t) / repo.name
         shutil.copytree(repo, copy)
@@ -445,7 +458,6 @@ def hub_gates(repo: pathlib.Path) -> dict:
         for cmd in runs:
             r = subprocess.run([sys.executable, "-I", *cmd], cwd=copy, capture_output=True, text=True, timeout=900)
             g[" ".join(cmd)] = [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-300:]]
-    g["gitleaks"] = gitleaks(repo)
     return {k: v for k, v in g.items() if v is not None}
 
 

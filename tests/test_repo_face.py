@@ -87,10 +87,10 @@ def test_a_gate_without_its_tool_is_skipped_not_passed():
 
 
 def test_legal_lines():
-    line = "The AI Crew, Copyright 2026 Bhawesh Tibrewal."
+    line = f"The AI Crew, Copyright 2026 {rf.MAKER}."
     assert (HUB / "NOTICE").read_text(encoding="utf-8").startswith(line) and line in (HUB / "README.md").read_text(encoding="utf-8")
     mark = (HUB / "TRADEMARK.md").read_text(encoding="utf-8")
-    assert '"Xtarvrse", "The AI Crew by Bhawesh Tibrewal", "Xtarvrse Labs" and the Xtarvrse logo' in mark
+    assert f'"Xtarvrse", "The AI Crew by {rf.MAKER}", "Xtarvrse Labs" and the Xtarvrse logo' in mark
 
 
 def test_props_are_pinned_and_distinct():

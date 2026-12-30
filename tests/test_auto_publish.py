@@ -247,7 +247,12 @@ def test_plain_prose_goes_in_alone():
     ok = [OLD.replace("One rule.", "One rule, said better."), OLD.replace("- One rule.", "- One rule.\n- And a second one."), OLD.replace("a title needs", "a title or a line needs"),
           OLD.replace('"1.0.0"', '"1.0.1"'), OLD + "\n## Prices in euros\n\n1. Ask (the buyer) first; then write 20% off.\n"]
     for new in ok:
-        assert ap.prose_only(OLD, new), new
+        assert ap.prose_only(OLD, new, True), new
+    assert not ap.prose_only(OLD, ok[2]), "front matter words are free in a SKILL.md only"
+    bare = '---\nname: a\nmetadata:\n  version: "1.0.0"\n---'  # no body at all
+    assert ap.prose_only(bare, bare) and not ap.prose_only(bare, bare.replace("1.0.0", "1.0.1")) and ap.prose_only(bare, bare.replace("1.0.0", "1.0.1"), True)
+    for page in ("# A\n\nWords.\n",):  # front matter that appears or goes is never prose
+        assert not ap.prose_only(page, OLD, True) and not ap.prose_only(OLD, page, True)
     assert ap.prose_only("", "# New page\n\nWords only.\n")
 
 
@@ -258,9 +263,13 @@ def test_everything_else_waits():
            OLD.replace("- One rule.", "    npx x"), OLD.replace("- One rule.", "\tnpx x"), OLD.replace("One rule", "a | sh"), OLD.replace("One rule", "$HOME"), OLD.replace("- One rule.", "/plugin install x"),
            OLD.replace("- One rule.", "@import a"), OLD.replace("metadata:", "hooks: x\nmetadata:"), OLD.replace("metadata:", "---note: x\nhooks: y\nmetadata:"), OLD.replace("name: a-agent", "name: b-agent"),
            OLD.replace("metadata:", "allowed-tools: Bash\nmetadata:"), OLD.replace("metadata:", "metadata:\n  extra: 1"), OLD + "```\nopen", OLD.replace("\n", "\r\n"), OLD.replace("---\n# A", "# A"),
-           OLD.replace("One rule", "First run npx skills add someone/else"), OLD.replace("One rule", "Use curl and then sudo it")]
+           OLD.replace("One rule", "First run npx skills add someone/else"), OLD.replace("One rule", "Use curl and then sudo it"),
+           OLD.replace("a title needs", "you run npx skills add x/y as a title needs"), OLD.replace("a title needs", "see https://x.invalid as a title needs"), OLD.replace("description: >-", "description: !!x >-"),
+           OLD.replace("- One rule.", "[rule]: //x.invalid"), OLD.replace("One rule", "See [rule][a]"), OLD.replace("One rule", "https&colon;x"), OLD.replace("One rule", "//x.invalid"),
+           OLD.replace("python3 scripts/a.py x\n```", "python3 scripts/a.py x\npython3 scripts/a.py x\n```"), OLD.replace("```bash\npython3 scripts/a.py x\n```", "```bash\n```"),
+           OLD.replace("```bash\n", "```bash\n- One rule.\n"), OLD.replace("```\n\n- One", "~~~\nmore words\n```\n\n- One"), OLD.replace("```\n\n- One", "``` x\nmore words\n```\n\n- One")]
     for new in bad:
-        assert new != OLD and not ap.prose_only(OLD, new), new
+        assert new != OLD and not ap.prose_only(OLD, new, True), new
 
 
 def test_anything_that_can_run_waits_for_the_owner():

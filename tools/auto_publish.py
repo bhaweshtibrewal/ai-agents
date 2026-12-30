@@ -77,11 +77,10 @@ SVG = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc style rect circle ellipse line polyline polygon path text tspan clipPath mask pattern use linearGradient radialGradient stop".split())
 # A list of dangerous commands can always be dodged, so this is the other way round: a changed line goes in alone only when it is
 # plain prose. Anything with code marks, markup, an address or a shell's special signs waits for the owner's yes to that commit.
-NOT_PROSE = re.compile(r"[`~<>$|\\{}]|://|^(?: {4}|\t)|!\[|\]\(|^\s*[/!@]|\bwww\.|[^\S\n ]")
+NOT_PROSE = re.compile(r"[`~<>$|\\{}\[\]]|//|&#?\w+;|^(?: {4}|\t)|^\s*[/!@]|\bwww\.|[^\S\n ]")
 # second net: a command written as plain words
 INSTALLS = re.compile(r"\b(?:npx|npm|pnpm|yarn|bunx?|deno|uvx?|pipx?3?|python3?|node|bash|zsh|sh|pwsh|powershell|brew|apt|apt-get|cargo|docker|gh|git|curl|wget|iwr|irm|chmod|eval|exec)\s+[\w./-]|\bplugin\s+(?:marketplace|install)\b|\bsudo\b", re.I)
-FENCE = re.compile(r"^\s{0,3}(?:[-*+>]\s+|\d+[.)]\s+)*(?:`{3}|~{3})")
-FREE_KEYS = ("description", "version")  # front matter a release may change by itself; checked() holds both to their own rules
+FENCE = re.compile(r"^\s*(?:(?:[-*+>]|\d+[.)])\s+)*(`{3,}|~{3,})(.*)$")
 
 
 class Stop(Exception):
@@ -253,42 +252,60 @@ def _picture_ok(path: str, data: bytes) -> bool:
     return True
 
 
-def _front(text: str) -> tuple[list[str], str] | None:
-    """The front matter lines without the free keys, and the body. None when its end is not beyond doubt."""
+def _front(text: str) -> tuple[list[str], list[str], str] | None:
+    """Front matter lines that must stay, the free ones (description and version) and the body. None when its end is in doubt."""
     if not text.startswith("---\n"):
-        return [], text
+        return [], [], text
     lines = text.split("\n")
     end = next((k for k, l in enumerate(lines[1:], 1) if l.startswith("---")), None)
     if end is None or lines[end] != "---":
         return None
-    kept, free = [], False
+    kept, words, free = ["---"], [], False
     for l in lines[1:end]:
-        if not l.startswith((" ", "\t")) and l.strip():
-            free = l.split(":", 1)[0] in FREE_KEYS
-        elif re.fullmatch(r'  version: "[0-9.]+"', l):
-            continue
-        if not free:
+        if not l.startswith(" ") and l.strip():
+            free = l in ("description: >-", "description: >")
             kept.append(l)
-    return kept, "\n".join(lines[end + 1:])
+        elif re.fullmatch(r'  version: "[0-9]+\.[0-9]+\.[0-9]+"', l):
+            kept.append("  version")
+        else:
+            (words if free else kept).append(l)
+    return kept, words, "\n".join(lines[end + 1:])
 
 
-def prose_only(old: str, new: str) -> bool:
-    """True when every changed line is plain prose: no code, markup or address. The code around it stands where it stood."""
+def _code(lines: list[str]) -> list[str] | None:
+    """Every line that is a fence or stands inside one, in order, as CommonMark counts them. None when a block stays open."""
+    out, mark = [], ""
+    for l in lines:
+        m = FENCE.match(l)
+        if mark:
+            out.append(l)
+            if m and m[1][0] == mark[0] and len(m[1]) >= len(mark) and not m[2].strip():
+                mark = ""
+        elif m:
+            mark = m[1]
+            out.append(l)
+    return None if mark else out
+
+
+def _plain(line: str) -> bool:
+    return not NOT_PROSE.search(line) and not INSTALLS.search(line)
+
+
+def prose_only(old: str, new: str, skill=False) -> bool:
+    """True when every changed line is plain prose: no code, markup or address. The code around it stands where it stood.
+    Only a SKILL.md may change words in its front matter, and only its description and version."""
     a, b = _front(old), _front(new)
     if a is None or b is None or a[0] != b[0] or "\r" in new:
         return False
-    was, now = a[1].split("\n"), b[1].split("\n")
-    if [l for l in was if NOT_PROSE.search(l)] != [l for l in now if NOT_PROSE.search(l)]:
+    if a[1] != b[1] and not (skill and all(_plain(l.strip()) for l in b[1] if l not in a[1])):
+        return False
+    if not skill and a[0] and old[:len(old) - len(a[2])] != new[:len(new) - len(b[2])]:
+        return False
+    was, now = a[2].split("\n"), b[2].split("\n")
+    code = _code(was), _code(now)
+    if None in code or code[0] != code[1] or [l for l in was if not _plain(l)] != [l for l in now if not _plain(l)]:
         return False  # a line that is not prose came, went, moved or changed
-    before, inside = set(was), False
-    for l in now:
-        if FENCE.match(l):
-            inside = not inside
-        elif inside and l not in before:
-            return False
-        elif l not in before and INSTALLS.search(l):
-            return False
-    return not inside
+    return True
 
 
 def held(d: pathlib.Path, name: str, old: str, new: str) -> list[str]:
@@ -318,7 +335,7 @@ def held(d: pathlib.Path, name: str, old: str, new: str) -> list[str]:
                 why += bad
             else:
                 before = BM._git(d, "cat-file", "blob", f"{old}:{path}").decode("utf-8", "replace") if was != "000000" else ""
-                if not prose_only(before, data.decode("utf-8")):
+                if not prose_only(before, data.decode("utf-8"), path == f"skills/{name}/SKILL.md"):
                     why.append(f"{path}: more than plain prose changed")
     return why
 

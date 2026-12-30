@@ -64,7 +64,7 @@ def url_patterns() -> list[str]:
 MAKER_HTML = ""  # set by build() from README.md
 # Opt-in sign-up and the help form (his ask 30 Dec 11:59: opt-in only; privacy notice approved 30 Dec 13:31, "privacy
 # ok"). While either is empty the site renders no form at all.
-# Cloudflare Turnstile (managed mode, widget "AI agents forms", hostnames bhaweshtibrewal.com + bhaweshtibrewal.github.io).
+# Cloudflare Turnstile (managed mode, widget "AI agents forms", hostnames: the main site and the GitHub Pages copy).
 # The site key is public. Its script is the one outside script the site loads, and only on pages with a form.
 TURNSTILE_SITE_KEY = "0x4AAAAAAHJNrl0sUdFnrGQz"
 TURNSTILE_TAG = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'

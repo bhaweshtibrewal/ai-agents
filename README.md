@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="The AI Crew: 114 free, open-source AI agents with job titles, plus Frontier Mode." width="100%">
+  <img src="assets/banner-light.png" alt="The AI Crew: 115 free, open-source AI agents, led by Frontier Mode." width="100%">
 </picture>
 
 # Xtarvrse Skills: free AI agent skills for Claude, ChatGPT and Gemini
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![crew: 114 members](https://img.shields.io/badge/crew-114%20members-E8B25B?style=flat-square)](#the-crew) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](#the-crew) [![Claude Code: marketplace](https://img.shields.io/badge/Claude%20Code-marketplace-D97757?style=flat-square&logo=claude&logoColor=white)](.claude-plugin/marketplace.json) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/xtarvrse-skills/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/xtarvrse-skills/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/xtarvrse-skills?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/xtarvrse-skills/stargazers)
+[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![crew: 115 AI agents](https://img.shields.io/badge/crew-115%20AI%20agents-E8B25B?style=flat-square)](#the-crew) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](#the-crew) [![Claude Code: marketplace](https://img.shields.io/badge/Claude%20Code-marketplace-D97757?style=flat-square&logo=claude&logoColor=white)](.claude-plugin/marketplace.json) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/xtarvrse-skills/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/xtarvrse-skills/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/xtarvrse-skills?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/xtarvrse-skills/stargazers)
 
 **Works with**
 
@@ -17,8 +17,8 @@
 
 </div>
 
-**Xtarvrse Skills** is a free, open-source library of 114 AI agent skills, each with a job title (Copy Editor, QA Lead,
-Head of SEO and many more), plus Frontier Mode, the operating mode the crew runs in. Every skill is one folder in the
+**Xtarvrse Skills** is a free, open-source crew of 115 AI agents, led by Frontier Mode, the crew lead that runs the
+rest. The other 114 are AI agent skills with a job title each (Copy Editor, QA Lead, Head of SEO and many more). Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
 also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
 agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
@@ -98,9 +98,9 @@ Every crew member is an AI agent skill with one job, grouped by department below
 Gemini skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
 legal and people work. Each name links to its own repo.
 
-### Operating mode
+### Crew lead
 
-The way the crew works: plan, delegate, save and keep going.
+Frontier Mode leads the crew and runs the rest: plan, delegate, save and keep going.
 
 | Crew member | What it does | Status | Install |
 |---|---|---|---|
@@ -359,7 +359,7 @@ the marketplace add command and every skill repo's link back all point there; un
 
 ### What is Xtarvrse Skills?
 
-Xtarvrse Skills is a free, open-source AI crew: 114 agent skills, each with a job title, plus Frontier Mode. Each crew member is a small
+Xtarvrse Skills is a free, open-source crew of 115 AI agents led by Frontier Mode. The other 114 are agent skills with a job title each. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 

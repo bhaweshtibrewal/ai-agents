@@ -29,6 +29,7 @@ OWNER = HUB_REPO.split("/")[0]
 _CAT = json.loads((pathlib.Path(__file__).resolve().parents[1] / "catalog/skills.json").read_text())
 MAKER = _CAT["maker"]["name"]  # the maker's name lives in the catalogue, like apply_seo
 MAKER_FIRST = MAKER.split()[0]
+CREW_N = len(_CAT["skills"])  # the whole crew: every job-titled agent plus Frontier Mode, the crew lead
 HUB = f"https://github.com/{HUB_REPO}"
 FONT = apply_seo.FONT
 MONO = apply_seo.MONO
@@ -127,8 +128,8 @@ def banner(kind: str, theme: str, title: str, tagline: str, cmd: str, area: str,
         e.append(f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{c["line"]}"/>')
     # chip: dot + brand + department
     who = MAKER.upper()
-    chip = (f"{who}  ·  114 AI AGENTS" if area == "crew"
-            else f"{who}  ·  OPERATING MODE FOR AI AGENTS" if title == "Frontier Mode"
+    chip = (f"{who}  ·  {CREW_N} AI AGENTS" if area == "crew"
+            else f"{who}  ·  AI AGENT  ·  CREW LEAD" if title == "Frontier Mode"
             else f"{who}  ·  AI AGENT  ·  {dept.upper()}")
     cw = int(len(chip) * 9.0 + 44)
     cy = pad - 4

@@ -155,6 +155,40 @@ def test_allow_patterns_are_exact_lines() -> None:
     assert not any(p.search("someone else " + lines[0]) for p in pats[:-2])
 
 
+def test_no_form_while_signup_closed() -> None:
+    assert bs.SIGNUP_URL == "" and bs.PRIVACY_URL == "", "ship with both empty until he opens sign-up"
+    for rel, text in FILES.items():
+        assert "<form" not in text and "data-crew" not in text and "crew-form" not in text, rel
+
+
+def test_forms_when_signup_open() -> None:
+    old = (bs.SIGNUP_URL, bs.PRIVACY_URL)
+    try:
+        bs.SIGNUP_URL, bs.PRIVACY_URL = "https://signup.example.com/", "https://example.com/privacy/"
+        files = bs.build(TMP / "open", ROOT.parent)
+    finally:
+        bs.SIGNUP_URL, bs.PRIVACY_URL = old
+    home = files["index.html"]
+    assert 'data-crew="join"' in home and 'data-crew="lead"' not in home
+    assert '"https://signup.example.com"' in home, "endpoint without the trailing slash"
+    member = CATALOG["skills"][0]
+    page = files[f"{member['name']}/index.html"]
+    assert 'data-crew="join"' in page and f'data-crew="lead" data-repo="{html.escape(member["repo"])}"' in page
+    for text in (home, page):
+        assert text.count('href="https://example.com/privacy/"') >= 1
+        assert 'name="consent" required' in text and 'name="website"' in text
+        assert "<script src" not in text, "no external scripts"
+        assert len(text.encode()) <= 50 * 1024
+        assert EM not in text and "border-left" not in text
+    # a half-open config (endpoint but no privacy notice) still renders nothing
+    try:
+        bs.SIGNUP_URL, bs.PRIVACY_URL = "https://signup.example.com", ""
+        half = bs.build(TMP / "half", ROOT.parent)
+    finally:
+        bs.SIGNUP_URL, bs.PRIVACY_URL = old
+    assert not any("<form" in t for t in half.values())
+
+
 def test_check_repo_on_site() -> None:
     if not os.environ.get("CHECK_BANNED_WORDS"):
         print("  skipped: CHECK_BANNED_WORDS not set")

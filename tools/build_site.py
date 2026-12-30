@@ -2,7 +2,7 @@
 """Build the AI crew website (GitHub Pages, served from docs/).
 
 Usage:
-    python3 -I tools/build_site.py [--out docs] [--crew-root ..]
+    python3 -I tools/build_site.py [--out docs] [--crew-root ..] [--base https://bhaweshtibrewal.com/ai-agents/]
 
 One static page per crew member at /<name>/, one page per department at /<department>/ and a home page with the
 whole crew and a plain search box. Also sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html and .nojekyll.
@@ -24,7 +24,6 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://bhaweshtibrewal.github.io/xtarvrse-skills/"
 GH = "https://github.com/"
 HUB_REPO = "bhaweshtibrewal/xtarvrse-skills"
 RAW = "https://raw.githubusercontent.com/{repo}/main/assets/social-preview.png"
@@ -32,6 +31,11 @@ LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
 MAKER_NAME = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))["maker"]["name"]
 SITE = f"{MAKER_NAME}'s AI Crew"  # his pick 30 Dec 11:39: his name, and "AI agents" over "skills" in visible labels
 USER = HUB_REPO.split("/")[0]
+# The canonical home of every page (his pick 30 Dec 12:20): the ai-agents folder on the maker's own site. Every copy
+# (GitHub Pages and the two sites) is built with this base, so canonical, og, JSON-LD and sitemap name one address.
+# Links between pages stay relative, so the same files work under any folder. --base overrides it.
+DEFAULT_BASE = f"https://{USER}.com/ai-agents/"
+BASE = DEFAULT_BASE
 PERSON = {"@type": "Person", "name": MAKER_NAME, "url": GH + USER}
 
 DEPT_ORDER = ["engineering", "security", "product", "design", "marketing", "sales", "customer-success",
@@ -51,9 +55,14 @@ ACRONYMS = re.compile(r"^[A-Z0-9][A-Z0-9-]*[A-Z0-9]$")
 # nothing else: `--allow-patterns` prints one anchored pattern per line for private/allow-patterns.txt and the CI
 # secret. Keeping the words out of this file keeps the file itself clean for that check.
 # Site and image URLs carry the GitHub user name, so they get their own narrow patterns.
-URL_PATTERNS = [re.escape(BASE) + r"[A-Za-z0-9./#-]*",
-                re.escape(f"https://raw.githubusercontent.com/{USER}/") + r"[a-z0-9-]+/main/assets/social-preview\.png"]
+def url_patterns() -> list[str]:
+    return [re.escape(BASE) + r"[A-Za-z0-9./#-]*",
+            re.escape(f"https://raw.githubusercontent.com/{USER}/") + r"[a-z0-9-]+/main/assets/social-preview\.png"]
 MAKER_HTML = ""  # set by build() from README.md
+# Opt-in sign-up and the help form (his ask 30 Dec 11:59: opt-in only). Both stay empty until he approves the privacy
+# notice and opens the endpoint; while either is empty the site renders no form at all.
+SIGNUP_URL = ""   # the crew-signup Worker, for example https://signup.example.com (https only)
+PRIVACY_URL = ""  # the published privacy notice the consent boxes link to (https only)
 MAKER_TXT = f"Made by {MAKER_NAME} ({GH}{USER}). Help: https://www.linkedin.com/in/{USER}"
 
 CSS = """:root{--bg:#FBFAF7;--fg:#0E0E11;--soft:#45433F;--muted:#6B675F;--panel:#F1EFEA;--line:#E2DED6;--link:#1F5FC4;--a:#9A6A14;color-scheme:light dark}
@@ -100,6 +109,78 @@ q.addEventListener('input',function(){var t=q.value.toLowerCase().trim().split(/
 cards.forEach(function(e){var k=(e.textContent+' '+e.getAttribute('data-k')).toLowerCase(),ok=t.every(function(w){return k.indexOf(w)>-1});e.hidden=!ok;if(ok)c++});
 secs.forEach(function(s){s.hidden=!s.querySelector('.card:not([hidden])')});n.textContent=c+' of '+cards.length+' agents shown'});})();
 </script>"""
+
+
+FORM_CSS = """<style>.crew-form{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:40px 0 0}
+.crew-form h2{margin:0 0 6px;padding:0}.crew-form form{display:grid;gap:10px;margin-top:10px}.crew-form label{display:grid;gap:4px;font-size:.92em;color:var(--soft)}
+.crew-form input,.crew-form textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.crew-form .consent{display:block}.crew-form .consent input{margin-right:6px}.crew-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.crew-form button{justify-self:start;font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer}
+.crew-form .msg{margin:0;font-size:.92em;color:var(--soft)}</style>"""
+
+FORM_JS = """<script>
+(function(){var ep=%s;[].forEach.call(document.querySelectorAll('form[data-crew]'),function(f){f.addEventListener('submit',function(e){
+e.preventDefault();var o={},m=f.querySelector('.msg'),k=f.getAttribute('data-crew');
+[].forEach.call(f.elements,function(x){if(x.name)o[x.name]=x.type==='checkbox'?x.checked:x.value});
+if(k==='lead')o.source_repo=f.getAttribute('data-repo');else o.source='site';m.textContent='Sending';
+fetch(ep+'/'+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)})
+.then(function(r){return r.json().catch(function(){return {}})})
+.then(function(j){m.textContent=j.message||j.error||'Something went wrong. Try again later.';if(j.ok)f.reset()})
+.catch(function(){m.textContent='Could not send. Try again later.'})})})})();
+</script>"""
+
+
+def signup_open() -> bool:
+    """Forms render only when both the endpoint and the privacy notice are set (and https)."""
+    return SIGNUP_URL.startswith("https://") and PRIVACY_URL.startswith("https://")
+
+
+def form_js() -> str:
+    return FORM_JS % json.dumps(SIGNUP_URL.rstrip("/")) if signup_open() else ""
+
+
+def _hp() -> str:
+    return ('<label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" '
+            'autocomplete="off"></label>')
+
+
+def join_box() -> str:
+    """The "Get new AI agents first" opt-in. Empty string while sign-up is closed: no dead form."""
+    if not signup_open():
+        return ""
+    priv = html.escape(PRIVACY_URL)
+    return (f'{FORM_CSS}<section class="crew-form" id="get-new-agents" aria-labelledby="join-h">'
+            '<h2 id="join-h">Get new AI agents first</h2>'
+            '<p class="msg">One email when a new crew member joins. Nothing else.</p>'
+            '<form data-crew="join">'
+            '<label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>'
+            '<label>Name (optional) <input type="text" name="name" maxlength="100" autocomplete="name"></label>'
+            '<label>Company (optional) <input type="text" name="company" maxlength="120" autocomplete="organization"></label>'
+            f'{_hp()}<label class="consent"><input type="checkbox" name="consent" required>I agree to get emails about new '
+            f'AI agents and to the <a href="{priv}">privacy notice</a>. I can unsubscribe at any time.</label>'
+            '<button type="submit">Get new agents first</button><p class="msg" aria-live="polite"></p></form></section>')
+
+
+def help_heading() -> str:
+    """Its own line, so the banned-words check can allow exactly this line (see allow_patterns)."""
+    return f'<h2 id="help-h">Get help from {html.escape(MAKER_NAME.split()[0])}</h2>'
+
+
+def lead_box(repo: str) -> str:
+    """The "Get help" form on member pages. Empty string while sign-up is closed."""
+    if not signup_open():
+        return ""
+    priv = html.escape(PRIVACY_URL)
+    return (f'<section class="crew-form" id="get-help" aria-labelledby="help-h">\n{help_heading()}\n'
+            '<p class="msg">Want this agent set up for your team, or something built around it? Say what you need.</p>'
+            f'<form data-crew="lead" data-repo="{html.escape(repo)}">'
+            '<label>Name <input type="text" name="name" required maxlength="100" autocomplete="name"></label>'
+            '<label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>'
+            '<label>Company (optional) <input type="text" name="company" maxlength="120" autocomplete="organization"></label>'
+            '<label>What do you need? <textarea name="need" required maxlength="2000" rows="4"></textarea></label>'
+            f'{_hp()}<label class="consent"><input type="checkbox" name="consent" required>I agree that my details are used '
+            f'to reply to me, as the <a href="{priv}">privacy notice</a> says.</label>'
+            '<button type="submit">Send</button><p class="msg" aria-live="polite"></p></form></section>')
 
 
 # ---------------------------------------------------------------- Markdown (the small subset the READMEs use)
@@ -415,7 +496,7 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
     nav, bc = crumbs(crumb_items, depth)
     parts = [f'<main class="wrap read">{nav}', '<section class="hero">']
     chip_href = f'{up}{m["area"]}/' if m["crew"] else f"{up}#crew"
-    chip_txt = f"{label} crew" if m["crew"] else "Operating mode"
+    chip_txt = f"{label} crew" if m["crew"] else "Crew lead"
     parts.append(f'<a class="chip" href="{chip_href}"><span class="dot" aria-hidden="true"></span>{chip_txt}</a>')
     parts.append(f"<h1>{html.escape(m['h1'])}</h1>")
     parts.append(f'<p class="lead">{inline(m["tagline"], link)}.</p>')
@@ -444,8 +525,10 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
         parts.append('<section id="related"><h2>Related crew members</h2><ul class="grid">')
         parts.extend(card(by_name[n], up) for n in rel)
         parts.append("</ul></section>")
-    parts.append(f'<p>All {len(by_name)} skills are listed on the <a href="{up}">{SITE} home page</a> and in the '
+    parts.append(f'<p>All {len(by_name)} AI agents are listed on the <a href="{up}">{SITE} home page</a> and in the '
                  f'<a href="{GH}{HUB_REPO}">hub repo</a>.</p>')
+    if signup_open():
+        parts.append(join_box() + lead_box(repo))
     parts.append(MAKER_HTML + "</main>")
     image = RAW.format(repo=repo)
     code = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": m["title"],
@@ -463,7 +546,7 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
             for q, a in faq]})
     acc = ACCENT.get(m["area"]) if m["crew"] else ACCENT["operations"]
     return shell(path=m["name"] + "/", title=m["page_title"], desc=m["page_desc"], image=image,
-                 body="\n".join(parts), lds=lds, depth=depth, accent=acc).replace("</head>", dot_css() + "\n</head>", 1)
+                 body="\n".join(parts), lds=lds, depth=depth, accent=acc, script=form_js()).replace("</head>", dot_css() + "\n</head>", 1)
 
 
 def dept_meta(area: str, ms: list[dict]) -> tuple[str, str, str]:
@@ -494,7 +577,7 @@ def dept_page(area: str, ms: list[dict], total: int) -> str:
             '<div class="install"><p class="label">Add the whole crew to Claude Code, then install any member</p>'
             f'<pre><code>/plugin marketplace add {HUB_REPO}\n/plugin install &lt;name&gt;@xtarvrse-skills</code></pre></div>',
             "</section>", '<ul class="grid">', *[card(m, up) for m in ms], "</ul>",
-            f'<p>See all {total} skills on the <a href="{up}">{SITE} home page</a>.</p>', MAKER_HTML, "</main>"]
+            f'<p>See all {total} AI agents on the <a href="{up}">{SITE} home page</a>.</p>', MAKER_HTML, "</main>"]
     items = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc,
              "url": BASE + area + "/", "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE},
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(ms), "itemListElement": [
@@ -510,13 +593,18 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
     modes = [m for m in members if not m["crew"]]
     link = Linker(HUB_REPO, {"crew", "faq", "install"})
     title = f"{SITE}: free Claude skills and AI agents"
-    desc = (f"{crew_n} free, open-source AI agent skills with job titles, from copy editor to head of SEO. "
-            f"Claude skills that also work in ChatGPT, Gemini and Codex.")
-    desc = fit([desc, f"{crew_n} free, open-source AI agent skills with job titles. Claude skills that also work in ChatGPT and Gemini."], 155)
+    total = len(members)
+    lead = modes[0]["title"] if modes else ""
+    led = f", led by {lead}" if lead else ""
+    desc = fit([f"{total} free, open-source AI agents{led}, with job titles from copy editor to head of SEO. "
+                f"Claude skills that also work in ChatGPT, Gemini and Codex.",
+                f"{total} free, open-source AI agents{led}. Claude skills that also work in ChatGPT and Gemini.",
+                f"{total} free, open-source AI agents{led}."], 155)
     body = ['<main class="wrap">', '<section class="hero read">',
             f'<span class="chip"><span class="dot" aria-hidden="true"></span>{SITE}</span>',
-            f"<h1>{crew_n} free AI agents, each with a job title</h1>",
-            f'<p class="lead">Copy editor, QA lead, head of SEO and {crew_n - 3} more. Each crew member is one folder in the '
+            f"<h1>{total} free AI agents{led}</h1>",
+            (f'<p class="lead">{lead} is the crew lead: it runs the rest. ' if lead else '<p class="lead">')
+            + f'Copy editor, QA lead, head of SEO and {crew_n - 3} more each have a job title. Each crew member is one folder in the '
             f'open Agent Skills format, so it works as a Claude skill in Claude Code and the Claude apps. It also works in '
             f'ChatGPT and Gemini on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local agents. '
             f'Free and open source under Apache-2.0.</p>',
@@ -531,7 +619,7 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             '<input id="q" type="search" placeholder="Try seo, security review, pricing or launch" autocomplete="off">'
             f'<p id="qn" aria-live="polite">{len(members)} agents shown</p></div>']
     if modes:
-        body.append('<section class="dept"><h2>Operating mode <span class="count">' + str(len(modes)) + "</span></h2>"
+        body.append('<section class="dept"><h2>Crew lead <span class="count">' + str(len(modes)) + "</span></h2>"
                     '<ul class="grid">' + "".join(card(m, up, False) for m in modes) + "</ul></section>")
     for area in DEPT_ORDER:
         ms = depts.get(area, [])
@@ -551,16 +639,16 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
             for q, a in hub_faq]})
-    body += [f'<div class="read">{MAKER_HTML}</div>', "</main>"]
+    body += [f'<div class="read">{join_box()}{MAKER_HTML}</div>', "</main>"]
     page = shell(path="", title=title, desc=desc, image=RAW.format(repo=HUB_REPO), body="\n".join(body), lds=lds,
-                 depth=0, accent=None, script=SEARCH_JS)
+                 depth=0, accent=None, script=SEARCH_JS + ("\n" + form_js() if signup_open() else ""))
     return page.replace("</head>", dot_css() + "\n</head>", 1)
 
 
 def not_found(members: list[dict]) -> str:
     body = ['<main class="wrap read"><section class="hero"><h1>That page is not here</h1>',
             f'<p class="lead">The address may have changed. Every skill is listed on the <a href="{BASE}">{SITE} home page</a>.</p>',
-            f'<div class="btns"><a class="btn main" href="{BASE}#crew">See all {len(members)} skills</a></div></section></main>']
+            f'<div class="btns"><a class="btn main" href="{BASE}#crew">See all {len(members)} AI agents</a></div></section></main>']
     page = shell(path="404.html", title=f"Page not found | {SITE}", desc=f"This page is not on {SITE}.",
                  image=RAW.format(repo=HUB_REPO), body="\n".join(body), lds=[], depth=0, accent=None, absolute=True)
     return page.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
@@ -578,7 +666,7 @@ def llms_txt(members: list[dict], depts: dict) -> str:
            f"- [Hub repo]({GH}{HUB_REPO}): the catalogue and the Claude Code marketplace", ""]
     modes = [m for m in members if not m["crew"]]
     if modes:
-        out += ["## Operating mode", ""] + [f"- [{m['title']}]({BASE}{m['name']}/): {m['tagline']}" for m in modes] + [""]
+        out += ["## Crew lead", ""] + [f"- [{m['title']}]({BASE}{m['name']}/): {m['tagline']}" for m in modes] + [""]
     for area in DEPT_ORDER:
         ms = depts.get(area, [])
         if ms:
@@ -675,7 +763,8 @@ def maker_html() -> str:
 
 def allow_patterns() -> list[str]:
     """Anchored, exact-line patterns for the maker block, plus the two URL patterns."""
-    return ["^" + re.escape(x) + "$" for x in maker_lines() if x not in ("<ul>", "</ul>")] + URL_PATTERNS
+    lines = [x for x in maker_lines() if x not in ("<ul>", "</ul>")] + [help_heading()]
+    return ["^" + re.escape(x) + "$" for x in lines] + url_patterns()
 
 
 def main() -> int:
@@ -684,7 +773,13 @@ def main() -> int:
     ap.add_argument("--crew-root", default=str(ROOT.parent), help="folder holding workers/ and the outside repos")
     ap.add_argument("--allow-patterns", action="store_true",
                     help="print the allow patterns the site needs for the banned-words check, then exit")
+    ap.add_argument("--base", default=DEFAULT_BASE,
+                    help="canonical base URL of the site, https and ending in / (default: %(default)s)")
     a = ap.parse_args()
+    global BASE
+    if not re.fullmatch(r"https://[a-z0-9.-]+(/[a-z0-9._-]+)*/", a.base):
+        raise SystemExit("build_site: --base must be an https URL ending in /")
+    BASE = a.base
     if a.allow_patterns:
         print("\n".join(allow_patterns()))
         return 0

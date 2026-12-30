@@ -140,13 +140,13 @@ def _row(s: dict, data: dict) -> str:
 
 
 def table(data: dict) -> str:
-    """The crew by department: one H3 and one table per department, live skills first. The operating mode comes first."""
+    """The crew by department: one H3 and one table per department, live skills first. Frontier Mode, the crew lead, comes first."""
     head = ["| Crew member | What it does | Status | Install |", "|---|---|---|---|"]
     order = lambda s: (s["status"] != "live", s["name"])  # noqa: E731
     out: list[str] = []
     modes = sorted((s for s in data["skills"] if s.get("type") == "operating-mode"), key=order)
     if modes:
-        out += ["### Operating mode", "", "The way the crew works: plan, delegate, save and keep going.", "", *head]
+        out += ["### Crew lead", "", "Frontier Mode leads the crew and runs the rest: plan, delegate, save and keep going.", "", *head]
         out += [_row(s, data) for s in modes]
     known = [a for a, _ in DEPARTMENTS]
     extra = sorted({s["area"] for s in data["skills"]} - set(known))  # never drop a department that has no heading yet

@@ -4,6 +4,8 @@
     python3 tools/repo_face.py build --specs DIR --out BUILD [--only a,b] [--date YYYY-MM-DD]
     python3 tools/repo_face.py render --out BUILD [--only a,b]          # GitHub-rendered shots at 1012 and 390 px
     python3 tools/repo_face.py hub --specs DIR                          # this hub's own pictures, from DIR/ai-agents
+    python3 tools/repo_face.py versions --out BUILD                     # the new versions, into catalog/skills.json
+    python3 tools/repo_face.py hub-check                                # every gate on this hub, after the pages are built
     python3 tools/repo_face.py apply --out BUILD [--only a,b]           # copy the built files into the local checkout
 
 build never touches a checkout. For each agent it writes BUILD/<agent>/repo (every file of the next commit),
@@ -12,6 +14,7 @@ sandboxed copy, draws the header, badges, terminals and before/after pictures, w
 text (every section is kept, most of them folded), swaps the old hub and marketplace names, sets the new skill
 description, raises the minor version and runs every gate. Exit 1 when any gate of any agent fails.
 
+A gate whose tool is missing is printed as SKIPPED and apply then refuses the repo. apply --dry-run writes nothing.
 apply refuses a checkout that has changes or has moved since the build. It never commits and never pushes.
 The spec format is in face_spec.py and rollout-v3/SPEC-FORMAT.md. PNGs need headless Chrome.
 """
@@ -20,12 +23,14 @@ from __future__ import annotations
 import argparse
 import datetime
 import filecmp
+import hashlib
 import json
 import pathlib
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -202,6 +207,19 @@ def rows_block(spec: dict, width: int) -> list[str]:
     return o
 
 
+def wont(spec: dict) -> list[str]:
+    """One visible line under the rows, from the agent's own "Not for ..." text (or the spec's "wont" when its limits say it better)."""
+    said = spec.get("wont")
+    if not said:
+        m = re.search(r"\bNot for (.+)$", spec.get("description", ""))
+        if not m:
+            return []
+        said = re.sub(r"\bor for ", "or ", m[1])
+    titles = {s["name"]: s["title"] for s in CAT["skills"]}
+    said = re.sub(r"\(use ([a-z0-9-]+-agent)\)", lambda m: f"(use the [{titles[m[1]]}](https://github.com/{OWNER}/{m[1]}))", said)
+    return [f"**What it won't do:** {said}", ""]
+
+
 def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
     name, slug = spec["agent"], f"{OWNER}/{spec['agent']}"
     header, lead, secs = sections(old)
@@ -220,7 +238,7 @@ def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
         used.add(h)
         return [f"## {h}", "", by[h], ""]
     o += ["## What it does", ""]
-    o += rows_block(spec, meta["row_w"])
+    o += rows_block(spec, meta["row_w"]) + wont(spec)
     if "What it does" in by:
         used.add("What it does")
         o += fold("Everything it does, in full", [by["What it does"], ""])
@@ -256,11 +274,6 @@ def lost(old: str, new: str) -> list[str]:
 
 # ---------- assets ----------
 
-def kind_fits(agent: str, script: str) -> bool:
-    """A long agent name and a long file name do not fit the title of a small window together."""
-    return len(agent) + len(script) <= 40
-
-
 def invented(source: pathlib.Path) -> bool:
     """True when the quoted file, or the brief beside it, says its example is made up. The picture then says so too."""
     heads = [p.read_text(encoding="utf-8")[:600] for p in (source, source.parent / "brief.md") if p.is_file()]
@@ -275,7 +288,7 @@ def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, a
     def named(items):  # the window title: the agent and the file this picture runs
         cmd = runs[items[0] if isinstance(items[0], str) else items[0]["run"]]["cmd"]
         script = next((pathlib.PurePath(t).name for t in re.split(r"[\s;|]+", cmd) if t.endswith((".py", ".sh", ".mjs", ".js"))), "")
-        return " · ".join(x for x in (spec["agent"] if kind_fits(spec["agent"], script) else "", script) if x)
+        return " · ".join(x for x in (spec["agent"], script) if x)
 
     def draw(block, stem, cols, font, kind, stacked):
         foot = 12 if kind == "row" and stem != "demo-phone" else 0
@@ -309,6 +322,10 @@ def gates(name: str, repo: pathlib.Path, old: str, runs: dict) -> dict:
     g["old names"] = [k for k, t in texts.items() if k != "CHANGELOG.md" and re.search(rf"{OLD_HUB}|{OLD_BRAND}|Xtarvrse marketplace", t)]
     g["machine path"] = [k for k, t in texts.items() if k.endswith((".svg", ".csv")) and re.search("/" + "Users/|/" + "home/|/private/tmp", t)]
     want = {f"/plugin marketplace add {HUB_REPO}", f"/plugin install {name}@{MARKET}"} if name != "frontier-mode" else set()
+    g["wont line"] = [] if "\n**What it won't do:** " in new else ["the README does not say what it won't do"]
+    g["inbox"] = [k for k, t in texts.items() if k.endswith(("SKILL.md", "AGENTS.md")) and "## Improve the crew" in t
+                  and (f"learnings/{name}.md" not in t or f"forks {HUB_URL} " not in re.sub(r"\s+", " ", t))]
+    g["inbox"] += [k for k in (f"skills/{name}/SKILL.md", "AGENTS.md") if "## Improve the crew" not in texts.get(k, "")]
     g["install lines"] = [w for w in want if w not in new]
     g["links"] = [u for u in re.findall(r'(?:src|srcset|href)="([^"#]+)"', new) if not u.startswith("http") and not (repo / u).exists()]
     g["links"] += [u for u in re.findall(r"\]\((?!https?:|#|mailto:)([^)\s#]+)", new) if not (repo / u).exists()]
@@ -319,14 +336,59 @@ def gates(name: str, repo: pathlib.Path, old: str, runs: dict) -> dict:
     shown = [l for r in runs.values() for l in [r["cmd"], *r["out"]]]
     flat_shown = re.sub(r"\s+", "", "".join(shown) + "".join(f"exit {r['exit']}" for r in runs.values()))
     g["invented lines"] = [t for p in (repo / "assets").glob("*-static.svg") for t in captured_text(p) if re.sub(r"\s+", "", t) not in flat_shown and not t.startswith("# ")]
-    g["lint"] = [e for e in fs.house_style(repo)]
+    g["lint"] = fs.house_style(repo)
+    g["own lint"] = fs.house_style(repo, own=True)
+    g["repo tests"] = repo_tests(repo)
     if exe := shutil.which("agentskills"):
+        g["skill format"] = []
         for d in sorted((repo / "skills").iterdir()):
             r = subprocess.run([exe, "validate", str(d)], capture_output=True, text=True)
-            g["skill format"] = [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[:200]]
-    if exe := shutil.which("gitleaks"):
-        r = subprocess.run([exe, "detect", "--no-git", "--source", str(repo), "--redact", "--no-banner"], capture_output=True, text=True)
-        g["gitleaks"] = [] if r.returncode == 0 else ["a finding, run gitleaks on the folder"]
+            g["skill format"] += [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[:200]]
+    g["gitleaks"] = gitleaks(repo)
+    return {k: v for k, v in g.items() if v is not None}
+
+
+GATES_WITH_A_TOOL = ("skill format", "gitleaks")
+
+
+def skipped(g: dict) -> list[str]:
+    """A gate that did not run is named, never counted as passed."""
+    return [k for k in GATES_WITH_A_TOOL if g.get(k) is None]
+
+
+def gitleaks(folder: pathlib.Path) -> list[str] | None:
+    if not (exe := shutil.which("gitleaks")):
+        return None
+    r = subprocess.run([exe, "detect", "--no-git", "--source", str(folder), "--redact", "--no-banner"], capture_output=True, text=True)
+    return [] if r.returncode == 0 else ["a finding, run gitleaks on the folder"]
+
+
+def repo_tests(repo: pathlib.Path) -> list[str]:
+    """The tests the repo's own CI runs, on a throwaway copy. An agent without a script has none."""
+    if not (repo / "tests/run_all.py").is_file():
+        return []
+    with tempfile.TemporaryDirectory() as t:
+        copy = pathlib.Path(t) / "repo"
+        shutil.copytree(repo, copy)
+        r = subprocess.run([sys.executable, "-I", "tests/run_all.py"], cwd=copy, capture_output=True, text=True, timeout=600)
+    return [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-300:]]
+
+
+def crew_gates(out: pathlib.Path) -> dict:
+    """What no single repo can show: every header, promise and face differs from every other."""
+    g, seen = {"same header": [], "same promise": [], "same face": []}, {}
+    props = cf.assign_props(CAT["skills"])
+    area = {s["name"]: s["area"] for s in CAT["skills"]}
+    for p in sorted(out.glob("*/gates.json")):
+        name, repo = p.parent.name, p.parent / "repo"
+        if name not in area:
+            continue
+        promise = re.search(r"^# .+\n\n<h3>(.+)</h3>", (repo / "README.md").read_text(encoding="utf-8"), re.M)[1]
+        for kind, key in (("same header", hashlib.sha256((repo / "assets/header-dark.png").read_bytes()).hexdigest()), ("same promise", promise),
+                          ("same face", f"{cf.SPECIES[area[name]]} {props[name]}")):
+            if (kind, key) in seen:
+                g[kind].append(f"{name} and {seen[kind, key]}")
+            seen[kind, key] = name
     return g
 
 
@@ -363,6 +425,40 @@ def hub(folder: pathlib.Path) -> dict:
     return {"promise": [] if escape(spec["promise"]) in text else ["the README does not carry the promise line of the spec"],
             "links": [u for u in re.findall(r'(?:src|srcset)="([^"#]+)"', text) if not (HUB / u).exists()],
             "rows": [r["title"] for r in spec["rows"] if escape(r["title"]) not in text]}
+
+
+
+def hub_gates(repo: pathlib.Path) -> dict:
+    """The same checks for a finished copy of the hub: its README, its pages, its lint, its tests and its secret scan."""
+    g, new = {}, (repo / "README.md").read_text(encoding="utf-8")
+    texts = {p.relative_to(repo).as_posix(): p.read_text(encoding="utf-8") for p in repo.rglob("*") if p.is_file() and p.suffix in TEXT | {".svg", ".html", ".xml"} and p.name != "LICENSE"}
+    g["long dash"] = [k for k, t in texts.items() if chr(0x2014) in t]
+    g["old names"] = [k for k, t in texts.items() if re.search(rf"{OLD_HUB}|{OLD_BRAND}|Xtarvrse marketplace", t)]
+    g["links"] = [u for u in re.findall(r'(?:src|srcset|href)="([^"#]+)"', new) if not u.startswith("http") and not (repo / u).exists()]
+    g["request link"] = [] if "issues/new?template=request-an-agent.yml" in new else ["no Request an agent link"]
+    g["sizes"] = [p.name for p in repo.glob("assets/header-*.png") if p.stat().st_size > 300_000]
+    g["lint"] = fs.house_style(repo, own=True)
+    with tempfile.TemporaryDirectory() as t:
+        copy = pathlib.Path(t) / repo.name
+        shutil.copytree(repo, copy)
+        runs = [["tools/build_readme.py", "--check"], ["tools/build_manifest.py", "--check"], *([str(p.relative_to(repo))] for p in sorted((repo / "tests").glob("test_*.py")))]
+        for cmd in runs:
+            r = subprocess.run([sys.executable, "-I", *cmd], cwd=copy, capture_output=True, text=True, timeout=900)
+            g[" ".join(cmd)] = [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[-300:]]
+    g["gitleaks"] = gitleaks(repo)
+    return {k: v for k, v in g.items() if v is not None}
+
+
+def set_versions(out: pathlib.Path) -> int:
+    """The version each built repo now states, written into the catalogue."""
+    data, k = json.loads((HUB / "catalog/skills.json").read_text(encoding="utf-8")), 0
+    for s in data["skills"]:
+        p = out / s["name"] / "gates.json"
+        if p.is_file() and s["version"] != (v := json.loads(p.read_text(encoding="utf-8"))["version"]):
+            s["version"], k = v, k + 1
+    (HUB / "catalog/skills.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return k
+
 
 def head(repo: pathlib.Path) -> str:
     return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -413,7 +509,7 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str) -> dict:
     keep.mkdir()
     for p in assets.glob("*-static.svg"):
         p.rename(keep / p.name)
-    (dst / "gates.json").write_text(json.dumps({"base": head(src), "version": version, "gates": result}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (dst / "gates.json").write_text(json.dumps({"base": head(src), "version": version, "skipped": skipped(result), "gates": result}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 
 
@@ -454,12 +550,12 @@ def render(name: str, out: pathlib.Path):
             p.unlink()
 
 
-def apply(name: str, out: pathlib.Path) -> str:
-    """Copy the built tree over the checkout. Nothing is committed."""
+def apply(name: str, out: pathlib.Path, dry=False) -> str:
+    """Copy the built tree over the checkout. Nothing is committed. dry: every check, no write."""
     dst, src = fs.repo_of(name), out / name / "repo"
     state = json.loads((out / name / "gates.json").read_text(encoding="utf-8"))
-    if any(state["gates"].values()):
-        return "REFUSED: a gate failed in the build"
+    if any(state["gates"].values()) or state.get("skipped"):
+        return "REFUSED: a gate failed or was skipped in the build"
     if subprocess.run(["git", "-C", str(dst), "status", "--porcelain"], capture_output=True, text=True).stdout.strip():
         return "REFUSED: the checkout has changes"
     if head(dst) != state["base"]:
@@ -470,6 +566,8 @@ def apply(name: str, out: pathlib.Path) -> str:
     if odd := [f for f in gone if not f.startswith("assets/")]:
         return f"REFUSED: the build lacks tracked files outside assets/: {odd[:3]}"
     changed = [f for f in new if not (dst / f).is_file() or not filecmp.cmp(src / f, dst / f, shallow=False)]
+    if dry:
+        return f"would write {len(changed)} files and remove {len(gone)} old assets, version {state['version']}"
     for f in changed:
         (dst / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src / f, dst / f)
@@ -480,10 +578,11 @@ def apply(name: str, out: pathlib.Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["build", "render", "apply", "hub"])
+    ap.add_argument("action", choices=["build", "render", "apply", "hub", "hub-check", "versions"])
     ap.add_argument("--specs", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path)
     ap.add_argument("--only", default="")
+    ap.add_argument("--dry-run", action="store_true", help="apply: run every check and write nothing")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
     a = ap.parse_args()
     if a.action == "hub":
@@ -492,8 +591,16 @@ def main() -> int:
         fails = {k: v for k, v in hub(a.specs / HUB_NAME).items() if v}
         print("hub:", fails or "pictures written")
         return 1 if fails else 0
+    if a.action == "hub-check":
+        g = hub_gates(HUB)
+        fails = {k: v for k, v in g.items() if v}
+        print("hub:", fails or "every gate green", "" if "gitleaks" in g else "| SKIPPED: gitleaks")
+        return 1 if fails else 0
     if not a.out:
         ap.error("give --out")
+    if a.action == "versions":
+        print(f"catalogue: {set_versions(a.out.resolve())} versions changed")
+        return 0
     only, out = [x for x in a.only.split(",") if x], a.out.resolve()
     if a.action == "build" and not a.specs:
         ap.error("build needs --specs")
@@ -509,13 +616,20 @@ def main() -> int:
             print(f"{name}: {'every gate green, LOST none' if not fails else 'FAILED'}")
             for k, v in fails.items():
                 print(f"  - {k}: {v[:6]}")
+            if "spec" not in res and skipped(res):
+                print(f"  - SKIPPED: {', '.join(skipped(res))}")
+            sys.stdout.flush()
         elif a.action == "render":
             render(name, out)
             print(f"{name}: rendered")
         else:
-            said = apply(name, out)
+            said = apply(name, out, a.dry_run)
             bad += said.startswith("REFUSED")
             print(f"{name}: {said}")
+    if a.action == "build":
+        fails = {k: v for k, v in crew_gates(out).items() if v}
+        bad += bool(fails)
+        print("crew:", fails or "every header, promise and face is different")
     return 1 if bad else 0
 
 

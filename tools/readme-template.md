@@ -13,7 +13,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: 115 AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 115 AI agents</a></h3>
+<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 115 AI agents</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/.github/issues/new?template=request-an-agent.yml">Request an agent</a></h3>
 
 <p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run in the hub: the crew counted by department from the catalogue." width="100%"></picture></p>
 
@@ -291,4 +291,4 @@ Want help getting more from this skill, or a version tuned to your team? Connect
 Code and skill text: Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION.cff`. The Xtarvrse name and logo are not covered
 by the licence. See `TRADEMARK.md`.
 
-Xtarvrse Skills, Copyright 2026 Bhawesh Tibrewal.
+The AI Crew, Copyright 2026 Bhawesh Tibrewal.

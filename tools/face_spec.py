@@ -32,7 +32,7 @@ CLAIM = re.compile(r"\b(\d+(\.\d+)?\s?(%|x)(?!\w)|faster|cheaper|guarantee\w*|pr
                    r"state[- ]of[- ]the[- ]art|revolution\w*|supercharge\w*|seamless\w*|effortless\w*|boosts?|10x|benchmark(ed)?)\b|\d\s?%", re.I)
 OXFORD = re.compile(r"[^,.;:!?()\n|]+,[^,.;:!?()\n|]+,\s+(and|or)\s", re.I)
 DASHES = (chr(0x2014), chr(0x2013))
-TOP = {"agent", "promise", "works", "description", "cwd", "env", "runs", "demo", "rows", "notes"}
+TOP = {"agent", "promise", "wont", "works", "description", "cwd", "env", "runs", "demo", "rows", "notes"}
 RUN = {"cmd", "pre", "exit", "varies", "network", "cwd"}
 
 
@@ -340,8 +340,9 @@ def check_runs(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> tuple[li
     return errs, got
 
 
-def house_style(folder: pathlib.Path) -> list[str]:
-    """The crew lint (names, paths, emails, house style) on the spec folder. The private word lists come from the environment."""
+def house_style(folder: pathlib.Path, own=False) -> list[str]:
+    """The crew lint (names, paths, emails, house style) on the spec folder. The private word lists come from the environment.
+    own: the copy of the lint in that folder, called the way its CI calls it."""
     if not os.environ.get("CHECK_BANNED_WORDS"):
         private = PARENT / "oss-workers-plan-2026-12-29/private"
         if not (private / "banned-words.txt").is_file():
@@ -353,11 +354,13 @@ def house_style(folder: pathlib.Path) -> list[str]:
             both.write(pathlib.Path(env["CHECK_ALLOW_PATTERNS"]).read_text(encoding="utf-8").rstrip("\n") + "\n" + extra.read_text(encoding="utf-8"))
             both.flush()
             env["CHECK_ALLOW_PATTERNS"] = both.name
-        return _lint(folder, env)
+        return _lint(folder, env, own)
 
 
-def _lint(folder: pathlib.Path, env: dict) -> list[str]:
-    r = subprocess.run([sys.executable, "-I", str(HUB / "tools/check_repo.py"), "--root", str(folder), "--generic"], capture_output=True, text=True, env=env)
+def _lint(folder: pathlib.Path, env: dict, own=False) -> list[str]:
+    tool = (folder if own else HUB) / "tools/check_repo.py"
+    generic = [] if own and folder.parent.name in OUTSIDE | {HUB_NAME} else ["--generic"]
+    r = subprocess.run([sys.executable, "-I", str(tool), "--root", str(folder), *generic], capture_output=True, text=True, env=env)
     return [f"lint: {l}" for l in r.stdout.splitlines()] or ([] if r.returncode == 0 else [f"lint failed: {r.stderr.strip()[:200]}"])
 
 

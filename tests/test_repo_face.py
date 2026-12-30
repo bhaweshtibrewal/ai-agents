@@ -59,6 +59,40 @@ def test_readme_keeps_everything():
     assert rf.lost(old, new.replace("Kept.", "")) == ["text: Kept."]
 
 
+def test_wont_line_comes_from_the_agent():
+    d = "Use when x. Does y. Not for writing the pages (use content-writer-agent) or for screens (use app-frontend-engineer-agent)."
+    line = rf.wont({"description": d})[0]
+    assert line.startswith("**What it won't do:** writing the pages (use the [Content Writer Agent](https://github.com/")
+    assert ") or screens (use the [" in line and "or for" not in line and line.endswith(").")
+    assert rf.wont({"description": d, "wont": "push."})[0] == "**What it won't do:** push."
+    assert rf.wont({"description": "Use when x."}) == []
+
+
+def test_window_title_never_meets_its_label():
+    small = 40 + 50 * 14 * .602
+    assert cf.window_title("qa-agent · run.py", small) == "qa-agent · run.py"
+    assert cf.window_title("sales-development-representative-agent · sequence_check.py", small) == "sequence_check.py"
+    cut = cf.window_title("a" * 60, small)
+    assert 42 + len(cut) * 7.83 < small - 20 - 12 * 8.2
+
+
+def test_inbox_is_the_hub():
+    old = "- GitHub route: the user forks https://github.com/o/x-agent and opens a pull request that adds the\n  text to `skills/x-agent/references/crew-learnings.md`. Never.\n- The maker reviews."
+    new = rf.improve_route(old, "x-agent")
+    assert rf.HUB_URL in new and "learnings/x-agent.md" in new and "crew-learnings" not in new and new.endswith("- The maker reviews.")
+
+
+def test_a_gate_without_its_tool_is_skipped_not_passed():
+    assert rf.skipped({"gitleaks": []}) == ["skill format"]
+
+
+def test_legal_lines():
+    line = "The AI Crew, Copyright 2026 Bhawesh Tibrewal."
+    assert (HUB / "NOTICE").read_text(encoding="utf-8").startswith(line) and line in (HUB / "README.md").read_text(encoding="utf-8")
+    mark = (HUB / "TRADEMARK.md").read_text(encoding="utf-8")
+    assert '"Xtarvrse", "The AI Crew by Bhawesh Tibrewal", "Xtarvrse Labs" and the Xtarvrse logo' in mark
+
+
 def test_props_are_pinned_and_distinct():
     skills = cf.catalogue()
     props = cf.assign_props(skills)

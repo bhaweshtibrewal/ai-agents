@@ -9,12 +9,14 @@ repo_face.py calls the drawing functions. Standard library only; PNGs through he
 """
 from __future__ import annotations
 
+import atexit
 import hashlib
 import json
 import math
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -569,10 +571,19 @@ def badge_svg(label: str, value: str, area: str, theme: str) -> str:
 
 # ---------- animated terminal: replays a captured run ----------
 
+def window_title(title: str, w: float) -> str:
+    """The title that fits beside "CAPTURED RUN": the agent and the file, or only the file (cut when even that is too long)."""
+    room = int((w - 42 - 20 - 12 * 8.2 - 14) / 7.83)
+    if len(title) > room:
+        title = title.split(" · ")[-1]
+    return title if len(title) <= room else title[:room - 1] + "\u2026"
+
+
 def term_svg(steps: list[dict], title: str, accent: str, cols=84, font=15.0, animated=True, foot=0) -> str:
     """steps: [{"note": str?, "cmd": str, "out": [lines], "exit": int?}]. Output lines are printed as captured, wrapped only."""
     cw, lh, pad, bar = font * .602, round(font * 1.55), 20, 40
     bg, fg, muted = "#0F1319", "#D4DAE2", "#7D8793"
+    title = window_title(title, pad * 2 + cols * cw)
     rows, t = [], .6  # (kind, text, start, type seconds)
     for si, st in enumerate(steps):
         if st.get("note"):
@@ -727,21 +738,34 @@ def hub_social_svg(skills: list[dict], promise: str, cmd: str) -> str:
 # ---------- rendering ----------
 
 def chrome(url: str, out: pathlib.Path | None, w: int, h: int, scale=1.0, transparent=False, dump=False, budget=4000) -> str:
-    prof = pathlib.Path(tempfile.gettempdir()) / "crew-face-chrome"
+    prof = pathlib.Path(tempfile.gettempdir()) / f"crew-face-chrome-{os.getpid()}"  # one Chrome per profile, so builds can run side by side
+    if not prof.exists():
+        atexit.register(shutil.rmtree, prof, ignore_errors=True)
     cmd = [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--allow-file-access-from-files",
            f"--user-data-dir={prof}", f"--window-size={w},{h}", f"--force-device-scale-factor={scale}", f"--virtual-time-budget={budget}"]
     if transparent:
         cmd.append("--default-background-color=00000000")
     cmd.append("--dump-dom" if dump else f"--screenshot={out}")
     cmd.append(url)
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=180).stdout
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=60).stdout
+    except subprocess.TimeoutExpired:  # a stuck Chrome: the caller tries again
+        return ""
 
 
 def svg_to_png(svg: str, out: pathlib.Path, w: int, h: int, scale=2.0, bg: str | None = None):
     html = out.with_suffix(".render.html")
     html.write_text(f'<!doctype html><meta charset="utf-8"><style>html,body{{margin:0;background:{bg or "transparent"}}}svg{{display:block}}</style>{svg}', encoding="utf-8")
     out.unlink(missing_ok=True)
-    chrome(html.as_uri(), out, w, h, scale, transparent=bg is None)
+    last = b""
+    for _ in range(6):  # a busy Chrome can save a picture with a part not painted yet: keep it when two in a row are the same
+        chrome(html.as_uri(), out, w, h, scale, transparent=bg is None)
+        now = out.read_bytes() if out.is_file() else b""
+        if now and now == last:
+            break
+        last = now
+    else:
+        out.unlink(missing_ok=True)
     html.unlink()
     if not out.is_file() or out.stat().st_size < 8000:  # rsvg and sips cannot load the web font, so there is no fallback
         raise SystemExit(f"crew_face: headless Chrome did not draw {out.name}")

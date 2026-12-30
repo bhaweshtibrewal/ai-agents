@@ -1,6 +1,6 @@
-# Xtarvrse Skills
+# The AI Crew
 
-> Xtarvrse Skills: 115 free AI agents with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Plus Frontier Mode. Apache-2.0.
+> The AI Crew: 115 free AI agents with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Plus Frontier Mode. Apache-2.0.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
 
@@ -18,20 +18,20 @@ its own README, SKILL.md, AGENTS.md and llms.txt.
 
 ## Docs
 
-- [README](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/README.md): every skill, install lines, FAQ
-- [catalog/skills.json](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/catalog/skills.json): the machine-readable list of skills (name, repo, description, area, status, version)
-- [marketplace.json](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/.claude-plugin/marketplace.json): the Claude Code marketplace manifest
-- [CONTRIBUTING](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/CONTRIBUTING.md): how to propose or build a skill
-- [SECURITY](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/SECURITY.md): how to report a problem
+- [README](https://github.com/bhaweshtibrewal/ai-agents/blob/main/README.md): every skill, install lines, FAQ
+- [catalog/skills.json](https://github.com/bhaweshtibrewal/ai-agents/blob/main/catalog/skills.json): the machine-readable list of skills (name, repo, description, area, status, version)
+- [marketplace.json](https://github.com/bhaweshtibrewal/ai-agents/blob/main/.claude-plugin/marketplace.json): the Claude Code marketplace manifest
+- [CONTRIBUTING](https://github.com/bhaweshtibrewal/ai-agents/blob/main/CONTRIBUTING.md): how to propose or build a skill
+- [SECURITY](https://github.com/bhaweshtibrewal/ai-agents/blob/main/SECURITY.md): how to report a problem
 
 ## Install
 
-- Claude Code: `claude plugin marketplace add bhaweshtibrewal/xtarvrse-skills`
+- Claude Code: `claude plugin marketplace add bhaweshtibrewal/ai-agents`
 - One skill: `npx skills add` with the skill's repo, for example `npx skills add bhaweshtibrewal/launch-video-agent`
 - Any agent that reads `.agents/skills/` (Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode, goose): copy `skills/NAME/` from the skill repo into `~/.agents/skills/`
 
 ## Optional
 
-- [LICENSE](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/LICENSE): Apache License 2.0
-- [TRADEMARK](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/TRADEMARK.md): use of the Xtarvrse name
-- [CITATION.cff](https://github.com/bhaweshtibrewal/xtarvrse-skills/blob/main/CITATION.cff): how to cite this repo
+- [LICENSE](https://github.com/bhaweshtibrewal/ai-agents/blob/main/LICENSE): Apache License 2.0
+- [TRADEMARK](https://github.com/bhaweshtibrewal/ai-agents/blob/main/TRADEMARK.md): use of the Xtarvrse name
+- [CITATION.cff](https://github.com/bhaweshtibrewal/ai-agents/blob/main/CITATION.cff): how to cite this repo

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaffold a new Xtarvrse Skills crew repo from templates/skill-repo/.
+"""Scaffold a new Bhawesh Tibrewal's AI Crew crew repo from templates/skill-repo/.
 
 Usage:
     python3 tools/new_skill.py NAME --title TITLE --description TEXT --area AREA [--out DIR]

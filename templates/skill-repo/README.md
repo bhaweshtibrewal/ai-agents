@@ -11,7 +11,7 @@
 
 {{badges}}
 
-> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
+> **Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents**
 
 ## Quick install
 
@@ -49,11 +49,11 @@
 
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install {{name}}@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install {{name}}@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -116,4 +116,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 {{title}}, Copyright {{year}} {{maker}}.
 
-> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
+> **Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents**

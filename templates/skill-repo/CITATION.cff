@@ -7,7 +7,7 @@ authors:
   - given-names: "{{maker_given}}"
     family-names: "{{maker_family}}"
 repository-code: "https://github.com/{{owner}}/{{name}}"
-url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
 version: {{version_q}}
 date-released: {{date}}

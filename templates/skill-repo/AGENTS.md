@@ -24,4 +24,4 @@ TODO: the same numbered steps as `SKILL.md`, in short form.
 - Short, plain sentences.
 - Never invent facts, numbers or quotes.
 
-Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents

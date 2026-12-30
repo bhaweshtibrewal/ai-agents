@@ -133,7 +133,7 @@ def rooster(c):
     back = [P("M 74,216 C 30,190 16,128 48,78 C 36,128 52,176 90,198 Z", c.s),
             P("M 66,226 C 16,216 -6,160 12,114 C 14,160 36,196 82,208 Z", c.b)]
     back += torso(c) + arms(c) + scarf(c)
-    back.append(P("M 78,64 A 17 17 0 0 1 105,40 A 21 21 0 0 1 140,40 A 16 16 0 0 1 164,62 Z", RED))
+    back.append(P("M 78,64 A 17,17 0 0 1 105,40 A 21,21 0 0 1 140,40 A 16,16 0 0 1 164,62 Z", RED))
     back.append(E(120, 112, 58, 57, c.b))
     back.append(E(120, 136, 32, 24, c.l, stroke=None))
     back += [E(109, 156, 9, 15, RED), E(131, 156, 9, 15, RED)]
@@ -256,9 +256,9 @@ def ram(c):
     back.append(LN("M 84,214 q 9,9 18,0 q 9,9 18,0 q 9,9 18,0 q 9,9 18,0", c.b, 4))
     back += arms(c, c.l) + scarf(c)
     back.append(P("M 76,98 C 76,60 164,60 164,98 C 164,144 146,178 120,178 C 94,178 76,144 76,98 Z", c.b))
-    back.append(P("M 74,88 A 14 14 0 0 1 86,64 A 16 16 0 0 1 110,52 A 17 17 0 0 1 132,52 A 16 16 0 0 1 154,64 A 14 14 0 0 1 166,88 "
-                  "A 10 10 0 0 1 148,94 A 10 10 0 0 1 130,96 A 10 10 0 0 1 110,96 A 10 10 0 0 1 92,94 A 10 10 0 0 1 74,88 Z", c.l))
-    horn = [C(54, 110, 35, bone), LN("M 78,110 A 24 24 0 1 0 54,134 A 13 13 0 1 0 45,106", INK, 4.5)]
+    back.append(P("M 74,88 A 14,14 0 0 1 86,64 A 16,16 0 0 1 110,52 A 17,17 0 0 1 132,52 A 16,16 0 0 1 154,64 A 14,14 0 0 1 166,88 "
+                  "A 10,10 0 0 1 148,94 A 10,10 0 0 1 130,96 A 10,10 0 0 1 110,96 A 10,10 0 0 1 92,94 A 10,10 0 0 1 74,88 Z", c.l))
+    horn = [C(54, 110, 35, bone), LN("M 78,110 A 24,24 0 1 0 54,134 A 13,13 0 1 0 45,106", INK, 4.5)]
     back += horn + [MIR(horn)]
     back.append(E(120, 154, 22, 18, c.l))
     back.append(LN("M 111,146 L 120,154 L 129,146 M 120,154 V 164", INK, 4.5))
@@ -320,13 +320,13 @@ PROPS = {
     "megaphone": lambda: [P("M -24,-8 L 12,-26 Q 22,-4 12,18 L -24,4 Z", CREAM), R(-30, -9, 8, 14, RED, 2), P("M -14,6 l 5,20 h 9 l -4,-17 Z", GOLD), LN("M 22,-14 q 8,10 0,20", INK, 4)],
     "magnifier": lambda: [LIMB("M 10,8 L 20,26", GOLD, 6), C(-2, -8, 19, SKY), LN("M -12,-12 q 4,-8 12,-8", CREAM, 4)],
     "shield": lambda: [P("M 0,-29 L 25,-20 V 2 C 25,18 10,26 0,31 C -10,26 -25,18 -25,2 V -20 Z", CREAM), LN("M -11,0 l 8,9 l 14,-17", INK, 5.5)],
-    "wrench": lambda: [P("M -15,-28 V -12 A 15 15 0 0 0 -6,2 V 26 Q -6,30 -2,30 H 2 Q 6,30 6,26 V 2 A 15 15 0 0 0 15,-12 V -28 H 7 V -14 A 7 7 0 0 1 -7,-14 V -28 Z", STEEL)],
+    "wrench": lambda: [P("M -15,-28 V -12 A 15,15 0 0 0 -6,2 V 26 Q -6,30 -2,30 H 2 Q 6,30 6,26 V 2 A 15,15 0 0 0 15,-12 V -28 H 7 V -14 A 7,7 0 0 1 -7,-14 V -28 Z", STEEL)],
     "chart": lambda: [R(-27, -24, 54, 48, CREAM, 6), R(-17, 2, 9, 14, MINT, 1, sw=3.5), R(-4.5, -7, 9, 23, GOLD, 1, sw=3.5), R(8, -15, 9, 31, RED, 1, sw=3.5)],
     "coin": lambda: [C(0, 0, 25, GOLD), C(0, 0, 16, "none", sw=3.5), P("M 0,-9 L 7,0 L 0,9 L -7,0 Z", CREAM, sw=3.5)],
     "scales": lambda: [LN("M -24,-16 H 24 M 0,-28 V 26 M -13,28 H 13", INK, 5.5), LN("M -24,-16 L -33,4 M -24,-16 L -15,4 M 24,-16 L 15,4 M 24,-16 L 33,4", INK, 3),
-                       P("M -35,4 A 11 11 0 0 0 -13,4 Z", GOLD, sw=4), P("M 13,4 A 11 11 0 0 0 35,4 Z", GOLD, sw=4)],
+                       P("M -35,4 A 11,11 0 0 0 -13,4 Z", GOLD, sw=4), P("M 13,4 A 11,11 0 0 0 35,4 Z", GOLD, sw=4)],
     "key": lambda: [R(-4.5, -6, 9, 36, GOLD, 2), R(4, 14, 11, 6, GOLD, 1, sw=4), R(4, 23, 8, 6, GOLD, 1, sw=4), C(0, -16, 13, GOLD), C(0, -17, 4.5, INK, stroke=None)],
-    "padlock": lambda: [LN("M -12,-6 V -15 A 12 12 0 0 1 12,-15 V -6", INK, 13), LN("M -12,-6 V -15 A 12 12 0 0 1 12,-15 V -6", STEEL, 4),
+    "padlock": lambda: [LN("M -12,-6 V -15 A 12,12 0 0 1 12,-15 V -6", INK, 13), LN("M -12,-6 V -15 A 12,12 0 0 1 12,-15 V -6", STEEL, 4),
                         R(-21, -6, 42, 34, GOLD, 6), C(0, 8, 4.5, INK, stroke=None), R(-2, 9, 4, 10, INK, 1, stroke=None)],
     "compass": lambda: [C(0, 0, 27, CREAM), '<g transform="rotate(32)">' + P("M 0,-19 L 7,0 H -7 Z", RED, sw=3.5) + P("M -7,0 H 7 L 0,19 Z", STEEL, sw=3.5) + "</g>", C(0, 0, 2.5, INK, stroke=None)],
     "flag": lambda: [P("M -12,-27 H 26 L 15,-14 L 26,-1 H -12 Z", RED), R(-17, -31, 6, 62, STEEL, 3, sw=4)],
@@ -335,8 +335,8 @@ PROPS = {
                        C(-13, -6, 3.5, INK, stroke=None), C(0, -6, 3.5, INK, stroke=None), C(13, -6, 3.5, INK, stroke=None)],
     "cursor": lambda: [P("M -15,-29 L 21,5 L 5,8 L 15,27 L 5,32 L -5,12 L -16,22 Z", CREAM)],
     "code": lambda: [R(-29, -22, 58, 44, NAVY, 7), LN("M -9,-9 L -18,0 L -9,9 M 9,-9 L 18,0 L 9,9 M 4,-12 L -4,12", CREAM, 4.5)],
-    "database": lambda: [P("M -22,-17 V 17 A 22 8 0 0 0 22,17 V -17 Z", STEEL), LN("M -22,-5 A 22 8 0 0 0 22,-5 M -22,6 A 22 8 0 0 0 22,6", INK, 3.5), E(0, -17, 22, 8, CREAM)],
-    "cloud": lambda: [P("M -20,16 A 13 13 0 0 1 -19,-9 A 17 17 0 0 1 12,-13 A 14 14 0 0 1 21,16 Z", CREAM)],
+    "database": lambda: [P("M -22,-17 V 17 A 22,8 0 0 0 22,17 V -17 Z", STEEL), LN("M -22,-5 A 22,8 0 0 0 22,-5 M -22,6 A 22,8 0 0 0 22,6", INK, 3.5), E(0, -17, 22, 8, CREAM)],
+    "cloud": lambda: [P("M -20,16 A 13,13 0 0 1 -19,-9 A 17,17 0 0 1 12,-13 A 14,14 0 0 1 21,16 Z", CREAM)],
     "gear": lambda: [P(_gear(), STEEL), C(0, 0, 8.5, INK, stroke=None)],
     "book": lambda: [R(-24, -27, 48, 54, RED, 5), R(-24, 15, 48, 12, CREAM, 3), LN("M -13,-27 V 15", INK, 4), R(-2, -15, 16, 9, CREAM, 2, sw=3.5)],
     "clipboard": lambda: [R(-23, -24, 46, 54, STEEL, 6), R(-16, -15, 32, 39, CREAM, 2, sw=3.5), R(-9, -31, 18, 11, GOLD, 3, sw=4),
@@ -356,7 +356,7 @@ PROPS = {
     "bolt": lambda: [P("M 6,-31 L -19,4 H -2 L -8,31 L 19,-6 H 2 Z", GOLD)],
     "clock": lambda: [C(0, 0, 27, CREAM), LN("M 0,-15 V 0 L 11,8", INK, 5)],
     "pin": lambda: [P("M 0,31 C -23,2 -23,-29 0,-29 C 23,-29 23,2 0,31 Z", RED), C(0, -9, 8.5, CREAM, sw=4)],
-    "puzzle": lambda: [P("M -23,-12 H -8 A 8.5 8.5 0 1 1 8,-12 H 23 V 2 A 8.5 8.5 0 1 1 23,18 V 29 H -23 Z", MINT)],
+    "puzzle": lambda: [P("M -23,-12 H -8 A 8.5,8.5 0 1 1 8,-12 H 23 V 2 A 8.5,8.5 0 1 1 23,18 V 29 H -23 Z", MINT)],
     "play": lambda: [R(-29, -20, 58, 40, RED, 9), P("M -8,-11 L 13,0 L -8,11 Z", CREAM, sw=3.5)],
     "image": lambda: [R(-27, -22, 54, 44, CREAM, 5), P("M -21,16 L -7,-3 L 3,8 L 9,2 L 21,16 Z", MINT, sw=3.5), C(11, -10, 5, GOLD, sw=3)],
     "grid": lambda: [R(-27, -22, 54, 44, CREAM, 5), P("M -27,-8 V -17 Q -27,-22 -22,-22 H 22 Q 27,-22 27,-17 V -8 Z", MINT), LN("M -27,6 H 27 M -9,-22 V 22 M 9,-22 V 22", INK, 3.5)],
@@ -365,12 +365,12 @@ PROPS = {
     "star": lambda: [P(_star(), GOLD)],
     "trophy": lambda: [LN("M -16,-20 H -25 Q -25,-4 -12,-2 M 16,-20 H 25 Q 25,-4 12,-2", INK, 4.5), P("M -16,-27 H 16 V -8 C 16,6 6,10 0,10 C -6,10 -16,6 -16,-8 Z", GOLD),
                        R(-4, 10, 8, 10, GOLD, 0, sw=4), R(-14, 20, 28, 9, STEEL, 2)],
-    "ticket": lambda: [P("M -29,-16 H 29 V -6 A 6 6 0 0 0 29,6 V 16 H -29 V 6 A 6 6 0 0 0 -29,-6 Z", GOLD), LN("M 9,-12 V -6 M 9,-2 V 4 M 9,8 V 13", INK, 3.5), P(_star(), CREAM, sw=3, extra=' transform="translate(-10,0) scale(.36)"')],
-    "mic": lambda: [LN("M -18,-6 A 18 18 0 0 0 18,-6 M 0,13 V 26 M -11,28 H 11", INK, 5), R(-10, -30, 20, 36, STEEL, 10), LN("M -4,-20 H 4 M -4,-12 H 4", INK, 3)],
+    "ticket": lambda: [P("M -29,-16 H 29 V -6 A 6,6 0 0 0 29,6 V 16 H -29 V 6 A 6,6 0 0 0 -29,-6 Z", GOLD), LN("M 9,-12 V -6 M 9,-2 V 4 M 9,8 V 13", INK, 3.5), P(_star(), CREAM, sw=3, extra=' transform="translate(-10,0) scale(.36)"')],
+    "mic": lambda: [LN("M -18,-6 A 18,18 0 0 0 18,-6 M 0,13 V 26 M -11,28 H 11", INK, 5), R(-10, -30, 20, 36, STEEL, 10), LN("M -4,-20 H 4 M -4,-12 H 4", INK, 3)],
     "camera": lambda: [R(-11, -23, 22, 12, STEEL, 3), R(-29, -15, 58, 38, STEEL, 7), C(0, 4, 12, SKY), C(19, -6, 2.5, RED, stroke=None)],
-    "link": lambda: ['<g transform="rotate(-38)">' + LN("M -22,-10 H -6 A 10 10 0 0 1 -6,10 H -22 A 10 10 0 0 1 -22,-10 Z", INK, 13)
-                     + LN("M -22,-10 H -6 A 10 10 0 0 1 -6,10 H -22 A 10 10 0 0 1 -22,-10 Z", GOLD, 4.5)
-                     + LN("M 6,-10 H 22 A 10 10 0 0 1 22,10 H 6 A 10 10 0 0 1 6,-10 Z", INK, 13) + LN("M 6,-10 H 22 A 10 10 0 0 1 22,10 H 6 A 10 10 0 0 1 6,-10 Z", STEEL, 4.5) + "</g>"],
+    "link": lambda: ['<g transform="rotate(-38)">' + LN("M -22,-10 H -6 A 10,10 0 0 1 -6,10 H -22 A 10,10 0 0 1 -22,-10 Z", INK, 13)
+                     + LN("M -22,-10 H -6 A 10,10 0 0 1 -6,10 H -22 A 10,10 0 0 1 -22,-10 Z", GOLD, 4.5)
+                     + LN("M 6,-10 H 22 A 10,10 0 0 1 22,10 H 6 A 10,10 0 0 1 6,-10 Z", INK, 13) + LN("M 6,-10 H 22 A 10,10 0 0 1 22,10 H 6 A 10,10 0 0 1 6,-10 Z", STEEL, 4.5) + "</g>"],
     "tag": lambda: ['<g transform="rotate(-20)">' + P("M -28,0 L -10,-20 H 26 V 20 H -10 Z", GOLD) + C(-10, 0, 4.5, INK, stroke=None) + LN("M 4,-8 H 16 M 4,2 H 16", INK, 3.5) + "</g>"],
     "receipt": lambda: [P("M -19,-29 H 19 V 23 L 12.7,30 L 6.3,23 L 0,30 L -6.3,23 L -12.7,30 L -19,23 Z", CREAM), LN("M -10,-17 H 10 M -10,-7 H 10 M -10,3 H 2", INK, 3.5), R(4, 8, 8, 7, MINT, 1, sw=3)],
     "lifebuoy": lambda: [C(0, 0, 27, CREAM), LN("M -27,0 H -11 M 11,0 H 27 M 0,-27 V -11 M 0,11 V 27", RED, 11), C(0, 0, 27, "none"), C(0, 0, 10.5, NAVY)],
@@ -378,14 +378,14 @@ PROPS = {
     "badge": lambda: [R(-19, -22, 38, 50, CREAM, 6), R(-7, -30, 14, 11, STEEL, 3, sw=4), C(0, -6, 7.5, SKY, sw=3.5), LN("M -10,10 H 10 M -7,19 H 7", INK, 3.5)],
     "seedling": lambda: [LN("M 0,30 V -2", INK, 12), LN("M 0,30 V -2", MINT, 4), P("M -1,-2 C -25,-4 -29,-27 -6,-27 C 3,-21 4,-10 -1,-2 Z", MINT), P("M 1,4 C 22,6 30,-12 12,-18 C 3,-14 0,-4 1,4 Z", MINT)],
     "hourglass": lambda: [P("M -16,-25 H 16 L 3,0 L 16,25 H -16 L -3,0 Z", CREAM), P("M -8,21 H 8 L 0,9 Z", GOLD, stroke=None), P("M -9,-17 H 9 L 0,-3 Z", GOLD, stroke=None), LN("M -21,-27 H 21 M -21,27 H 21", INK, 6)],
-    "gauge": lambda: [P("M -29,14 A 29 29 0 0 1 29,14 Z", CREAM), LN("M -19,2 L -15,5 M 0,-12 V -7 M 19,2 L 15,5", INK, 3.5), LN("M 0,12 L 13,-6", RED, 5), C(0, 12, 4.5, INK, stroke=None)],
+    "gauge": lambda: [P("M -29,14 A 29,29 0 0 1 29,14 Z", CREAM), LN("M -19,2 L -15,5 M 0,-12 V -7 M 19,2 L 15,5", INK, 3.5), LN("M 0,12 L 13,-6", RED, 5), C(0, 12, 4.5, INK, stroke=None)],
     "coins": lambda: [E(0, 16, 23, 9, GOLD), E(0, 4, 23, 9, GOLD), E(0, -8, 23, 9, GOLD), LN("M -8,-8 H 8", INK, 3)],
     "bell": lambda: [C(0, 24, 5.5, GOLD, sw=4), P("M -22,18 C -14,10 -17,-4 -13,-14 C -9,-26 9,-26 13,-14 C 17,-4 14,10 22,18 Z", GOLD), LN("M 0,-23 V -29", INK, 5)],
     "terminal": lambda: [R(-29, -22, 58, 44, NAVY, 7), LN("M -17,-8 L -8,0 L -17,8 M -1,9 H 14", CREAM, 4.5)],
     "plug": lambda: [LN("M -8,-30 V -18 M 8,-30 V -18", INK, 6), P("M -17,-18 H 17 V -4 C 17,8 8,12 4,13 V 30 H -4 V 13 C -8,12 -17,8 -17,-4 Z", STEEL)],
     "layers": lambda: [P("M 0,2 L 29,14 L 0,27 L -29,14 Z", MINT), P("M 0,-10 L 29,2 L 0,15 L -29,2 Z", GOLD), P("M 0,-25 L 29,-12 L 0,1 L -29,-12 Z", CREAM)],
     "box": lambda: [P("M -25,-13 L 0,-25 L 25,-13 V 15 L 0,28 L -25,15 Z", GOLD), LN("M -25,-13 L 0,-1 L 25,-13 M 0,-1 V 28", INK, 4), LN("M -12,-19 L 13,-7", CREAM, 5)],
-    "bulb": lambda: [P("M -9,12 C -9,4 -21,0 -21,-12 A 21 21 0 0 1 21,-12 C 21,0 9,4 9,12 Z", GOLD), R(-9, 12, 18, 13, STEEL, 3), LN("M -5,-2 L 0,-10 L 5,-2", INK, 3.5)],
+    "bulb": lambda: [P("M -9,12 C -9,4 -21,0 -21,-12 A 21,21 0 0 1 21,-12 C 21,0 9,4 9,12 Z", GOLD), R(-9, 12, 18, 13, STEEL, 3), LN("M -5,-2 L 0,-10 L 5,-2", INK, 3.5)],
 }
 
 RULES = [
@@ -412,6 +412,10 @@ RULES = [
     ("dispatcher|fleet", "nodes bell"), ("operations|coordinator|program|assistant|staff|steward", "calendar clipboard clock nodes"),
     ("chief|head|lead|vp", "trophy star flag compass bulb"),
 ]
+
+
+def maker() -> str:
+    return json.loads(CATALOG.read_text(encoding="utf-8"))["maker"]["name"]
 
 
 def catalogue() -> list[dict]:
@@ -505,7 +509,7 @@ def header_svg(skill: dict, prop: str, theme: str) -> str:
     size = fit(lines)
     lh = size * .93
     is_mode = skill.get("type") == "operating-mode"
-    sub = ("OPERATING MODE" if is_mode else f"{area.replace('-', ' ').upper()}  ·  AI AGENT") + "  ·  BY BHAWESH TIBREWAL"
+    sub = ("OPERATING MODE" if is_mode else f"{area.replace('-', ' ').upper()}  ·  AI AGENT") + f"  ·  BY {maker().upper()}"
     block = lh * len(lines) + 46
     y0 = (h - block) / 2 + size * .76
     x0 = 470
@@ -529,13 +533,13 @@ HUB_ORDER = ["legal", "finance", "sales", "design", "operations", "engineering",
 def hub_header_svg(skills: list[dict], theme: str, title="THE AI CREW") -> str:
     c = THEME[theme]
     w, h = 1280, 500
-    e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="The AI Crew: {len(skills)} AI agents by Bhawesh Tibrewal">', STYLE]
+    e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="The AI Crew: {len(skills)} AI agents by {maker()}">', STYLE]
     size = 172
     x = (w - text_w(title) * size) / 2
     gold = "#E8B25B" if theme == "dark" else "#9A6A14"
     e.append(f'<text class="w" x="{n(x + 7)}" y="155" font-size="{size}" fill="{gold}">{escape(title)}</text>')
     e.append(f'<text class="w" x="{n(x)}" y="148" font-size="{size}" fill="{c["fg"]}">{escape(title)}</text>')
-    sub = f"{len(skills)} AI AGENTS  ·  EACH ONE THE LEAD FOR ITS OWN JOB  ·  BY BHAWESH TIBREWAL"
+    sub = f"{len(skills)} AI AGENTS  ·  EACH ONE THE LEAD FOR ITS OWN JOB  ·  BY {maker().upper()}"
     e.append(f'<text class="s" x="{w / 2}" y="196" font-size="21" text-anchor="middle" fill="{c["soft"]}">{escape(sub)}</text>')
     step, s = 106, .78
     x0 = (w - (step * 10 + 260 * s)) / 2
@@ -631,7 +635,7 @@ SANS = "Arial, 'Liberation Sans', Helvetica, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
 
-def before_after_svg(panes: list[dict], title: str, accent: str, pane_w: float, size: float, stacked: bool, foot=0) -> str:
+def before_after_svg(panes: list[dict], title: str, accent: str, pane_w: float, size: float, stacked: bool, foot=0, tag="") -> str:
     """panes: [{"side": "before"|"after", "label": str, "entries": [{"mono": bool, "lines": [str]}]}]. Quoted text, wrapped only.
     foot: clear space under the picture, because GitHub drops every margin a README asks for."""
     bg, fg, muted, bar, pad, gap = "#0F1319", "#E3E8EE", "#97A1AD", 40, 16, 12
@@ -647,6 +651,8 @@ def before_after_svg(panes: list[dict], title: str, accent: str, pane_w: float, 
          f'<rect x=".75" y=".75" width="{n(w - 1.5)}" height="{n(h - 1.5)}" rx="12" fill="{bg}" stroke="#2B323C" stroke-width="1.5"/>',
          f'<path d="M 1,{bar} H {n(w - 1)}" stroke="#222831" stroke-width="1.5"/><rect x="{pad + 4}" y="14" width="12" height="12" rx="3" fill="{accent}"/>',
          f'<text x="{pad + 26}" y="25" font-family="{MONO}" font-size="13" fill="{muted}">{escape(title)}</text>']
+    if tag:
+        e.append(f'<text x="{n(w - pad - 4)}" y="25" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing=".96" fill="{muted}">{escape(tag)}</text>')
     x, y = pad, bar + pad
     for p, ph in zip(panes, hs):
         good = p["side"] == "after"
@@ -702,8 +708,18 @@ def social_svg(skill: dict, prop: str, promise: str, cmd: str) -> str:
         e.append(f'<text x="{x0 + 2}" y="{n(y)}" font-family="{FAMILY}" font-size="30" font-weight="500" fill="#D4DAE2">{escape(l)}</text>')
         y += 40
     e.append(f'<text x="{x0 + 2}" y="{n(y + 26)}" font-family="{MONO}" font-size="{n(min(21, box / (len(cmd) + 2) / .602))}" fill="{c["soft"]}"><tspan fill="{accent}">$ </tspan>{escape(cmd)}</text>')
-    e.append(f'<text class="s" x="{x0 + 2}" y="{h - 34}" font-size="17" fill="{c["soft"]}">BHAWESH TIBREWAL  ·  FREE AND OPEN SOURCE</text></svg>')
+    e.append(f'<text class="s" x="{x0 + 2}" y="{h - 34}" font-size="17" fill="{c["soft"]}">{maker().upper()}  ·  FREE AND OPEN SOURCE</text></svg>')
     return "\n".join(e)
+
+
+def hub_social_svg(skills: list[dict], promise: str, cmd: str) -> str:
+    """The line-up header on the dark ground, with the promise and the install line under the name."""
+    head = hub_header_svg(skills, "dark")
+    c, w, h = THEME["dark"], 1280, 640
+    return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="{c["page"]}"/>',
+                      f'<g transform="translate(0,140)">{head}</g>',
+                      f'<text x="640" y="62" text-anchor="middle" font-family="{FAMILY}" font-size="32" font-weight="600" fill="#D4DAE2">{escape(promise)}</text>',
+                      f'<text x="640" y="108" text-anchor="middle" font-family="{MONO}" font-size="21" fill="{c["soft"]}">{escape(cmd)}</text></svg>'])
 
 
 # ---------- rendering ----------

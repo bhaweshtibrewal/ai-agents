@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Tests for tools/repo_face.py, face_spec.py and crew_face.py. Run: python3 -I tests/test_repo_face.py"""
+import json
+import pathlib
+import sys
+import tempfile
+
+HUB = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HUB / "tools"))
+import crew_face as cf  # noqa: E402
+import face_spec as fs  # noqa: E402
+import repo_face as rf  # noqa: E402
+
+OLD = "xtarvrse-" + "skills"
+README = f"""<div align="center">
+
+# X Agent: does x
+
+</div>
+
+**X Agent** does x. See [Install](#install).
+
+## What it does
+
+Things.
+
+## First run
+
+```bash
+## not a heading
+```
+
+## Install
+
+/plugin marketplace add {rf.OWNER}/{OLD}
+/plugin install x-agent@{OLD}
+
+## Odd one
+
+Kept.
+
+## Licence
+
+Apache.
+"""
+
+
+def test_rename():
+    out = rf.rename(README)
+    assert OLD not in out and f"add {rf.HUB_REPO}" in out and f"x-agent@{rf.MARKET}" in out
+
+
+def test_readme_keeps_everything():
+    old = rf.rename(README)
+    spec = {"agent": "x-agent", "promise": "It does x.", "demo": {"alt": "A run."}, "rows": []}
+    new = rf.readme(old, spec, {"title": "X Agent", "tagline": "Does x", "badges": [], "row_w": 470}, HUB)
+    assert rf.lost(old, new) == []
+    assert "## Quick install" in new and "<b>More</b>" in new and "<b>First run</b>" in new
+    assert rf.lost(old, new.replace("Kept.", "")) == ["text: Kept."]
+
+
+def test_props_are_pinned_and_distinct():
+    skills = cf.catalogue()
+    props = cf.assign_props(skills)
+    assert all(s.get("prop") for s in skills), "run tools/crew_face.py pin"
+    assert len({(s["area"], props[s["name"]]) for s in skills}) == len(skills)
+    more = cf.assign_props(skills + [{"name": "aaa-new-agent", "area": skills[0]["area"]}])
+    assert all(more[k] == v for k, v in props.items())
+
+
+def test_quotes_must_be_real():
+    text = fs.flat("- The **first** line\n  goes on.\n- `code` here")
+    assert fs.check_quote("The first line goes on.", text) is None
+    assert fs.check_quote("code here", text) is None
+    assert fs.check_quote("The first line stops.", text) and fs.check_quote("The first li", text)
+
+
+def test_runs_cannot_leave_the_copy():
+    with tempfile.TemporaryDirectory() as tmp:
+        base = pathlib.Path(tmp)
+        repo, folder, mark = base / "repo", base / "spec", pathlib.Path.home() / ".face-spec-test-marker"
+        repo.mkdir(), folder.mkdir()
+        spec = {"agent": "x", "cwd": "root", "runs": {"a": {"cmd": f"touch '{mark}'; echo $HOME | grep -c {pathlib.Path.home().name}"}, "b": {"cmd": "touch made && ls"}}}
+        got = fs.capture_once(spec, folder, repo)
+        assert got["b"]["out"] == ["made"] and not (repo / "made").exists()
+        if fs.sandbox(base, False):
+            assert not mark.exists()
+        assert got["a"]["exit"] == 1
+
+
+if __name__ == "__main__":
+    for name, fn in sorted((k, v) for k, v in globals().items() if k.startswith("test_")):
+        fn()
+        print("ok  ", name)

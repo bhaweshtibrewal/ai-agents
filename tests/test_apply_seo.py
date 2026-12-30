@@ -33,7 +33,7 @@ HAND_SECTION = ["## Field notes", "", "Hand-written: keep this line exactly.", "
 HAND_FAQ = ["### Does it send anything anywhere?", "", "No. It only reads local files."]
 README = "\n".join([
     "<p align=\"center\">banner</p>", "", f"# {TITLE}: AI draft reviewer", "", OLD_DEF, "", "[badges]", "",
-    "> **Part of Xtarvrse Skills**", "", "## Quick install", "", "```bash", f"npx skills add owner1/{NAME}", "```", "",
+    "> **Part of Bhawesh Tibrewal's AI Crew**", "", "## Quick install", "", "```bash", f"npx skills add owner1/{NAME}", "```", "",
     seo.QUICK_OLD, "", "## What it does", "", "1. Reads the draft.", "2. Writes the fix list.", "",
     *HAND_SECTION, "", "## FAQ", "", f"### What is {TITLE}?", "", "A reviewer.", "",
     f"### Does {TITLE} work outside Claude Code?", "", "Old answer.", "", *HAND_FAQ, "",
@@ -210,7 +210,7 @@ def test_claude_code_route_adds_the_marketplace_first() -> None:
     run(repo, cat)
     text = (repo / "README.md").read_text(encoding="utf-8")
     row = next(x for x in text.split("\n") if x.startswith("| Claude Code |"))
-    assert row.index("/plugin marketplace add") < row.index(f"/plugin install {NAME}@xtarvrse-skills")
+    assert row.index("/plugin marketplace add") < row.index(f"/plugin install {NAME}@bhaweshtibrewal")
 
 
 def test_operating_mode_is_skipped() -> None:

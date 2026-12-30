@@ -28,7 +28,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GH = "https://github.com/"
-HUB_REPO = "bhaweshtibrewal/xtarvrse-skills"
+HUB_REPO = "bhaweshtibrewal/ai-agents"
 RAW = "https://raw.githubusercontent.com/{repo}/main/assets/social-preview.png"
 LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
 MAKER_NAME = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))["maker"]["name"]
@@ -942,7 +942,7 @@ def install_box(m: dict) -> str:
     """The install lines as tabs, one per tool family. Every line is taken from the member's own README."""
     secs, name = m["secs"], m["name"]
     tabs = [("npx" if m["install"].startswith("npx") else "Claude Code", "Install in one line", m["install"])]
-    line = f"/plugin install {name}@xtarvrse-skills"
+    line = f"/plugin install {name}@bhaweshtibrewal"
     if line in secs.get("Install", "") and line not in m["install"]:
         tabs.append(("Claude Code", "Add the crew marketplace, then install this agent",
                      f"/plugin marketplace add {HUB_REPO}\n{line}"))
@@ -1098,7 +1098,7 @@ def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
             '<section class="get" aria-label="Get the crew"><div class="box" id="install"><h2>Add the whole crew to Claude Code</h2>'
             f'{cmd(f"/plugin marketplace add {HUB_REPO}")}'
             '<p class="label" style="margin-top:14px">Then install any member by name</p>'
-            f'{cmd("/plugin install <name>@xtarvrse-skills")}</div>',
+            f'{cmd("/plugin install <name>@bhaweshtibrewal")}</div>',
             '<div class="box chat" id="any-chat"><h2>Use it in any AI chat</h2>'
             f'<p class="hint">{CHAT_HOW}</p>{cmd(f"Read {BASE}{area}/ and pick the right agent for my task.", wrap=True)}</div>',
             "</section>",
@@ -1139,7 +1139,7 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
             f"View the hub on GitHub</a></div>",
             '<div class="ways" id="install">'
             f'<div><p class="label">Add the whole crew to Claude Code</p>{cmd(f"/plugin marketplace add {HUB_REPO}")}</div>'
-            f'<div><p class="label">Then install any agent by name</p>{cmd("/plugin install launch-video-agent@xtarvrse-skills")}</div>'
+            f'<div><p class="label">Then install any agent by name</p>{cmd("/plugin install launch-video-agent@bhaweshtibrewal")}</div>'
             f'<div id="any-chat"><p class="label">Use it in any AI chat</p><p class="hint">{CHAT_HOW}</p>'
             f'{cmd(chat_prompt(), wrap=True)}</div></div>',
             "</div></section>",

@@ -1,23 +1,25 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="The AI Crew: 115 free, open-source AI agents, each one the lead for its own job." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="The AI Crew: 115 AI agents, one character for each department." width="100%">
 </picture>
 
-# Xtarvrse Skills: free AI agent skills for Claude, ChatGPT and Gemini
+# The AI Crew: free AI agent skills for Claude, ChatGPT and Gemini
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![crew: 115 AI agents](https://img.shields.io/badge/crew-115%20AI%20agents-E8B25B?style=flat-square)](#the-crew) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](#the-crew) [![Claude Code: marketplace](https://img.shields.io/badge/Claude%20Code-marketplace-D97757?style=flat-square&logo=claude&logoColor=white)](.claude-plugin/marketplace.json) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/xtarvrse-skills/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/xtarvrse-skills/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/xtarvrse-skills?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/xtarvrse-skills/stargazers)
+<h3>115 AI agents, each one the lead for its own job.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: 115 AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#install-everything) · [MCP](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew) · [Which agents](#which-ai-agents-can-use-these-skills) · [The crew](#the-crew) · [Is it safe?](#is-it-safe) · [Make your own](#make-your-own) · [FAQ](#faq) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run in the hub: the crew counted by department from the catalogue." width="100%"></picture></p>
 
 </div>
 
-**Xtarvrse Skills** is a free, open-source crew of 115 AI agents, each one the lead for its own job. 114 are AI agent skills with a job
+**The AI Crew** is a free, open-source crew of 115 AI agents, each one the lead for its own job. 114 are AI agent skills with a job
 title each (Copy Editor, QA Lead, Head of SEO and many more). Frontier Mode is the operating mode any agent can run
 in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
@@ -25,9 +27,35 @@ also works as a ChatGPT or Gemini skill on the plans that have skills, and in Co
 agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
 whole crew by department and installs it in Claude Code in one line.
 
+## What you get
+
+<h3>Every file pinned and hashed</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Every file pinned and hashed: a captured run" width="470">
+
+The manifest pins each agent to a commit and a hash, so what you install is what was checked.
+
+<br clear="all">
+
+<h3>Make your own agent</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Make your own agent: a captured run" width="470">
+
+One command scaffolds a new agent repo from the same template the crew uses, lint included.
+
+<br clear="all">
+
+<h3>One MCP server for the whole crew</h3>
+
+<img align="right" src="assets/row-3.svg" alt="One MCP server for the whole crew: a captured run" width="470">
+
+Load all 115 agents, or only the ones you name, into any MCP client. It runs on your own machine.
+
+<br clear="all">
+
 ## Install everything
 
-One line in your terminal adds the Xtarvrse marketplace to Claude Code and installs every live skill that only
+One line in your terminal adds the crew marketplace to Claude Code and installs every live skill that only
 adds instructions. A skill that also changes how your agent behaves (hooks, standing habits) is listed under the
 line with a note and is never installed by it:
 
@@ -44,11 +72,37 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 Or pick skills one at a time from inside a Claude Code session:
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install launch-video-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install launch-video-agent@bhaweshtibrewal
 ```
 
 Run `/plugin` to browse the marketplace. New skills show up there as they go live.
+
+## Is it safe?
+
+Skills are plain text that your agent follows. Read a skill before you install it, the same way you would read a
+script before you run it. Every live skill passes the same gate before release: a lint for leaks and house style,
+a secret scan, a validation run and one independent review. Skills that ship hooks also ship tests for those
+hooks. Coming-soon skills have not been through the gate yet. See `SECURITY.md` to report a problem.
+
+<details>
+<summary><b>The crew: all 115 AI agents by department</b></summary>
+
+## The crew
+
+Every crew member is an AI agent skill with one job, grouped by department below: Claude skills, ChatGPT skills and
+Gemini skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
+legal and people work. Each name links to its own repo.
+
+{{skills}}
+
+This README is built from `tools/readme-template.md` and `catalog/skills.json`. Do not edit it by hand: change those two
+files and run `python3 tools/build_readme.py`.
+
+</details>
+
+<details>
+<summary><b>Which AI agents can use these skills and official releases</b></summary>
 
 ## Which AI agents can use these skills?
 
@@ -82,16 +136,10 @@ names its source repo, publisher and licence in its front matter. It also ends w
 from anywhere else is not an official release: read it before you trust it. Forks are welcome under Apache-2.0, but
 the Xtarvrse name and logo are not covered by the licence (see `TRADEMARK.md`).
 
-## The crew
+</details>
 
-Every crew member is an AI agent skill with one job, grouped by department below: Claude skills, ChatGPT skills and
-Gemini skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
-legal and people work. Each name links to its own repo.
-
-{{skills}}
-
-This README is built from `tools/readme-template.md` and `catalog/skills.json`. Do not edit it by hand: change those two
-files and run `python3 tools/build_readme.py`.
+<details>
+<summary><b>Other ways to install</b></summary>
 
 ## Other ways to install
 
@@ -110,12 +158,10 @@ Every skill repo also works on its own.
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
-## Is it safe?
+</details>
 
-Skills are plain text that your agent follows. Read a skill before you install it, the same way you would read a
-script before you run it. Every live skill passes the same gate before release: a lint for leaks and house style,
-a secret scan, a validation run and one independent review. Skills that ship hooks also ship tests for those
-hooks. Coming-soon skills have not been through the gate yet. See `SECURITY.md` to report a problem.
+<details>
+<summary><b>Make your own, repo layout and the manifest</b></summary>
 
 ## Make your own
 
@@ -167,14 +213,19 @@ paths, sizes and bundle hashes. To check a bundle yourself from a skill repo at 
 find skills/<name> -type f -name '*.md' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
 ```
 
-The GitHub repo for this hub must be named exactly `xtarvrse-skills` (so `bhaweshtibrewal/xtarvrse-skills`). The catalogue's `hub` field,
+The GitHub repo for this hub must be named exactly `ai-agents` (so `bhaweshtibrewal/ai-agents`). The catalogue's `hub` field,
 the marketplace add command and every skill repo's link back all point there; under any other name they break.
+
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
 
 ## FAQ
 
-### What is Xtarvrse Skills?
+### What is The AI Crew?
 
-Xtarvrse Skills is a free, open-source crew of 115 AI agents, each one the lead for its own job: 114 agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
+The AI Crew is a free, open-source crew of 115 AI agents, each one the lead for its own job: 114 agent skills with a job title each, plus Frontier Mode, the operating mode any agent can run in. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 
@@ -185,7 +236,7 @@ matches the skill's description. It can carry reference files and templates that
 
 ### How are all the skills installed at once?
 
-Run the one line under [Install everything](#install-everything). It adds the Xtarvrse marketplace to Claude Code
+Run the one line under [Install everything](#install-everything). It adds the crew marketplace to Claude Code
 and installs every live skill that only adds instructions. Skills that also add hooks are listed under that line
 with a note and are installed one by one.
 
@@ -215,6 +266,8 @@ start the agent on a local model, for example with `ollama launch opencode`.
 ### Are the skills free?
 
 Yes. Every skill is licensed under Apache-2.0.
+
+</details>
 
 ## Star the hub
 

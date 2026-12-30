@@ -24,6 +24,7 @@ import tempfile
 HUB = pathlib.Path(__file__).resolve().parents[1]
 PARENT = HUB.parent
 OUTSIDE = {"frontier-mode", "launch-video-agent"}  # these two live beside workers/, not inside it
+HUB_NAME = "ai-agents"  # the hub has a spec too: no description, its own README template
 DEMO_COLS, ROW_COLS = 84, 50
 DEMO_MAX, ROW_MAX = 24, 13  # drawn lines, the command and the exit line included
 SAFE_PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -38,6 +39,8 @@ RUN = {"cmd", "pre", "exit", "varies", "network", "cwd"}
 def repo_of(agent: str) -> pathlib.Path:
     """The local checkout of an agent (CREW_WORKERS overrides the folder)."""
     base = pathlib.Path(os.environ.get("CREW_WORKERS", PARENT / "workers"))
+    if agent == HUB_NAME:
+        return HUB
     return (PARENT / agent) if agent in OUTSIDE else (base / agent)
 
 
@@ -149,7 +152,8 @@ def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[s
     if "works" in spec:
         style("works", spec["works"], 110, True, errs)
     d = spec.get("description")
-    style("description", d, 900, True, errs)
+    if agent != HUB_NAME:
+        style("description", d, 900, True, errs)
     if isinstance(d, str):
         if not d.startswith("Use when "):
             errs.append('description: must start with "Use when "')

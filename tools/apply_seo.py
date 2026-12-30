@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the Xtarvrse Skills repo design and search skin to a skill repo, new or already built.
+"""Apply the Bhawesh Tibrewal's AI Crew repo design and search skin to a skill repo, new or already built.
 
 Usage:
     python3 tools/apply_seo.py REPO [REPO ...] [--catalog FILE ...] [--only PARTS] [--date YYYY-MM-DD]
@@ -77,7 +77,7 @@ HUB = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = HUB / "templates" / "skill-repo"
 # The hub repo. Its owner is the default owner of every skill repo; a catalogue entry can name another with
 # "owner" (or through its "repo" value). The maker's name comes from the catalogue's "maker" object.
-HUB_REPO = "bhaweshtibrewal/xtarvrse-skills"
+HUB_REPO = "bhaweshtibrewal/ai-agents"
 DEFAULT_OWNER = HUB_REPO.split("/")[0]
 HUB_URL = f"https://github.com/{HUB_REPO}"
 OWNER_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}")
@@ -385,7 +385,7 @@ def use_it_with(v: dict) -> str:
     name, owner, title = v["name"], v["owner"], v["title"]
     folder = f"skills/{name}/"
     rows = [
-        ("Claude Code", f"Run `/plugin marketplace add {HUB_REPO}` then `/plugin install {name}@xtarvrse-skills` or copy `{folder}` into `~/.claude/skills/`", "claude_code", "Skills"),
+        ("Claude Code", f"Run `/plugin marketplace add {HUB_REPO}` then `/plugin install {name}@bhaweshtibrewal` or copy `{folder}` into `~/.claude/skills/`", "claude_code", "Skills"),
         ("Claude apps (web, desktop, mobile)", f"Zip `{folder}` and upload it as a skill, with code execution on", "claude_apps", "Using skills"),
         ("Claude API", "Upload the folder with the Skills API (`/v1/skills`)", "claude_api", "Agent Skills"),
         ("ChatGPT (Business, Enterprise, Healthcare and Edu)", "Skills, then Add, then Upload from your computer", "chatgpt", "Skills in ChatGPT"),
@@ -440,7 +440,7 @@ def seo_faq(v: dict) -> list[tuple[str, str]]:
     return [
         (f"Is {title} a Claude skill?",
          f"Yes. {title} is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude "
-         "API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace."),
+         "API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace."),
         (f"Does {title} work with ChatGPT and Gemini?",
          "Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app "
          "(web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On a ChatGPT plan "
@@ -471,7 +471,7 @@ def wrap(text: str, width: int, lines: int) -> list[str]:
 
 
 def banner_svg(kind: str, theme: str, title: str, tagline: str, cmd: str, slug: str, scale: int = 1,
-               wordmark: str = "Xtarvrse Skills") -> str:
+               wordmark: str = "Bhawesh Tibrewal's AI Crew") -> str:
     """kind: social (1280x640) or banner (1280x320). Flat, one sans, no gradient and no edge stripe."""
     c = THEMES[theme]
     w, h = (1280, 640) if kind == "social" else (1280, 320)
@@ -566,7 +566,7 @@ def write_banners(v: dict, png: bool) -> tuple[str, str]:
 
 
 def banner_set(assets: pathlib.Path, name: str, title: str, tagline: str, cmd: str, slug: str, png: bool,
-               wordmark: str = "Xtarvrse Skills") -> tuple[str, str]:
+               wordmark: str = "Bhawesh Tibrewal's AI Crew") -> tuple[str, str]:
     assets.mkdir(parents=True, exist_ok=True)
     v = {"name": name}
     used, ext = "none", "svg"
@@ -651,7 +651,7 @@ def text_blocks(v: dict, banner_ext: str) -> dict[str, str]:
     not_for = entry.get("not_for") or []
     not_section = (f"## What {title} does not do\n\n" + "\n".join(f"- {x}" for x in not_for)) if not_for else ""
     faq = [
-        (f"What is {title}?", f"{title} is a free, open-source AI agent skill published as part of Xtarvrse Skills. {as_sentence(v['short'])}"),
+        (f"What is {title}?", f"{title} is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. {as_sentence(v['short'])}"),
         (f"How is {title} installed?", f"Run `{v['install_cmd']}`. The other routes are under [Install](#install): the Claude Code plugin marketplace, a manual copy or `AGENTS.md`."),
     ]
     if v.get("crew", True):
@@ -995,7 +995,7 @@ def main() -> int:
     ap.add_argument("--tagline")
     ap.add_argument("--cmd")
     ap.add_argument("--slug")
-    ap.add_argument("--wordmark", default="Xtarvrse Skills")
+    ap.add_argument("--wordmark", default="Bhawesh Tibrewal's AI Crew")
     args = ap.parse_args()
     if args.banner_only:
         if not (args.title and args.tagline and args.cmd and args.slug):

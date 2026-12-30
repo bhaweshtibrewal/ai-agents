@@ -1,9 +1,9 @@
 {
-  "name": "xtarvrse-skills",
+  "name": "bhaweshtibrewal",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
-  "description": "Xtarvrse Skills: a free, open-source AI crew. Each crew member is a skill with a job title in its own repo, and Frontier Mode is the operating mode the crew runs in.",
+  "description": "The AI Crew: a free, open-source AI crew. Each crew member is a skill with a job title in its own repo, and Frontier Mode is the operating mode the crew runs in.",
   "plugins": [
     {
       "name": "frontier-mode",

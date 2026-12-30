@@ -3,6 +3,7 @@
 
     python3 tools/repo_face.py build --specs DIR --out BUILD [--only a,b] [--date YYYY-MM-DD]
     python3 tools/repo_face.py render --out BUILD [--only a,b]          # GitHub-rendered shots at 1012 and 390 px
+    python3 tools/repo_face.py hub --specs DIR                          # this hub's own pictures, from DIR/ai-agents
     python3 tools/repo_face.py apply --out BUILD [--only a,b]           # copy the built files into the local checkout
 
 build never touches a checkout. For each agent it writes BUILD/<agent>/repo (every file of the next commit),
@@ -34,12 +35,12 @@ import face_spec as fs  # noqa: E402
 HUB = pathlib.Path(__file__).resolve().parents[1]
 CAT = json.loads((HUB / "catalog/skills.json").read_text(encoding="utf-8"))
 MAKER = CAT["maker"]["name"]
-OWNER, HUB_NAME, MARKET = "bhaweshtibrewal", "ai-agents", "bhaweshtibrewal"
+(OWNER, HUB_NAME), MARKET = CAT["hub"].split("/"), CAT["marketplace"]
 OLD_HUB, OLD_BRAND = "xtarvrse-" + "skills", "Xtarvrse " + "Skills"
-HUB_REPO = f"{OWNER}/{HUB_NAME}"
+HUB_REPO = CAT["hub"]
 HUB_URL = f"https://github.com/{HUB_REPO}"
 SITE_URL = f"https://{OWNER}.com/ai-agents/"
-NPM_URL = "https://www.npmjs.com/package/bhaweshtibrewal-crew"
+NPM_URL = f"https://www.npmjs.com/package/{OWNER}-crew"
 CREW = f"{MAKER}'s AI Crew"
 WORKS = "Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot."
 CREW_N = len(CAT["skills"])
@@ -191,6 +192,16 @@ def repeat_runs(spec: dict, folder: pathlib.Path, slug: str) -> list[str]:
     return fold("Repeat the runs on this page", out + ["```", ""])
 
 
+def rows_block(spec: dict, width: int) -> list[str]:
+    """Title, picture on the right, sentence. On a phone the picture takes the full width and the words follow it."""
+    o = []
+    for i, r in enumerate(spec["rows"]):
+        kind = "a captured run" if r.get("runs") else "quoted from the worked example"
+        o += [f"<h3>{escape(r['title'])}</h3>", "", f'<img align="right" src="assets/row-{i + 1}.svg" alt={quoteattr(r["title"] + ": " + kind)} width="{width}">', "",
+              r["sentence"], "", '<br clear="all">', ""]
+    return o
+
+
 def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
     name, slug = spec["agent"], f"{OWNER}/{spec['agent']}"
     header, lead, secs = sections(old)
@@ -209,10 +220,7 @@ def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
         used.add(h)
         return [f"## {h}", "", by[h], ""]
     o += ["## What it does", ""]
-    for i, r in enumerate(spec["rows"]):
-        kind = "a captured run" if r.get("runs") else "quoted from the worked example"
-        o += [f"<h3>{escape(r['title'])}</h3>", "", f'<img align="right" src="assets/row-{i + 1}.svg" alt={quoteattr(r["title"] + ": " + kind)} width="{meta["row_w"]}">', "",
-              r["sentence"], "", '<br clear="all">', ""]
+    o += rows_block(spec, meta["row_w"])
     if "What it does" in by:
         used.add("What it does")
         o += fold("Everything it does, in full", [by["What it does"], ""])
@@ -253,6 +261,12 @@ def kind_fits(agent: str, script: str) -> bool:
     return len(agent) + len(script) <= 40
 
 
+def invented(source: pathlib.Path) -> bool:
+    """True when the quoted file, or the brief beside it, says its example is made up. The picture then says so too."""
+    heads = [p.read_text(encoding="utf-8")[:600] for p in (source, source.parent / "brief.md") if p.is_file()]
+    return any(re.search(r"\b(invented|fictional|made[- ]up)\b", h, re.I) for h in heads)
+
+
 def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, accent: str):
     def steps(items):
         return [{"cmd": runs[k]["cmd"], "out": runs[k]["out"], "exit": runs[k]["exit"], "note": note} for k, note in
@@ -274,7 +288,8 @@ def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, a
                 ba, b = block["before_after"], fs.BA[kind]
                 raw = (repo / ba["source"]).read_text(encoding="utf-8")
                 panes = [{"side": s, "label": ba[s]["label"], "entries": fs.ba_lines(ba[s], kind, raw)} for s in ("before", "after") if ba.get(s)]
-                svg = cf.before_after_svg(panes, "quoted from " + "/".join(pathlib.Path(ba["source"]).parts[-2:]), accent, b["pane"], b["size"], stacked, foot)
+                svg = cf.before_after_svg(panes, "quoted from " + "/".join(pathlib.Path(ba["source"]).parts[-2:]), accent, b["pane"], b["size"], stacked, foot,
+                                          "INVENTED" if invented(repo / ba["source"]) else "")
             (assets / f"{stem}{'-static' if still else ''}.svg").write_text(svg, encoding="utf-8")
     draw(spec["demo"], "demo", fs.DEMO_COLS, 15.0, "demo", False)
     draw(spec["demo"], "demo-phone", PHONE_COLS, 14.0, "row", True)
@@ -292,7 +307,7 @@ def gates(name: str, repo: pathlib.Path, old: str, runs: dict) -> dict:
     texts = {p.relative_to(repo).as_posix(): p.read_text(encoding="utf-8") for p in tree if p.suffix in TEXT | {".svg", ".csv"} and p.name != "LICENSE"}
     g["long dash"] = [k for k, t in texts.items() if chr(0x2014) in t]
     g["old names"] = [k for k, t in texts.items() if k != "CHANGELOG.md" and re.search(rf"{OLD_HUB}|{OLD_BRAND}|Xtarvrse marketplace", t)]
-    g["machine path"] = [k for k, t in texts.items() if k.endswith((".svg", ".csv")) and re.search(r"/Users/|/home/|/private/tmp", t)]
+    g["machine path"] = [k for k, t in texts.items() if k.endswith((".svg", ".csv")) and re.search("/" + "Users/|/" + "home/|/private/tmp", t)]
     want = {f"/plugin marketplace add {HUB_REPO}", f"/plugin install {name}@{MARKET}"} if name != "frontier-mode" else set()
     g["install lines"] = [w for w in want if w not in new]
     g["links"] = [u for u in re.findall(r'(?:src|srcset|href)="([^"#]+)"', new) if not u.startswith("http") and not (repo / u).exists()]
@@ -322,6 +337,32 @@ def captured_text(svg: pathlib.Path) -> list[str]:
 
 
 # ---------- build, render, apply ----------
+
+def write_badges(assets: pathlib.Path, badges: list, area: str):
+    for stem, label, value, _ in badges:
+        for theme in ("dark", "light"):
+            (assets / f"badge-{stem}-{theme}.svg").write_text(cf.badge_svg(label, value, area, theme), encoding="utf-8")
+
+
+def hub(folder: pathlib.Path) -> dict:
+    """The hub's pictures. Its README comes from tools/readme-template.md through build_readme.py."""
+    folder, assets = folder.resolve(), HUB / "assets"
+    spec = json.loads((folder / "spec.json").read_text(encoding="utf-8"))
+    errs = fs.check_static(spec, folder, HUB)
+    e2, runs = fs.check_runs(spec, folder, HUB) if not errs else ([], {})
+    if errs + e2:
+        return {"spec": errs + e2}
+    cf.measure()
+    cf.write_header("hub", assets)
+    cf.svg_to_png(cf.hub_social_svg(cf.catalogue(), spec["promise"], f"/plugin marketplace add {HUB_REPO}"), assets / "social-preview.png", 1280, 640, 1.0, cf.THEME["dark"]["page"])
+    write_badges(assets, [("licence", "LICENCE", "APACHE-2.0", ""), ("crew", "CREW", f"{CREW_N} AI AGENTS", ""), ("mcp", "MCP", "ON NPM", ""), ("site", "WEBSITE", f"{OWNER}.com".upper(), "")], "marketing")
+    pictures(spec, runs, HUB, assets, cf.AREA["marketing"])
+    for p in [*assets.glob("*-static.svg"), *assets.glob("banner-*"), assets / "social-preview.svg"]:
+        p.unlink(missing_ok=True)
+    text = (HUB / "README.md").read_text(encoding="utf-8")
+    return {"promise": [] if escape(spec["promise"]) in text else ["the README does not carry the promise line of the spec"],
+            "links": [u for u in re.findall(r'(?:src|srcset)="([^"#]+)"', text) if not (HUB / u).exists()],
+            "rows": [r["title"] for r in spec["rows"] if escape(r["title"]) not in text]}
 
 def head(repo: pathlib.Path) -> str:
     return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -363,9 +404,7 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str) -> dict:
     home = f"{SITE_URL}{name}/"
     badges = [("licence", "LICENCE", "APACHE-2.0", "LICENSE"), ("version", "VERSION", version, "CHANGELOG.md"),
               ("mcp", "MCP", "ON NPM", NPM_URL), ("site", "WEBSITE", f"{OWNER}.com".upper(), home)]
-    for stem, label, value, _ in badges:
-        for theme in ("dark", "light"):
-            (assets / f"badge-{stem}-{theme}.svg").write_text(cf.badge_svg(label, value, skill["area"], theme), encoding="utf-8")
+    write_badges(assets, badges, skill["area"])
     pictures(spec, runs, src, assets, cf.AREA[skill["area"]])
     meta = {"title": skill["title"], "tagline": skill["tagline"], "badges": badges, "row_w": 470}
     (repo / "README.md").write_text(readme(rename(old), spec, meta, folder), encoding="utf-8")
@@ -441,17 +480,25 @@ def apply(name: str, out: pathlib.Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["build", "render", "apply"])
+    ap.add_argument("action", choices=["build", "render", "apply", "hub"])
     ap.add_argument("--specs", type=pathlib.Path)
-    ap.add_argument("--out", type=pathlib.Path, required=True)
+    ap.add_argument("--out", type=pathlib.Path)
     ap.add_argument("--only", default="")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
     a = ap.parse_args()
+    if a.action == "hub":
+        if not a.specs:
+            ap.error("hub needs --specs")
+        fails = {k: v for k, v in hub(a.specs / HUB_NAME).items() if v}
+        print("hub:", fails or "pictures written")
+        return 1 if fails else 0
+    if not a.out:
+        ap.error("give --out")
     only, out = [x for x in a.only.split(",") if x], a.out.resolve()
     if a.action == "build" and not a.specs:
         ap.error("build needs --specs")
     root = a.specs if a.action == "build" else out
-    names = only or sorted(p.name for p in root.iterdir() if (p / ("spec.json" if a.action == "build" else "gates.json")).is_file())
+    names = only or sorted(p.name for p in root.iterdir() if (p / ("spec.json" if a.action == "build" else "gates.json")).is_file() and p.name != fs.HUB_NAME)
     bad = 0
     for name in names:
         if a.action == "build":

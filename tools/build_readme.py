@@ -221,7 +221,7 @@ def market_json(data: dict) -> str:
     maker = data.get("maker") if isinstance(data.get("maker"), dict) else {}
     if maker.get("name"):
         current["owner"] = {"name": maker["name"]}
-    current["description"] = ("Xtarvrse Skills: a free, open-source AI crew. Each crew member is a skill with a job title in its "
+    current["description"] = ("The AI Crew: a free, open-source AI crew. Each crew member is a skill with a job title in its "
                               "own repo, and Frontier Mode is the operating mode the crew runs in.")
     refs = manifest_refs(data)
     current["plugins"] = [

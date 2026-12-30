@@ -4,4 +4,4 @@ All notable changes to {{title}} are listed here. Versions follow semantic versi
 
 ## v0.1.0
 
-- First draft, scaffolded from the Xtarvrse Skills template.
+- First draft, scaffolded from the Bhawesh Tibrewal's AI Crew template.

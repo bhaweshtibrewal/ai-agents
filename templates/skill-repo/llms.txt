@@ -2,7 +2,7 @@
 
 > {{seo_description}}
 
-{{title}} is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+{{title}} is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by {{maker}}. Source: https://github.com/{{owner}}/{{name}}. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
 Licence: Apache-2.0. Version: {{version}}. The skill file is the source of truth for the workflow.

@@ -160,7 +160,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/build-machine-steward-agent",
-        "sha": "b14f9fd2243462afa9331530fe42ba4efc0afeb3"
+        "sha": "c70589184580ef4640e549d2fa72c3fbef10e508"
       },
       "description": "Owns a cleanup sweep that plans a dry run unless told to apply and moves project files to the trash, never deletes them, with safety checks before every removal.",
       "category": "operations"
@@ -440,7 +440,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/design-lead-agent",
-        "sha": "9403c3b0acd8f193d3d88037be00c8586859d36e"
+        "sha": "30c212494465e3aa03f44bff190a66becb7ab434"
       },
       "description": "Owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships.",
       "category": "design"
@@ -460,7 +460,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/developer-relations-lead-agent",
-        "sha": "bef5c14aa329f74c3d5057411bf1666d8c12eed7"
+        "sha": "fd1eb949d21abfd0beaec5096be202bf066d6f3c"
       },
       "description": "Owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the quickstarts, the technical truth of every command in the docs, listing accuracy, developer questions turned into docs fixes and fact sheets for developer communities.",
       "category": "marketing"
@@ -710,7 +710,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/market-research-analyst-agent",
-        "sha": "ab1de11f8c41e12bae1954afa636024b2b352651"
+        "sha": "07504fca3e884d5047f335070516558f627f3fa0"
       },
       "description": "Answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output and keeps a dated competitor register.",
       "category": "product"
@@ -730,7 +730,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/open-source-program-manager-agent",
-        "sha": "91f274827d41fe15d32df6b8e0aa7da97f962aee"
+        "sha": "b6de743c7e64e10cee0742443322596da7a4c13e"
       },
       "description": "Takes internal skills, tools and code to public repos safely: proves what is yours versus third-party, flags non-commercial and no-licence material, rewrites fresh instead of sanitizing, runs a leak grep, a secret scan and one independent review, then ships each repo with licence, notice, citation, llms.txt, topics and catalogue entry.",
       "category": "engineering"
@@ -860,7 +860,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/qa-lead-agent",
-        "sha": "610a3b7eace91d235a0cc91161a76d5604c92375"
+        "sha": "d8b9cab386daf6163606a208b464c251f51a944e"
       },
       "description": "Turns each feature's acceptance criteria into a proof plan, sizes proof by risk (money, sign-in, data loss, public pages), judges evidence clause by clause as VERIFIED, PARTIAL or FAILED, ranks bugs as Blocker, Major or Minor, designs release gates you can trust (prove each gate red once, check the deployed product) and keeps a flaky-test register.",
       "category": "engineering"
@@ -940,7 +940,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/security-engineer-agent",
-        "sha": "611463bc53be94b1e69ce50a4327e35f5627951b"
+        "sha": "61e437947d3cc536f9fdbf481a18540c499c0e5f"
       },
       "description": "Reads a diff line by line for who can reach what, writes probe tests that fail before a fix and pass after, checks database grants and row security on a throwaway Postgres, works dependency alerts with scoped upgrades, runs read-only exposure and header checks and scans for secret-shaped strings with masked output.",
       "category": "security"
@@ -953,6 +953,16 @@
         "sha": "0633faf49ea8e52169285cb8fd704eeb19625d66"
       },
       "description": "Plans and judges security reviews of code changes that touch auth, access control, database grants, webhooks, uploads, payments, headers or dependencies. It returns a severity-rated verdict with a clear safe-to-merge line.",
+      "category": "security"
+    },
+    {
+      "name": "supply-chain-security-analyst-agent",
+      "source": {
+        "source": "github",
+        "repo": "bhaweshtibrewal/supply-chain-security-analyst-agent",
+        "sha": "5698db8b5b3d20c904c84c5f2e83ceff25a1962e"
+      },
+      "description": "Checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files and the published advisories, verifies signatures, looks inside without running anything and gives one verdict with what was not checked.",
       "category": "security"
     },
     {
@@ -1070,7 +1080,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/token-usage-analyst-agent",
-        "sha": "f2d7ffb4fbb259fb0bc0f4ab5159749ee8838da5"
+        "sha": "7695cd22978221e140d766ad43a6aab2d27baf6e"
       },
       "description": "Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools.",
       "category": "operations"

@@ -8525,6 +8525,92 @@ We are adding file uploads next sprint. What security work happens before any co
 <details>
 <summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
+## Supply Chain Security Analyst Agent
+
+Page: https://bhaweshtibrewal.com/ai-agents/supply-chain-security-analyst-agent/
+
+Repo: https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent
+
+Checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files and the published advisories, verifies signatures, looks inside without running anything and gives one verdict with what was not checked.
+
+Install:
+
+```
+npx skills add bhaweshtibrewal/supply-chain-security-analyst-agent
+```
+
+### What it does
+
+<h3>It reads and never runs</h3>
+
+<img align="right" src="assets/row-1.svg" alt="It reads and never runs: a captured run" width="470">
+
+It lists the lines to open, with file and line number, without running anything in the folder.
+
+<br clear="all">
+
+<h3>A scan that skipped things is caught</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A scan that skipped things is caught: a captured run" width="470">
+
+It compares what exists with what was checked, so anything the scan never reached shows up by name.
+
+<br clear="all">
+
+<h3>One verdict, with limits</h3>
+
+<img align="right" src="assets/row-3.svg" alt="One verdict, with limits: quoted from the worked example" width="470">
+
+Each item ends as use, use with limits, wait or no, with the reason in a line or two.
+
+<br clear="all">
+
+**What it won't do:** alerts on dependencies inside your own code (use the [Security Engineer Agent](https://github.com/bhaweshtibrewal/security-engineer-agent)) or legal sign-off (use the [Head of Legal Agent](https://github.com/bhaweshtibrewal/head-of-legal-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+It works through eight steps for each item: prove the source, read the licence on the repo and the files, read the advisories,
+check signatures, look inside without running it, judge the access it asks for, run it once in a container and give one
+verdict. For tools you already have, it checks them against a list and shows what was not checked.
+
+You get a one-page verdict card per item: use, use with limits, wait or no, with the install line and the removal line.
+
+Two read-only scripts come with it. `folder_look.py` lists the lines to open in a folder and what it could not read. `coverage_check.py`
+shows what a scan missed.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent
+cd supply-chain-security-analyst-agent/examples
+python3 ../skills/supply-chain-security-analyst-agent/scripts/folder_look.py tools/tool-a/
+python3 ../skills/supply-chain-security-analyst-agent/scripts/folder_look.py tools/tool-b/
+python3 ../skills/supply-chain-security-analyst-agent/scripts/folder_look.py tools/tool-a/ | head -3
+python3 ../skills/supply-chain-security-analyst-agent/scripts/coverage_check.py --expected tools/ --reports reports/
+```
+
+</details>
+
+### Example prompts
+
+```text
+Check this tool before I install it: <link>. I want it for product demos on my laptop.
+
+Look through my agent skills folder. Tell me which ones are a real problem and what you did not check.
+```
+
+</details>
+
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+
 ## SEO Implementation Engineer Agent
 
 Page: https://bhaweshtibrewal.com/ai-agents/seo-implementation-engineer-agent/

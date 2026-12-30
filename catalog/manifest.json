@@ -595,15 +595,15 @@
     {
       "name": "build-machine-steward-agent",
       "repo": "bhaweshtibrewal/build-machine-steward-agent",
-      "version": "0.2.0",
-      "ref": "b14f9fd2243462afa9331530fe42ba4efc0afeb3",
+      "version": "0.3.0",
+      "ref": "c70589184580ef4640e549d2fa72c3fbef10e508",
       "kind": "instructions",
-      "bundle_sha256": "93a755dea2990439d1adb897c9188d7e48b2ef426ad515371aae92ec345fc4fa",
+      "bundle_sha256": "a837ebebb7d41eb26a9023149fb24381af0f1c9c8cea639f02cde54d75fe37fc",
       "files": [
         {
           "path": "skills/build-machine-steward-agent/SKILL.md",
-          "sha256": "5e38d9c5889637bb169425ab3703e7046d70e70ed8e6efc471d115bb6a090d14",
-          "bytes": 13861
+          "sha256": "f5787e61d2735aed84012a4f392b799b668fe6278dd020d54593f984c377d5d2",
+          "bytes": 14100
         },
         {
           "path": "skills/build-machine-steward-agent/references/archive-and-backup.md",
@@ -619,6 +619,11 @@
           "path": "skills/build-machine-steward-agent/references/fake-tree-test.md",
           "sha256": "fee53947df19c94e711b4dff3a0a7406e222fc22eddd1026d87d4ef13a59d866",
           "bytes": 1046
+        },
+        {
+          "path": "skills/build-machine-steward-agent/references/parking-tools.md",
+          "sha256": "6078ab1d157b457cbe3c0af5783a9be846e6f90f45bd1914f3728046a98fd94a",
+          "bytes": 1420
         },
         {
           "path": "skills/build-machine-steward-agent/references/shell-traps.md",
@@ -1790,15 +1795,15 @@
     {
       "name": "design-lead-agent",
       "repo": "bhaweshtibrewal/design-lead-agent",
-      "version": "0.2.0",
-      "ref": "9403c3b0acd8f193d3d88037be00c8586859d36e",
+      "version": "0.3.0",
+      "ref": "30c212494465e3aa03f44bff190a66becb7ab434",
       "kind": "instructions",
-      "bundle_sha256": "6f56bdd348733aeadcd78b7bb48f342e4c5684565db9a0b54efaf3f6f05cda23",
+      "bundle_sha256": "e170ab9757b991491226533f2e47a54be4c5d73c7e9b2fbf887d4b43ec629375",
       "files": [
         {
           "path": "skills/design-lead-agent/SKILL.md",
-          "sha256": "ba92c8490e6c3cab03c1b59ce23d96808565e3817ec13e0fdbf4efecfda5a753",
-          "bytes": 12537
+          "sha256": "ca05259d7f6700eaebde2e0988985eea80d72b4527f0216ed6907279884ee32d",
+          "bytes": 12737
         },
         {
           "path": "skills/design-lead-agent/references/decision-pages.md",
@@ -1824,6 +1829,11 @@
           "path": "skills/design-lead-agent/references/house-look-defaults.md",
           "sha256": "fef7dca05e2b3e47bf5419d605abb9b75cf8a7bef83adc6287751f8902a071d4",
           "bytes": 1195
+        },
+        {
+          "path": "skills/design-lead-agent/references/reference-brands.md",
+          "sha256": "1f2a9654172a1c112a984bec813480237ea0bda38f05b4cc132aa35ee825ef43",
+          "bytes": 1105
         },
         {
           "path": "skills/design-lead-agent/references/review-checklist.md",
@@ -1885,15 +1895,20 @@
     {
       "name": "developer-relations-lead-agent",
       "repo": "bhaweshtibrewal/developer-relations-lead-agent",
-      "version": "0.2.0",
-      "ref": "bef5c14aa329f74c3d5057411bf1666d8c12eed7",
+      "version": "0.3.0",
+      "ref": "fd1eb949d21abfd0beaec5096be202bf066d6f3c",
       "kind": "instructions",
-      "bundle_sha256": "393ade23a4310b741994fad8ce4bc86729a2d4083a2b78d91917283be9927525",
+      "bundle_sha256": "0eda827f8bcf5bd9c49b5bb8d68305d2d6f601b5bd625f5822b0c74f19936970",
       "files": [
         {
           "path": "skills/developer-relations-lead-agent/SKILL.md",
-          "sha256": "318b0e26c110ce3e90ca681bf269417e13ce6bf237bbc51d43a7cb554799c969",
-          "bytes": 13371
+          "sha256": "41340090bf697f8ec43f0c809ab70ded924a85bd7c8ca223858a3bf507ba6e7e",
+          "bytes": 13556
+        },
+        {
+          "path": "skills/developer-relations-lead-agent/references/agent-setup-file.md",
+          "sha256": "ba80a79109cc6ae7bb341620f9912744b3a9a4452f2868bb813a2bed81d76817",
+          "bytes": 1390
         },
         {
           "path": "skills/developer-relations-lead-agent/references/community-fact-sheet.md",
@@ -3105,15 +3120,15 @@
     {
       "name": "market-research-analyst-agent",
       "repo": "bhaweshtibrewal/market-research-analyst-agent",
-      "version": "0.2.0",
-      "ref": "ab1de11f8c41e12bae1954afa636024b2b352651",
+      "version": "0.3.0",
+      "ref": "07504fca3e884d5047f335070516558f627f3fa0",
       "kind": "instructions",
-      "bundle_sha256": "e58411bfbb4dbea212d27303a6deab2e97ae042022706fde23e5179319c2d9df",
+      "bundle_sha256": "1c071f9c26ff6e5b2ef967e35c9ab75b63ae4e090ff9b706b6166245f63ee37c",
       "files": [
         {
           "path": "skills/market-research-analyst-agent/SKILL.md",
-          "sha256": "c8ea20c40f4f3c3cc8484aeac6c1871dcd21ebef0d9bc0358dd32433148a7f19",
-          "bytes": 15882
+          "sha256": "6de02190c6d2d66e2c3f32a7e3597d898c1a144d124ca6d8f0da088762d59562",
+          "bytes": 16180
         },
         {
           "path": "skills/market-research-analyst-agent/references/deep-research-audit.md",
@@ -3134,6 +3149,11 @@
           "path": "skills/market-research-analyst-agent/references/market-sizing.md",
           "sha256": "6d9f0a37ef95d96327d24a5bfe3cf575a8c7e59fb9c5c0c9a136a425f91de698",
           "bytes": 1432
+        },
+        {
+          "path": "skills/market-research-analyst-agent/references/open-source-scan.md",
+          "sha256": "bac4fd5afb4ba29d098c191e22c43fda90820d7b921d55036f2ce409b7d20559",
+          "bytes": 1729
         },
         {
           "path": "skills/market-research-analyst-agent/references/public-page-teardown.md",
@@ -3200,15 +3220,15 @@
     {
       "name": "open-source-program-manager-agent",
       "repo": "bhaweshtibrewal/open-source-program-manager-agent",
-      "version": "0.2.0",
-      "ref": "91f274827d41fe15d32df6b8e0aa7da97f962aee",
+      "version": "0.3.0",
+      "ref": "b6de743c7e64e10cee0742443322596da7a4c13e",
       "kind": "instructions",
-      "bundle_sha256": "61182d7751136b2e15da0d6f469b6142d137074125da82b4376ddf44a2ef56b0",
+      "bundle_sha256": "5937091988d4627f9afaebaae48835cd9320a3d78ba433c620b220a93e9917bc",
       "files": [
         {
           "path": "skills/open-source-program-manager-agent/SKILL.md",
-          "sha256": "8164dec3e25164d2f44f25f3e6955c59f8774ba3bf204e02cd825dfebe986a15",
-          "bytes": 14715
+          "sha256": "161296186e6a047d746db8cb3d9dfbd21306470096e25847da34bd41f42d02f2",
+          "bytes": 15036
         },
         {
           "path": "skills/open-source-program-manager-agent/references/independent-review.md",
@@ -3229,6 +3249,11 @@
           "path": "skills/open-source-program-manager-agent/references/release-checklist.md",
           "sha256": "07cf94a94717001339bfa58afde1eab9b1489befaa8b99de9584e21824e34cbd",
           "bytes": 3118
+        },
+        {
+          "path": "skills/open-source-program-manager-agent/references/safe-to-download.md",
+          "sha256": "6046c9e35e2cb5794fb039dccf787ae1e634763b61e22bb02273c54dc4e240d4",
+          "bytes": 2112
         },
         {
           "path": "skills/open-source-program-manager-agent/references/worked-example.md",
@@ -3795,15 +3820,15 @@
     {
       "name": "qa-lead-agent",
       "repo": "bhaweshtibrewal/qa-lead-agent",
-      "version": "0.2.0",
-      "ref": "610a3b7eace91d235a0cc91161a76d5604c92375",
+      "version": "0.3.0",
+      "ref": "d8b9cab386daf6163606a208b464c251f51a944e",
       "kind": "instructions",
-      "bundle_sha256": "968aa62fb6510ad9a7c821e76c49acbdf36be1ae37bd3b18e9aad03faf382b44",
+      "bundle_sha256": "db1f1b53762f234a472f51ff029ba3c7e1ddeb2f03a991e1d6de45cd0ed0c1fe",
       "files": [
         {
           "path": "skills/qa-lead-agent/SKILL.md",
-          "sha256": "1949ba21e4f51078770f5823183504ca01d091423bfe9a323587f943620f776a",
-          "bytes": 14973
+          "sha256": "69276f252cc1871cd416fad5b91aba43d23d123cba7dc26476862943e6fe145d",
+          "bytes": 15171
         },
         {
           "path": "skills/qa-lead-agent/references/evidence-judging.md",
@@ -3829,6 +3854,11 @@
           "path": "skills/qa-lead-agent/references/how-we-review.md",
           "sha256": "59dce784ac289dbd6c7884b2b21586426a3ba9c7ef4e317f6818d05ccad7434e",
           "bytes": 2261
+        },
+        {
+          "path": "skills/qa-lead-agent/references/numbers-and-coverage.md",
+          "sha256": "44a5f596cd82381418280558e5f5b1b42548a57d5ac6d9fee4c6f51d33655f32",
+          "bytes": 1343
         },
         {
           "path": "skills/qa-lead-agent/references/proof-plan-template.md",
@@ -4150,15 +4180,20 @@
     {
       "name": "security-engineer-agent",
       "repo": "bhaweshtibrewal/security-engineer-agent",
-      "version": "0.2.0",
-      "ref": "611463bc53be94b1e69ce50a4327e35f5627951b",
+      "version": "0.3.0",
+      "ref": "61e437947d3cc536f9fdbf481a18540c499c0e5f",
       "kind": "instructions",
-      "bundle_sha256": "d66adba3470ef99f20abd3806bfc36190a1699f338edbbd71e571fb0c5c7c00c",
+      "bundle_sha256": "db7f6904fc8d22d1f7af62b9a249833256006b5b4a37f0849c526aac04efc9f2",
       "files": [
         {
           "path": "skills/security-engineer-agent/SKILL.md",
-          "sha256": "d3849c4834c38cb4deb163bdd08c394ec1b4ab063bd56753cbde220adb18ed14",
-          "bytes": 13300
+          "sha256": "0076b5dadd2e19e07b753ad44d2e6b8ad4e07483f1cacbb59c1d3108f076752b",
+          "bytes": 13567
+        },
+        {
+          "path": "skills/security-engineer-agent/references/ai-agent-app-checks.md",
+          "sha256": "2702aae890047f3745c22ad2b7060a3da4ec5bfb1f4b28e598cd3907c231ce45",
+          "bytes": 3118
         },
         {
           "path": "skills/security-engineer-agent/references/dependency-alerts.md",
@@ -4563,6 +4598,46 @@
       ]
     },
     {
+      "name": "supply-chain-security-analyst-agent",
+      "repo": "bhaweshtibrewal/supply-chain-security-analyst-agent",
+      "version": "0.1.0",
+      "ref": "5698db8b5b3d20c904c84c5f2e83ceff25a1962e",
+      "kind": "instructions",
+      "bundle_sha256": "716adb62de49322dd185163d5170b6f1b327734788e68b8082b1aee533825582",
+      "files": [
+        {
+          "path": "skills/supply-chain-security-analyst-agent/SKILL.md",
+          "sha256": "cdd4fd27e6ff2450705ae1e78beb653c83e1c63a017bdc737f2ede07306d26e0",
+          "bytes": 11443
+        },
+        {
+          "path": "skills/supply-chain-security-analyst-agent/references/first-run.md",
+          "sha256": "e778f07fc4d41c100d02f86577d7d215cef50520869dfc78623e2ca208d6ad83",
+          "bytes": 1613
+        },
+        {
+          "path": "skills/supply-chain-security-analyst-agent/references/installed-and-advisories.md",
+          "sha256": "52595a0051ff1dd7d61418f950afd09626b9542e0c21e27ea3ccb91d8159b0e1",
+          "bytes": 1840
+        },
+        {
+          "path": "skills/supply-chain-security-analyst-agent/references/look-inside.md",
+          "sha256": "4a7ea3ea3f262b7092dee6e792272cf7d3f002c644f112658f7c235c7fa0080a",
+          "bytes": 5041
+        },
+        {
+          "path": "skills/supply-chain-security-analyst-agent/references/source-and-licence.md",
+          "sha256": "c4483c826ce76de724c8baf874c28e71c08d90155b8e7e108e296197ca71dc93",
+          "bytes": 1375
+        },
+        {
+          "path": "skills/supply-chain-security-analyst-agent/references/verdict-card.md",
+          "sha256": "012f6d2e85486c724911769b84de606c6b13cb62df4387490e109b74e0d41d58",
+          "bytes": 2021
+        }
+      ]
+    },
+    {
       "name": "talent-operations-agent",
       "repo": "bhaweshtibrewal/talent-operations-agent",
       "version": "0.2.0",
@@ -4745,15 +4820,15 @@
     {
       "name": "token-usage-analyst-agent",
       "repo": "bhaweshtibrewal/token-usage-analyst-agent",
-      "version": "0.2.0",
-      "ref": "f2d7ffb4fbb259fb0bc0f4ab5159749ee8838da5",
+      "version": "0.3.1",
+      "ref": "7695cd22978221e140d766ad43a6aab2d27baf6e",
       "kind": "instructions",
-      "bundle_sha256": "f3b5c8ec84d5799c4797142f2ee243c7479d1dd94d0f3f0e209181fd4afaec4a",
+      "bundle_sha256": "32aeb0d938772ccb7b67637d601e7c6a4afd93f31ded9d8ab177c600ecb335f6",
       "files": [
         {
           "path": "skills/token-usage-analyst-agent/SKILL.md",
-          "sha256": "39f37b387eb59d4cd50bda70e1f080920d4464ed82fb8937b233d1317cbe3bdd",
-          "bytes": 13391
+          "sha256": "60ce43fbe37e554104e36dc0e6b5114d44ce3bb90434e5097811e976dadc8325",
+          "bytes": 13605
         },
         {
           "path": "skills/token-usage-analyst-agent/references/meter-spec.md",
@@ -4764,6 +4839,11 @@
           "path": "skills/token-usage-analyst-agent/references/transcript-fields.md",
           "sha256": "1887fc3757ce523556eb3c7a1f2c442d11b3c75fdd22bc130d9572724a627705",
           "bytes": 2088
+        },
+        {
+          "path": "skills/token-usage-analyst-agent/references/unused-and-list-price.md",
+          "sha256": "50b4367abba4c64db4ae69f4a8c5a2441777ee22c9880c5204bfd577fcfef0e8",
+          "bytes": 1684
         },
         {
           "path": "skills/token-usage-analyst-agent/references/weekly-report.md",

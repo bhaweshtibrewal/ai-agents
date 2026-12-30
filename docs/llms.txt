@@ -42,6 +42,7 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 - [Security Architect Agent](https://bhaweshtibrewal.com/ai-agents/security-architect-agent/): Review a web app design against a secure-by-design checklist
 - [Security Engineer Agent](https://bhaweshtibrewal.com/ai-agents/security-engineer-agent/): Probe tests that fail before a fix and pass after it
 - [Security Lead Agent](https://bhaweshtibrewal.com/ai-agents/security-lead-agent/): Security reviews with fixed severities and a safe-to-merge verdict
+- [Supply Chain Security Analyst Agent](https://bhaweshtibrewal.com/ai-agents/supply-chain-security-analyst-agent/): Know what a tool will do to your machine before you install it
 
 ## Product (https://bhaweshtibrewal.com/ai-agents/product/)
 

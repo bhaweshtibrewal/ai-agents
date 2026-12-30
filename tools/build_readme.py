@@ -199,11 +199,12 @@ def start_block(data: dict) -> str:
     jobs = json.loads(START.read_text(encoding="utf-8"))["jobs"]
     if missing := [j["name"] for j in jobs if j["name"] not in by]:
         sys.exit("build_readme: catalog/start-here.json names agents that are not live: " + ", ".join(missing))
+    refs = manifest_refs(data)  # stops the build when a pinned commit is missing
     out = ["## Five jobs to start with", "", "No installation. Copy a prompt and paste it into ChatGPT, Claude or Gemini with web browsing on.", ""]
     for i, j in enumerate(jobs, 1):
         s = by[j["name"]]
         out += [f"{i}. **{j['job']}** with [{s['title']}](https://github.com/{s['repo']}). {j['line']}", "", "   ```text",
-                f"   Read https://github.com/{s['repo']}/blob/v{s['version']}/skills/{s['name']}/SKILL.md and work as that agent. {j['prompt']}",
+                f"   Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent. {j['prompt']}",
                 "   ```", ""]
     return "\n".join(out)
 

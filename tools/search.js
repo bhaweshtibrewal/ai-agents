@@ -23,7 +23,8 @@ function crewSearch(items, words) {
   });
   var df = Object.create(null);
   docs.forEach(function (d) { for (var k in Object.assign(Object.create(null), d.t, d.j, d.w)) df[k] = (df[k] || 0) + 1; });
-  function part(q, o) { // half a word, while someone types, or another form of it
+  // half a word while someone types it. Also another form of the word
+  function part(q, o) {
     if (o[q]) return 1;
     if (q.length < 3) return 0;
     for (var k in o) if (k.indexOf(q) === 0 || (k.length > 4 && q.indexOf(k) === 0)) return 0.6;

@@ -26,31 +26,31 @@ No installation. Copy a prompt and paste it into ChatGPT, Claude or Gemini with 
 1. **Say what your product is** with [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent). Who it is for, what they use today and why yours is worth the switch.
 
    ```text
-   Read https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/v0.3.0/skills/positioning-strategist-agent/SKILL.md and work as that agent. Help me say what my product is and who it is for. I may have no customers yet, so mark every guess. Start by asking me at most five short questions.
+   Read https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/029a4fa0941781097caf819ac6aa8fb6d15ba188/skills/positioning-strategist-agent/SKILL.md and work as that agent. Help me say what my product is and who it is for. I may have no customers yet, so mark every guess. Start by asking me at most five short questions.
    ```
 
 2. **Fix your homepage words** with [Homepage Messaging Strategist Agent](https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent). A first screen a stranger understands, then the rest of the page.
 
    ```text
-   Read https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/v0.3.0/skills/homepage-messaging-strategist-agent/SKILL.md and work as that agent. Rewrite the words on my homepage so a stranger understands them. Ask me for the text of the page and who it is for.
+   Read https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/f239fe6d0784fefdf0234c67939364684305d745/skills/homepage-messaging-strategist-agent/SKILL.md and work as that agent. Rewrite the words on my homepage so a stranger understands them. Ask me for the text of the page and who it is for.
    ```
 
 3. **Plan a launch** with [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent). A dated list of places to post, also for one person with no budget.
 
    ```text
-   Read https://github.com/bhaweshtibrewal/launch-planner-agent/blob/v0.3.0/skills/launch-planner-agent/SKILL.md and work as that agent. Plan my launch. I work alone and have no budget. Ask me for the date, what I launch and which channels I already have.
+   Read https://github.com/bhaweshtibrewal/launch-planner-agent/blob/94f07bbab9305996f38bd9f0fdb0933a448c0f2f/skills/launch-planner-agent/SKILL.md and work as that agent. Plan my launch. I work alone and have no budget. Ask me for the date, what I launch and which channels I already have.
    ```
 
 4. **Write to first customers** with [Sales Development Representative Agent](https://github.com/bhaweshtibrewal/sales-development-representative-agent). A short list of people worth writing to and a first email for each.
 
    ```text
-   Read https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/v0.3.0/skills/sales-development-representative-agent/SKILL.md and work as that agent. Help me write to my first ten possible customers. Ask me what I sell and who it is for, then show me how to pick the ten and draft the first email. Send nothing.
+   Read https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/6feeb218f2b1e37e782a29e2c8b7e02ff078e0d4/skills/sales-development-representative-agent/SKILL.md and work as that agent. Help me write to my first ten possible customers. Ask me what I sell and who it is for, then show me how to pick the ten and draft the first email. Send nothing.
    ```
 
 5. **Check the facts in a text** with [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent). Every number and claim checked against a source before you publish.
 
    ```text
-   Read https://github.com/bhaweshtibrewal/fact-checker-agent/blob/v0.3.0/skills/fact-checker-agent/SKILL.md and work as that agent. Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source.
+   Read https://github.com/bhaweshtibrewal/fact-checker-agent/blob/ac826867dad8c8bba2762ef3cfdc7b5967df453f/skills/fact-checker-agent/SKILL.md and work as that agent. Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source.
    ```
 
 **The AI Crew** is a free, open-source crew of 116 AI agents, each one the lead for its own job:

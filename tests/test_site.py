@@ -250,17 +250,37 @@ def test_any_chat_prompt() -> None:
 
 
 def test_start_and_search_on_the_home_page() -> None:
-    """Five jobs to start with come first, each with a ready prompt at a release tag. One number for the crew. The search
+    """Five jobs to start with come first, each with a ready prompt at a pinned commit. One number for the crew. The search
     has a place for its hits and says so when they are only close."""
     home = FILES["index.html"]
     n = len(CATALOG["skills"])
     start = home[home.index('id="start"'):home.index('class="proof"')]
     assert "Five jobs to start with" in start and "No installation" in start and start.count("<li>") == 5
     for s in re.findall(r"<code hidden>(.*?)</code>", start):
-        assert re.match(r"Read https://github\.com/[\w./-]+/blob/v\d+\.\d+\.\d+/skills/[a-z-]+/SKILL\.md and work as that agent\. ", s), s
+        assert re.match(r"Read https://github\.com/[\w./-]+/blob/[0-9a-f]{40}/skills/[a-z-]+/SKILL\.md and work as that agent\. ", s), s
     assert home.index('id="start"') < home.index('id="crew"') < home.index('id="install"')
     assert f"and {n - 3} more, each with a job title" in home and f"and {n - 4} more" not in home
     assert 'id="hits"' in home and "closest matches" in home and "function crewSearch(" in home
+
+
+def test_every_link_to_a_skill_file_is_pinned() -> None:
+    """A prompt that sends an AI to a SKILL.md names the commit the manifest pins, and the build stops without one."""
+    refs = {e["name"]: e["ref"] for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]}
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    seen = 0
+    for rel, text in [*FILES.items(), ("README.md", readme)]:
+        for ref, name in re.findall(r"Read https://(?:github\.com|raw\.githubusercontent\.com)/[\w.-]+/[\w.-]+/(?:blob/|raw/)?([^/\s]+)/skills/([a-z0-9-]+)/SKILL\.md", text):
+            assert ref == refs[name], (rel, name, ref)
+            seen += 1
+    assert seen >= 10, seen
+    row = {"name": "ux-writer-agent", "repo": "o/r", "version": "1.0.0"}
+    for bad in ({}, {"ux-writer-agent": None}, {"ux-writer-agent": "main"}, {"ux-writer-agent": "v1.0.0"}, {"ux-writer-agent": "a" * 39}):
+        try:
+            bs.start_prompt(row, {"prompt": "x"}, bad)
+        except SystemExit as e:
+            assert "no pinned commit" in str(e)
+        else:
+            raise AssertionError(f"built without a pinned commit: {bad}")
 
 
 def test_design_pieces() -> None:

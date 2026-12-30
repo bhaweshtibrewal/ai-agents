@@ -1149,14 +1149,24 @@ def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
 
 
 def start_jobs(members: list[dict]) -> list[dict]:
-    """Five jobs to start with (catalog/start-here.json), each with a ready prompt that names the agent at its release."""
+    """Five jobs to start with (catalog/start-here.json), each with a ready prompt that names the agent at its pinned commit."""
     by = {m["name"]: m for m in members}
     jobs = json.loads((ROOT / "catalog" / "start-here.json").read_text(encoding="utf-8"))["jobs"]
-    return [{**j, "title": by[j["name"]]["title"], "text": start_prompt(by[j["name"]], j)} for j in jobs]
+    refs = pinned_commits()
+    return [{**j, "title": by[j["name"]]["title"], "text": start_prompt(by[j["name"]], j, refs)} for j in jobs]
 
 
-def start_prompt(m: dict, job: dict) -> str:
-    return f"Read {GH}{m['repo']}/blob/v{m['version']}/skills/{m['name']}/SKILL.md and work as that agent. {job['prompt']}"
+def pinned_commits() -> dict[str, str]:
+    """name -> the 40-character commit the manifest pins. A tag or a branch can move, a commit cannot."""
+    man = json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))
+    return {e["name"]: e.get("ref") for e in man["skills"]}
+
+
+def start_prompt(m: dict, job: dict, refs: dict[str, str]) -> str:
+    ref = refs.get(m["name"])
+    if not isinstance(ref, str) or not re.fullmatch(r"[0-9a-f]{40}", ref):
+        raise SystemExit(f"build_site: no pinned commit for {m['name']} in catalog/manifest.json")
+    return f"Read {GH}{m['repo']}/blob/{ref}/skills/{m['name']}/SKILL.md and work as that agent. {job['prompt']}"
 
 
 def start_html(members: list[dict], up: str) -> str:

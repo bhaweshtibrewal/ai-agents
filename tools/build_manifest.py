@@ -7,9 +7,12 @@ installer, a person with shasum). For each live skill in catalog/skills.json it 
   ref            the 40-hex commit of the skill repo the hashes were taken at (never a branch)
   kind           "instructions", or "plugin-with-hooks" when the repo ships hooks (those files are
                  never handed out for writing: install the plugin instead)
-  files          every .md file under skills/<name>/ at that commit: path, sha256 and bytes (scripts,
-                 tests and other files stay in the skill repo and ship with the plugin install or a clone)
-  bundle_sha256  one hash over the whole file set (rule below)
+  files          every .md file under skills/<name>/ at that commit: path, sha256 and bytes
+  helpers        every other file under skills/<name>/ (scripts, tables, templates): path, sha256, bytes and
+                 kind, "script" or "data". Listed so a reader knows what exists and can check it. Never part of
+                 files or of bundle_sha256, so a program that reads files alone goes on as before. A manifest
+                 built before 31 December 2026 has no helpers key: that means not known, not none.
+  bundle_sha256  one hash over files (rule below)
 
 Bytes are read from git objects at the commit, never from the working tree, so uncommitted edits in a
 checkout cannot reach the manifest.
@@ -33,15 +36,18 @@ Usage:
         the offline check plus a full rebuild in memory, compared byte for byte (exit 1 when stale)
 
 Strict rules (any break exits 1):
-  - only .md files under skills/<name>/ are listed (any other file is left out, never served) and a
-    SKILL.md must sit at the top of that folder
+  - only .md files under skills/<name>/ go in files, any other file goes in helpers, and a SKILL.md must sit
+    at the top of that folder
   - plain path segments: letters, digits, ".", "_" and "-", never starting with "." or "-"
   - no symlinks or submodules
-  - at most 128 KiB per file, 512 KiB and 200 files per skill
+  - at most 128 KiB per file, 512 KiB and 200 files per skill, helpers included
   - no two paths that differ only by case
   - the repo's .claude-plugin/plugin.json name and version equal to the catalogue
   - a plugin-with-hooks skill must carry an install_note
   - the content gate below, on the served files and on the repo's README.md: the hub's pages are built from it
+
+Helpers are not run through the content gate: a page checker has to name a script tag. One with an invisible
+character, or that is not UTF-8, is named on stderr. The MCP server refuses to write such a file.
 
 Content gate (the MCP build runs its own copy too): no invisible, control, private-use or unassigned
 character (Unicode categories Cf, Co, Cn and Cc other than tab, newline and carriage return; this covers
@@ -78,6 +84,9 @@ MAX_SKILL = 512 * 1024
 MAX_FILES = 200
 MAX_PATH = 200
 KINDS = ("instructions", "plugin-with-hooks")
+HELPER_KINDS = ("script", "data")
+SCRIPT_ENDINGS = (".py", ".sh", ".bash", ".zsh", ".fish", ".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".rb", ".pl", ".php",
+                  ".lua", ".r", ".ps1", ".bat", ".cmd", ".vbs", ".applescript", ".command")
 
 SHA_RE = re.compile(r"[0-9a-f]{64}")
 REF_RE = re.compile(r"[0-9a-f]{40}")
@@ -123,7 +132,13 @@ def bundle_sha256(files: list[dict]) -> str:
     return hashlib.sha256(lines.encode("utf-8")).hexdigest()
 
 
-def check_path(name: str, path: object) -> list[str]:
+def helper_kind(path: str, mode: str, data: bytes) -> str:
+    """'script' for anything that can be run: by its ending, its executable bit or its first two bytes."""
+    runs = path.lower().endswith(SCRIPT_ENDINGS) or mode == "100755" or data.startswith(b"#!")
+    return "script" if runs else "data"
+
+
+def check_path(name: str, path: object, helper: bool = False) -> list[str]:
     """Problems with one manifest path. Empty list when it is valid."""
     if not isinstance(path, str) or not path or len(path) > MAX_PATH:
         return [f"path must be a string of 1 to {MAX_PATH} characters"]
@@ -135,7 +150,9 @@ def check_path(name: str, path: object) -> list[str]:
     segments = path[len(prefix):].split("/")
     if any(not SEGMENT_RE.fullmatch(s) for s in segments):
         return ["path has an empty, dot-led, dash-led or non-plain segment"]
-    if not path.endswith(".md"):
+    if helper and path.endswith(".md"):
+        return ["a .md file belongs in files, not in helpers"]
+    if not helper and not path.endswith(".md"):
         return ["only .md files may be served"]
     return []
 
@@ -153,6 +170,13 @@ def bad_char(ch: str) -> bool:
     if any(a <= o <= b for a, b in IGNORABLE):
         return True
     return unicodedata.category(ch) in ("Cf", "Co", "Cn", "Cc", "Cs")
+
+
+def hidden_or_binary(data: bytes) -> bool:
+    try:
+        return any(bad_char(ch) for ch in data.decode("utf-8"))
+    except UnicodeDecodeError:
+        return True
 
 
 def gate_problems(path: str, data: bytes) -> list[str]:
@@ -238,6 +262,7 @@ def read_entry(skill: dict, roots: list[pathlib.Path]) -> dict:
 
     raw = _git(repo, "ls-tree", "-r", "-z", "--full-tree", ref, "--", f"skills/{name}/")
     files: list[dict] = []
+    helpers: list[dict] = []
     total = 0
     lowered: set[str] = set()
     for rec in filter(None, raw.split(b"\x00")):
@@ -247,9 +272,8 @@ def read_entry(skill: dict, roots: list[pathlib.Path]) -> dict:
         if otype != "blob" or mode not in ("100644", "100755"):
             problems.append(f"{path}: not a regular file (symlink or submodule)")
             continue
-        if not path.endswith(".md"):
-            continue  # scripts and other files ship with the plugin install or a clone, never in the manifest
-        bad = check_path(name, path)
+        helper = not path.endswith(".md")
+        bad = check_path(name, path, helper)
         if bad:
             problems.extend(f"{path}: {b}" for b in bad)
             continue
@@ -259,15 +283,21 @@ def read_entry(skill: dict, roots: list[pathlib.Path]) -> dict:
         data = _git(repo, "cat-file", "blob", blob)
         if len(data) > MAX_FILE:
             problems.append(f"{path}: {len(data)} bytes, over the {MAX_FILE} byte cap")
-        problems.extend(gate_problems(path, data))
         total += len(data)
-        files.append({"path": path, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
+        entry = {"path": path, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+        if helper:
+            helpers.append({**entry, "kind": helper_kind(path, mode, data)})
+            if hidden_or_binary(data):
+                print(f"build_manifest: note: {path}: invisible character or not UTF-8, installers refuse it", file=sys.stderr)
+        else:
+            files.append(entry)
+            problems.extend(gate_problems(path, data))
     if f"skills/{name}/SKILL.md" not in {f["path"] for f in files}:
         problems.append(f"skills/{name}/SKILL.md is missing")
     if total > MAX_SKILL:
         problems.append(f"skill is {total} bytes, over the {MAX_SKILL} byte cap")
-    if len(files) > MAX_FILES:
-        problems.append(f"skill has {len(files)} files, over the {MAX_FILES} file cap")
+    if len(files) + len(helpers) > MAX_FILES:
+        problems.append(f"skill has {len(files) + len(helpers)} files, over the {MAX_FILES} file cap")
 
     # Not served and not hashed, but the hub's pages carry its text and its install lines.
     if _git(repo, "ls-tree", "--name-only", ref, "--", "README.md"):
@@ -297,6 +327,7 @@ def read_entry(skill: dict, roots: list[pathlib.Path]) -> dict:
     if problems:
         raise ManifestError(f"{name}:\n    " + "\n    ".join(problems))
     files.sort(key=lambda f: f["path"].encode("utf-8"))
+    helpers.sort(key=lambda f: f["path"].encode("utf-8"))
     return {
         "name": name,
         "repo": skill["repo"],
@@ -305,6 +336,7 @@ def read_entry(skill: dict, roots: list[pathlib.Path]) -> dict:
         "kind": kind,
         "bundle_sha256": bundle_sha256(files),
         "files": files,
+        "helpers": helpers,
     }
 
 
@@ -343,8 +375,8 @@ def validate(manifest: object, catalog: dict) -> list[str]:
     for i, e in enumerate(manifest["skills"]):
         where = f"skills[{i}]"
         keys = {"name", "repo", "version", "ref", "kind", "bundle_sha256", "files"}
-        if not isinstance(e, dict) or set(e) != keys:
-            p.append(f"{where}: must have exactly {', '.join(sorted(keys))}")
+        if not isinstance(e, dict) or set(e) - {"helpers"} != keys:  # helpers: optional until every manifest has it
+            p.append(f"{where}: must have exactly {', '.join(sorted(keys))} and, when built with them, helpers")
             continue
         name = e["name"]
         if not BR.ok(BR.NAME_RE, name, 64):
@@ -363,16 +395,19 @@ def validate(manifest: object, catalog: dict) -> list[str]:
             p.append(f"{name}: kind must be one of {', '.join(KINDS)}")
         if e["kind"] == "plugin-with-hooks" and not cat.get("install_note"):
             p.append(f"{name}: a skill with hooks needs an install_note in the catalogue")
-        files = e["files"]
-        if not isinstance(files, list) or not files or len(files) > MAX_FILES:
-            p.append(f"{name}: files must be a list of 1 to {MAX_FILES} entries")
+        files, helpers = e["files"], e.get("helpers", [])
+        if not isinstance(files, list) or not isinstance(helpers, list) or not files or len(files) + len(helpers) > MAX_FILES:
+            p.append(f"{name}: files must be a list of 1 to {MAX_FILES} entries, helpers a list, {MAX_FILES} together at most")
             continue
         total, paths, before = 0, [], len(p)
-        for f in files:
-            if not isinstance(f, dict) or set(f) != {"path", "sha256", "bytes"}:
-                p.append(f"{name}: each file must have exactly path, sha256 and bytes")
+        for f, helper in [(f, False) for f in files] + [(f, True) for f in helpers]:
+            want_keys = {"path", "sha256", "bytes"} | ({"kind"} if helper else set())
+            if not isinstance(f, dict) or set(f) != want_keys:
+                p.append(f"{name}: each file must have exactly path, sha256 and bytes, a helper kind as well")
                 continue
-            p.extend(f"{name}: {f.get('path')!r}: {b}" for b in check_path(name, f["path"]))
+            p.extend(f"{name}: {f.get('path')!r}: {b}" for b in check_path(name, f["path"], helper))
+            if helper and f["kind"] not in HELPER_KINDS:
+                p.append(f"{name}: {f['path']!r}: kind must be one of {', '.join(HELPER_KINDS)}")
             if not isinstance(f["sha256"], str) or not SHA_RE.fullmatch(f["sha256"]):
                 p.append(f"{name}: {f['path']!r}: sha256 must be 64 lowercase hex")
             if type(f["bytes"]) is not int or not 0 <= f["bytes"] <= MAX_FILE:
@@ -382,7 +417,8 @@ def validate(manifest: object, catalog: dict) -> list[str]:
             paths.append(f["path"])
         if len(p) > before:
             continue
-        if paths != sorted(paths, key=lambda s: s.encode("utf-8")) or len({s.lower() for s in paths}) != len(paths):
+        lists = [f["path"] for f in files], [f["path"] for f in helpers]
+        if any(x != sorted(x, key=lambda s: s.encode("utf-8")) for x in lists) or len({s.lower() for s in paths}) != len(paths):
             p.append(f"{name}: paths must be sorted and unique, ignoring case")
         if f"skills/{name}/SKILL.md" not in paths:
             p.append(f"{name}: SKILL.md is missing")

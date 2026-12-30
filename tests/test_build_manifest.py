@@ -129,12 +129,59 @@ def test_hooks_kind_and_install_note():
     assert e["kind"] == "plugin-with-hooks"
 
 
-def test_non_md_file_left_out():
-    # Scripts ship with the plugin install or a clone; the manifest lists and hashes only .md files.
-    repo = make_repo(files={"SKILL.md": "# x\n", "run.sh": "echo hi\n", "scripts/tool.py": "print(1)\n"})
+def test_helpers_listed_apart():
+    # Scripts and tables are listed with their own hash, never among the served .md files or in bundle_sha256.
+    import hashlib
+    plain = bm.read_entry(skill(), [make_repo(files={"SKILL.md": "# x\n"}).parent])
+    assert plain["helpers"] == []
+    repo = make_repo(files={"SKILL.md": "# x\n", "run.sh": "echo hi\n", "scripts/tool.py": "print(1)\n", "references/t.csv": "a,b\n",
+                            "bin/go": "#!/bin/sh\n"})
     e = bm.read_entry(skill(), [repo.parent])
-    assert [f["path"] for f in e["files"]] == ["skills/demo/SKILL.md"]
-    assert e["bundle_sha256"] == bm.bundle_sha256(e["files"])
+    assert e["files"] == plain["files"] and e["bundle_sha256"] == plain["bundle_sha256"] == bm.bundle_sha256(e["files"])
+    assert [(h["path"], h["kind"]) for h in e["helpers"]] == [
+        ("skills/demo/bin/go", "script"), ("skills/demo/references/t.csv", "data"), ("skills/demo/run.sh", "script"), ("skills/demo/scripts/tool.py", "script")]
+    assert e["helpers"][1] == {"path": "skills/demo/references/t.csv", "sha256": hashlib.sha256(b"a,b\n").hexdigest(), "bytes": 4, "kind": "data"}
+    assert bm.validate(bm.build(catalog(skill()), [repo.parent]), catalog(skill())) == []
+    assert bm.helper_kind("a.csv", "100755", b"x") == "script"
+
+
+def test_helper_rules():
+    # A page checker may name a script tag. The path, link and size rules are the same as for .md files.
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        ok = make_repo(files={"SKILL.md": "# x\n", "a.py": "TAG = '<script'\n"})
+        assert len(bm.read_entry(skill(), [ok.parent])["helpers"]) == 1 and err.getvalue() == ""
+        odd = make_repo(files={"SKILL.md": "# x\n", "b.py": "x = '\u202e'\n", "c.bin": b"\xff\xfe"})
+        assert len(bm.read_entry(skill(), [odd.parent])["helpers"]) == 2
+    assert "b.py" in err.getvalue() and "c.bin" in err.getvalue() and "\u202e" not in err.getvalue()
+    refused(bm.read_entry, skill(), [make_repo(files={"SKILL.md": "# x\n", ".env": "x\n"}).parent], needle="non-plain segment")
+    refused(bm.read_entry, skill(), [make_repo(files={"SKILL.md": "# x\n", "big.csv": "a" * (bm.MAX_FILE + 1)}).parent], needle="byte cap")
+    refused(bm.read_entry, skill(), [make_repo(files={"SKILL.md": "# x\n", **{f"d{i}.csv": "x" * 100000 for i in range(6)}}).parent], needle="skill is")
+    link = make_repo()
+    os.symlink("/etc/hosts", link / "skills" / "demo" / "t.csv")
+    git(link, "add", "-A")
+    git(link, "commit", "-q", "-m", "link")
+    refused(bm.read_entry, skill(), [link.parent], needle="not a regular file")
+
+
+def test_validate_helpers():
+    cat = catalog(skill())
+    good = bm.build(cat, [make_repo(files={"SKILL.md": "# x\n", "a.py": "1\n", "b.csv": "1\n"}).parent])
+
+    def broken(mutate):
+        m = json.loads(json.dumps(good))
+        mutate(m["skills"][0])
+        return " ".join(bm.validate(m, cat))
+
+    assert broken(lambda e: e.pop("helpers")) == ""  # a manifest from before the key
+    assert "kind" in broken(lambda e: e["helpers"][0].update(kind="other"))
+    assert "exactly" in broken(lambda e: e["helpers"][0].pop("kind"))
+    assert "sha256" in broken(lambda e: e["helpers"][0].update(sha256="x"))
+    assert "belongs in files" in broken(lambda e: e["helpers"][0].update(path="skills/demo/a.md"))
+    assert "segment" in broken(lambda e: e["helpers"][0].update(path="skills/demo/../a.py"))
+    assert "sorted and unique" in broken(lambda e: e["helpers"].reverse())
+    assert "sorted and unique" in broken(lambda e: e["helpers"][1].update(path="skills/demo/A.py") or e["helpers"].reverse())
+    assert "list" in broken(lambda e: e.update(helpers=None))
 
 
 def test_dot_segment_refused():

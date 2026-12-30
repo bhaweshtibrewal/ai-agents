@@ -78,7 +78,7 @@ SVG_TAGS = set("svg g defs title desc style rect circle ellipse line polyline po
 # A list of dangerous commands can always be dodged, so this is the other way round: a changed line goes in alone only when every
 # character of it is one that plain English prose needs. No code marks, markup, underscore, slash, at sign or letter from another
 # alphabet. A dot or a colon stands only at the end of a word, so no address of any kind. All else waits for a yes to that commit.
-PROSE = re.compile(r"(?! {4})(?! *(?:[-*+]|\d{1,3}\.) {4})(?!.*[0-9]+(?:\.[0-9]+){3}) {0,3}(?:#{1,6} |(?:[-*+]|\d{1,3}\.) +)?(?:[A-Za-z0-9 ,;'\"()?%+=-]|[.:!](?=[ )\"']|$)|(?<=[0-9])\.(?=[0-9]))*")
+PROSE = re.compile(r"(?!.* {4})(?!.*[0-9]+(?:\.[0-9]+){3}) {0,3}(?:#{1,6} |(?:[-*+]|\d{1,3}\.) +)?(?:[A-Za-z0-9 ,;'\"()?%+=-]|[.:!](?=[ )\"']|$)|(?<=[0-9])\.(?=[0-9]))*")
 BADGE = re.compile(r'alt="Version: V?[0-9]+\.[0-9]+\.[0-9]+"', re.I)  # the README's version badge is the one bit of markup a release always changes
 # second net: the bare name of a tool that runs or fetches things. The name alone is enough, so a command in quotes, with a scope or
 # split over two lines is found too. A harmless sentence that names one waits as well, which costs one look

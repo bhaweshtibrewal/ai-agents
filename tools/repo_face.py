@@ -288,8 +288,8 @@ def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, a
                 ba, b = block["before_after"], fs.BA[kind]
                 raw = (repo / ba["source"]).read_text(encoding="utf-8")
                 panes = [{"side": s, "label": ba[s]["label"], "entries": fs.ba_lines(ba[s], kind, raw)} for s in ("before", "after") if ba.get(s)]
-                svg = cf.before_after_svg(panes, "quoted from " + "/".join(pathlib.Path(ba["source"]).parts[-2:]), accent, b["pane"], b["size"], stacked, foot,
-                                          "INVENTED" if invented(repo / ba["source"]) else "")
+                svg = cf.before_after_svg(panes, "from " + "/".join(pathlib.Path(ba["source"]).parts[-2:]), accent, b["pane"], b["size"], stacked, foot,
+                                          "INVENTED EXAMPLE" if invented(repo / ba["source"]) else "")
             (assets / f"{stem}{'-static' if still else ''}.svg").write_text(svg, encoding="utf-8")
     draw(spec["demo"], "demo", fs.DEMO_COLS, 15.0, "demo", False)
     draw(spec["demo"], "demo-phone", PHONE_COLS, 14.0, "row", True)

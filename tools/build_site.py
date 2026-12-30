@@ -479,6 +479,7 @@ def privacy_lines() -> list[str]:
         parts = s.split("`")
         out = "".join(f"<code>{html.escape(x, quote=False)}</code>" if i % 2 else html.escape(x, quote=False)
                       for i, x in enumerate(parts))
+        out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
         return out.replace("{CONTACT}", CONTACT_HTML)
 
     out: list[str] = []

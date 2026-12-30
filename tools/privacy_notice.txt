@@ -18,6 +18,8 @@ Contact: {CONTACT}.
   - the time you sent it
 3. For both: a scrambled code made from your internet address (IP). We keep the code, never the address itself. We use it only to stop one source from sending too many requests.
 
+**Improvements you choose to send.** If you choose to send an improvement from an AI agent, we receive only the text you approve before sending, plus the agent's name and the date. We remove emails, keys and links from it automatically. It may be published as a public suggestion on GitHub for review. We never receive your files, code or chats.
+
 ## What we do not do
 - We collect nothing unless you type it and press send. The terminal tool and the local dashboard send nothing on their own; the tool shows you exactly what it will send and where before it sends it.
 - No tracking pixels, no analytics tags, no advertising cookies on these forms.

@@ -179,6 +179,11 @@ def test_privacy_page() -> None:
     assert "<h1>Privacy notice: getting new AI agents first, and asking for help</h1>" in page
     assert f"<p>Contact: {bs.CONTACT_HTML}.</p>" in page and "{" + "CONTACT}" not in page and "{" + "FIRST}" not in page and "{" + "SITE}" not in page
     assert "<form" not in page and EM not in page and "border-left" not in page
+    # crew learnings paragraph (approved 30 Dec 14:22), word for word, bold lead kept
+    assert ("<p><strong>Improvements you choose to send.</strong> If you choose to send an improvement from an AI agent, "
+            "we receive only the text you approve before sending, plus the agent&#x27;s name and the date. We remove emails, "
+            "keys and links from it automatically. It may be published as a public suggestion on GitHub for review. We never "
+            "receive your files, code or chats.</p>") in page.replace("'", "&#x27;")
     assert f"<loc>{bs.BASE}privacy/</loc>" in FILES["sitemap.xml"]
     for rel, text in FILES.items():
         if rel.endswith(".html"):

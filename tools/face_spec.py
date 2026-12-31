@@ -323,7 +323,10 @@ def rule(what: str, kind: str, names) -> str:
 
 def sandbox(work: pathlib.Path, network: bool, loopback=False, mark="face.box") -> list[str]:
     """The command prefix that boxes a run in. Raises NoSandbox where there is none: a run is never started open.
-    work is a real path (see Workspace). It is not resolved here, so a link put in its place later changes nothing."""
+    work is a real path (see Workspace). It is not resolved here, so a link put in its place later changes nothing.
+    loopback: a server on this machine, reached from this machine. Never "network*" with a local address there: a socket that is
+    not bound yet counts as local, so that rule let a test reach the internet (seen on macOS 27.3). The box cannot tell 127.0.0.1 from this machine's address
+    on the local network when something listens, so repo_face.repo_tests looks for that before it runs."""
     if sys.platform != "darwin" or not (exe := shutil.which("sandbox-exec", path=SAFE_PATH)):
         raise NoSandbox("no sandbox on this machine (it needs macOS and sandbox-exec), so nothing was run")
     if '"' in str(work) or "\\" in str(work):
@@ -337,7 +340,7 @@ def sandbox(work: pathlib.Path, network: bool, loopback=False, mark="face.box") 
             + rule("mach-lookup", "global-name", (mark, *MACH, *(MACH_NET if network else ())))
             + ('(allow system-socket)(allow network-outbound (remote ip "*:*"))'
                '(allow network-outbound (literal "/private/var/run/mDNSResponder"))' if network else "")
-            + ('(allow network* (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))' if loopback and not network else "")
+            + ('(allow network-bind network-inbound (local ip "localhost:*"))(allow network-outbound (remote ip "localhost:*"))' if loopback and not network else "")
             + ('(deny network-outbound (remote ip "localhost:*"))' if network else "")  # after every other network rule, or it is not kept
             + "(deny job-creation)(deny process-info*)(allow process-info-listpids)(allow process-info-pidinfo process-info-pidfdinfo (target same-sandbox))"
             + "(deny process-exec " + " ".join(f'(literal "{x}")' for x in NO_EXEC) + ")")

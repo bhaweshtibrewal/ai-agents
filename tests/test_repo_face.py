@@ -549,6 +549,54 @@ def test_versions():
     assert v == "0.3.0" and text == "# Changelog\n\n## v0.3.0\n\n- Added a page.\n- New.\n\n## v0.2.0\n\n- Old.\n"
 
 
+def test_a_local_server_opens_nothing_else():
+    """The tests of an agent in LOOPBACK may start a server on this machine and read from it. The internet, a name look-up and
+    another address of this machine stay shut. An agent that is not in the list gets no server at all."""
+    if not BOX:
+        return
+    code = """import http.server, socket, sys, threading, urllib.request
+bad = []
+class Hello(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200), self.end_headers(), self.wfile.write(b"hello")
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Hello)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+page = urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:{srv.server_port}/", timeout=5).read()
+if page != b"hello": bad.append("no page")
+def shut(what, go):
+    try: go(); bad.append(what)
+    except PermissionError: pass
+    except OSError as e: bad.append(f"{what}, not refused by the box: {e}")
+tcp, udp = (lambda: socket.socket()), (lambda: socket.socket(socket.AF_INET, socket.SOCK_DGRAM))
+shut("internet", lambda: socket.create_connection(("1.1.1.1", 443), 3))
+def from_here():
+    s = tcp(); s.bind(("127.0.0.1", 0)); s.settimeout(3); s.connect(("1.1.1.1", 443))
+shut("internet from a local port", from_here)
+shut("internet by udp", lambda: udp().sendto(b"x", ("1.1.1.1", 53)))
+shut("local network", lambda: socket.create_connection(("192.168.0.1", 80), 3))
+try: socket.getaddrinfo("example.com", 443); bad.append("name look-up")
+except socket.gaierror: pass
+print(bad); sys.exit(bool(bad))
+"""
+    with tempfile.TemporaryDirectory() as tmp:
+        _, _, repo = agent_repo(pathlib.Path(tmp), {}, code)
+        assert "Operation not permitted" in rf.repo_tests(repo, "x-agent")[0]
+        with patched(rf, "LOOPBACK", {"x-agent"}):
+            assert rf.repo_tests(repo, "x-agent") == []
+
+
+def test_a_local_server_listens_on_this_machine_only():
+    """The box cannot refuse a server on every address, so an agent in LOOPBACK that starts one is stopped before it runs."""
+    with tempfile.TemporaryDirectory() as tmp, patched(rf, "LOOPBACK", {"x-agent"}):
+        _, _, repo = agent_repo(pathlib.Path(tmp), {}, "print('ok')\n")
+        for open_door in ("s.bind(('0.0.0.0', 0))", 's.bind(("", 0))', "HTTPServer(('', 0), H)", 's.bind(("::", 0))', "s.bind((socket.gethostname(), 0))"):
+            (repo / "tests/test_a.py").write_text(open_door)
+            assert "127.0.0.1 only" in rf.repo_tests(repo, "x-agent")[0], open_door
+        (repo / "tests/test_a.py").write_text("s.bind(('127.0.0.1', 0))")
+        assert not BOX or rf.repo_tests(repo, "x-agent") == []
+
+
 def test_what_makes_a_build_run_again():
     with tempfile.TemporaryDirectory() as tmp:
         spec, folder, repo = agent_repo(pathlib.Path(tmp), {"a": {"cmd": "python3 skills/x-agent/scripts/go.py"}}, "print('ok')\n")

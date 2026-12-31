@@ -511,7 +511,11 @@ def gitleaks(folder: pathlib.Path) -> list[str] | None:
     return [] if r.returncode == 0 else ["a finding, run gitleaks on the folder"]
 
 
-LOOPBACK = {"seo-implementation-engineer-agent"}  # its tests start a web server on this machine and read from it. Added here by hand only.
+# Their tests start a small web server on this machine and read from it. Nothing outside this machine is reached. Added here by hand only.
+LOOPBACK = {"brand-entity-specialist-agent", "fact-checker-agent", "homepage-messaging-strategist-agent", "integrations-engineer-agent",
+            "market-research-analyst-agent", "security-lead-agent", "seo-implementation-engineer-agent", "site-reliability-engineer-agent",
+            "website-frontend-engineer-agent", "website-strategist-agent"}
+OPEN_DOOR = re.compile(r"""(?:\bbind|\w*[sS]erver)\(\s*\(\s*(?!["']127\.0\.0\.1["'])""")  # a server given any other address than 127.0.0.1
 
 
 def repo_tests(repo: pathlib.Path, name: str) -> list[str] | None:
@@ -519,6 +523,8 @@ def repo_tests(repo: pathlib.Path, name: str) -> list[str] | None:
     An agent without a script has no tests."""
     if not (repo / "tests/run_all.py").is_file():
         return []
+    if name in LOOPBACK and (bad := [p.name for p in sorted(repo.glob("tests/**/*.py")) if OPEN_DOOR.search(p.read_text(encoding="utf-8"))]):
+        return [f"{', '.join(bad)}: a test server listens on 127.0.0.1 only"]
     with fs.workspace() as box:
         fs.copy_tree(repo, box.path / "repo", *SKIP)
         try:

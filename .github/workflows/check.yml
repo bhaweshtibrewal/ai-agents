@@ -95,6 +95,9 @@ jobs:
       - name: Search tests (everyday founder sentences)
         run: python3 -I tests/test_search.py
 
+      - name: Ready zip tests (same input, same bytes)
+        run: python3 -I tests/test_build_zip.py
+
       - name: No instruction promotes anybody (lint tests)
         run: python3 -I tests/test_maker_line.py
 

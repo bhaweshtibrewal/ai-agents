@@ -2803,7 +2803,7 @@
       "description": "Plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links.",
       "area": "marketing",
       "status": "live",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "type": "crew",
       "job_title": "Launch Planner",
       "keywords": [
@@ -3344,7 +3344,7 @@
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "area": "sales",
       "status": "live",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "keywords": [
         "AI pricing strategy agent",
         "SaaS pricing",

@@ -670,7 +670,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/launch-planner-agent",
-        "sha": "802e9944a706694cbebd399c8042e3fe457f25bc"
+        "sha": "6a23d53680483df88ea1116c1d26889aa5563e85"
       },
       "description": "Plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links.",
       "category": "marketing"
@@ -810,7 +810,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/pricing-analyst-agent",
-        "sha": "fe3072735f409e9164a441ab424c819a3b431119"
+        "sha": "6d8a4a24eb3288bd98264a0be68a790d20f80856"
       },
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "category": "sales"

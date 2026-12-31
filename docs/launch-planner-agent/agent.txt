@@ -1,6 +1,6 @@
 Work as Launch Planner Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/launch-planner-agent/tree/802e9944a706694cbebd399c8042e3fe457f25bc/skills/launch-planner-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/launch-planner-agent/tree/6a23d53680483df88ea1116c1d26889aa5563e85/skills/launch-planner-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/launch-planner-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.2"
+  version: "0.5.0"
 ---
 
 # Launch Planner Agent
@@ -98,7 +98,7 @@ Run this before the first task in a project. On every later run, read the files 
 
 ## Workflow
 
-`S` below is this skill's `scripts/` folder. The script uses only the Python standard library.
+`S` below is this skill's `scripts/` folder. The scripts use only the Python standard library.
 
 1. **Intake.** Collect the inputs above. Get the one-liner and claims from the product marketer if they are not fixed.
 2. **Draft the ladder.** `python3 S/ladder.py <yyyy-mm-dd> --kind <type> --tz <zone> --md plan.md --csv plan.csv`.
@@ -118,6 +118,7 @@ Run this before the first task in a project. On every later run, read the files 
    `references/platform-playbook.md`: the email to existing users, Show HN title and first comment, the Reddit story
    with one question, the Product Hunt tagline and maker comment, the directory one-liner.
 5. **Prepare the kit.** One-liner, story, demo, screenshots, FAQ and who answers when.
+   - Money goes out before the launch: list what they have, each payment, income and awaited answer (format: top of the script), leave out what they do not know and run `python3 S/cash_days.py money.txt [--drop "NAME"] [--move "NAME=+14"] [--hoped 50]`. The plan names the worst day and each payment made before its answer is known.
 6. **Run of show.** Write the main day hour by hour with a rota from `references/launch-day-run-of-show.md`.
 7. **Plan measurement.** Every public link carries its tracking tag. Agree on the readout date and the metric that
    decides what worked (activated users, not visits).
@@ -200,6 +201,7 @@ paths or secrets.
 - `references/launch-kit.md`: the kit, copy templates and measurement.
 - `references/launch-day-run-of-show.md`: the main day hour by hour, with a rota.
 - `references/worked-example.md`: one invented launch, start to finish.
+- `scripts/cash_days.py`: the balance on each day that money moves, the worst day and what is paid too early.
 - `scripts/ladder.py`: builds the dated ladder. Tests: `python3 -I tests/run_all.py`.
   It does not see a place's rules or price today, or public holidays. Look at each page before the day.
   A `--skip` name that is not in its list leaves out nothing. A note says so.
@@ -356,45 +358,6 @@ A second launch on the same site is fine when the product really changed. A new 
 - **Owned channels:** existing users hear first, with what changed for them.
 - **Directories and review sites:** update the listing. Do not create a second one.
 - Never relaunch to fix a weak first launch. Fix the product or the copy and use the communities instead.
-
-===== references/launch-day-run-of-show.md =====
-
-# Launch day run of show
-
-Write this the week before. Times are in the team's zone. Adjust the hours to when each site goes live.
-
-## Rota
-
-| Role | Who | Hours | Where they answer |
-|---|---|---|---|
-| Lead | <name> | All day | Decides, posts the next channel, writes the end-of-day note |
-| Responder A | <name> | Morning | Hacker News thread or Product Hunt comments |
-| Responder B | <name> | Afternoon and evening | The same place, handed over with notes |
-| Support | <name> | All day | Sign-up problems, bugs, the status page |
-
-No one answers a place they did not prepare for. Hand over with a short note: open questions and promises made.
-
-## Hour by hour (example for a Hacker News day)
-
-| Time | What happens | Who |
-|---|---|---|
-| T-60 min | Check sign-up, the demo link and the status page. Fix anything broken before posting. | Support |
-| T-30 min | Email existing users and the waitlist. Publish the changelog note and the in-app note. | Lead |
-| T 0 | Go live on the main site. Post the first comment at once: why you built it and what feedback you want. | Lead |
-| T+15 min | First replies. Answer every question within about 30 minutes. Thank critics and answer the point. | Responder A |
-| T+2 h | Post the founder's social thread with the demo clip. Link in a reply. | Lead |
-| T+4 h | Read sign-ups by tracking tag. Note the top three questions for the FAQ. | Lead |
-| T+6 h | Hand over to Responder B with a note. | Responder A |
-| T+8 h | Post the next planned channel only if replies are under control. Otherwise hold it to tomorrow. | Lead |
-| End of day | End-of-day note: visits and sign-ups per place, top questions, bugs found, what moves to tomorrow. | Lead |
-
-## Rules for the day
-
-- Never ask for votes or upvotes. Ask people to try it and say what they think.
-- Never post the same text in two places.
-- A bug found in a thread gets a reply when it is fixed, in the same thread.
-- If sign-up breaks, pause the next channel and say so in the thread.
-- The day after a Hacker News day is the Product Hunt day. Rest the responders or swap them.
 
 ===== End of the instructions =====
 

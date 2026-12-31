@@ -6935,7 +6935,7 @@ It says which sites it skipped and why, so a thin list is a choice and not a gap
 4. Writes the launch day run of show hour by hour, with a rota of who answers where.
 5. Lists the launch kit, the relaunch rules and the readout that decides what worked.
 
-The script uses only the Python standard library. On Windows, install the optional `tzdata` package for time zones. It plans and never posts. Run the tests with `python3 -I tests/run_all.py`.
+The scripts use only the Python standard library. On Windows, install the optional `tzdata` package for time zones. They plan and never post or pay. Run the tests with `python3 -I tests/run_all.py`.
 
 </details>
 

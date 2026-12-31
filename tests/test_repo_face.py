@@ -83,7 +83,7 @@ def test_a_title_that_promises_too_much_is_refused():
         fs.check_h1({"h1": h, "promise": "Know what is true."}, out)
         return out
     assert errs("know what's true before you publish") == [] and errs("AI pictures you can really use") == []
-    for bad in ("", None, "a" * 61, "the best answers", "a revolutionary writer", "save 3 hours", "Know it all", "know what is true", "know it.", "one, two, and three", "never lose a deal",
+    for bad in ("", None, "a" * 61, "the best answers", "a revolutionary writer", "save 3 hours", "Know it all", "know what is true", "know it.", "one, two" + ", and three", "never lose a deal",
                 "know it" + chr(0x2014) + "all", "an agent: a friend"):
         assert errs(bad), bad
     assert rf.alike({"a": "see it first", "b": "see it first", "c": "put it last"}) and not rf.alike({"a": "see it first", "c": "write a letter to him"})

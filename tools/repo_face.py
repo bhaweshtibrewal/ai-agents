@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
+import difflib
 import filecmp
 import hashlib
 import inspect
@@ -63,7 +64,8 @@ HUB_URL = f"https://github.com/{HUB_REPO}"
 SITE_URL = f"https://{OWNER}.com/ai-agents/"
 NPM_URL = f"https://www.npmjs.com/package/{OWNER}-crew"
 CREW = f"{MAKER}'s AI Crew"
-WORKS = "Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot."
+SKILL_FOR = "AI agent skill for Claude, ChatGPT and Gemini"  # what people search for: it stands in the first line under the title
+WORKS = f"{SKILL_FOR}. Works in Claude Code, Codex, Cursor and GitHub Copilot too."
 CREW_N = cf.crew_n(CAT["skills"])
 PHONE = "(max-width: 600px)"
 PHONE_COLS = 46
@@ -228,8 +230,15 @@ def raise_version(repo: pathlib.Path, name: str, date: str, said: list[str], fac
     return new
 
 
-def news(name: str, faced: bool, examples: bool, lint: bool) -> list[str]:
-    """What this release changes, for the changelog."""
+def news(name: str, faced: bool, examples: bool, lint: bool, title="", old="") -> list[str]:
+    """What this release changes, for the changelog. old: the page as it is now."""
+    said = []
+    if faced and title and f"\n# {title}\n" not in old:
+        said.append(f'- The page has a new title: "{title}". What it runs in stands in the first line under it.')
+    if faced and f"\n## {BETTER}\n" not in old:
+        said.append(f'- New part "{BETTER}": how to report a wrong answer or change the text in the browser, without a terminal.')
+    if faced and said:
+        return said + (["- `tools/check_repo.py` is the crew's current copy."] if lint else [])
     if faced:
         return ["- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins."] + (
             ["- `tools/check_repo.py` is the crew's current copy."] if lint else [])
@@ -333,6 +342,17 @@ EVERYTHING, REPEAT = "Everything it does, in full", "Repeat the runs on this pag
 OPEN_FOLD = r"<details>\n<summary><b>[^\n]*</b></summary>"
 
 
+def page_title(spec: dict, title: str, was="") -> str:
+    """"<Name>: <promise>". The name is the crew title without the word Agent, which stands in the line below."""
+    return f"{title.removesuffix(' Agent')}: {spec['h1']}" if spec.get("h1") else was
+
+
+def first_line(spec: dict) -> str:
+    """The line under the title: the words people search for, then where it runs."""
+    said = spec.get("search")
+    return spec.get("works") or (f"{said[0].upper()}{said[1:]}: an {WORKS}" if said else WORKS)
+
+
 def faced(text: str) -> bool:
     return 'srcset="assets/header-dark.png"' in text
 
@@ -391,12 +411,12 @@ def unface(text: str, slug: str) -> str:
 def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
     name, slug = spec["agent"], f"{OWNER}/{spec['agent']}"
     header, lead, secs = sections(old)
-    h1 = re.search(r"^# (.+)$", header or old, re.M).group(1)
+    h1 = page_title(spec, meta["title"], re.search(r"^# (.+)$", header or old, re.M).group(1))
     alt = f"{meta['title']}: {meta['tagline'].rstrip('.')}. A free, open-source AI agent by {MAKER}."
     badges = " ".join(f'<a href="{href}">{themed("badge-" + stem, "Website of the crew" if stem == "site" else f"{label.capitalize()}: {value}", 'height="30"')}</a>' for stem, label, value, href in meta["badges"])
     o = ['<div align="center">', "", "<picture>", '  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">',
          f'  <img src="assets/header-light.png" alt={quoteattr(alt)} width="100%">', "</picture>", "", f"# {h1}", "",
-         f"<h3>{escape(spec['promise'])}</h3>", "", spec.get("works", WORKS), "", badges, "",
+         first_line(spec), "", f"<h3>{escape(spec['promise'])}</h3>", "", badges, "",
          f'<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="{HUB_URL}">The whole AI crew</a></h3>', "",
          f'<p><picture><source media="{PHONE}" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt={quoteattr(spec["demo"]["alt"])} width="100%"></picture></p>', "", "</div>", "",
          lead, ""]
@@ -653,6 +673,7 @@ def work_key(repo: pathlib.Path, folder: pathlib.Path) -> str:
     file that is not a page, the spec, Python and the code here that runs them. A page file counts when a run or a test names
     it, and all of them count when a run points at a folder that holds them."""
     spec = json.loads((folder / "spec.json").read_text(encoding="utf-8"))
+    work = json.dumps({k: v for k, v in spec.items() if k not in ("h1", "search")}, ensure_ascii=False)  # no run and no test reads the title
     name, runs = spec["agent"], spec.get("runs", {}).values()
     said = "\n".join(r["cmd"] + "\n" + (r.get("pre") or "") for r in runs)
     tests = "\n".join(p.read_text(encoding="utf-8") for p in sorted(repo.glob("tests/**/*.py")))
@@ -676,7 +697,7 @@ def work_key(repo: pathlib.Path, folder: pathlib.Path) -> str:
     python = subprocess.run(["/usr/bin/env", "python3", "--version"], env={"PATH": fs.SAFE_PATH}, capture_output=True, text=True).stdout
     code = "".join(inspect.getsource(f) for f in (fs.sandbox, fs.rule, fs.Workspace, fs.boxed, fs.ours, fs.sweep, fs.capture_once, repo_tests))
     code += repr((fs.SYSTEM, fs.DEVICES, fs.MACH, fs.MACH_NET, fs.NO_EXEC))
-    return digest((folder / "spec.json").read_bytes(), python, code, name in LOOPBACK, *parts)
+    return digest(work, python, code, name in LOOPBACK, *parts)
 
 
 def picture_key(jobs: dict[str, tuple]) -> str:
@@ -684,21 +705,30 @@ def picture_key(jobs: dict[str, tuple]) -> str:
 
 
 def crew_gates(out: pathlib.Path) -> dict:
-    """What no single repo can show: every header, promise and face differs from every other."""
-    g, seen = {"same header": [], "same promise": [], "same face": []}, {}
+    """What no single repo can show: every header, title, promise and face differs from every other."""
+    g, seen, titles = {"same header": [], "same promise": [], "same face": [], "same title": []}, {}, {}
     props = cf.assign_props(CAT["skills"])
     area = {s["name"]: s["area"] for s in CAT["skills"]}
     for p in sorted(out.glob("*/gates.json")):
         name, repo = p.parent.name, p.parent / "repo"
         if name not in area:
             continue
-        promise = re.search(r"^# .+\n\n<h3>(.+)</h3>", (repo / "README.md").read_text(encoding="utf-8"), re.M)[1]
+        page = (repo / "README.md").read_text(encoding="utf-8")
+        titles[name], promise = re.search(r"^# (?:[^:\n]+: )?(.+)\n\n(?:[^<\n].*\n\n)?<h3>(.+)</h3>", page, re.M).groups()
         for kind, key in (("same header", hashlib.sha256((repo / "assets/header-dark.png").read_bytes()).hexdigest()), ("same promise", promise),
                           ("same face", f"{cf.SPECIES[area[name]]} {props[name]}")):
             if (kind, key) in seen:
                 g[kind].append(f"{name} and {seen[kind, key]}")
             seen[kind, key] = name
+    g["same title"] = alike(titles)
     return g
+
+
+def alike(titles: dict[str, str], most=0.86) -> list[str]:
+    """Pairs of titles that say nearly the same."""
+    rows = [(n, fs.words_of(t)) for n, t in titles.items() if not t.startswith(("AI agent skill", "AI "))]
+    return [f"{a} and {b}: {x!r}, {y!r}" for i, (a, x) in enumerate(rows) for b, y in rows[i + 1:]
+            if x == y or difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= most]
 
 
 def captured_text(svg: pathlib.Path) -> list[str]:
@@ -887,7 +917,7 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_
         lint.write_bytes(ours)
     set_description(repo, name, spec["description"])
     released = bool(git(src, "tag", "--list", "v" + json.loads((src / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]))
-    version = raise_version(repo, name, date, news(name, faced(old), (folder / "examples").is_dir(), stale), faced(old), released)
+    version = raise_version(repo, name, date, news(name, faced(old), (folder / "examples").is_dir(), stale, page_title(spec, skill["title"]), old), faced(old), released)
     assets = repo / "assets"
     assets.mkdir(exist_ok=True)
     for p in assets.glob("*"):
@@ -1059,7 +1089,7 @@ def main() -> int:
     if a.action == "build":
         fails = {k: v for k, v in crew_gates(out).items() if v}
         bad += bool(fails)
-        print("crew:", fails or "every header, promise and face is different")
+        print("crew:", fails or "every header, title, promise and face is different")
     return 1 if bad else 0
 
 

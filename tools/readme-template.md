@@ -5,11 +5,11 @@
   <img src="assets/header-light.png" alt="The AI Crew: {{crew_n}} AI agents, one character for each department." width="100%">
 </picture>
 
-# The AI Crew: free AI agent skills for Claude, ChatGPT and Gemini
+# The AI Crew: a whole company of AI agents, free for everyone
+
+Free AI agent skills for Claude, ChatGPT and Gemini. They work in Claude Code, Codex, Cursor and GitHub Copilot too.
 
 <h3>{{crew_n}} AI agents, each one the lead for its own job.</h3>
-
-Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: {{crew_n}} AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 

@@ -42,7 +42,10 @@ CLAIM = re.compile(r"\b(\d+(\.\d+)?\s?(%|x)(?!\w)|faster|cheaper|guarantee\w*|pr
                    r"state[- ]of[- ]the[- ]art|revolution\w*|supercharge\w*|seamless\w*|effortless\w*|boosts?|10x|benchmark(ed)?)\b|\d\s?%", re.I)
 OXFORD = re.compile(r"[^,.;:!?()\n|]+,[^,.;:!?()\n|]+,\s+(and|or)\s", re.I)
 DASHES = (chr(0x2014), chr(0x2013))
-TOP = {"agent", "promise", "wont", "works", "description", "cwd", "env", "runs", "demo", "rows", "notes"}
+H1_MOST = 60  # characters after the name
+HYPE = re.compile(r"\b(ultimate|best|perfect\w*|powerful|amazing|incredible|magic\w*|unlock\w*|unleash\w*|empower\w*|leverage\w*|game[- ]chang\w*|next[- ]level|cutting[- ]edge|"
+                  r"ai[- ]powered|smart(er|est)?|always|never|every time|instant\w*|in seconds|in minutes|100|safer|better than|win(s|ning)?|double|triple|skyrocket\w*|viral|rank first|number one)\b", re.I)
+TOP = {"agent", "h1", "search", "promise", "wont", "works", "description", "cwd", "env", "runs", "demo", "rows", "notes"}
 RUN = {"cmd", "pre", "exit", "varies", "network", "cwd"}
 SKIP = (".git", "node_modules", "__pycache__", ".venv")  # never copied into a box
 
@@ -152,6 +155,30 @@ def style(where: str, text: str, limit: int, stop: bool, errs: list[str]):
         errs.append(f"{where}: no italics")
 
 
+def check_h1(spec: dict, errs: list[str]):
+    """The page title is "<Name>: <h1>": broad, short, what the reader wins and nothing the agent cannot keep."""
+    h = spec.get("h1")
+    style("h1", h, H1_MOST, False, errs)
+    if not isinstance(h, str) or not h.strip():
+        return
+    if m := HYPE.search(h):
+        errs.append(f'h1: a word that promises too much or says nothing: "{m[0]}"')
+    if re.search(r"\d", h):
+        errs.append("h1: no number, a title has no room for its proof")
+    if h != h.strip() or h.endswith((".", "!", "?", ":")):
+        errs.append("h1: no mark and no space at the end")
+    if re.match(r"[A-Z][a-z]", h):
+        errs.append("h1: it follows a colon, so it starts small")
+    if ":" in h or "<" in h:
+        errs.append("h1: no second colon and no tag")
+    if words_of(h) == words_of(spec.get("promise") or ""):
+        errs.append("h1: the same words as the promise under it")
+
+
+def words_of(text: str) -> str:
+    return " ".join(re.findall(r"[\w']+", text.lower()))
+
+
 def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[str]:
     errs: list[str] = []
     agent = spec.get("agent")
@@ -160,6 +187,10 @@ def check_static(spec: dict, folder: pathlib.Path, repo: pathlib.Path) -> list[s
     if extra := set(spec) - TOP:
         errs.append(f"unknown keys: {sorted(extra)}")
     style("promise", spec.get("promise"), 90, True, errs)
+    if agent != HUB_NAME:
+        check_h1(spec, errs)
+    if "search" in spec:
+        style("search", spec["search"], 60, False, errs)
     if "works" in spec:
         style("works", spec["works"], 110, True, errs)
     d = spec.get("description")

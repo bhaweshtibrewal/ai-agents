@@ -66,6 +66,36 @@ def test_readme_keeps_everything():
     assert rf.lost(old, new.replace("Kept.", "")) == ["text: Kept."]
 
 
+def test_the_title_comes_from_the_spec():
+    spec = {"agent": "x-agent", "h1": "know what x does", "promise": "It does x.", "demo": {"alt": "A run."}, "rows": []}
+    meta = {"title": "X Agent", "tagline": "Does x", "badges": [], "row_w": 470}
+    page = rf.readme(rf.rename(README), spec, meta, HUB)
+    assert f"\n# X: know what x does\n\n{rf.WORKS}\n\n<h3>It does x.</h3>\n" in page and "# X Agent: does x" not in page
+    assert rf.SKILL_FOR in rf.first_line(dict(spec, search="AI x agent")) and rf.first_line(dict(spec, search="AI x agent")).startswith("AI x agent: an AI agent skill")
+    assert rf.first_line(dict(spec, works="Only here.")) == "Only here."
+    again = rf.readme(rf.unface(page, f"{rf.OWNER}/x-agent"), dict(spec, h1="see what x is"), meta, HUB)
+    assert "\n# X: see what x is\n" in again and "know what x does" not in again and rf.lost(page, again) == []
+
+
+def test_a_title_that_promises_too_much_is_refused():
+    def errs(h):
+        out = []
+        fs.check_h1({"h1": h, "promise": "Know what is true."}, out)
+        return out
+    assert errs("know what's true before you publish") == [] and errs("AI pictures you can really use") == []
+    for bad in ("", None, "a" * 61, "the best answers", "a revolutionary writer", "save 3 hours", "Know it all", "know what is true", "know it.", "one, two, and three", "never lose a deal",
+                "know it" + chr(0x2014) + "all", "an agent: a friend"):
+        assert errs(bad), bad
+    assert rf.alike({"a": "see it first", "b": "see it first", "c": "put it last"}) and not rf.alike({"a": "see it first", "c": "write a letter to him"})
+    assert rf.alike({"a": "know what you sign before you sign it", "b": "know what you sign before you signed it"})
+
+
+def test_the_changelog_names_what_is_new_on_the_page():
+    said = rf.news("x-agent", True, False, False, "X: know it", "\n# X Agent: old\n")
+    assert len(said) == 2 and "X: know it" in said[0] and rf.BETTER in said[1]
+    assert "whole AI crew" in rf.news("x-agent", True, False, False, "X: know it", f"\n# X: know it\n\n## {rf.BETTER}\n")[0]
+
+
 def test_wont_line_comes_from_the_agent():
     d = "Use when x. Does y. Not for writing the pages (use content-writer-agent) or for screens (use app-frontend-engineer-agent)."
     line = rf.wont({"description": d})[0]

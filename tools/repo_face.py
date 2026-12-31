@@ -512,6 +512,8 @@ def gitleaks(folder: pathlib.Path) -> list[str] | None:
 
 
 # Their tests start a small web server on this machine and read from it. Nothing outside this machine is reached. Added here by hand only.
+# For the owner's own, reviewed tests only. It opens every port of this Mac to them, and OPEN_DOOR below is a check for mistakes,
+# not a wall. Before code from anybody else runs in the box: named ports only and the address enforced while it runs.
 LOOPBACK = {"brand-entity-specialist-agent", "fact-checker-agent", "homepage-messaging-strategist-agent", "integrations-engineer-agent",
             "market-research-analyst-agent", "security-lead-agent", "seo-implementation-engineer-agent", "site-reliability-engineer-agent",
             "website-frontend-engineer-agent", "website-strategist-agent"}

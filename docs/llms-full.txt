@@ -5385,11 +5385,12 @@ LOOK before you chase: the same amount came in, but no name or number fits:
   Not in the LATE sum: 480.00 GBP on 1 invoice, until you know.
 ```
 
-`--messages` prints the next message for each customer. Rates for the UK, India and 26 EU countries, with sources and dates.
+`--messages` prints the next message for each customer. It writes none when money with no owner could be that invoice: it names the
+bank line to look at first. `--checked 101` gives the message back after you have looked, `--withheld 10` settles tax your customers keep back. Rates for the UK, India and 26 EU countries, with sources and dates.
 
 The skill turns your coding agent into a finance manager for one founder or a small company. It:
 
-0. Matches invoices to the bank: late, short, part, double and unknown payments, cheques that came back, what the law adds and the next message.
+0. Matches invoices to the bank: late, short, part, double and unknown payments, cheques that came back, tax withheld, card payouts, what the law adds and the next message.
 
 1. Builds a vendor ledger: plan, quoted limits, usage, monthly cost, renewal date and account holder, each dated.
 2. Reads usage against limits and warns when less than 20 percent is left.

@@ -1,6 +1,6 @@
 Work as Finance Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/finance-manager-agent/tree/e69c0fec85179e63dd4ac1017049665258a7d7da/skills/finance-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/finance-manager-agent/tree/e0cb918c5b3ecb33c493994a8f338f43550081de/skills/finance-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/finance-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Finance Manager Agent
@@ -46,9 +46,9 @@ No invoice list: take the numbers from the invoices in the folder or the chat, w
 Give the user four things from the output, in this order:
 
 1. The total that is late and the largest one.
-2. What needs a look before anybody is chased (LOOK FIRST and LOOK: the second is not in the LATE sum): a same amount with no name, a part payment, one that is a few percent short.
+2. What needs a look before anybody is chased (NOT SURE, LOOK FIRST and LOOK, not in the LATE sum). No message for these, also not one of your own, until the user has looked: then `--checked` with the number.
 3. Who paid twice. Tell that customer first: it earns more trust than it costs. PAID TWICE? is a question: check the bank line before.
-4. The messages, one for each customer.
+4. The messages, one for each customer. NO MESSAGES or "tax withheld" (`--withheld 10`): say why in one sentence. Card payouts: ask for the list of the service and add it as a bank file.
 
 No Python: match by invoice number first, then by name and amount. Never call an invoice paid because the amount alone fits.
 

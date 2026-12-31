@@ -51,7 +51,7 @@
   "event-marketing-manager-agent": {"ref": "0ee2e0f07bd7e55c017e1ec0040323f1ed9b08a6", "day": "2026-12-31"},
   "executive-assistant-agent": {"ref": "6a7abb6197b8ddf83d18f2762446b9eb41a5b86a", "day": "2026-12-31"},
   "fact-checker-agent": {"ref": "5623efe021a011f1fe191087c5bf689822512735", "day": "2026-12-31"},
-  "finance-manager-agent": {"ref": "e69c0fec85179e63dd4ac1017049665258a7d7da", "day": "2026-12-31"},
+  "finance-manager-agent": {"ref": "e0cb918c5b3ecb33c493994a8f338f43550081de", "day": "2026-12-31"},
   "frontend-lead-agent": {"ref": "a11480b730b9aee4a8452ffe8b35b91fc7deb07d", "day": "2026-12-31"},
   "frontier-mode": {"ref": "cfcf2437ae18d241d07115fe53596943fa459b5e", "day": "2026-12-31"},
   "generative-image-director-agent": {"ref": "0cdf9fd0ca09926434bcf710672fe3fdfe156c40", "day": "2026-12-31"},

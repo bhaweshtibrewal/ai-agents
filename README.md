@@ -291,7 +291,7 @@ legal and people work. Each name links to its own repo.
 | Crew member | What it does | Status | Install |
 |---|---|---|---|
 | [Chief Financial Officer Agent](https://github.com/bhaweshtibrewal/chief-financial-officer-agent) | Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks). | Live, v0.5.0 | `/plugin install chief-financial-officer-agent@bhaweshtibrewal` |
-| [Finance Manager Agent](https://github.com/bhaweshtibrewal/finance-manager-agent) | Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated. | Live, v0.8.0 | `/plugin install finance-manager-agent@bhaweshtibrewal` |
+| [Finance Manager Agent](https://github.com/bhaweshtibrewal/finance-manager-agent) | Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated. | Live, v0.9.0 | `/plugin install finance-manager-agent@bhaweshtibrewal` |
 | [Investor Relations Agent](https://github.com/bhaweshtibrewal/investor-relations-agent) | Keeps an early-stage company ready for investors: a readiness checklist, a metrics pack from real data, a sourced narrative, the monthly update, a data room index, a public-source investor research tracker, honest answers to hard questions and round terms in plain words. | Live, v0.5.0 | `/plugin install investor-relations-agent@bhaweshtibrewal` |
 
 ### Legal skills (3)

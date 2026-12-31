@@ -2172,7 +2172,7 @@
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "area": "finance",
       "status": "live",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "keywords": [
         "AI finance manager",
         "vendor ledger",

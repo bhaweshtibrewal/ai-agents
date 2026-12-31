@@ -1032,7 +1032,7 @@ OPENS = {
 }
 FIRST = {False: ("Claude", "ChatGPT"), True: ("Cursor",)}  # on the first screen already, so not again under the prompt
 # On once every release holds its two zip files (tools/build_zip.py and the upload step). Until then no page links to them.
-ZIPS_LIVE = False
+ZIPS_LIVE = True
 WHOLE_MAX = 24_000  # characters of one agent as a text for a chat, unless its SKILL.md alone is longer
 
 

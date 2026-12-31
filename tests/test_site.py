@@ -308,7 +308,7 @@ def test_whole_agent_is_the_pinned_text() -> None:
 
 
 def test_ways_to_open_claim_only_what_is_documented() -> None:
-    """A link carries the text only where the vendor's own pages have that address. The others say "Copy and open". No zip link before the zips are there."""
+    """A link carries the text only where the vendor's own pages have that address. The others say "Copy and open". Each page links its two zips."""
     page = html.unescape(FILES["fact-checker-agent/index.html"])
     prompt = re.search(r'id="any-chat".*?<code>(.*?)</code>', page, re.S).group(1)
     for tool, (base, takes) in bs.OPENS.items():
@@ -320,12 +320,11 @@ def test_ways_to_open_claim_only_what_is_documented() -> None:
         how = FILES[rel][FILES[rel].index('id="how-to-use"'):].split("</section>")[0]
         assert how.count("<details") == 5 and bs.CHECKED in how, rel
         assert all(1 <= ol.count("<li>") <= 3 for ol in re.findall(r"<ol>.*?</ol>", how, re.S)), rel
-    assert not bs.ZIPS_LIVE and not any("releases/latest/download" in t for t in FILES.values())
-    bs.ZIPS_LIVE = True
+    assert bs.ZIPS_LIVE  # the zips of all releases are up since 31 December 2026, ship_repos.sh adds them to each new one
     try:
         how = bs.how_section({"name": "x-agent", "repo": "o/x-agent"})
     finally:
-        bs.ZIPS_LIVE = False
+        bs.ZIPS_LIVE = True
     for end in ("x-agent.zip", "x-agent-gemini.zip"):
         assert f"https://github.com/o/x-agent/releases/latest/download/{end}" in how, end
 

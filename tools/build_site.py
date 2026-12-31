@@ -5,7 +5,8 @@ Usage:
     python3 -I tools/build_site.py [--out docs] [--crew-root ..] [--base https://bhaweshtibrewal.com/ai-agents/]
 
 One static page per crew member at /<name>/, one page per department at /<department>/ and a home page with the
-whole crew and a plain search box. Beside each member page stands agent.txt, the whole agent as one text for a chat. Also sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html and .nojekyll.
+whole crew and a plain search box. Beside each member page stands agent.txt, the whole agent as one text for a chat. Also
+search.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html and .nojekyll.
 
 Inputs (read only): catalog/skills.json, this repo's README.md (the FAQ), and each crew repo's README.md and
 skills/<name>/SKILL.md (the hand-offs). Crew repos live in ../workers/<name>/, or ../<name>/ for the repos kept outside
@@ -210,6 +211,10 @@ p{text-wrap:pretty;color:var(--text);max-width:62ch}
 .under p:empty{display:none}
 #found{padding-block:clamp(36px,4vw,56px)}
 #q0{margin-bottom:18px}
+.which{overflow-x:auto;margin-top:24px}
+.which table{width:100%;border-collapse:collapse;text-align:left}
+.which th,.which td{padding:12px 24px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.which a{color:var(--blue)}
 
 /* sections and plain rows */
 .sec{padding-block:var(--air)}
@@ -441,35 +446,62 @@ if(e.isIntersecting)n.push(e.target)});k.classList.toggle('away',n.length>0)});[
 def _js(name: str) -> str:
     """A script from tools/ without its comments and indents: the page carries it inline."""
     lines = (re.sub(r"(^|\s)// .*$", "", x).strip() for x in (ROOT / "tools" / name).read_text(encoding="utf-8").split("\n"))
-    return "\n".join(x for x in lines if x)
+    return re.sub(r"^export ", "", "\n".join(x for x in lines if x), flags=re.M)
 
 
 def search_words() -> dict:
     """The everyday words of the search (catalog/search-words.json), without the note at its top."""
     d = json.loads((ROOT / "catalog" / "search-words.json").read_text(encoding="utf-8"))
-    return {k: d[k] for k in ("skip", "weak", "say")}
+    return {k: d[k] for k in ("skip", "weak", "same", "right", "say")}
 
 
 def search_js() -> str:
-    data = json.dumps(search_words(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return f"<script>\nvar CREW_WORDS={data};\n{_js('search.js')}\n{_js('search-page.js')}\n</script>"
+    return f"<script>\n{_js('search.js')}\n{_js('search-page.js')}\n</script>"
 
 
-def card_words(m: dict) -> str:
-    """The words a card is found by beyond its title and job line: the department, the keywords and the "Use when" text.
-    What an agent is not for stays out, and so do words that say nothing."""
-    text = " ".join([m["area"].replace("-", " "), *(k for k in m.get("keywords") or [] if not GENERIC_KEY.search(k)),
-                     re.split(r"\bNot for\b", m["description"])[0]])
-    drop = set(re.findall(r"[a-z0-9]+", (search_words()["skip"] + " " + search_words()["weak"] + " " + m["title"] + " " + m["tagline"]).lower()))
-    out: list[str] = []
-    for w in re.findall(r"[a-z0-9]+", re.sub(r"['\u2019]", "", text.lower())):
-        if len(w) > 1 and w not in drop:
-            drop.add(w)
-            out.append(w)
-    return " ".join(out)
+def search_items(rows: list[dict]) -> list[dict]:
+    """What the search knows of each agent, from its row in catalog/skills.json. The installer reads the same fields."""
+    return [{"name": s["name"], "title": s["title"], "job": s["tagline"], "area": s["area"],
+             "keys": ", ".join(s.get("keywords") or []), "about": s.get("skill_description") or s["description"]} for s in rows]
 
 
-GENERIC_KEY = re.compile(r"claude|skill|crew member|open-source", re.I)
+def search_json(members: list[dict]) -> str:
+    """search.json: the page asks for it when someone goes to the search box. Until then, or when it cannot be read, the
+    search knows the titles and job lines on the page."""
+    names = {m["name"] for m in members}
+    rows = [s for s in json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))["skills"] if s["name"] in names]
+    return json.dumps({"words": search_words(), "items": search_items(rows)}, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def which_rows(ms: list[dict]) -> list[tuple[str, dict, dict]]:
+    """(what you need, the agent for it, the one it is not for) from the "Not for X (use Y)" lines of an area. One row an
+    agent, the shortest line. tools/search.js has the same rule for the installer, tests/test_search.py holds them together."""
+    rows = {s["name"]: s for s in json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))["skills"]}
+    ms = [m for m in rows.values() if m["name"] in {x["name"] for x in ms}]
+    best: dict[str, tuple[str, dict, dict]] = {}
+    for m in ms:
+        no = re.split(r"(?:^|[.!?]\s+)Not for\s", m.get("skill_description") or m["description"], maxsplit=1)
+        for need, use in re.findall(r"(.*?)\(use ([^()]*)\)", no[1] if len(no) > 1 else "", re.S):
+            need = re.sub(r"^[\s,.;]*(?:or )?(?:for )?", "", need).strip()
+            for name in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", use):
+                if name in rows and rows[name] in ms and (name not in best or len(need) < len(best[name][0])):
+                    best[name] = (need, rows[name], m)
+    return [best[m["name"]] for m in ms if m["name"] in best]
+
+
+def which_html(ms: list[dict], up: str) -> str:
+    """Many agents side by side need a "Which one?" table. A few do not."""
+    rows = which_rows(ms) if len(ms) >= WHICH_FROM else []
+    if len(rows) < 3:
+        return ""
+    short = lambda m: html.escape(re.sub(r" Agent$", "", m["title"]))
+    return ('<section class="sec" id="which"><div class="wrap"><h2>Which one?</h2><div class="which"><table><thead><tr><th scope="col">You need</th>'
+            '<th scope="col">Take</th><th scope="col">Not</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{html.escape(need[:1].upper() + need[1:])}</td><td><a href="{up}{a["name"]}/">{short(a)}</a></td><td>{short(b)}</td></tr>'
+                      for need, a, b in rows) + "</tbody></table></div></div></section>")
+
+
+WHICH_FROM = 10  # agents in an area before it gets the table
 
 
 FORM_JS = """<script>
@@ -926,10 +958,8 @@ def crumbs(items: list[tuple[str, str]], depth: int) -> tuple[str, dict]:
     return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(links) + "</nav>", data
 
 
-def agent_row(m: dict, up: str, words: bool = False) -> str:
-    k = card_words(m) if words else ""
-    key = f' data-k="{html.escape(k)}"' if k else ""  # only the home page has a search
-    return (f'<li class="ag"{key}><a href="{up}{m["name"]}/">'
+def agent_row(m: dict, up: str) -> str:
+    return (f'<li class="ag"><a href="{up}{m["name"]}/">'
             f'<b>{html.escape(m["title"])}</b><span class="t">{html.escape(m["tagline"])}</span></a></li>')
 
 
@@ -1292,7 +1322,7 @@ def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
             page_head(nav, h1_html(h1), '<p class="lead">Pick one, copy its prompt and paste it into ChatGPT, Claude or Gemini with web '
                       "browsing on.</p>", cls=" agent"),
             f'<section class="sec" id="agents" aria-label="{lab} agents"><div class="wrap"><ul class="rows" style="margin-top:0">',
-            *[agent_row(m, up) for m in ms], "</ul></div></section>",
+            *[agent_row(m, up) for m in ms], "</ul></div></section>", which_html(ms, up),
             '<section class="sec"><div class="wrap"><h2>Other areas</h2>', jump(depts, up, area),
             f'<p class="actions"><a class="textlink" href="{up}">See all {total} AI agents</a></p>',
             ways_fold([("Add them all to Claude Code", f"/plugin marketplace add {HUB_REPO}"),
@@ -1304,7 +1334,7 @@ def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(ms), "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "name": m["title"], "url": BASE + m["name"] + "/"}
                  for i, m in enumerate(ms)]}}
-    return shell(path=area + "/", title=title, desc=desc, image=RAW.format(repo=HUB_REPO), body="\n".join(body),
+    return shell(path=area + "/", title=title, desc=desc, image=RAW.format(repo=HUB_REPO), body="\n".join(x for x in body if x),
                  lds=[items, bc], depth=depth)
 
 
@@ -1373,7 +1403,7 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
     for area in live:
         ms = depts[area]
         body.append(f'<section class="dept" id="d-{area}"><div><h3><a href="{area}/">{dept_label(area)}</a></h3><p>{len(ms)} agents</p></div>'
-                    '<ul class="rows">' + "".join(agent_row(m, up, True) for m in ms) + "</ul></section>")
+                    '<ul class="rows">' + "".join(agent_row(m, up) for m in ms) + "</ul></section>")
     body.append("</div></section>")
     body.append('<section class="sec"><div class="wrap">'
                 + ways_fold([("Add them all to Claude Code", f"/plugin marketplace add {HUB_REPO}"),
@@ -1466,6 +1496,7 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
     paths.append(PRIVACY_PATH)
     files["sitemap.xml"] = sitemap(paths)
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
+    files["search.json"] = search_json(members)
     files["llms.txt"] = llms_txt(members, depts)
     files["llms-full.txt"] = llms_full(members)
     out.mkdir(parents=True, exist_ok=True)

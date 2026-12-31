@@ -234,7 +234,7 @@ def test_forms_when_signup_open() -> None:
         half = bs.build(TMP / "half", ROOT.parent)
     finally:
         bs.SIGNUP_URL, bs.PRIVACY_URL = old
-    assert not any("<form" in t for t in half.values())
+    assert not any("<form" in t for name, t in half.items() if name.endswith(".html"))
 
 
 def test_any_chat_prompt() -> None:

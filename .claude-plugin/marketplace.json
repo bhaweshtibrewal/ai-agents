@@ -330,7 +330,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/contracts-manager-agent",
-        "sha": "9be7aa4c8f33dab737d63c42954308c74d22c483"
+        "sha": "4feae6a01ae4c1ed840be7807ca7afaacf504443"
       },
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "category": "legal"
@@ -390,7 +390,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/customer-support-agent",
-        "sha": "6b9617cd8d084c3636061651c4b794435db514ff"
+        "sha": "50387ad1be5ddeac7c9bb1124ccb73ea949b65ce"
       },
       "description": "Triages a batch of support requests: logs each with its kind and deadline, escalates urgent cases first, drafts sourced answers, writes bug reports and prepares deletion or data requests for a person to run.",
       "category": "customer-success"
@@ -520,7 +520,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/finance-manager-agent",
-        "sha": "e5af2a3ac904821263340067e84e46323c6c0b31"
+        "sha": "6a710a17c2d806d62cda40927325bc09e6a57d59"
       },
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "category": "finance"
@@ -620,7 +620,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/homepage-messaging-strategist-agent",
-        "sha": "7f0e293b38a47e72c68409f71b632a5ce3a1c39f"
+        "sha": "ba5123e445289312a723d87c3182c606e62c4709"
       },
       "description": "Writes the message a homepage carries: the block order, the first screen, the capability lines and where each lives, the page set by segment, copy briefs per section, a messaging scorecard and an audit of an existing homepage, with a stdlib checker for the homepage plan and its copy.",
       "category": "marketing"

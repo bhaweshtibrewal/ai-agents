@@ -330,7 +330,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/contracts-manager-agent",
-        "sha": "b094d9530d4963eabd3f6364118b3fe79bf41d88"
+        "sha": "ef1d8360cc355d87944e7bfa6d8a07926432aac6"
       },
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "category": "legal"
@@ -520,7 +520,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/finance-manager-agent",
-        "sha": "e0cb918c5b3ecb33c493994a8f338f43550081de"
+        "sha": "88b9e1d12bb397b3f03f553b4d104497a190c570"
       },
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "category": "finance"
@@ -670,7 +670,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/launch-planner-agent",
-        "sha": "6a23d53680483df88ea1116c1d26889aa5563e85"
+        "sha": "7d581d03e4b1cdda42a1176820101e8658ab6c23"
       },
       "description": "Plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links.",
       "category": "marketing"
@@ -810,7 +810,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/pricing-analyst-agent",
-        "sha": "6d8a4a24eb3288bd98264a0be68a790d20f80856"
+        "sha": "589cc39b39cc4e017667d0b7bbb288c8b5b56f42"
       },
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "category": "sales"

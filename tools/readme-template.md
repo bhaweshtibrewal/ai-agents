@@ -167,8 +167,8 @@ Installer commands change between versions. If one fails, check it against your 
 
 ## Make your own
 
-`tools/new_skill.py` scaffolds a new skill repo with the same layout, licence, lint and CI as every Xtarvrse
-skill:
+`tools/new_skill.py` scaffolds a new skill repo with the same layout, licence, lint and CI as every agent of
+the crew:
 
 ```bash
 python3 tools/new_skill.py my-skill --title "My skill" --description "What it does and when to use it." --area review --out ../

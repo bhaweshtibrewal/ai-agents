@@ -4043,7 +4043,8 @@ SAME ANSWER, DIFFERENT NUMBERS: 1
 ```
 
 Shortened, from an invented mailbox that `examples/make_inbox.py` writes. The answers you type again and again become a draft answer
-bank, and each one waits for your yes. No mailbox at hand? Paste your last replies with `---` between them. It does not see chat, phone
+bank, and each one waits for your yes. A mail that only says it is from you is listed and never becomes an answer: export the folder of
+sent mail too (`--sent FILE`) or use Gmail's export, which marks it. No mailbox at hand? Paste your last replies with `---` between them. It does not see chat, phone
 or whether an answer was right.
 
 1. **Who waits.** Every conversation where the last word is the customer's, oldest first, with newsletters left out.
@@ -6409,7 +6410,7 @@ npx skills add bhaweshtibrewal/homepage-messaging-strategist-agent
 
 <img align="right" src="assets/row-1.svg" alt="From your page to a first line: quoted from the worked example" width="470">
 
-It fills a card from your own page and app, then writes six first lines and marks its favourite.
+It checks your page beside two rivals and shows you one heading. Six to choose from when you ask.
 
 <br clear="all">
 
@@ -6444,18 +6445,19 @@ Most of you say on the first screen: one, bike, manage, customers, and, parts, p
   FIX   with your logo covered, this could be any of them
 ```
 
-Shortened, from the invented sites in `examples/site/`. Then the agent fills a card of eight lines from your own page and writes six
-first lines, for example "Photograph the worn part. Get the part number." After that the same check names six words that no rival
+Shortened, from the invented sites in `examples/site/`. Then the agent writes the first screen,
+for example "Photograph the worn part. Get the part number." After that the same check names six words that no rival
 has. **It uses the network** only for the addresses you name, and saved pages work too. It reads words, not pictures or layout. It
 cannot tell if a claim is true.
 
 1. **What a stranger reads.** Heading, line, buttons and search result as they arrive, with what to fix.
 2. **What only you say.** Your first screen beside two to four rivals, in any language with spaces.
-3. **The card.** Eight lines filled from your page and app, guesses marked. You correct, you do not fill in forms.
-4. **Six first lines.** One card, six shapes. You see the best one with the reason.
-5. **The order.** Three starting orders by how well readers know the problem.
-6. **One page per group.** The homepage for one, a page for each other.
-7. **The Cold Read.** Three questions for two real people and the message to send them.
+3. **The card,** when you want several headlines to choose from. Eight lines filled from your page and app, guesses marked. You correct, you do not fill in forms.
+4. **The headline a neighbour would say.** One, not a list. Six to choose from when you ask for them.
+5. **What is missing.** What a stranger still lacks to act: a town, a price, by when, who pays when it goes wrong.
+6. **The order.** Three starting orders by how well readers know the problem.
+7. **One page per group.** The homepage for one, a page for each other.
+8. **The Cold Read.** Three questions for two real people and the message to send them.
 
 It writes finished text, a plan and a list of what still needs proof. It never changes your site.
 
@@ -6486,7 +6488,7 @@ python3 ../../skills/homepage-messaging-strategist-agent/scripts/first_screen.py
 ### Example prompts
 
 ```text
-Read our homepage and these two rivals. What do only we say? Then write six first lines and pick one.
+Read our homepage and these two rivals. What do only we say? Then write the first screen.
 I have an app and no homepage yet: it finds the part number of a worn bike part from a photo. Fill in the card yourself and write the first screen.
 Here is my homepage draft. What would a stranger not understand, and in which order should the sections go?
 ```
@@ -8292,7 +8294,7 @@ The agent works like a pricing analyst who prepares decisions for an owner. It:
 2. Builds a dated market range from competitors' own pricing pages.
 3. Lists the value levers each plan sells and traces them to product limits.
 4. Gives one price that meets your goal and says what would change it. Two or three options when you ask for them.
-5. Does the sums for goods too: each channel's fee, tax, the minimum order and the stock you can sell.
+5. Does the sums for goods, walks, courses and hours in both directions, the price for a goal and the result for a price: each channel's fee, tax, the minimum order and the stock you can sell.
 6. Checks that every plan table agrees and reviews usage allowances after a period of usage tracked but not charged.
 
 7. Plans how to learn what buyers will pay and how to change a price safely.
@@ -9100,7 +9102,7 @@ Interested, not now or stop: each gets its own next step and a no is final.
 3. **A warning when they sell it themselves**: a sentence that stands in every post is about the company.
 4. **A score with evidence.** No proof of the problem closes the company, whatever the total.
 5. **How many minutes a company is worth**, from your price and your hour.
-6. **One short true mail for each**, with four examples beside their weak version.
+6. **One short true mail for each**, with the one thing that is true only for them.
 7. **At most two follow-ups**, each with something new. Replies are sorted with the next step.
 
 **What the script does not see:** It finds the words you give it, in open posts, on three job systems or in a page you saved. It does not see a problem in other words, a closed
@@ -9139,7 +9141,7 @@ Two follow-ups are due for accounts 009 and 011. Draft them.
 
 Here are four replies from yesterday: <paste>. Sort them and draft the next step for each.
 
-Write a four-touch slow-reveal sequence for account 014 with the four-block body and a PS that adds a new data point.
+Write the first mail and two follow-ups for account 014. Each one adds something new.
 ```
 
 </details>

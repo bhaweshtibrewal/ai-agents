@@ -169,6 +169,51 @@ def test_it_says_when_nothing_fits_and_when_there_are_two_jobs() -> None:
     assert len(right) >= len(jobs) - 3, set(jobs) - set(right)
 
 
+JOBS = {
+    # what people type -> the page that starts with that job. Some stand in the say list of catalog/outcomes.json too
+    "should i sign this": "check-a-contract",
+    "Check a contract": "check-a-contract",
+    "check a contract before I sign it": "check-a-contract",
+    "a customer sent me a contract, is it ok": "check-a-contract",
+    "what are the red flags in this contract": "check-a-contract",
+    "they want me to sign by friday": "check-a-contract",
+    "Answer an angry customer": "angry-customer-refund",
+    "angry customer wants a refund what do i say": "angry-customer-refund",
+    "an angry customer wants their money back": "angry-customer-refund",
+    "should I refund this customer": "angry-customer-refund",
+    "Launch alone": "launch-alone",
+    "i launch next week and i am alone": "launch-alone",
+    "am i ready to launch": "launch-alone",
+    "Fill in a security form": "security-questionnaire",
+    "they sent us a security questionnaire": "security-questionnaire",
+    "we have no soc 2 and they ask for it": "security-questionnaire",
+    "big company sent a security form": "security-questionnaire",
+}
+
+
+def jobs(queries: list[str]) -> dict[str, str]:
+    """The page the search shows above the agents, or nothing. The same few lines as in tools/search-page.js."""
+    js = bs._js("search.js") + "\nvar d=JSON.parse(require('fs').readFileSync(0,'utf8')),w=Object.assign({},d.words);w.say=d.jobs.map(function(j){return [j.say,j.name]});" \
+        "var a=crewSearch(d.jobs,w),b=crewSearch(d.items,d.words),o=Object.create(null);d.q.forEach(function(q){var r=a(q),j=d.jobs[r.hits[0].i],t=b(q).hits.slice(0,3)" \
+        ".map(function(h){return d.items[h.i].name});o[q]=!r.close&&j.agents.some(function(x){return t.indexOf(x)>=0})?j.name:''});process.stdout.write(JSON.stringify(Object.entries(o)))"
+    data = json.loads(bs.search_json(LIVE))
+    r = subprocess.run(["node", "-e", js], input=json.dumps({**data, "q": queries}), capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr[-800:]
+    return dict(json.loads(r.stdout))
+
+
+def test_job_pages_come_first_when_they_fit_and_only_then() -> None:
+    got = jobs(list(JOBS))
+    assert not (wrong := {q: (w, got[q]) for q, w in JOBS.items() if got[q] != w}), wrong
+    agents = {o["slug"]: {s["agent"] for s in o["steps"]} for o in bs.outcomes()}
+    rows = [r for k in ("own-work", "own-locked", "blind-work", "blind-locked", "nothing-fits") for r in SENTENCES[k]]
+    got = jobs([r[0] for r in rows])
+    shown = {q: got[q] for q, *_ in rows if got[q]}
+    loud = {q: got[q] for q, *fine in rows if got[q] and not agents[got[q]] & set(fine)}
+    print(f"     a page for a job on {len(shown)} of {len(rows)} sentences, {len(loud)} of them for another job")
+    assert len(loud) <= 2, loud
+
+
 def test_the_installer_has_the_same_search() -> None:
     for key, path in (("engine", "tools/search.js"), ("words", "catalog/search-words.json")):
         sha = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()

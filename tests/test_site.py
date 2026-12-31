@@ -311,6 +311,41 @@ def test_start_and_search_on_the_home_page() -> None:
     assert 'id="hits"' in home and "closest matches" in home and "function crewSearch(" in home
 
 
+def test_pages_that_start_with_a_job() -> None:
+    """At most three steps, every agent at its pinned commit, a true example in short and whole, links both ways, plain data."""
+    jobs = bs.outcomes()
+    pins = bs.pinned_commits()
+    home = FILES["index.html"]
+    assert len(jobs) == 4 and home.index('id="do"') < home.index('id="start"')
+    for o in jobs:
+        rel = f"do/{o['slug']}/"
+        page, whole = FILES[rel + "index.html"], FILES[rel + "agent.txt"]
+        prompt = html.unescape(re.search(r'id="any-chat">.*?<code>(.*?)</code>', page, re.S).group(1))
+        assert 1 <= len(o["steps"]) <= 3 and len(o["need"]) <= 3 and len(o["faq"]) == 5 and any(s.get("stop") for s in o["steps"]), rel
+        for s in o["steps"]:
+            assert f"/blob/{pins[s['agent']]}/skills/{s['agent']}/SKILL.md" in prompt and s["do"] in prompt and s["do"] in whole, (rel, s["agent"])
+            assert s.get("stop", "") in prompt and html.escape(s.get("stop", "")) in page, rel
+            assert f'href="../../{s["agent"]}/"' in page and f'href="../{rel}"' in FILES[f"{s['agent']}/index.html"], (rel, s["agent"])
+        assert f'href="https://claude.ai/new?q={bs.urllib.parse.quote(prompt, safe="/:")}' in page.replace("&amp;", "&"), rel
+        assert len(re.search(r'href="(https://claude\.ai/new\?q=[^"]*)"', page).group(1)) < 4000, (rel, "an address a browser may cut")
+        assert bs.NO_GUESS in prompt and whole.rstrip().endswith("[Write or paste it here]") and len(whole) < 30_000, rel
+        assert "npx" not in whole and "suggest_improvement" not in whole, (rel, "a chat has no use for these parts")
+        assert "is invented" in page or "are invented" in page, rel
+        text = bs.squash(page)
+        for line in bs.example_files(o)[0].split("\n"):
+            assert bs.squash(line) in text, (rel, line)
+        # every word of the run is on the page
+        got = re.findall(r"\w+", re.sub(r"^@@", "", bs.example_files(o)[1], flags=re.M))
+        have = set(re.findall(r"\w+", html.unescape(re.sub(r"<[^>]+>", " ", page))))
+        assert not (lost := [w for w in got if w not in have]), (rel, lost[:8])
+        data = [json.loads(b.replace("<\\/", "</")) for b in re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', page, re.S)]
+        assert [d["@type"] for d in data] == ["Article", "BreadcrumbList"] and data[0]["datePublished"] <= data[0]["dateModified"], rel
+        assert f"<loc>{bs.BASE}{rel}</loc><lastmod>{o['changed']}</lastmod>" in FILES["sitemap.xml"] and f"{bs.BASE}{rel}" in FILES["llms.txt"], rel
+        for never in ("better than ChatGPT", "success rate", "in minutes"):
+            assert never.lower() not in text, (rel, never)
+        assert f'href="./{rel}"' in home, rel
+
+
 def test_first_screen_of_every_agent() -> None:
     """What you give, a real short result and the button, for every agent. The result is in the agent's own files."""
     first = json.loads((ROOT / "catalog" / "first-screen.json").read_text(encoding="utf-8"))["agents"]
@@ -423,7 +458,7 @@ def test_design_pieces() -> None:
     n = len(CATALOG["skills"])
     areas = {s["area"] for s in CATALOG["skills"]}
     assert f"<h2>All {n}, in {len(areas)} areas</h2>" in home
-    assert home.count('<li class="ag"') == n and home.count('<section class="dept" id="d-') == len(areas)
+    assert home[home.index('id="crew"'):].count('<li class="ag"') == n and home.count('<section class="dept" id="d-') == len(areas)
     assert len(re.findall(r'<button class="[^"]*\bcp"', home)) == 8 and 'id="q"' in home and 'id="q0" hidden' in home
     for s in CATALOG["skills"]:
         page = FILES[f"{s['name']}/index.html"]

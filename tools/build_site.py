@@ -5,10 +5,10 @@ Usage:
     python3 -I tools/build_site.py [--out docs] [--crew-root ..] [--base https://bhaweshtibrewal.com/ai-agents/]
 
 One static page per crew member at /<name>/, one page per department at /<department>/ and a home page with the
-whole crew and a plain search box. Beside each member page stands agent.txt, the whole agent as one text for a chat. Also
+whole crew and a plain search box. Pages that start with a job stand under /do/ (catalog/outcomes.json). Beside each member page stands agent.txt, the whole agent as one text for a chat. Also
 search.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html and .nojekyll.
 
-Inputs (read only): catalog/skills.json, this repo's README.md (the FAQ), and each crew repo's README.md and
+Inputs (read only): catalog/skills.json, catalog/outcomes.json with its examples, this repo's README.md (the FAQ), and each crew repo's README.md and
 skills/<name>/SKILL.md (the hand-offs). Crew repos live in ../workers/<name>/, or ../<name>/ for the repos kept outside
 workers/ (launch-video-agent, frontier-mode).
 
@@ -194,8 +194,22 @@ p{text-wrap:pretty;color:var(--text);max-width:62ch}
 .shot .fine{margin-top:10px}
 .shot .fine+p{margin-top:2px}
 .shot .big{font-size:var(--b);font-weight:700;line-height:1.4}
+.need{margin-top:20px}
+.need h2{font-size:var(--s);letter-spacing:-.01em;line-height:1.4}
+.need ul{display:grid;gap:4px;margin-top:6px;padding-left:20px;list-style:disc;color:var(--text)}
+.need li::marker{color:var(--blue)}
+.shot .fine a{color:var(--deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.steps{counter-reset:s;border-top:1px solid var(--line);margin:32px 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps h3{font-size:var(--m);display:flex;gap:14px}
+.steps h3:before{content:counter(s);color:var(--blue)}
+.steps h3 a:hover{color:var(--deep);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.steps p+p{margin-top:6px}
+.steps .ask{color:var(--ink);font-weight:700}
+.quote{border:1px solid var(--line);border-radius:8px;background:var(--ice);padding:16px 18px}
+.quote>*+*{margin-top:12px}
 .opens{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:14px}
-#start{padding-top:clamp(36px,3.6vw,52px)}
+#do{padding-top:clamp(36px,3.6vw,52px)}
 .do{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 20px}
 #start .row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
 .how .prose ol{gap:10px}
@@ -295,9 +309,9 @@ summary .icon{color:var(--blue);transition:rotate .25s var(--ease)}
 [open]>summary .icon{rotate:45deg}
 .prose{padding:0 40px 28px 0;font-size:var(--b);line-height:1.6}
 .prose>*+*{margin-top:16px}
-.prose p,.prose li{max-width:68ch;color:#2a3244}
+.prose p,.prose li{max-width:68ch;color:#2a3244;overflow-wrap:anywhere}
 .prose h3{font-size:var(--m);margin-top:28px}
-.prose ul,.prose ol{display:grid;gap:8px;padding-left:24px;list-style:disc}
+.prose ul,.prose ol{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-left:24px;list-style:disc}
 .prose ol{list-style:decimal}
 .prose li::marker{color:var(--blue)}
 .prose pre{border:1px solid var(--line);border-radius:8px;background:var(--ice);padding:16px 18px}
@@ -307,6 +321,7 @@ summary .icon{color:var(--blue);transition:rotate .25s var(--ease)}
 .fold summary span span{color:var(--text)}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;padding:8px 24px 28px}
 .ways .cmd{margin-top:10px}
+.ways.one{grid-template-columns:minmax(0,1fr)}
 .ways h3{font-size:var(--b)}
 .ways .hint{margin-top:4px}
 .ways>div+div+div{grid-column:1/-1}
@@ -382,7 +397,7 @@ td:first-child{font-weight:700;width:26%}
   .rows,.prompts{margin-top:24px}
   .row{grid-template-columns:minmax(0,1fr);padding:18px 0}
   .row .btn{justify-self:start}
-  #start .row{grid-template-columns:minmax(0,1fr)}
+  #start .row,.steps li{grid-template-columns:minmax(0,1fr)}
   .do{justify-content:flex-start;margin-top:8px}
   .shot{padding:20px}
   .first{gap:0}
@@ -471,7 +486,9 @@ def search_json(members: list[dict]) -> str:
     search knows the titles and job lines on the page."""
     names = {m["name"] for m in members}
     rows = [s for s in json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))["skills"] if s["name"] in names]
-    return json.dumps({"words": search_words(), "items": search_items(rows)}, ensure_ascii=False, separators=(",", ":")) + "\n"
+    return json.dumps({"words": search_words(), "items": search_items(rows),
+                       "jobs": [{"name": o["slug"], "title": o["job"], "job": o["line"], "say": o["say"],
+                                 "agents": list(dict.fromkeys(s["agent"] for s in o["steps"]))} for o in outcomes()]}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def which_rows(ms: list[dict]) -> list[tuple[str, dict, dict]]:
@@ -1108,22 +1125,26 @@ def first_result(m: dict) -> str:
     return '<div class="shot">' + "\n\n".join(out) + "</div>"
 
 
+def pinned_text(m: dict, path: str) -> str:
+    """One text of an agent as the manifest pins it, held against its hash. A working file with that hash is the pinned file."""
+    pin, here = m["pin"], m["dir"] / path
+    want = {f["path"]: f["sha256"] for f in pin["files"]}
+    if path in want and here.is_file() and hashlib.sha256(data := here.read_bytes()).hexdigest() == want[path]:
+        return data.decode("utf-8").strip()
+    r = subprocess.run(["git", "-C", str(m["dir"]), "show", f"{pin['ref']}:{path}"], capture_output=True, check=False)
+    if r.returncode or hashlib.sha256(r.stdout).hexdigest() != want.get(path):
+        raise SystemExit(f"build_site: {m['name']}: {path} at the pinned commit does not match catalog/manifest.json")
+    return r.stdout.decode("utf-8").strip()
+
+
 def whole_agent(m: dict) -> str:
     """The agent as one text for a chat that opens no addresses: SKILL.md word for word, then the reference files its first step
     names, as many as fit. Every file is held against the hash the manifest pins. A copy with that hash is the pinned file, so the
     website can build from downloads without git. Any other working file is passed over and git is asked for the pinned commit."""
     name, pin = m["name"], m["pin"]
     base = f"skills/{name}/"
-    want = {f["path"]: f["sha256"] for f in pin["files"]}
-
-    def read(path: str) -> str:
-        here = m["dir"] / path
-        if here.is_file() and hashlib.sha256(data := here.read_bytes()).hexdigest() == want[path]:
-            return data.decode("utf-8").strip()
-        r = subprocess.run(["git", "-C", str(m["dir"]), "show", f"{pin['ref']}:{path}"], capture_output=True, check=False)
-        if r.returncode or hashlib.sha256(r.stdout).hexdigest() != want[path]:
-            raise SystemExit(f"build_site: {name}: {path} at the pinned commit does not match catalog/manifest.json")
-        return r.stdout.decode("utf-8").strip()
+    want = {f["path"] for f in pin["files"]}
+    read = lambda path: pinned_text(m, path)
     skill = read(base + "SKILL.md")
     first = re.search(r"^## (?:Start here|The first|First)[^\n]*\n(.*?)(?=^## )", skill, re.M | re.S)
     parts, size = [("SKILL.md", skill)], len(skill)
@@ -1301,6 +1322,9 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
                 break
             if n not in rel:
                 rel.append(n)
+    if m.get("jobs"):
+        parts.append('<section class="sec" id="whole-jobs"><div class="wrap"><h2>The whole job, with this agent in it</h2><ul class="rows">'
+                     + "".join(outcome_row(o, up) for o in m["jobs"]) + "</ul></div></section>")
     if m.get("guides"):
         parts.append('<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows">'
                      + "".join(f'<li class="ag"><a href="{u}"><b>{html.escape(t)}</b></a></li>' for t, u in m["guides"]) + "</ul></div></section>")
@@ -1397,6 +1421,148 @@ def start_prompt(m: dict, job: dict, refs: dict[str, str]) -> str:
     return f"{agent_prompt({**m, 'first': None}, refs).removesuffix(NO_GUESS)}{job['prompt']} {NO_GUESS}"
 
 
+# ---------------------------------------------------------------- pages that start with the job (catalog/outcomes.json)
+
+DO = "do/"
+CHAIN_RULES = (
+    "Start with what I gave you. Ask only for what is missing, in one message.",
+    "At STOP show the result in at most 250 words, the answer first and the most costly points next. Texts to copy do not count. Ask that one question and wait for me.",
+    "Carry exact words, names and sums from step to step unchanged. A guess is marked as a guess.",
+    "Do by hand what an agent does with a script. Name in one line at the very end what you could not check.",
+    "Skip a step that has nothing to do.",
+    "You send, sign, pay and post nothing. I do.",
+    "After the last step give me one page: the answer, the texts ready to copy, what I do now with a day for each and what is still not known. At most 250 words beside the texts to copy. Do not tell me about the steps.")
+# parts of an agent that do nothing in one chat: files it would keep, other agents it would call, suggestions to the maker
+NOT_IN_A_CHAT = {"Self-setup", "Save the answers", "Bring in another crew member", "Improve the crew", "Hand-offs", "References"}
+
+
+def outcomes() -> list[dict]:
+    return json.loads((ROOT / "catalog" / "outcomes.json").read_text(encoding="utf-8"))["outcomes"]
+
+
+def skill_address(m: dict, refs: dict[str, str]) -> str:
+    return agent_prompt({**m, "first": None}, refs).split()[1]
+
+
+def chain_text(o: dict, by: dict[str, dict], where) -> str:
+    """The job, what the user has, the steps and the rules. where(member) says where the instructions of a step stand."""
+    steps = "\n".join(f"{i}. {where(by[s['agent']])}\n   {s['do']}" + (f"\n   STOP and ask me: {s['stop']}" if s.get("stop") else "")
+                      for i, s in enumerate(o["steps"], 1))
+    need = "\n".join(f"- {from_me(x)}" for x in o["need"])
+    return f"{o['task']}\n\nWhat you need from me:\n{need}\n\nWork through these steps in this chat, in this order:\n{steps}\n\nRules:\n" + "\n".join(f"- {r}" for r in CHAIN_RULES)
+
+
+def chain_prompt(o: dict, by: dict[str, dict], refs: dict[str, str]) -> str:
+    """The text behind the buttons: each step names its agent at the pinned commit."""
+    return (chain_text(o, by, lambda m: f"Read {skill_address(m, refs)} and work as that agent.")
+            + f"\n- {NO_GUESS}\n\nWhat I have is attached or stands below:\n")
+
+
+def chain_whole(o: dict, by: dict[str, dict]) -> str:
+    """The same with the instructions of each agent in it, for a chat that opens no pages."""
+    out = [chain_text(o, by, lambda m: f"Work as {m['title']}. Its instructions stand below."),
+           "My part is at the very end. If it is empty, ask me for it."]
+    for name in dict.fromkeys(s["agent"] for s in o["steps"]):
+        m, base = by[name], f"skills/{name}/"
+        skill = re.sub(r"\A---\n.*?\n---\n+", "", pinned_text(m, base + "SKILL.md"), flags=re.S)
+        parts = re.split(r"(?m)^(?=## )", skill)
+        out.append(f"===== {m['title']} =====\n\n" + "".join(p for p in parts if p.partition("\n")[0][3:].strip() not in NOT_IN_A_CHAT).strip())
+        out += [f"===== {m['title']}: references/{r} =====\n\n{pinned_text(m, base + 'references/' + r)}" for r in o["refs"].get(name, [])]
+    return "\n\n".join(out) + "\n\n===== End of the instructions =====\n\nWhat I have:\n\n[Write or paste it here]\n"
+
+
+def run_html(text: str) -> str:
+    """The written answers of a run as they came: headings as bold lines, texts to copy in a box. Everything is escaped by inline."""
+    link, out, box = Linker(HUB_REPO, set()), [], []
+
+    def flush() -> None:
+        if any(box):
+            out.append(f'<div class="quote">{md_blocks(chr(10).join(box), link)}</div>')
+        box.clear()
+    rest: list[str] = []
+    text = re.sub(r"(?m)^(\d+\. .*)\n\n(?=\d+\. )", r"\1\n", text)  # one list, not a new list for every number
+    for line in [*text.split("\n"), "# "]:
+        line = re.sub(r"(?<![*\w])\*(?![*\s])([^*]+)\*(?!\*)", r"\1", line)
+        if not line.startswith(">"):
+            flush()
+        if line.startswith((">", "#", "---")) and rest:
+            out.append(md_blocks("\n".join(rest), link))
+            rest.clear()
+        if line.startswith(">"):
+            box.append(line[1:].strip())
+        elif line.startswith("#"):
+            out.append(f"<p><b>{inline(line.lstrip('# ').replace('**', ''), link)}</b></p>" if line.strip("# ") else "")
+        elif not line.startswith("---"):
+            rest.append("\u200b" + line if line.startswith("<") else line)  # "<name>" is text here, md_blocks would drop it as markup
+    return "\n".join(x for x in out if x).replace("\u200b", "")
+
+
+def example_files(o: dict) -> tuple[str, str]:
+    d = ROOT / "catalog" / "outcomes"
+    return tuple((d / f"{o['slug']}-{x}").read_text(encoding="utf-8").strip() for x in ("given.txt", "got.md"))
+
+
+def example_shot(o: dict) -> str:
+    """The short form of the run beside the title. Every quoted word has to stand in the run itself, or the build stops."""
+    given, got = example_files(o)
+    ex, e = o["example"], html.escape
+    for side, whole in (("given", given), ("got", got), ("also", got)):
+        if squash(ex[side][1]) not in squash(whole.replace("**", "")):
+            raise SystemExit(f"build_site: {o['slug']}: the short example quotes words that its run does not hold: {ex[side][1]}")
+    row = lambda side, cls: f'<p class="fine">{e(ex[side][0])}</p><p class="{cls}">{e(ex[side][1]) if chr(34) in ex[side][1] else chr(0x201c) + e(ex[side][1]) + chr(0x201d)}</p>'
+    return ('<div class="shot"><h2>You give it, for example</h2>' + row("given", "was") + "<h2>You get</h2>" + row("got", "big") + row("also", "was")
+            + '<p class="fine">Invented papers, real answers. <a href="#example">Read all of it</a>.</p></div>')
+
+
+def outcome_page(o: dict, by: dict[str, dict], refs: dict[str, str], everyone: list[dict]) -> str:
+    """One job from start to finish: what you need, one button, a true example, the agents in order and where a person decides."""
+    up, e, path = "../../", html.escape, f"{DO}{o['slug']}/"
+    prompt, given_got = chain_prompt(o, by, refs), example_files(o)
+    first, reply, last = re.split(r"^@@ (.+)$", given_got[1], maxsplit=1, flags=re.M)
+    nav, bc = crumbs([(SITE, ""), (o["h1"], path)], 2)
+    link = Linker(HUB_REPO, set(), {n: f"{up}{n}/" for n in by})
+    words = round(len(o["whole"].split()), -2)
+    need = "".join(f"<li>{e(x[0].upper() + x[1:])}</li>" for x in o["need"])
+    steps = "".join(
+        f'<li><h3><a href="{up}{s["agent"]}/">{e(by[s["agent"]]["title"])}</a></h3><div><p>{e(s["page"])}</p><p>Hands on: {e(s["on"])}.</p>'
+        + (f'<p class="ask">It stops and asks you: {e(s["stop"])}</p>' if s.get("stop") else "") + "</div></li>\n\n" for s in o["steps"])
+    others = "".join(outcome_row(x, up) for x in everyone if x is not o)
+    n = {2: "Two", 3: "Three"}[len({s["agent"] for s in o["steps"]})]
+    body = ['<main id="main" tabindex="-1">', page_head(
+        nav, f'<div class="first"><div><h1>{e(o["h1"])}</h1><p class="lead">{e(o["end"])}</p><div class="need"><h2>You need</h2><ul>{need}</ul></div>'
+        f'<div class="actions">{open_link("Claude", prompt, "btn", "Start in Claude")}{open_link("ChatGPT", prompt, "btn line")}'
+        '<button class="btn line" type="button" data-whole="agent.txt" hidden>Copy the whole start text</button></div>'
+        f'<p class="fine">Free, no installation. Claude opens with the text in the box, in ChatGPT you paste it. Add your papers and send. The whole start text is '
+        f'about {words:,} words with the agents in it, for a chat that opens no web pages. <a href="agent.txt">See it</a>.</p></div>{example_shot(o)}</div>', cls=" agent"),
+        f'<section class="sec" id="steps"><div class="wrap"><h2>{n} agents, one conversation</h2><p class="sub">They work one after the other. Where it matters they stop and you decide.</p>'
+        f'<ol class="steps">{steps}</ol><details class="fold" id="any-chat"><summary><span><b>Read the start text</b><span>What the buttons copy, word for word.</span></span>{icon("plus")}</summary>'
+        f'<div class="ways one">{cmd(prompt)}</div></details></div></section>',
+        '<section class="sec" id="example"><div class="wrap faq"><div><h2>The example, all of it</h2><p class="sub">The company, the people and the papers are invented. '
+        'The answers are real: one conversation with Claude and this start text. Only commas, dashes and layout were edited.</p></div><div>'
+        + fold("went-in", "What went in", "".join(f"<p>{e(x)}</p>" for x in given_got[0].split("\n") if x.strip()))
+        + fold("first-answer", "The first answer, up to the question", run_html(first)) + fold("the-reply", "What the person decided", f"<p>{e(reply.strip())}</p>")
+        + fold("last-page", "The last page", run_html(last)) + "</div></div></section>",
+        '<section class="sec" id="limits"><div class="wrap faq"><h2>What it cannot do</h2><div class="prose"><ul>' + "".join(f"<li>{e(x)}</li>" for x in o["limits"]) + "</ul></div></div></section>",
+        folds_section("faq", "Questions", faq_html(o["faq"], link)),
+        f'<section class="sec" id="related"><div class="wrap"><h2>Other jobs, from start to finish</h2><ul class="rows">{others}</ul>'
+        f'<p class="actions"><a class="textlink" href="{up}">See all {len(by)} AI agents</a></p></div></section>', closing(join_box()), "</main>"]
+    image = RAW.format(repo=HUB_REPO)
+    article = {"@context": "https://schema.org", "@type": "Article", "headline": o["h1"], "description": o["desc"], "url": BASE + path, "mainEntityOfPage": BASE + path,
+               "datePublished": o["day"], "dateModified": o["changed"], "image": image, "author": PERSON, "inLanguage": "en", "isAccessibleForFree": True,
+               "isPartOf": {"@type": "CollectionPage", "name": SITE, "url": BASE},
+               "mentions": [{"@type": "SoftwareSourceCode", "name": by[a]["title"], "url": f"{BASE}{a}/"} for a in dict.fromkeys(s["agent"] for s in o["steps"])]}
+    return shell(path=path, title=o["title"], desc=o["desc"], image=image, body="\n".join(body), lds=[article, bc], depth=2, script=form_js() if signup_open() else "")
+
+
+def outcome_row(o: dict, up: str) -> str:
+    return f'<li class="ag"><a href="{up}{DO}{o["slug"]}/"><b>{html.escape(o["job"])}</b><span class="t">{html.escape(o["line"])}</span></a></li>'
+
+
+def do_html(up: str) -> str:
+    return ('<section class="sec" id="do" data-rest><div class="wrap"><h2>Start with the job</h2><p class="sub">Two or three agents work through it with you in one chat. You decide in between.</p>'
+            f'<ul class="rows">{"".join(outcome_row(o, up) for o in outcomes())}</ul></div></section>')
+
+
 def start_html(members: list[dict], up: str) -> str:
     rows = "".join(
         f'<li class="row"><h3><a href="{up}{j["name"]}/">{html.escape(j["job"])}</a></h3><p>{html.escape(j["line"])}</p>'
@@ -1425,7 +1591,7 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
                       f'<div class="under"><p id="qn" aria-live="polite"></p><a class="textlink" href="#how-to-use">How to use one</a><a class="textlink" href="#install">Ways to install</a></div>', cls=" agent"),
             '<section class="wrap" id="found" aria-label="Agents found" hidden>'
             '<p id="q0" hidden>No agent has exactly those words. These are the closest matches.</p><ul class="rows" id="hits" style="margin-top:0"></ul></section>',
-            start_html(members, up), how_section(),
+            do_html(up), start_html(members, up), how_section(),
             f'<section class="sec" id="crew" data-rest><div class="wrap"><h2>All {total}, in {len(live)} areas</h2>', jump(depts, up, anchors=True)]
     for area in live:
         ms = depts[area]
@@ -1471,6 +1637,8 @@ def llms_txt(members: list[dict], depts: dict) -> str:
            f"- [Home]({BASE}): the whole crew by department, with the install lines",
            f"- [Full text for agents]({BASE}llms-full.txt): every skill's description, install line and example prompts",
            f"- [Hub repo]({GH}{HUB_REPO}): the catalogue and the Claude Code marketplace", ""]
+    out += [f"## Whole jobs, two or three agents in one conversation ({BASE})", ""]
+    out += [f"- [{o['h1']}]({BASE}{DO}{o['slug']}/): {o['line']}" for o in outcomes()] + [""]
     for area in DEPT_ORDER:
         ms = depts.get(area, [])
         if ms:
@@ -1505,6 +1673,11 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
     for m in members:
         m["whole"] = whole_agent(m)
     by_name = {m["name"]: m for m in members}
+    jobs, refs = outcomes(), pinned_commits()
+    for o in jobs:
+        o["whole"] = chain_whole(o, by_name)
+    for m in members:
+        m["jobs"] = [o for o in jobs if any(s["agent"] == m["name"] for s in o["steps"])]
     depts: dict[str, list] = {}
     for m in members:
         depts.setdefault(m["area"], []).append(m)  # Frontier Mode, the operating mode, sits in operations
@@ -1523,12 +1696,17 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
         files[f"{m['name']}/index.html"] = member_page(m, by_name, depts)
         files[f"{m['name']}/agent.txt"] = m["whole"]
         paths.append(m["name"] + "/")
+    for o in jobs:
+        files[f"{DO}{o['slug']}/index.html"] = outcome_page(o, by_name, refs, jobs)
+        files[f"{DO}{o['slug']}/agent.txt"] = o["whole"]
+        paths.append(f"{DO}{o['slug']}/")
     files[f"{PRIVACY_PATH}index.html"] = privacy_page()
     paths.append(PRIVACY_PATH)
     # a list page is as new as its newest member, and has no day when one of them has none
     newest = lambda ms: max(m["day"] for m in ms) if all(m["day"] for m in ms) else ""
     files["sitemap.xml"] = sitemap(paths, {"": newest(members), **{a + "/": newest(ms) for a, ms in depts.items()},
-                                           **{m["name"] + "/": m["day"] for m in members}})
+                                           **{m["name"] + "/": m["day"] for m in members},
+                                           **{f"{DO}{o['slug']}/": o["changed"] for o in jobs}})
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
     files["search.json"] = search_json(members)
     files["llms.txt"] = llms_txt(members, depts)

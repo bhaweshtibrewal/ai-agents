@@ -8,6 +8,13 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 - [Full text for agents](https://bhaweshtibrewal.com/ai-agents/llms-full.txt): every skill's description, install line and example prompts
 - [Hub repo](https://github.com/bhaweshtibrewal/ai-agents): the catalogue and the Claude Code marketplace
 
+## Whole jobs, two or three agents in one conversation (https://bhaweshtibrewal.com/ai-agents/)
+
+- [Check a contract before you sign it](https://bhaweshtibrewal.com/ai-agents/do/check-a-contract/): What stops you, the words to send back and the last day to cancel.
+- [Reply to an angry customer who wants a refund](https://bhaweshtibrewal.com/ai-agents/do/angry-customer-refund/): Yes, partly or no to the refund, the sum and the reply.
+- [Launch your product alone](https://bhaweshtibrewal.com/ai-agents/do/launch-alone/): What to fix first, the legal pages and the day by the hour.
+- [Answer a vendor security questionnaire without SOC 2](https://bhaweshtibrewal.com/ai-agents/do/security-questionnaire/): True answers without SOC 2, the terms checked and the mail to go with it.
+
 ## Engineering (https://bhaweshtibrewal.com/ai-agents/engineering/)
 
 - [Agent Runtime Engineer Agent](https://bhaweshtibrewal.com/ai-agents/agent-runtime-engineer-agent/): Find out if a restart makes your customer pay twice, before it happens

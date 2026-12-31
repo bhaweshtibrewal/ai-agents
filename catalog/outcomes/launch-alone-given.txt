@@ -1,0 +1,9 @@
+Start page as it reads on a phone (I have no public link yet, it opens on the day):
+  "Company A. The future of workforce orchestration."
+  Button: "Get started". Under it: "Trusted by 500+ teams". Then a picture of a calendar with text too small to read.
+  Price page: "9 euros a month per shop". The button "Buy now" leads to the sign-up form. The form asks for name, mail, phone number, company size and VAT number.
+  Footer: "Imprint" (empty page), no privacy page.
+The day: Tuesday 19 January 2027. Today is Monday 11 January.
+What it does: plans the staff shifts of small shops and sends each person their week by text message. We have 14 shops that use it for free today, none pays yet.
+Users live in Germany and Ireland. We store names, phone numbers and working hours of staff. The site counts visitors with an analytics tool that sets cookies.
+I have six hours that day, from 9 to 12 and from 19 to 22 Berlin time. I have a mail list with 85 people, an account on LinkedIn with 600 contacts and a two-year-old Reddit account that I hardly used. No budget.

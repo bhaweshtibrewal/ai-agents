@@ -1,0 +1,16 @@
+We are Company A, two people. We sell a web tool that plans staff shifts. The customer, Company B, runs 40 shops.
+The contract is worth 18,000 euros a year. Today is Monday 11 January 2027. They want an answer by Friday.
+Our host promises 99.9 percent uptime a month and tells us about a breach within 72 hours. Our data is kept in Frankfurt.
+Support mail is read by a company in India that can open customer accounts. Backups run every night.
+
+SERVICES AGREEMENT between Company B ("Customer") and Company A ("Supplier")
+1. Term. This Agreement starts on 1 February 2027 and runs for twenty-four (24) months. It renews for further periods of twenty-four (24) months unless either party gives written notice at least one hundred and twenty (120) days before the end of the current period.
+2. Fees. EUR 18,000 per year, invoiced yearly in arrears. Invoices are payable within ninety (90) days of receipt and only after written acceptance of the Services by Customer. Fees are fixed for the Term and all renewals.
+3. Service level. Supplier guarantees availability of 99.99 percent in each calendar month. For each full hour below this level Customer receives a credit of ten percent (10%) of the yearly fee.
+4. Data. All Customer data stays within the European Union at all times and may not be accessed from outside it. Supplier reports any actual or suspected breach within twelve (12) hours of its occurrence.
+5. Work results. All software, configurations and improvements made by Supplier during the Term are the property of Customer.
+6. Liability. Supplier is liable without limit for all direct and indirect loss, including lost profit. Customer's liability is limited to the fees paid in the last three (3) months.
+7. Ending early. Customer may end this Agreement at any time with thirty (30) days' notice. Supplier may end it only for non-payment that continues for one hundred and eighty (180) days.
+8. Security. Supplier complies with Customer's Information Security Policy (Annex 2) as changed from time to time.
+9. Law. The laws of the Customer's country of registration apply.
+Signed for Customer: ________  Signed for Supplier: ________

@@ -1,0 +1,15 @@
+We are Company A, two people. Our web tool plans staff shifts for shops. Today is Thursday 10 December 2026.
+
+Mail 1, Monday 7 December 2026, 08:12, from Dana (owner of a bakery with three shops):
+"Your tool put two people on the Saturday shift instead of five. I stood behind the counter myself from 5 in the morning. What happened?"
+
+Mail 2, Tuesday 8 December, 19:40:
+"No answer for two days. I want my money back. All of it, for the whole year. And the 400 euros I lost on Saturday."
+
+Mail 3, Thursday 10 December, 07:03:
+"Last chance. If I do not hear from you today I go to my bank and I tell everyone in the bakers' group what you are like."
+
+Our refund rule on the website: "Full refund within 30 days of payment. After that we refund the days on which the product did not work."
+She paid 360 euros on 1 September 2026 for one year. No bank dispute is open as far as I can see.
+What broke: an update on Friday 4 December at 16:00 dropped shifts that were copied from the week before. We fixed it on Sunday 6 December at 11:00. 31 other customers used the copy button in that time. We have not told anybody.
+Our terms say that we do not pay for lost income.

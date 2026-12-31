@@ -3409,6 +3409,10 @@ The Contracts Manager agent reads, marks up and tracks contracts. It never signs
 
 The last word on each change belongs to the owner and a lawyer.
 
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
+
 </details>
 
 <details>
@@ -4050,6 +4054,10 @@ or whether an answer was right.
 6. **A batch.** Urgent first, one draft per ask with its source, bug reports and requests prepared for you to carry out.
 
 It writes drafts, tables and an answer bank. It never sends, pays or deletes.
+
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
 
 </details>
 
@@ -5263,7 +5271,9 @@ A claim cannot be marked Verified until someone writes down where on the source 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-It turns a research report into a claim ledger (a CSV with one row per claim) and checks it. The script cleans links
+A page, a post or a deck gets a yes or no first, one table of what is wrong and the corrected text, whole.
+
+It turns a long research report into a claim ledger (a CSV with one row per claim) and checks it. The script cleans links
 damaged by exports, flags links used in the body but missing from the cited list, can fetch each link on request and
 blocks the merge while any claim used as evidence is Unverified or Wrong. With `--max-age` it warns when a price,
 limit or law claim was checked too long ago. Its ledger is the one format the rest of the crew uses for verified
@@ -5274,6 +5284,10 @@ the source register: a CSV ledger or a Markdown list of sources. The id shape is
 
 **What the script does not see:** `claim_ledger.py` checks the form of the ledger, not the truth: it cannot tell if the evidence is really on the page.
 It sees only full links that start with http, so a source named in words alone is never cross-checked.
+
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
 
 </details>
 
@@ -5374,7 +5388,7 @@ LOOK before you chase: the same amount came in, but no name or number fits:
 
 The skill turns your coding agent into a finance manager for one founder or a small company. It:
 
-0. Matches invoices to the bank: late, short, part, double and unknown payments, what the law adds and the next message.
+0. Matches invoices to the bank: late, short, part, double and unknown payments, cheques that came back, what the law adds and the next message.
 
 1. Builds a vendor ledger: plan, quoted limits, usage, monthly cost, renewal date and account holder, each dated.
 2. Reads usage against limits and warns when less than 20 percent is left.
@@ -5388,6 +5402,10 @@ The skill turns your coding agent into a finance manager for one founder or a sm
 
 It never buys, upgrades or cancels anything. The references folder holds the ledger template (Markdown and CSV), the usage and
 close templates, a checklist of commonly missed vendor limits and a worked example.
+
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
 
 </details>
 
@@ -6434,7 +6452,7 @@ cannot tell if a claim is true.
 1. **What a stranger reads.** Heading, line, buttons and search result as they arrive, with what to fix.
 2. **What only you say.** Your first screen beside two to four rivals, in any language with spaces.
 3. **The card.** Eight lines filled from your page and app, guesses marked. You correct, you do not fill in forms.
-4. **Six first lines.** One card, six shapes, one favourite with the reason.
+4. **Six first lines.** One card, six shapes. You see the best one with the reason.
 5. **The order.** Three starting orders by how well readers know the problem.
 6. **One page per group.** The homepage for one, a page for each other.
 7. **The Cold Read.** Three questions for two real people and the message to send them.
@@ -6443,6 +6461,10 @@ It writes finished text, a plan and a list of what still needs proof. It never c
 
 **What the scripts do not see:** `first_screen.py` guesses where the first screen ends and reads no pictures. `homepage_check.py` looks for a fixed list of English words, so it does not see hype in other words ("effortlessly") or in another language.
 It cannot tell if a claim is true or if a reader understands the first line: that needs a cold read by a person.
+
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
 
 </details>
 
@@ -6910,11 +6932,15 @@ It says which sites it skipped and why, so a thin list is a choice and not a gap
 
 1. Collects the product type, launch date, time zone, one-liner, owned channels and who can answer comments when.
 2. Builds a dated ladder (`scripts/ladder.py`): prep, owned channels, communities, launch sites, directories and review sites, each row with an action, a rule note and a tracking tag. Hacker News and Product Hunt land on different days by default, and the Product Hunt 00:01 Pacific start is converted to your zone.
-3. Drafts the copy for each place: the email to existing users, Show HN title and first comment, a Reddit story with one question, the Product Hunt tagline and maker comment, the directory one-liner.
+3. Writes out the messages you send this week. Ask for more and it drafts the copy for each place: the email to existing users, Show HN title and first comment, a Reddit story with one question, the Product Hunt tagline and maker comment, the directory one-liner.
 4. Writes the launch day run of show hour by hour, with a rota of who answers where.
 5. Lists the launch kit, the relaunch rules and the readout that decides what worked.
 
 The script uses only the Python standard library. On Windows, install the optional `tzdata` package for time zones. It plans and never posts. Run the tests with `python3 -I tests/run_all.py`.
+
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
 
 </details>
 
@@ -8055,6 +8081,10 @@ The Positioning Strategist agent turns a product and its market into one written
 
 It writes Markdown and JSON files in your project and a list of fields still unproven.
 
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
+
 </details>
 
 <details>
@@ -8261,8 +8291,8 @@ The agent works like a pricing analyst who prepares decisions for an owner. It:
 1. Shows the cost floor per unit as measured, planning and worst case, side by side.
 2. Builds a dated market range from competitors' own pricing pages.
 3. Lists the value levers each plan sells and traces them to product limits.
-4. Writes two or three options with arithmetic, labelled scenarios and risks.
-5. Recommends one and says what evidence would change that.
+4. Gives one price that meets your goal and says what would change it. Two or three options when you ask for them.
+5. Does the sums for goods too: each channel's fee, tax, the minimum order and the stock you can sell.
 6. Checks that every plan table agrees and reviews usage allowances after a period of usage tracked but not charged.
 
 7. Plans how to learn what buyers will pay and how to change a price safely.
@@ -8275,6 +8305,10 @@ guide, a price change guide and a worked example are in `skills/pricing-analyst-
 script is in `scripts/`.
 
 The pricing page review also checks that plans charge only for capabilities marked Live in your status file.
+
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
 
 </details>
 
@@ -9071,6 +9105,10 @@ Interested, not now or stop: each gets its own next step and a no is final.
 
 **What the script does not see:** It finds the words you give it, in open posts, on three job systems or in a page you saved. It does not see a problem in other words, a closed
 post or a company that is not hiring. No quote is not "no problem".
+
+**A last look by a program.** `scripts/check_draft.py` holds the finished text against your files before you see it. It names a misspelt name, a wrong
+weekday, a wrong sum, words nobody said and an address you never gave. What is in none of your files it lists as the agent's own, so you can ask.
+It does not see what is missing, whether a right number stands beside the right name or whether the advice is good.
 
 </details>
 

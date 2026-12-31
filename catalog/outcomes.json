@@ -1,0 +1,353 @@
+{
+ "about": "Pages that start with the job, under /ai-agents/do/. One row a page: its words, what the visitor needs, at most three steps in one conversation and the agent of each step. tools/build_site.py makes the start text from it, with every agent at its pinned commit. The example of a page is a real run of that start text on invented papers: catalog/outcomes/<slug>-given.txt went in, <slug>-got.md came out (a line that starts with @@ is what the person answered in between). Only commas, dashes and layout were edited. Change a step = run it again. say: what people type when they have this job, for the search. day: the day the page went live. changed: the day its words last changed.",
+ "outcomes": [
+  {
+   "slug": "check-a-contract",
+   "say": "should i sign this; sign this contract; check a contract; check contract before i sign; review contract before signing; is this contract ok; is this contract fair; read my contract; contract red flags; red flags in contract; contract review; ai contract review; customer sent contract; customer sent me a contract; msa from customer; is it safe to sign; what should i change in this contract; negotiate a contract; sign or not; contract to sign by friday; understand a contract",
+   "task": "Check this contract before I sign it and give me the mail to send back.",
+   "need": [
+    "the contract, as text or a file",
+    "what it is worth in a year and the day they want an answer",
+    "what your hosting company promises you: uptime, where the data is, how fast it reports a breach"
+   ],
+   "job": "Check a contract",
+   "line": "What stops you, the words to send back and the last day to cancel.",
+   "title": "AI contract review, free: what to check before you sign",
+   "h1": "Check a contract before you sign it",
+   "desc": "See what should stop you, get a mail with the changes to ask for and the last day to cancel. Free, in Claude or ChatGPT. A lawyer has the last word.",
+   "end": "You end up with a clear answer, a mail with at most five changes and the last day to cancel.",
+   "example": {
+    "given": [
+     "In the contract",
+     "liable without limit for all direct and indirect loss, including lost profit"
+    ],
+    "got": [
+     "In the mail to send back",
+     "Each party's total liability under this agreement is limited to the fees paid and payable in the 12 months before the event."
+    ],
+    "also": [
+     "About the renewal",
+     "about 3 October 2028"
+    ]
+   },
+   "limits": [
+    "It is not a lawyer and this is not legal advice. A lawyer in your country reads the marked clauses before you sign.",
+    "It knows only what you give it. A paper that the contract names and you do not have stays unknown.",
+    "It can be wrong. Check every sum and date against the contract.",
+    "It sends and signs nothing. You do."
+   ],
+   "faq": [
+    [
+     "Can I sign a contract without a lawyer?",
+     "Often yes: a normal business contract is usually valid without one. Ask yourself what a mistake would cost. Take a lawyer when liability has no limit, when your product would become theirs or when it is about staff, shares, loans or health data."
+    ],
+    [
+     "What are the red flags in a contract?",
+     "Liability without a limit. Payment only after they accept your work. A renewal that comes by itself with a long notice. Your work becoming their property. Promises that your own host does not give you. Papers it names that nobody has shown you."
+    ],
+    [
+     "How many changes can I ask for?",
+     "Five at most in one mail, the most costly first. A long list invites them to say no to all of it. Small things that are only ugly stay out."
+    ],
+    [
+     "What if they refuse my changes?",
+     "Each change comes with what you could accept in its place. Decide before the mail goes out which point would make you walk away."
+    ],
+    [
+     "Is it safe to paste a contract into an AI chat?",
+     "That depends on your chat. Look up what your plan does with your texts and whether the contract has a secrecy clause. Take out names and bank details first, the check works without them. This page sends nothing to me."
+    ]
+   ],
+   "refs": {
+    "contracts-manager-agent": [
+     "positions-playbook.md"
+    ]
+   },
+   "steps": [
+    {
+     "agent": "contracts-manager-agent",
+     "do": "Read all of it. Say sign, sign after changes or walk away. List what stops me with their exact words, which of these hurt more together, the last day to cancel and the papers it names that I have not shown you.",
+     "stop": "Is one of these a reason to walk away, or do we ask for changes?",
+     "on": "the clauses that stop you and the papers you have not seen",
+     "page": "Reads all of it, names what stops you in their exact words and works out the last day to cancel."
+    },
+    {
+     "agent": "sales-engineer-agent",
+     "do": "Check each technical promise in it (uptime, breach hours, where data is kept, backups) against what I really have. Say for each: can keep, cannot keep or ask the host.",
+     "on": "what you can keep, what you cannot and what to ask your host",
+     "page": "Holds each technical promise against what you and your host really have."
+    },
+    {
+     "agent": "contracts-manager-agent",
+     "do": "Write one mail with at most five changes, the most costly first, each with the words to put in and what I accept if they say no. Offer one thing in return and say what it costs me.",
+     "on": "the mail, what you accept if they say no and your tasks by day",
+     "page": "Writes one mail with at most five changes, the most costly first. Adds one thing you can offer in return."
+    }
+   ],
+   "day": "2026-12-31",
+   "changed": "2026-12-31"
+  },
+  {
+   "slug": "angry-customer-refund",
+   "say": "angry customer; angry customer wants a refund; customer wants money back; customer wants their money back; reply to an angry customer; answer an angry customer; what to reply to angry customer; should i refund; refund yes or no; customer asks for a refund; customer demands a refund; customer threatens bank dispute; furious customer; upset customer wants refund; how to say no to a refund; partial refund; client wants refund",
+   "task": "An angry customer wants money back. Decide with me and write the reply.",
+   "need": [
+    "the customer's mails",
+    "your refund rule, if you have one",
+    "what was paid and when, also what broke"
+   ],
+   "job": "Answer an angry customer",
+   "line": "Yes, partly or no to the refund, the sum and the reply.",
+   "title": "Angry customer wants a refund: what to reply",
+   "h1": "Reply to an angry customer who wants a refund",
+   "desc": "Decide yes, partly or no with the sum worked out, then get the reply, a line for others who were hit and two follow-ups. Free, in Claude or ChatGPT.",
+   "end": "You end up with a decision you can explain, the sum and a reply that is ready to send.",
+   "example": {
+    "given": [
+     "The customer writes",
+     "I want my money back. All of it, for the whole year. And the 400 euros I lost on Saturday."
+    ],
+    "got": [
+     "The decision",
+     "Partly. Refund €2.96 (360 × 3 / 365, for Fri 4, Sat 5 and Sun 6 Dec). Add three months free because she waited two days."
+    ],
+    "also": [
+     "On 31 other customers with the same fault",
+     "they haven't been told. This is urgent"
+    ]
+   },
+   "limits": [
+    "It is not legal advice. The law where the customer lives can give more than your own rule.",
+    "It cannot see your payments or the customer's account. You check both before the reply goes out.",
+    "It can be wrong. Work out the sum once yourself.",
+    "It pays and sends nothing. You do."
+   ],
+   "faq": [
+    [
+     "How do I answer an angry customer?",
+     "Say what happened in their own words, say sorry once and say when they will hear from you. Decide about the money after that, not in the same minute."
+    ],
+    [
+     "Do I have to give the money back?",
+     "Read your own rule first, then the law where the customer lives. Private buyers often have more rights than your rule gives them. Not sure? Ask a lawyer before you say no."
+    ],
+    [
+     "What if the customer goes to their bank?",
+     "Once a bank dispute is open, answer inside it. Do not refund on top, or you may pay twice. Keep the mails and the dates, the bank will ask for them."
+    ],
+    [
+     "How do I work out a partial refund?",
+     "Price times the days it did not work, divided by the days they paid for. In the example that is 360 × 3 / 365 = 2.96 euros. A sum can be right by your rule and still feel small, so you may add something of your own, as the example does."
+    ],
+    [
+     "Should I tell other customers about the fault?",
+     "If it hit them too, yes. Better from you than from somebody else. If personal data was exposed, stop here: that has deadlines by law and needs the [Compliance Manager Agent](compliance-manager-agent)."
+    ]
+   ],
+   "refs": {
+    "customer-support-agent": [
+     "refund-decision.md",
+     "tone-and-de-escalation.md"
+    ]
+   },
+   "steps": [
+    {
+     "agent": "customer-support-agent",
+     "do": "Say yes, partly or no with the sum and how you got it. Look first for a bank dispute. Write the short reply I can send now while I decide. Name what you do not know.",
+     "stop": "The refund: yes, partly or no? And how much?",
+     "on": "the sum, how it was worked out and what nobody knows yet",
+     "page": "Says yes, partly or no with the sum. Looks for a bank dispute first. Writes the short reply you can send at once."
+    },
+    {
+     "agent": "customer-support-agent",
+     "do": "Write the final reply for my decision. Say what went wrong only as far as we know it. Say who else may have been hit and write one line for them.",
+     "on": "the reply and the line for the others",
+     "page": "Writes the final reply for your decision and one line for others who were hit."
+    },
+    {
+     "agent": "customer-success-manager-agent",
+     "do": "Plan at most two next contacts so that this customer stays, each with its day and its words.",
+     "on": "two dates with the words for each",
+     "page": "Plans at most two later contacts, so that the customer stays."
+    }
+   ],
+   "day": "2026-12-31",
+   "changed": "2026-12-31"
+  },
+  {
+   "slug": "launch-alone",
+   "say": "launch alone; i launch alone; launch my product alone; launching alone; solo launch; solo founder launch; launch next week; i launch next week; launch checklist; product launch checklist; launching my app next week alone; one person launch; what do i need before launch; am i ready to launch; ready to launch; launch day by the hour; launch by myself",
+   "task": "I launch my product soon and I am alone. Get me ready and plan the day.",
+   "need": [
+    "what the product does and its link, or pictures of the start page on a phone",
+    "the day of the launch",
+    "the hours you have that day and where you already have an account or a mail list"
+   ],
+   "job": "Launch alone",
+   "line": "What to fix first, the legal pages and the day by the hour.",
+   "title": "Launch a product alone: checklist and plan by the hour",
+   "h1": "Launch your product alone",
+   "desc": "Find out what to fix first, which legal pages you need and what to post where, hour by hour. For one person. Free, in Claude or ChatGPT.",
+   "end": "You end up with a list of what to fix, the legal pages you need and a plan for the day with the posts written.",
+   "example": {
+    "given": [
+     "On the start page",
+     "Trusted by 500+ teams"
+    ],
+    "got": [
+     "First task in the plan",
+     "Replace \"500+\" with \"Used by 14 shops today\"."
+    ],
+    "also": [
+     "Where to post",
+     "LinkedIn as your one public place"
+    ]
+   },
+   "limits": [
+    "It does not sign up, pay or press buttons on your page. That short list is yours to try by hand.",
+    "It is not legal advice. A lawyer reads the pages it marks.",
+    "Rules of the places where you post change. Read them on the day.",
+    "It posts nothing. You do, under your own name."
+   ],
+   "faq": [
+    [
+     "Product Hunt or Hacker News?",
+     "If you are alone, not on the same day: both want you there to answer. Neither fits every launch. In the example the plan leaves both out, because the founder has no account there yet."
+    ],
+    [
+     "What has to be ready before I launch?",
+     "A first line that says what the product does. A sign-up that you have tried yourself on a phone. A way to pay, if you charge. The legal pages. A mail address that you read that day."
+    ],
+    [
+     "Which legal pages do I need?",
+     "That follows from what you store and where your users live. If you keep personal data, expect to need a privacy notice. Terms come with paying customers. Some countries want more, such as an imprint in Germany. Let a lawyer read them."
+    ],
+    [
+     "Can I launch without followers?",
+     "Yes. Start with people you can write to yourself, then go to one place where your users already are. Most communities want to know you before you post about your product."
+    ],
+    [
+     "What if something breaks on the day?",
+     "Stop posting. Say on the page and under your posts what is wrong, fix it and write when it works again. The plan starts the day with a test by hand for this reason."
+    ]
+   ],
+   "refs": {
+    "compliance-manager-agent": [
+     "launch-legal-pages.md"
+    ],
+    "launch-planner-agent": [
+     "platform-playbook.md"
+    ]
+   },
+   "steps": [
+    {
+     "agent": "qa-engineer-agent",
+     "do": "Open the link, or look at what I gave you, like a stranger on a phone. Say what to fix before the day and what can wait. What you could not try, such as sign-up and payment, goes on a short list for me to try by hand.",
+     "on": "the faults in order and a list for you to try by hand",
+     "page": "Looks at your page like a stranger on a phone. Says what to fix before the day and what can wait."
+    },
+    {
+     "agent": "compliance-manager-agent",
+     "do": "Say which legal pages have to be there on the day, going by what the product does and where its users live. Mark those that a lawyer should read.",
+     "stop": "Do you keep the day or move it?",
+     "on": "the missing pages",
+     "page": "Names the legal pages that have to be there and marks those a lawyer should read."
+    },
+    {
+     "agent": "launch-planner-agent",
+     "do": "Pick at most three places, one public place a day. Write the launch day by the hour and a draft for each post, or an outline where the place wants my own words. Add answers to the five likeliest questions.",
+     "on": "the plan, the drafts and your tasks by day",
+     "page": "Picks at most three places and writes the day by the hour, the posts and the answers to likely questions."
+    }
+   ],
+   "day": "2026-12-31",
+   "changed": "2026-12-31"
+  },
+  {
+   "slug": "security-questionnaire",
+   "say": "security questionnaire; security form; vendor security questionnaire; fill in a security form; fill in security questionnaire; answer security questionnaire; customer sent security questionnaire; company sent a security form; no soc 2; we do not have soc 2; soc 2 questionnaire; vendor risk assessment; vendor assessment form; supplier security form; buyer asks about security; enterprise security questions; security review from a customer; is not yet allowed",
+   "task": "A big company wants to buy and sent me a security form. Fill it in truthfully and get it out.",
+   "need": [
+    "the form, and the terms if any came with it",
+    "the services you run on (hosting, database, mail, payment) and the text of your privacy page",
+    "the day it is due"
+   ],
+   "job": "Fill in a security form",
+   "line": "True answers without SOC 2, the terms checked and the mail to go with it.",
+   "title": "Vendor security questionnaire without SOC 2: free AI help",
+   "h1": "Answer a vendor security questionnaire without SOC 2",
+   "desc": "Fill in a buyer's security form with true answers, see the three cheapest gaps to close and check the terms that came with it. Free, in Claude or ChatGPT.",
+   "end": "You end up with the form filled in truthfully, changes to their terms and the mail that goes with it.",
+   "example": {
+    "given": [
+     "The form asks",
+     "Do you hold SOC 2 Type II or ISO 27001?"
+    ],
+    "got": [
+     "The answer",
+     "We hold neither SOC 2 nor ISO 27001. Our host publishes both, and they cover the host, not us."
+    ],
+    "also": [
+     "On their terms",
+     "Backups last 14 days, so C (24 hours, including backups) can't be met."
+    ]
+   },
+   "limits": [
+    "It knows only what you tell it. Check each answer against your own system before it goes out.",
+    "It does not make you secure and gives no certificate.",
+    "It is not legal advice. A lawyer reads the terms before you sign.",
+    "It sends nothing. You do."
+   ],
+   "faq": [
+    [
+     "What if I have no SOC 2?",
+     "Say so, then say what you do today: where the data is, who can reach it, how backups work. The certificate of your host covers your host. Never write it as yours."
+    ],
+    [
+     "Can I answer \"not yet\"?",
+     "Yes, when it is true. A wrong yes can end up in the contract. Give a date only if you will keep it."
+    ],
+    [
+     "Which gaps should I close first?",
+     "Those that take a day and not a month. In the example: restore one backup and note the time, write one page on what you do in an incident, name every service on your privacy page."
+    ],
+    [
+     "Do I have to accept their security terms?",
+     "No. They are a draft like any other contract. Ask for words that you can keep: the example turns a report within 4 hours of any suspicion into 48 hours after a confirmed incident."
+    ],
+    [
+     "Can I use the answers again?",
+     "Yes. Keep them with the day you checked them. Read them again before the next form, because a service or a setting may have changed."
+    ]
+   ],
+   "refs": {
+    "sales-engineer-agent": [
+     "security-answer-bank.md"
+    ]
+   },
+   "steps": [
+    {
+     "agent": "sales-engineer-agent",
+     "do": "Fill in the form. Each answer is true and says where you saw it. \"We do not have that\" and \"to confirm\" are fine answers. Put the open points on top, then the three cheapest steps that turn a no into a yes.",
+     "stop": "Look at every no and every \"to confirm\". What do you know better, and may the rest go out like this?",
+     "on": "the filled form and what is still open",
+     "page": "Fills in each answer truthfully and says where it was seen. Puts open points on top and names the three cheapest gaps to close."
+    },
+    {
+     "agent": "contracts-manager-agent",
+     "do": "Read the terms or the data agreement that came with the form. At most five changes, each with the words to put in.",
+     "on": "the changes, each with words to put in",
+     "page": "Reads the terms that came with the form and writes at most five changes. No terms? This step is left out."
+    },
+    {
+     "agent": "account-executive-agent",
+     "do": "Write the short mail that goes with the form: what is attached, what is open with a day for each and one next step.",
+     "on": "the mail and your tasks by day",
+     "page": "Writes the short mail that goes with it, with a day for each open point."
+    }
+   ],
+   "day": "2026-12-31",
+   "changed": "2026-12-31"
+  }
+ ]
+}

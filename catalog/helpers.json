@@ -1,5 +1,39 @@
 {
  "about": "People who made an agent better. tools/bring_back.py writes a row when a pull request from outside is brought home, tools/repo_face.py prints the names on that agent's page. what: one short plain sentence. let_go: full commit ids of outside changes the maintainer replaced on purpose, with the reason said on the pull request. Only then may a build drop them.",
- "helpers": {},
+ "helpers": {
+  "operations-manager-agent": [
+   {
+    "name": "4onv",
+    "login": "4onv",
+    "what": "Bank exports with the German headings Datum, Beschreibung and Betrag are read",
+    "pull": 1,
+    "commits": [
+     "9ec8c2349a700905c876d1807b4282fc887b8a19"
+    ]
+   }
+  ],
+  "social-media-manager-agent": [
+   {
+    "name": "4onv",
+    "login": "4onv",
+    "what": "The link check reports a tracking tag that is cut short by a space",
+    "pull": 1,
+    "commits": [
+     "c2060cf23951ad8199c948dd610ffcaf381ed1e3"
+    ]
+   }
+  ],
+  "go-to-market-strategist-agent": [
+   {
+    "name": "chachu03",
+    "login": "chachu03",
+    "what": "update_rates.py runs on Python 3.9 to 3.11",
+    "pull": 1,
+    "commits": [
+     "4acc539b2efc28e22669434bb155194ff27bdfa4"
+    ]
+   }
+  ]
+ },
  "let_go": []
 }

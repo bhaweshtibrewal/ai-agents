@@ -230,6 +230,25 @@ def raise_version(repo: pathlib.Path, name: str, date: str, said: list[str], fac
     return new
 
 
+OLD_PYTHON = "\n  python-3-9:\n"  # the job of the check that runs on the Python of a Mac. Its one source is the template for a new agent
+
+
+def old_python(repo: pathlib.Path) -> bool:
+    """Put that job at the end of the agent's own check, or the current copy of it. The rest of the file stays. True when it was changed."""
+    flow = repo / ".github/workflows/check.yml"
+    if not flow.is_file():
+        return False
+    text = flow.read_text(encoding="utf-8")
+    job = OLD_PYTHON + (HUB / "templates/skill-repo/.github/workflows/check.yml").read_text(encoding="utf-8").split(OLD_PYTHON)[1]
+    rest, _, had = text.partition(OLD_PYTHON)
+    if "\njobs:\n" not in rest or re.search(r"^[^\s#]", rest.split("\njobs:\n")[1], re.M) or re.search(r"^  [\w-]+:", had, re.M):
+        raise SystemExit(f"{repo.parent.name}: check.yml has something after its jobs, or after the Python 3.9 job. Put the job in by hand")
+    new = rest.rstrip("\n") + "\n" + job
+    if new != text:
+        flow.write_text(new, encoding="utf-8")
+    return new != text
+
+
 def news(name: str, faced: bool, examples: bool, lint: bool, title="", old="") -> list[str]:
     """What this release changes, for the changelog. old: the page as it is now."""
     said = []
@@ -916,8 +935,12 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_
     if stale:  # the lint reads the private word lists, so every repo carries the hub's own copy and no other is ever run
         lint.write_bytes(ours)
     set_description(repo, name, spec["description"])
+    older = old_python(repo)
     released = bool(git(src, "tag", "--list", "v" + json.loads((src / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]))
-    version = raise_version(repo, name, date, news(name, faced(old), (folder / "examples").is_dir(), stale, page_title(spec, skill["title"]), old), faced(old), released)
+    said = news(name, faced(old), (folder / "examples").is_dir(), stale, page_title(spec, skill["title"]), old)
+    if older:
+        said.append("- The checks on GitHub also run on Python 3.9, the Python that comes with a Mac.")
+    version = raise_version(repo, name, date, said, faced(old), released)
     assets = repo / "assets"
     assets.mkdir(exist_ok=True)
     for p in assets.glob("*"):

@@ -96,6 +96,31 @@ def test_the_changelog_names_what_is_new_on_the_page():
     assert "whole AI crew" in rf.news("x-agent", True, False, False, "X: know it", f"\n# X: know it\n\n## {rf.BETTER}\n")[0]
 
 
+def test_every_check_runs_on_the_python_of_a_mac():
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = pathlib.Path(tmp, "repo")
+        flow = repo / ".github/workflows/check.yml"
+        assert not rf.old_python(repo), "a folder without a check stays without one"
+        flow.parent.mkdir(parents=True)
+        old = "name: check\n\non:\n  push:\n\njobs:\n  validate:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo own step\n"
+        flow.write_text(old)
+        assert rf.old_python(repo)
+        new = flow.read_text()
+        job = new[len(old):]
+        assert new.startswith(old) and 'python-version: "3.9"' in job and "tests/run_all.py" in job and "secrets." not in job and "{{" not in job
+        assert not rf.old_python(repo) and flow.read_text() == new, "the second build changes nothing"
+        flow.write_text(new.replace('"3.9"', '"3.8"'))
+        assert rf.old_python(repo) and flow.read_text() == new, "an old copy is replaced"
+        for odd in (old + "\nenv:\n  A: b\n", new + "\n  another:\n    runs-on: ubuntu-latest\n"):
+            flow.write_text(odd)
+            try:
+                rf.old_python(repo)
+            except SystemExit:
+                assert flow.read_text() == odd
+            else:
+                raise AssertionError("a job of somebody else is never cut off")
+
+
 def test_wont_line_comes_from_the_agent():
     d = "Use when x. Does y. Not for writing the pages (use content-writer-agent) or for screens (use app-frontend-engineer-agent)."
     line = rf.wont({"description": d})[0]

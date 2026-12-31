@@ -330,7 +330,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/contracts-manager-agent",
-        "sha": "4feae6a01ae4c1ed840be7807ca7afaacf504443"
+        "sha": "b094d9530d4963eabd3f6364118b3fe79bf41d88"
       },
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "category": "legal"
@@ -520,7 +520,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/finance-manager-agent",
-        "sha": "6a710a17c2d806d62cda40927325bc09e6a57d59"
+        "sha": "e69c0fec85179e63dd4ac1017049665258a7d7da"
       },
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "category": "finance"
@@ -810,7 +810,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/pricing-analyst-agent",
-        "sha": "3022b2e1e3a52f28bcba91e3e3085dd97676067e"
+        "sha": "fe3072735f409e9164a441ab424c819a3b431119"
       },
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "category": "sales"

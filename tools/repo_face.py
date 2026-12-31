@@ -514,8 +514,10 @@ def gitleaks(folder: pathlib.Path) -> list[str] | None:
 # Their tests start a small web server on this machine and read from it. Nothing outside this machine is reached. Added here by hand only.
 # For the owner's own, reviewed tests only. It opens every port of this Mac to them, and OPEN_DOOR below is a check for mistakes,
 # not a wall. Before code from anybody else runs in the box: named ports only and the address enforced while it runs.
-LOOPBACK = {"agent-runtime-engineer-agent", "brand-entity-specialist-agent", "fact-checker-agent", "homepage-messaging-strategist-agent", "integrations-engineer-agent", "integrations-lead-agent",
-            "market-research-analyst-agent", "partnerships-manager-agent", "security-lead-agent", "seo-implementation-engineer-agent", "site-reliability-engineer-agent",
+LOOPBACK = {"agent-runtime-engineer-agent", "backend-hardening-engineer-agent", "brand-entity-specialist-agent",
+            "cloud-cost-controller-agent", "fact-checker-agent", "homepage-messaging-strategist-agent", "integrations-engineer-agent",
+            "integrations-lead-agent", "market-research-analyst-agent", "partnerships-manager-agent", "security-lead-agent",
+            "seo-implementation-engineer-agent", "seo-specialist-agent", "site-reliability-engineer-agent",
             "website-frontend-engineer-agent", "website-strategist-agent"}
 OPEN_DOOR = re.compile(r"""(?:\bbind|\w*[sS]erver)\(\s*\(\s*(?!["']127\.0\.0\.1["'])""")  # a server given any other address than 127.0.0.1
 

@@ -91,7 +91,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "The account executive that writes your follow-up in the buyer's own words",
+      "tagline": "See what a discount really costs you and what to ask for in return",
       "type": "crew",
       "prop": "target",
       "skill_description": "Use when a sales deal needs its next step: a brief for tomorrow's discovery call, a follow-up email from your call notes, a one-page trial or pilot proposal with a mutual action plan, an answer to a buyer's objection or security question, a deal stage check or a lost deal note. Also for one page per person in the buying committee, a list of similar customers with no names and winning back accounts that were set up but never started. Scores each deal on what the buyer said, answers only from sourced facts and drafts for a person to send. Not for first cold emails (use sales-development-representative-agent) or technical demos (use sales-engineer-agent)."
@@ -168,7 +168,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Stop launching five agents for a one-line fix or letting two overwrite each other",
+      "tagline": "Know what breaks before you merge the work of several coding agents",
       "install_cmd": "npx skills add bhaweshtibrewal/agent-fleet-dispatcher-agent",
       "prop": "nodes",
       "skill_description": "Use when a task may need more than one coding agent: planning parallel builders, checking a plan before launch, finding out why a simple change is slow with so many agents or deciding whether to use agents at all. Also for sending research to several readers at once and for keeping your main session from running too long. Sizes every ask as small, medium, large or research, does small work itself and checks a written plan so two agents never write the same file, then prints which tasks can start together. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent)."
@@ -344,7 +344,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Find out what AI assistants tell buyers about you and who they name instead",
+      "tagline": "Learn whether AI assistants name you and whether last month's rise was real",
       "install_cmd": "npx skills add bhaweshtibrewal/ai-visibility-analyst-agent",
       "prop": "eye",
       "skill_description": "Use when you want to know what AI assistants say about a brand: whether ChatGPT, Claude, Perplexity, Gemini or Copilot mention or recommend it, which competitors they name instead, whether they get its pricing or facts wrong or how this month compares with last month. Also for setting up a repeatable monthly AI visibility check and measuring share of voice and citations. Asks the same fixed questions each time, keeps every raw answer, scores reach, citations and accuracy with a script and lists the next fixes. Not for fixing the pages (use seo-specialist-agent) or planning AI search content (use ai-search-strategist-agent)."
@@ -519,7 +519,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Know your backend will survive real traffic and real money before launch day",
+      "tagline": "Find out whether one click can charge twice before a customer does",
       "install_cmd": "npx skills add bhaweshtibrewal/backend-hardening-engineer-agent",
       "prop": "shield",
       "skill_description": "Use when a backend is about to take real traffic or its first paying customer. Also for a double charge, a cost spike or a support ticket that smells like a race, reviewing a pull request for production readiness and checking that a payment or credits flow is safe against retries. Walks twelve checks such as cache expiry, server-only keys, per-user rate limits, spend caps, who owns each object, safe writes, retry keys and safe uploads. Every answer is pass, fail, n/a with a reason or unknown. An unknown is never counted as a pass. Greps the code for leads and ends with the blocking fails. Not for authorisation design, sessions or a threat model (use security-engineer-agent)."
@@ -914,7 +914,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "The product chief that turns open questions into answers you can give in one line",
+      "tagline": "See who really asked for a feature, with every quote looked up in the original mail",
       "type": "crew",
       "prop": "trophy",
       "skill_description": "Use when you need to decide what to build next: ranking a backlog or road map, prioritising features, writing up a product decision for the founder, checking whether a feature is ready to switch on for everyone, saying no to a customer request with a reason or writing the weekly product update. Also for splitting product work across the team, defining a north star metric and checking a spec before anyone builds. Gives each item a one-line reason, each decision two options with a recommendation and each release a ready or not ready verdict. Not for writing one feature's spec (use core-product-manager-agent) or running the metric queries (use product-analyst-agent)."
@@ -1045,7 +1045,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Hear that a free plan is nearly used up before your deploy stops working",
+      "tagline": "Know which free plan stops your app first and at how many visitors",
       "install_cmd": "npx skills add bhaweshtibrewal/cloud-cost-controller-agent",
       "prop": "coin",
       "skill_description": "Use when a CI run or deploy did not start, before the first push of a session, when you wonder how many CI minutes or deploys you have left or when a cloud bill jumped and you want to know why. Also for adding meters to a new project. Reads each free-plan allowance you track and shows it as ok, WARN or ALERT against a cap you set from the provider's own page. A meter it cannot read is never counted as zero. Reads only and never writes. Reviews a monthly bill with a number behind each rise. Not for choosing a database plan (use database-cost-strategist-agent)."
@@ -1088,7 +1088,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Get one honest review of a diff. A specialist only comes in when the diff needs one.",
+      "tagline": "Your coding agent says it is done. See what the change quietly took away.",
       "install_cmd": "npx skills add bhaweshtibrewal/code-reviewer-agent",
       "prop": "code",
       "skill_description": "Use when you want a branch reviewed before you merge it, one independent review of a pull request or a check of a fix round. Also for an answer to whether a change needs a security, data, money or legal review or the normal review is enough. Reads the diff without changing it and reports each finding as file and line, severity and a fix. Pulls in a specialist only when the changed paths or lines call for one, and ends with a clear verdict. Not for judging an architecture or planning platform work (use platform-engineering-lead-agent) or for deep security testing (use security-engineer-agent)."
@@ -1464,7 +1464,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Clean the AI-sounding lines out of your drafts and never touch a post that is live",
+      "tagline": "Take the AI out of a draft and put your own voice back in",
       "install_cmd": "npx skills add bhaweshtibrewal/copy-editor-agent",
       "prop": "pen",
       "skill_description": "Use when a post, article, email or page is about to go out and needs a clean-up: sweep a drafts folder for AI-sounding lines, clean the unposted rows of a content calendar export, check spelling, date and number style across files or add your own list of words the team never wants to see. Also as a pre-commit or CI check on a docs or content repo. Lists every hit with a suggestion, shows the diff before anything is written and keeps a backup. Published files are skipped. Not for writing the first draft (use content-writer-agent) or the words inside a product (use ux-writer-agent)."
@@ -1586,7 +1586,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "See this week's support numbers beside last week's, and which accounts have turned red",
+      "tagline": "See what is due today, which law sets the date and which reply time you can promise",
       "type": "crew",
       "prop": "heart",
       "skill_description": "Use when sign-up opens soon and support must be ready, when you want this week's replies reviewed before they go out, a weekly feedback digest, response deadlines for your queue or a report of support numbers. Also for accounts that created a workspace and never finished setup, a trial review, an account health score, a renewal in the next 60 days or a customer who has left. Reviews the support and success work of others and sets the limits they work to. Not for writing one customer's note (use customer-success-manager-agent) or for answering the customer yourself (use customer-support-agent)."
@@ -1674,7 +1674,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "The support agent that spots the urgent message before it answers the loud one",
+      "tagline": "See who still waits for your answer and get a draft for each one",
       "type": "crew",
       "prop": "bubble",
       "skill_description": "Use when support messages need sorting or answering: a full inbox or ticket queue, an angry or abusive customer, a bug report, a security report, a request to delete an account or export data, duplicate tickets or an answer you want to reuse. Logs each message with its kind and deadline, escalates urgent cases first, drafts replies from your own docs, writes bug reports and prepares deletion and data requests for a person to run. Sends and deletes nothing itself. Not for account onboarding (use customer-success-manager-agent) or designing the support process (use customer-success-lead-agent)."
@@ -1840,7 +1840,7 @@
         "attribution"
       ],
       "type": "crew",
-      "tagline": "Stop sending a cold welcome to someone who bought yesterday",
+      "tagline": "Forty leads in a sheet. See who to write to today and why.",
       "prop": "target",
       "skill_description": "Use when you ask who to message next week and with what, want leads split into cold, in the funnel and existing customers, want to know which templates got replies and purchases, need a list of people who said they would need you later or want a weekly readout of your lead programmes. Also for follow-up lists kept by hand that go stale. Places each person in one programme by their state on the day of each send, rebuilds the next lists on every run and credits outcomes inside a window you set. Checks consent and the suppression list first and never sends anything. Not for writing the message copy (use lifecycle-messaging-manager-agent) or running the cold email machine (use outbound-automation-engineer-agent)."
     },
@@ -2204,7 +2204,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "The finance manager that finds the subscriptions nobody listed",
+      "tagline": "The finance manager that finds who has not paid you",
       "type": "crew",
       "prop": "coins",
       "skill_description": "Use when you need to know what your company pays for: a list of every SaaS subscription, free tier limits you are close to, renewals coming up, seats nobody uses, whether annual billing would cost less or last month's bills and receipts for a month close. Also for working out what one job in your product costs and finding tools nobody listed from bank statements, invoice emails and connected apps. Keeps one dated ledger, checks it with a script and never buys, upgrades or cancels anything. Not for spend decisions or the monthly finance pack (use chief-financial-officer-agent) or cloud allowances (use cloud-cost-controller-agent)."
@@ -2626,7 +2626,7 @@
         "landing-page"
       ],
       "type": "crew",
-      "tagline": "Catch the empty claims on your homepage before a copywriter or designer builds on them",
+      "tagline": "See if your homepage could be any rival's, then get a first line only you can say",
       "prop": "cursor",
       "skill_description": "Use when you plan or rewrite a homepage, your hero does not say what you do, you need the order of the sections or visitors sign up less than you expected. Also for choosing which features sit on the homepage and which in the docs, writing a brief per section for the copywriter, scoring a draft before it goes live and auditing a page that visitors do not get. Writes the first screen and the page set by audience and checks plan and copy with a script. Not for the structure of a whole site (use website-strategist-agent) or for writing the final copy (use content-writer-agent)."
     },
@@ -2918,7 +2918,7 @@
         "crm"
       ],
       "type": "crew",
-      "tagline": "Stop reminders that sound like threats, come too fast or promise to stop for ever",
+      "tagline": "Know who to write to today and get each message finished",
       "prop": "star",
       "skill_description": "Use when people stop at a step such as the document upload and you need the follow-ups, when you want a cadence for people who got a quote but never paid or messages for customers who bought once and went quiet. Also for mapping each application status to one message, writing the same follow-ups in English and a local language, rewriting reminders that feel pushy and writing the opt-out reply. Writes one cadence per stage that stops on a reply and checks a drip plan with a script before it goes live. Not for deciding who enters which programme or testing templates (use demand-generation-manager-agent) or for a note to one named account (use customer-success-manager-agent)."
     },
@@ -3030,7 +3030,7 @@
         "event-tracking"
       ],
       "type": "crew",
-      "tagline": "Stop calling a page a lead source until the tracking can prove it",
+      "tagline": "See which post, ad or flyer brought each customer, on WhatsApp too",
       "prop": "chart",
       "skill_description": "Use when you need to trust where leads come from: set up tracking for new campaign pages, find which page or banner produced a lead, build the UTM links for next month, work out why your ad platform and analytics disagree on conversions or audit your tags before spending more. Also before any page or channel is called a lead source in a report. Builds tagged links, rejects mixed-case or unlisted tags and fails a tracking plan that has no key event or counts a tap as a lead. Not for judging which creative wins (use paid-media-manager-agent) or the lead quality record (use revenue-operations-analyst-agent)."
     },
@@ -3143,7 +3143,7 @@
         "sequences"
       ],
       "type": "crew",
-      "tagline": "See who a cold email run would reach and who it skips, with nothing sent",
+      "tagline": "Find everybody who said no in one tool and still gets mail from another",
       "prop": "wrench",
       "skill_description": "Use when you set up cold outbound and want a safe engine: a plan for the sends with test mode on by default, caps per sender and per domain, local send windows, a suppression list that is never bypassed and an unsubscribe line in every message. Also for cleaning duplicate prospects, checking prospects without a lawful basis, scanning the inbox so a reply stops the sequence and syncing to the CRM. The scripts plan, lint, dedupe and check suppression and never send. Not for writing the emails (use sales-development-representative-agent) or for reading the results of a campaign (use revenue-operations-analyst-agent)."
     },
@@ -3333,7 +3333,7 @@
         "visual-communication"
       ],
       "type": "crew",
-      "tagline": "Edit a shared deck without overwriting what a colleague changed a minute ago",
+      "tagline": "Get a PowerPoint deck that looks designed, with charts you can edit",
       "prop": "chart",
       "skill_description": "Use when you need a pitch deck built from an outline on your brand kit, an approved deck rebranded without changing its story, a deck checked before an event for fonts, layout and text length, edits made to a shared deck and then audited or an answer to why a deck looks different after conversion. Also for a branded report, spreadsheet, PDF or one-page summary on the same kit. Reads the file before each edit and takes its fingerprint, so a deck someone changed in the meantime is caught first. Flags fonts outside the kit, slides with too many words and pictures placed left of the text. Not for the brand kit itself (use brand-lead-agent) or for the story of a talk (use content-writer-agent)."
     },
@@ -3552,7 +3552,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Check your new feature on staging and get a record anyone can verify",
+      "tagline": "Open your page seven ways and see what breaks for a stranger",
       "type": "crew",
       "prop": "clipboard",
       "skill_description": "Use when a bug needs a regression test, the full test suite fails and every failure needs triage, a feature needs an end-to-end check against staging, a page needs checking in a real browser with screenshots or a test run needs its cleanup verified. Also for exploratory testing and a basic keyboard accessibility pass. Runs a proof plan step by step, or writes a minimal one when none is given, checks pages cold at two phone widths, keeps evidence lines anyone can verify and leaves the environment as it was found. Not for judging whether a release is ready (use qa-lead-agent) or fixing the product code (use backend-engineer-agent)."
@@ -3717,7 +3717,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "The SDR that finds a real reason to write before it writes",
+      "tagline": "Find the companies that say themselves that they have your problem",
       "type": "crew",
       "prop": "envelope",
       "skill_description": "Use when you need to find and contact new customers: building a prospect list, researching companies before outreach, writing a first cold email or a short LinkedIn note, planning a cold email sequence, writing follow-ups that say something new or sorting the replies. Also for qualifying sign-ups and demo requests, scoring companies against your ideal customer profile (ICP) and a fact sheet for a community post. Uses public sources with a link and date for each fact, keeps emails under 120 words and drafts for a person to send. Not for running a deal after they reply (use account-executive-agent) or the tool that sends sequences (use outbound-automation-engineer-agent)."
@@ -3882,7 +3882,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Check your app's security headers in one command and see exactly which are missing",
+      "tagline": "Find out whether a customer can put himself on the paid plan",
       "install_cmd": "npx skills add bhaweshtibrewal/security-architect-agent",
       "prop": "padlock",
       "skill_description": "Use when you design sign-in, data or billing for a new app, before you merge a risky branch or when you ask what an attacker would try first. Threat-models the design with a data-flow map, trust boundaries, STRIDE and abuse cases, then turns them into testable requirements. Reviews a design or a diff against a ten-point secure-by-design checklist and a five-layer defence model and reports each hole with its severity and fix. Checks a saved header dump with a script. Not for probe tests against a running app (use security-engineer-agent) or for a verdict on a single change (use security-lead-agent)."
@@ -4104,7 +4104,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Find the two of your pages competing for one search before they split your clicks",
+      "tagline": "Find the one page worth an hour this week and get its new title",
       "type": "crew",
       "prop": "database",
       "skill_description": "Use when a search check is due and you want it done the same way every time: this week's technical SEO check, the monthly AI-answer run with your fixed questions, a sitemap that may list redirecting or noindexed pages, the article you published yesterday or duplicate meta descriptions on two pages. Also for pulling Search Console numbers, pinging IndexNow with only the URLs that changed and finding queries where two of your pages compete. Checks robots.txt, sitemaps, canonicals, metadata and structured data with standard-library scripts, saves raw output first and traces every number to it. Not for fixes beyond metadata (use seo-implementation-engineer-agent) or SEO strategy (use head-of-seo-agent)."
@@ -4358,7 +4358,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Know before install when an agent's file and your roster disagree",
+      "tagline": "See which of your AI agents really run and what the others may touch",
       "type": "crew",
       "prop": "badge",
       "skill_description": "Use when an agreed change to your team of AI agents needs writing up: files for a new agent from an agreed charter, one fix applied to an agent's playbook, a roster that says one model while the file says another, the install step for today's role changes or retiring an old agent. Also for validating every agent file and the roster at once and for drawing an org chart from the roster. Writes the role file and playbook from templates, makes the smallest correct edit, keeps the roster in step, checks everything with a validator and dry run and hands a person one clear install step. It never decides that a role exists. Not for deciding which roles exist (use head-of-people-agent), reviewing how an agent performs (use ai-performance-coach-agent) or routing work (use agent-fleet-dispatcher-agent)."
@@ -4445,7 +4445,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "Find the docs links that broke when a page was renamed, before your readers do",
+      "tagline": "Your docs say 60 seconds, the code says 30. Find every line like that.",
       "type": "crew",
       "prop": "document",
       "skill_description": "Use when a release needs docs or release notes, an endpoint needs a reference entry, you need a quickstart, a docs page is wrong or your docs need an audit against the code. Writes concepts, how-to pages, API references and integration guides from the code and tests, maps each code change to the pages it touches and sets up the structure for a new docs site. Checks links and runnable code samples with a script, runs a weekly drift scan and guards a shared online copy so a publish never overwrites a person's edits. Not for the words inside the app (use ux-writer-agent) or for marketing pages (use content-writer-agent)."
@@ -4533,7 +4533,7 @@
         "open-source",
         "xtarvrse"
       ],
-      "tagline": "See where your AI agents spend tokens without exposing what they wrote",
+      "tagline": "See why this week of AI agent work cost more than the last, in causes that add up",
       "type": "crew",
       "prop": "coins",
       "skill_description": "Use when you want to know where AI agent tokens go: a weekly token report for Claude Code or a similar agent tool, what one run or feature cost, how good the cache hits are, which runs came close to the context window limit or which files many runs keep reading. Also for setting up a usage meter over JSONL transcripts and grouping runs by task tag. A read-only script prints counts and never the text of a conversation. It keeps fresh input, cache writes, cache reads and output apart. Not for deciding what to change (use token-optimization-lead-agent) or metering your product's customers (use usage-metering-engineer-agent)."
@@ -4856,7 +4856,7 @@
         "homepage"
       ],
       "type": "crew",
-      "tagline": "Plan the homepage so a stranger gets it in five seconds, before anyone designs it",
+      "tagline": "Count the pages your rivals built, then get a one-page plan for your own site",
       "prop": "code",
       "skill_description": "Use when a site needs a plan before it is built: a homepage redesign, research on how products in your category present themselves, an audit because visitors cannot tell what you do, comparison pages against your main rivals, a site map and build spec for a new product site or a check after launch that the site is simple on top and deep underneath. Writes the positioning lines, the page plan and the spec the builders work from, then checks the plan for long headlines, vague buttons, hype words and comparison claims with no source. Not for final marketing claims (use product-marketing-manager-agent) or building the pages (use website-frontend-engineer-agent)."
     }

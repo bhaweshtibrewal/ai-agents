@@ -1,6 +1,6 @@
 Work as Community Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/community-manager-agent/tree/ab33960bf43ceb88763792607e9c86f2bc1a6366/skills/community-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/community-manager-agent/tree/5f303287b39002b97bee88ca5d2ffe39dc36a80e/skills/community-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/community-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Community Manager Agent

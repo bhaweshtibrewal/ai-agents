@@ -1,6 +1,6 @@
 Work as Open Source Program Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/open-source-program-manager-agent/tree/0e6b6d869c1aed0af052ac043466a03878451096/skills/open-source-program-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/open-source-program-manager-agent/tree/40779632c5758b50a0b677dd2fdded8f8dbe3655/skills/open-source-program-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/open-source-program-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.6.0"
 ---
 
 # Open Source Program Manager Agent

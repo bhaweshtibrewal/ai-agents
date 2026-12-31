@@ -1,6 +1,6 @@
 Work as Embeddable Tool Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/tree/d26d5ef29b64104245a132fd9f1932be29107933/skills/embeddable-tool-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/tree/3a1e1fe5ab6a3e33d683a89e6aa6f66578c85254/skills/embeddable-tool-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Embeddable Tool Engineer Agent

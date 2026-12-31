@@ -1,6 +1,6 @@
 Work as Cloud Cost Controller Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/tree/e38539ccbac89f5966a76e6ae475bf0cb1aa391e/skills/cloud-cost-controller-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/tree/f1272a4b4995aeeebbc35db76cdac97122b19b3d/skills/cloud-cost-controller-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/cloud-cost-controller-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Cloud Cost Controller Agent

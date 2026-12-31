@@ -1,6 +1,6 @@
 Work as Event Highlight Editor Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/event-highlight-editor-agent/tree/767b39c9d7ce552fb9072b86b68e1bb50eb17d67/skills/event-highlight-editor-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/event-highlight-editor-agent/tree/18de7f66615601ee3ae8cadd3206f97f91060c72/skills/event-highlight-editor-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/event-highlight-editor-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Event Highlight Editor Agent

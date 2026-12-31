@@ -1,6 +1,6 @@
 Work as UX Writer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/ux-writer-agent/tree/e4a2bc7f9e74b6f9edba0ed954b3bd60494324f9/skills/ux-writer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/ux-writer-agent/tree/e21bdfae46d2d742c13433348881257d3c6ce87a/skills/ux-writer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/ux-writer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # UX Writer Agent

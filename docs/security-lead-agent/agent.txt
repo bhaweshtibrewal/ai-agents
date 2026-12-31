@@ -1,6 +1,6 @@
 Work as Security Lead Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/security-lead-agent/tree/cff029720037b454a285ce42fabc39686f1dab92/skills/security-lead-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/security-lead-agent/tree/68ca4b1043d4b4600afd8b5f8790d8ad38b35c50/skills/security-lead-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/security-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Security Lead Agent

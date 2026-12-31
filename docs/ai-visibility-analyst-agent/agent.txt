@@ -1,6 +1,6 @@
 Work as AI Visibility Analyst Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/ai-visibility-analyst-agent/tree/ca1761b5f27afcbfc5265afef9e2d7fb60a7f94e/skills/ai-visibility-analyst-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/ai-visibility-analyst-agent/tree/cfe90664f126f857f8a3ce6f77e3555645312475/skills/ai-visibility-analyst-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/ai-visibility-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # AI Visibility Analyst Agent

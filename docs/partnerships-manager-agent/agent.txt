@@ -1,6 +1,6 @@
 Work as Partnerships Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/partnerships-manager-agent/tree/85afa2c4007f5c18870b432e6e3799413e42098c/skills/partnerships-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/partnerships-manager-agent/tree/82120c5ee17ec9c27a9caf58b7fee32337d69a77/skills/partnerships-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/partnerships-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Partnerships Manager Agent

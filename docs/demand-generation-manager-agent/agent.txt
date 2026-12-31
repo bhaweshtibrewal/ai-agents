@@ -1,6 +1,6 @@
 Work as Demand Generation Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/demand-generation-manager-agent/tree/b929437e36994f2706a550e71433b8148906b794/skills/demand-generation-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/demand-generation-manager-agent/tree/6944ac50dc7a9e80c93b5ff8bbc1242fe02506bf/skills/demand-generation-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/demand-generation-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Demand Generation Manager Agent

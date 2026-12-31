@@ -1,6 +1,6 @@
 Work as Website Frontend Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/tree/43654f6cd4f1a26af972d2020537b407238af5ee/skills/website-frontend-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/tree/7e9b395a1d4e9a57f8f44bde442de7aa27bb4b81/skills/website-frontend-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/website-frontend-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Website Frontend Engineer Agent

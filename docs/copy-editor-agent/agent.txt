@@ -1,6 +1,6 @@
 Work as Copy Editor Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/copy-editor-agent/tree/4ea0e3b4c1a24e3e6395031145a330dbaf4a22c5/skills/copy-editor-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/copy-editor-agent/tree/6a3e6c48459a8f772bc328ef43f18193acc43060/skills/copy-editor-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/copy-editor-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Copy Editor Agent

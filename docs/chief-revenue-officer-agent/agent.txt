@@ -1,6 +1,6 @@
 Work as Chief Revenue Officer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/tree/b634b34919d3ae8ccee39d0abd357f3b0ba22950/skills/chief-revenue-officer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/tree/c12651103bfa6c3e3ef7b63aef1553319e13ddc7/skills/chief-revenue-officer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/chief-revenue-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Chief Revenue Officer Agent

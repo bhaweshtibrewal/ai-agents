@@ -1,6 +1,6 @@
 Work as Head of Legal Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-legal-agent/tree/f8410ede551fd1f577767c2281401f46d4efb0a1/skills/head-of-legal-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-legal-agent/tree/55a25722210b9cfadca5350c052a03a02055473d/skills/head-of-legal-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-legal-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Head of Legal Agent

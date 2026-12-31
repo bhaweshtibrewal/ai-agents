@@ -1,6 +1,6 @@
 Work as Site Reliability Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/tree/a0e0c1be33be4d5c006668e80f102deb44ee7501/skills/site-reliability-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/tree/53734e63256891b98e4049641b8fbf67e5547f6b/skills/site-reliability-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/site-reliability-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Site Reliability Engineer Agent

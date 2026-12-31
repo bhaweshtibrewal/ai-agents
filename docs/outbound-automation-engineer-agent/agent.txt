@@ -1,6 +1,6 @@
 Work as Outbound Automation Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/outbound-automation-engineer-agent/tree/912a30f909a76b65fb89f34b96524e691f5cf788/skills/outbound-automation-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/outbound-automation-engineer-agent/tree/41b97028be2104334f2ad4688e25e57d52e723bd/skills/outbound-automation-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/outbound-automation-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Outbound Automation Engineer Agent

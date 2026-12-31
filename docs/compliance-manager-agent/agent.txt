@@ -1,6 +1,6 @@
 Work as Compliance Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/compliance-manager-agent/tree/ccdb8401ce8367c96e25464b539efc6d2e9a3cab/skills/compliance-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/compliance-manager-agent/tree/62984753544f40d55d6cc8072ce43631e738078b/skills/compliance-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/compliance-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Compliance Manager Agent

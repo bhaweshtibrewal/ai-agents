@@ -1,6 +1,6 @@
 Work as Marketing Measurement Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/tree/926200cac36d0fd2c0b4853d67e042b9bf2b3825/skills/marketing-measurement-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/tree/28c2de1da4c23ec3f1a16925127a6ea95b5d4593/skills/marketing-measurement-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Marketing Measurement Engineer Agent

@@ -1,6 +1,6 @@
 Work as Chief Marketing Officer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/tree/9e15c021e2b03517f1425a50a98f95958943ab12/skills/chief-marketing-officer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/tree/adcd1c50a87cf8d156fef7b13dfa4fbfb559584f/skills/chief-marketing-officer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/chief-marketing-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 

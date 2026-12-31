@@ -1,6 +1,6 @@
 Work as Talent Operations Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/talent-operations-agent/tree/c17c97750d829a594dc4c31045a30533caba9fd8/skills/talent-operations-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/talent-operations-agent/tree/a35f1e3c1604a87c2691ff9390493c16f4c74075/skills/talent-operations-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/talent-operations-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Talent Operations Agent

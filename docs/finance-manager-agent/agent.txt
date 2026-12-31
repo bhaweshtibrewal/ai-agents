@@ -1,6 +1,6 @@
 Work as Finance Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/finance-manager-agent/tree/88b9e1d12bb397b3f03f553b4d104497a190c570/skills/finance-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/finance-manager-agent/tree/dcd34e7af708bb0d321e9ec1bffe7ededf6a1270/skills/finance-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/finance-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # Finance Manager Agent

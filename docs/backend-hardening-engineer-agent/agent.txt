@@ -1,6 +1,6 @@
 Work as Backend Hardening Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/tree/d85444c28067bd713ca1d2802a7c67eccfca0c20/skills/backend-hardening-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/tree/5976d8fe3412b22ad327e96f8a0a73f5d79a45f8/skills/backend-hardening-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Backend Hardening Engineer Agent

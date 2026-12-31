@@ -1,6 +1,6 @@
 Work as Token Usage Analyst Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/token-usage-analyst-agent/tree/a60bdd04a172eb757cf55a8da16288464758a2ba/skills/token-usage-analyst-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/token-usage-analyst-agent/tree/045b8daed0100d14d3e370e92586af597eaa48a7/skills/token-usage-analyst-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/token-usage-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Token Usage Analyst Agent

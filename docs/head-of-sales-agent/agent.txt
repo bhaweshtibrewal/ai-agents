@@ -1,6 +1,6 @@
 Work as Head of Sales Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-sales-agent/tree/c5909d6f9e280cbb0dda29efcbfbbbc267eecd3f/skills/head-of-sales-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-sales-agent/tree/b45b08ad3e8c4aa668e7590ee26bcc406b0608a8/skills/head-of-sales-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-sales-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Head Of Sales Agent

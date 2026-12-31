@@ -1,6 +1,6 @@
 Work as Brand Designer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/brand-designer-agent/tree/144d27ba90abaa2ff7b8c9d3ae6350a18c1f53f3/skills/brand-designer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/brand-designer-agent/tree/c1b8bd6c84183f781bf96e716c251573a27a8203/skills/brand-designer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/brand-designer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Brand Designer Agent

@@ -1,6 +1,6 @@
 Work as Platform Engineering Lead Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/platform-engineering-lead-agent/tree/f31db37082f945ba2c3d4a02d946d7ab0accacdd/skills/platform-engineering-lead-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/platform-engineering-lead-agent/tree/5ac9492d4d86cb5346db6304b495f44543e8234d/skills/platform-engineering-lead-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/platform-engineering-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Platform Engineering Lead Agent

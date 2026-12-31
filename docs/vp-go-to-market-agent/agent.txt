@@ -1,6 +1,6 @@
 Work as VP Go-to-Market Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/vp-go-to-market-agent/tree/b42a2991041f29c917f7ac43052fd9cdc2049797/skills/vp-go-to-market-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/vp-go-to-market-agent/tree/20510a6d1793e8f40483213fe88296b757682b8a/skills/vp-go-to-market-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/vp-go-to-market-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 

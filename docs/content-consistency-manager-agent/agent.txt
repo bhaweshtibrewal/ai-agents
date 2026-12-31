@@ -1,6 +1,6 @@
 Work as Content Consistency Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/content-consistency-manager-agent/tree/fb5959cbbdb344dfc0d0d435812e637b5210fa07/skills/content-consistency-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/content-consistency-manager-agent/tree/9e8460e868872c8a443d4a40d3abe9d1a78815f9/skills/content-consistency-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/content-consistency-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.3"
+  version: "0.4.4"
 ---
 
 # Content Consistency Manager Agent

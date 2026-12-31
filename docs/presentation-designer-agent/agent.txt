@@ -1,6 +1,6 @@
 Work as Presentation Designer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/presentation-designer-agent/tree/702363942fb1c380d9d4a962ede7c9fa7b6d133a/skills/presentation-designer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/presentation-designer-agent/tree/23613fe1cfa0d1bc55616e08ef424d85fe7c9c99/skills/presentation-designer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/presentation-designer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Presentation Designer Agent

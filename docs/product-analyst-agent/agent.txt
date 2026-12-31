@@ -1,6 +1,6 @@
 Work as Product Analyst Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/product-analyst-agent/tree/37afcc8f56fe01afa4c7acf4f5be140b8069c8af/skills/product-analyst-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/product-analyst-agent/tree/eef5be9f55819bc2a4a2af4840ea079cab9f7532/skills/product-analyst-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/product-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Product Analyst Agent

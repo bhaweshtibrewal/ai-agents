@@ -1,6 +1,6 @@
 Work as Market Research Analyst Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/market-research-analyst-agent/tree/6fea990f5552da8700091d8b2de1e070afad4145/skills/market-research-analyst-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/market-research-analyst-agent/tree/f70b330f47fec096bc9a0141fb4ef6d1c22aca14/skills/market-research-analyst-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/market-research-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Market Research Analyst Agent

@@ -1,6 +1,6 @@
 Work as Customer Story Writer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/customer-story-writer-agent/tree/fb9ef21370e004b1d1ceb9b57c0d888733af1250/skills/customer-story-writer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/customer-story-writer-agent/tree/1c08f1d4e7b0401476b9cc095249981e17340d58/skills/customer-story-writer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/customer-story-writer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Customer Story Writer Agent

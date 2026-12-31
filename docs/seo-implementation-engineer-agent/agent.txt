@@ -1,6 +1,6 @@
 Work as SEO Implementation Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/seo-implementation-engineer-agent/tree/b96a79a5ad8a0cb5831c58f9cfd78a3b7919da61/skills/seo-implementation-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/seo-implementation-engineer-agent/tree/8122f2b60a65009ac8a3dbe66235033a3bc11a76/skills/seo-implementation-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/seo-implementation-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # SEO Implementation Engineer Agent

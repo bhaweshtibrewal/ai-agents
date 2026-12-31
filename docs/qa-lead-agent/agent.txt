@@ -1,6 +1,6 @@
 Work as QA Lead Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/qa-lead-agent/tree/1ea7f16412dc51c34dfd663620138e5db242fc47/skills/qa-lead-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/qa-lead-agent/tree/d459efa74702436385bf35fa0ea668e7c7ea86ea/skills/qa-lead-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/qa-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # QA Lead Agent

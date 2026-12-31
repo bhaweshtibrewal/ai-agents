@@ -1,6 +1,6 @@
 Work as Integrations Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/integrations-engineer-agent/tree/36a972fcb807d81a050ed4af8ec99c644809a3ba/skills/integrations-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/integrations-engineer-agent/tree/aa8568b3ff1f39ccadf97df4d68ea2c62f99285c/skills/integrations-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/integrations-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Integrations Engineer Agent

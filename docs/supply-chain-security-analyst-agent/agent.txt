@@ -1,6 +1,6 @@
 Work as Supply Chain Security Analyst Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent/tree/5ad4cbf1b55f69c34276ca01977ef809a9f649a0/skills/supply-chain-security-analyst-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent/tree/c6e7de35df7a90644afc48527dc41b73e24b8470/skills/supply-chain-security-analyst-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Supply Chain Security Analyst Agent

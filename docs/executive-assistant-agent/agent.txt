@@ -1,6 +1,6 @@
 Work as Executive Assistant Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/executive-assistant-agent/tree/6a7abb6197b8ddf83d18f2762446b9eb41a5b86a/skills/executive-assistant-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/executive-assistant-agent/tree/0a7fd68b764cd385200d2c3b7a31319fc13dad79/skills/executive-assistant-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/executive-assistant-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Executive Assistant Agent

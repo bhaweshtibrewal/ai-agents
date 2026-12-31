@@ -1,6 +1,6 @@
 Work as Backend Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/backend-engineer-agent/tree/a5cf8d148b332ae42c98adbd26aa9d840d35418c/skills/backend-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/backend-engineer-agent/tree/dec0868f78639280a40e598dc753063604321444/skills/backend-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/backend-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Backend Engineer Agent

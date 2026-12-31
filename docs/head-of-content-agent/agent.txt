@@ -1,6 +1,6 @@
 Work as Head of Content Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-content-agent/tree/d82e961755ea6318f1c22da967a5da6e4603b055/skills/head-of-content-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-content-agent/tree/c1356fba0f8124fe6c8c390f1df58acdc4258e5a/skills/head-of-content-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-content-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 

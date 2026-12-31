@@ -1,6 +1,6 @@
 Work as AI Performance Coach Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/ai-performance-coach-agent/tree/9102d1c7ca1ab3ee548fb0a4fe33cd93acc21a6e/skills/ai-performance-coach-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/ai-performance-coach-agent/tree/d2985e0ccf2c5404e8b63404a60da9e096076a0f/skills/ai-performance-coach-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/ai-performance-coach-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # AI Performance Coach Agent

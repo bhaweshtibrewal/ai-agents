@@ -1,6 +1,6 @@
 Work as Usage Metering Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/tree/4d3c682f8f14b06abdb197c86e9e74ed7079cb9a/skills/usage-metering-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/tree/1a64df4f67444e998ced4a317e5c9e56c9949efb/skills/usage-metering-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/usage-metering-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Usage Metering Engineer Agent

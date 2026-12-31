@@ -1,6 +1,6 @@
 Work as SEO Specialist Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/seo-specialist-agent/tree/981adf7c5de06505ca5db6926a6e0201b9c9f3b9/skills/seo-specialist-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/seo-specialist-agent/tree/fa803f46a91e597e8543b5fe00e3151887897ddd/skills/seo-specialist-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/seo-specialist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # SEO Specialist Agent

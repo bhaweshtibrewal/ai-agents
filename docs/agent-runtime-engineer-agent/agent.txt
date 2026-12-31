@@ -1,6 +1,6 @@
 Work as Agent Runtime Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/tree/0139c0d65cd6d7935965e4e18399b75907f212df/skills/agent-runtime-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/tree/fdda1efe2a0c794f1db38c49bb5bcbdfa2858dfb/skills/agent-runtime-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Agent Runtime Engineer Agent

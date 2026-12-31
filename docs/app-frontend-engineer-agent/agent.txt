@@ -1,6 +1,6 @@
 Work as App Frontend Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/tree/e1c08dc1ec88ee1d93adebd1575a8e8d598b3fc9/skills/app-frontend-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/tree/4a9500d6efa434afb94d6d42cf4c1ff61bbeab78/skills/app-frontend-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/app-frontend-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # App Frontend Engineer Agent

@@ -1,6 +1,6 @@
 Work as Design QA Reviewer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/tree/330d79ed8cef05382dcb624953380da4c3d4af2d/skills/design-qa-reviewer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/tree/201a99e3529622e3288fc52701194813a1406345/skills/design-qa-reviewer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====

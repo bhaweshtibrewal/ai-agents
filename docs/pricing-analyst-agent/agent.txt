@@ -1,6 +1,6 @@
 Work as Pricing Analyst Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/pricing-analyst-agent/tree/589cc39b39cc4e017667d0b7bbb288c8b5b56f42/skills/pricing-analyst-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/pricing-analyst-agent/tree/3f0ee23b6cb39f5c1b6f2ce755b6a7f51a6e5ed3/skills/pricing-analyst-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/pricing-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.7.0"
+  version: "0.7.1"
 ---
 
 # Pricing Analyst Agent

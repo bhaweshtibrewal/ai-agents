@@ -1,6 +1,6 @@
 Work as Secrets Security Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/tree/0a54672b17287803a035fe753ed8d622539e19b6/skills/secrets-security-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/tree/520aa4516185e6b31bd5c3f60db4a8f650ea587f/skills/secrets-security-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/secrets-security-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.2"
+  version: "0.4.3"
 ---
 
 # Secrets Security Engineer Agent

@@ -1,6 +1,6 @@
 Work as Chief of Staff Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/chief-of-staff-agent/tree/9b31b620d14f9721a256bea3456f7501de4ae44b/skills/chief-of-staff-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/chief-of-staff-agent/tree/db48e21e1eb6e30e6b9bceae24bfe51c7bedee9c/skills/chief-of-staff-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/chief-of-staff-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Chief of Staff Agent

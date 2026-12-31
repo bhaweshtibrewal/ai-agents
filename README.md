@@ -21,36 +21,36 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## Five jobs to start with
 
-No installation. Copy a prompt and paste it into ChatGPT, Claude or Gemini with web browsing on.
+No installation. Open one in Claude or copy its prompt into ChatGPT or Gemini with web browsing on.
 
-1. **Say what your product is** with [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent). Who it is for, what they use today and why yours is worth the switch.
+1. **Say what your product is** with [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent). Who it is for, what they use today and why yours is worth the switch. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/b3016f973005bc91b4d81e8e6267813835f51f5c/skills/positioning-strategist-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Help%20me%20say%20what%20my%20product%20is%20and%20who%20it%20is%20for.%20I%20may%20have%20no%20customers%20yet%2C%20so%20mark%20every%20guess.%20Start%20by%20asking%20me%20at%20most%20five%20short%20questions.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
 
    ```text
-   Read https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/b3016f973005bc91b4d81e8e6267813835f51f5c/skills/positioning-strategist-agent/SKILL.md and work as that agent. Help me say what my product is and who it is for. I may have no customers yet, so mark every guess. Start by asking me at most five short questions.
+   Read https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/b3016f973005bc91b4d81e8e6267813835f51f5c/skills/positioning-strategist-agent/SKILL.md and work as that agent. Help me say what my product is and who it is for. I may have no customers yet, so mark every guess. Start by asking me at most five short questions. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-2. **Fix your homepage words** with [Homepage Messaging Strategist Agent](https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent). A first screen a stranger understands, then the rest of the page.
+2. **Fix your homepage words** with [Homepage Messaging Strategist Agent](https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent). A first screen a stranger understands, then the rest of the page. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/8b7ca256ed721167a8e888dd39ae519c61aaf519/skills/homepage-messaging-strategist-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Rewrite%20the%20words%20on%20my%20homepage%20so%20a%20stranger%20understands%20them.%20Ask%20me%20for%20the%20text%20of%20the%20page%20and%20who%20it%20is%20for.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
 
    ```text
-   Read https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/8b7ca256ed721167a8e888dd39ae519c61aaf519/skills/homepage-messaging-strategist-agent/SKILL.md and work as that agent. Rewrite the words on my homepage so a stranger understands them. Ask me for the text of the page and who it is for.
+   Read https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/8b7ca256ed721167a8e888dd39ae519c61aaf519/skills/homepage-messaging-strategist-agent/SKILL.md and work as that agent. Rewrite the words on my homepage so a stranger understands them. Ask me for the text of the page and who it is for. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-3. **Plan a launch** with [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent). A dated list of places to post, also for one person with no budget.
+3. **Plan a launch** with [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent). A dated list of places to post, also for one person with no budget. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/launch-planner-agent/blob/943bdddbe6cb9878073fb7ee53f39817eb5aec69/skills/launch-planner-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Plan%20my%20launch.%20I%20work%20alone%20and%20have%20no%20budget.%20Ask%20me%20for%20the%20date%2C%20what%20I%20launch%20and%20which%20channels%20I%20already%20have.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
 
    ```text
-   Read https://github.com/bhaweshtibrewal/launch-planner-agent/blob/943bdddbe6cb9878073fb7ee53f39817eb5aec69/skills/launch-planner-agent/SKILL.md and work as that agent. Plan my launch. I work alone and have no budget. Ask me for the date, what I launch and which channels I already have.
+   Read https://github.com/bhaweshtibrewal/launch-planner-agent/blob/943bdddbe6cb9878073fb7ee53f39817eb5aec69/skills/launch-planner-agent/SKILL.md and work as that agent. Plan my launch. I work alone and have no budget. Ask me for the date, what I launch and which channels I already have. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-4. **Write to first customers** with [Sales Development Representative Agent](https://github.com/bhaweshtibrewal/sales-development-representative-agent). A short list of people worth writing to and a first email for each.
+4. **Write to first customers** with [Sales Development Representative Agent](https://github.com/bhaweshtibrewal/sales-development-representative-agent). A short list of people worth writing to and a first email for each. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/748cacbce5ba3c2f23145210ce8190b1792f0e9b/skills/sales-development-representative-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Help%20me%20write%20to%20my%20first%20ten%20possible%20customers.%20Ask%20me%20what%20I%20sell%20and%20who%20it%20is%20for%2C%20then%20show%20me%20how%20to%20pick%20the%20ten%20and%20draft%20the%20first%20email.%20Send%20nothing.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
 
    ```text
-   Read https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/748cacbce5ba3c2f23145210ce8190b1792f0e9b/skills/sales-development-representative-agent/SKILL.md and work as that agent. Help me write to my first ten possible customers. Ask me what I sell and who it is for, then show me how to pick the ten and draft the first email. Send nothing.
+   Read https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/748cacbce5ba3c2f23145210ce8190b1792f0e9b/skills/sales-development-representative-agent/SKILL.md and work as that agent. Help me write to my first ten possible customers. Ask me what I sell and who it is for, then show me how to pick the ten and draft the first email. Send nothing. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-5. **Check the facts in a text** with [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent). Every number and claim checked against a source before you publish.
+5. **Check the facts in a text** with [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent). Every number and claim checked against a source before you publish. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/fact-checker-agent/blob/3f47767cb6b47543d1f9385589596ffaaef1ee0e/skills/fact-checker-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Check%20every%20number%20and%20claim%20in%20the%20text%20I%20paste%20next.%20Tell%20me%20which%20are%20supported%2C%20which%20are%20wrong%20and%20which%20have%20no%20source.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
 
    ```text
-   Read https://github.com/bhaweshtibrewal/fact-checker-agent/blob/3f47767cb6b47543d1f9385589596ffaaef1ee0e/skills/fact-checker-agent/SKILL.md and work as that agent. Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source.
+   Read https://github.com/bhaweshtibrewal/fact-checker-agent/blob/3f47767cb6b47543d1f9385589596ffaaef1ee0e/skills/fact-checker-agent/SKILL.md and work as that agent. Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source. If you cannot open that address, say so and do not guess what it holds.
    ```
 
 **The AI Crew** is a free, open-source crew of 116 AI agents, each one the lead for its own job:

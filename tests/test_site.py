@@ -35,7 +35,7 @@ FILES = bs.build(OUT, ROOT.parent)
 CATALOG = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
 PAGES = {k: v for k, v in FILES.items() if k.endswith("index.html")}
 EM = chr(0x2014)
-HOME_KB = 100
+HOME_KB = 110
 
 
 def test_every_member_has_a_page() -> None:
@@ -119,7 +119,7 @@ def test_sitemap_lists_every_page() -> None:
 
 
 def test_size_budget() -> None:
-    # the home page also carries the search words of every agent, so it has its own budget (about 32 KB compressed)
+    # the home page also carries the search words of every agent and the five ready texts twice, so it has its own budget
     big = {rel: len(p.encode()) for rel, p in FILES.items()
            if rel.endswith(".html") and len(p.encode()) > (HOME_KB if rel == "index.html" else 80) * 1024}
     assert not big, big
@@ -127,6 +127,8 @@ def test_size_budget() -> None:
 
 def test_house_style() -> None:
     for rel, text in FILES.items():
+        if rel.endswith("/agent.txt"):
+            continue  # the agent's own file word for word: its repo has its own lint, and it may quote what it warns about
         assert EM not in text, rel
         assert "<em>" not in text and "<i>" not in text, rel
         assert "border-left" not in text, rel
@@ -241,8 +243,8 @@ def test_any_chat_prompt() -> None:
     refs = {e["name"]: e["ref"] for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]}
     for s in CATALOG["skills"]:
         page = FILES[f"{s['name']}/index.html"]
-        want = f"<pre><code>Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent.</code></pre>"
-        assert want in page, s["name"]
+        want = f"<pre><code>Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent."
+        assert want in page and bs.NO_GUESS + "</code></pre>" in page, s["name"]
         assert f'<link rel="canonical" href="{bs.BASE}{s["name"]}/">' in page, s["name"]
         assert page.index('id="what-it-does"') < page.index('id="any-chat"') < page.index('id="quick-install"') < page.index('id="example-prompts"'), s["name"]
         assert page.count('id="any-chat"') == 1, s["name"]
@@ -261,10 +263,71 @@ def test_start_and_search_on_the_home_page() -> None:
     for s in re.findall(r"<code hidden>(.*?)</code>", start):
         assert re.match(r"Read https://github\.com/[\w./-]+/blob/[0-9a-f]{40}/skills/[a-z-]+/SKILL\.md and work as that agent\. ", s), s
     assert home.index('id="start"') < home.index('id="crew"') < home.index('id="install"')
-    assert f'<h1><span class="ln">{n} AI agents I built.</span> <span class="ln">Free and open source.</span></h1>' in home
+    assert f'<h1>What do you need today? <span class="h1s">{n} AI agents I built, free and open source. Each one knows one job.</span></h1>' in home
     assert '<details class="fold" id="install">' in home, "the ways to install stay one click away"
     assert home.index('id="q"') < home.index('id="found"') < home.index('id="start"')
     assert 'id="hits"' in home and "closest matches" in home and "function crewSearch(" in home
+
+
+def test_first_screen_of_every_agent() -> None:
+    """What you give, a real short result and the button, for every agent. The result is in the agent's own files."""
+    first = json.loads((ROOT / "catalog" / "first-screen.json").read_text(encoding="utf-8"))["agents"]
+    assert sorted(first) == sorted(s["name"] for s in CATALOG["skills"])
+    for name, f in first.items():
+        head = FILES[f"{name}/index.html"].split('id="what-it-does"')[0].split('<main id="main"')[1]
+        assert "<h2>You give it</h2>" in head and "<h2>You get, for example</h2>" in head, (name, "the example is not in the agent's files")
+        assert 10 <= len(f["give"]) <= 100 and not f["give"].endswith(".") and f["give"][0] == f["give"][0].lower() or f["give"].startswith("CSV"), (name, f["give"])
+        assert set(f) <= {"give", "code", "from", "to", "result"} and ("result" in f) != ("from" in f and "to" in f), name
+        assert 'data-whole="agent.txt" hidden' in head and '<a href="agent.txt">See the text</a>' in head, name
+        assert ("Install it" in head and "Open in Cursor" in head) if f.get("code") else ("Open in Claude" in head and "Copy and open ChatGPT" in head), name
+        assert not re.search(r",\s+(and|or)\s", f["give"]), (name, "a comma before the last and")
+    assert bs.from_me("a few mails you wrote yourself and your logo") == "a few mails I wrote myself and my logo"
+    m = {"name": "x-agent", "dir": TMP, "first": {"give": "a text", "result": "Words nobody wrote."}}
+    assert "Words nobody" not in bs.first_result(m), "a result that is not in the agent's files is never shown"
+
+
+def test_whole_agent_is_the_pinned_text() -> None:
+    """agent.txt: the SKILL.md of the pinned commit word for word, sized for a chat, the user's part last. A changed file stops the build."""
+    man = {e["name"]: e for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]}
+    for s in CATALOG["skills"]:
+        text, e = FILES[f"{s['name']}/agent.txt"], man[s["name"]]
+        path = f"skills/{s['name']}/SKILL.md"
+        skill = subprocess.run(["git", "-C", str(bs.crew_dir(ROOT.parent, s["name"])), "show", f"{e['ref']}:{path}"], capture_output=True, check=True).stdout.decode()
+        assert skill.strip() in text and text.endswith("[Write or paste it here]\n"), s["name"]
+        assert len(text) <= bs.WHOLE_MAX + 1500 and "Never say that a script ran when it did not." in text, (s["name"], len(text))
+        assert f"{s['name']}/agent.txt" not in FILES["sitemap.xml"], "a page's text, not a page"
+    row = next(x for x in CATALOG["skills"] if x["name"] == "fact-checker-agent")
+    pin = json.loads(json.dumps(man[row["name"]]))
+    pin["files"][0]["sha256"] = "0" * 64
+    try:
+        bs.whole_agent({**row, "dir": bs.crew_dir(ROOT.parent, row["name"]), "pin": pin, "first": None})
+    except SystemExit as e:
+        assert "does not match" in str(e)
+    else:
+        raise AssertionError("built from a file that is not the pinned one")
+
+
+def test_ways_to_open_claim_only_what_is_documented() -> None:
+    """A link carries the text only where the vendor's own pages have that address. The others say "Copy and open". No zip link before the zips are there."""
+    page = html.unescape(FILES["fact-checker-agent/index.html"])
+    prompt = re.search(r'id="any-chat".*?<code>(.*?)</code>', page, re.S).group(1)
+    for tool, (base, takes) in bs.OPENS.items():
+        href, label = re.search(rf'<a class="[^"]*" href="({re.escape(base)}[^"]*)" target="_blank" rel="noopener" data-copy>([^<]*) <svg', page).groups()
+        assert label == (f"Open in {tool}" if takes else f"Copy and open {tool}"), label
+        assert (bs.urllib.parse.unquote(href[len(base):]) == prompt) if takes else href == base, (tool, href)
+        assert len(href) < 2000, (tool, len(href))
+    for rel in ("index.html", "fact-checker-agent/index.html"):
+        how = FILES[rel][FILES[rel].index('id="how-to-use"'):].split("</section>")[0]
+        assert how.count("<details") == 5 and bs.CHECKED in how, rel
+        assert all(1 <= ol.count("<li>") <= 3 for ol in re.findall(r"<ol>.*?</ol>", how, re.S)), rel
+    assert not bs.ZIPS_LIVE and not any("releases/latest/download" in t for t in FILES.values())
+    bs.ZIPS_LIVE = True
+    try:
+        how = bs.how_section({"name": "x-agent", "repo": "o/x-agent"})
+    finally:
+        bs.ZIPS_LIVE = False
+    for end in ("x-agent.zip", "x-agent-gemini.zip"):
+        assert f"https://github.com/o/x-agent/releases/latest/download/{end}" in how, end
 
 
 def test_every_link_to_a_skill_file_is_pinned() -> None:

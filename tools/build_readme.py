@@ -32,6 +32,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog" / "skills.json"
@@ -200,12 +201,13 @@ def start_block(data: dict) -> str:
     if missing := [j["name"] for j in jobs if j["name"] not in by]:
         sys.exit("build_readme: catalog/start-here.json names agents that are not live: " + ", ".join(missing))
     refs = manifest_refs(data)  # stops the build when a pinned commit is missing
-    out = ["## Five jobs to start with", "", "No installation. Copy a prompt and paste it into ChatGPT, Claude or Gemini with web browsing on.", ""]
+    out = ["## Five jobs to start with", "", "No installation. Open one in Claude or copy its prompt into ChatGPT or Gemini with web browsing on.", ""]
     for i, j in enumerate(jobs, 1):
         s = by[j["name"]]
-        out += [f"{i}. **{j['job']}** with [{s['title']}](https://github.com/{s['repo']}). {j['line']}", "", "   ```text",
-                f"   Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent. {j['prompt']}",
-                "   ```", ""]
+        text = (f"Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent. {j['prompt']} "
+                "If you cannot open that address, say so and do not guess what it holds.")  # the same words as NO_GUESS in build_site.py
+        out += [f"{i}. **{j['job']}** with [{s['title']}](https://github.com/{s['repo']}). {j['line']} "
+                f"[Open in Claude](https://claude.ai/new?q={urllib.parse.quote(text, safe='/:')})", "", "   ```text", f"   {text}", "   ```", ""]
     return "\n".join(out)
 
 

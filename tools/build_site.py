@@ -5,7 +5,7 @@ Usage:
     python3 -I tools/build_site.py [--out docs] [--crew-root ..] [--base https://bhaweshtibrewal.com/ai-agents/]
 
 One static page per crew member at /<name>/, one page per department at /<department>/ and a home page with the
-whole crew and a plain search box. Also sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html and .nojekyll.
+whole crew and a plain search box. Beside each member page stands agent.txt, the whole agent as one text for a chat. Also sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html and .nojekyll.
 
 Inputs (read only): catalog/skills.json, this repo's README.md (the FAQ), and each crew repo's README.md and
 skills/<name>/SKILL.md (the hand-offs). Crew repos live in ../workers/<name>/, or ../<name>/ for the repos kept outside
@@ -17,11 +17,14 @@ are removed, so a second run changes nothing. Only the Python standard library i
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import pathlib
 import re
+import subprocess
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GH = "https://github.com/"
@@ -176,6 +179,24 @@ p{text-wrap:pretty;color:var(--text);max-width:62ch}
 .agent .h1s+*{margin-top:18px}
 .agent .lead{color:var(--ink);max-width:33em}
 
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:32px clamp(32px,5vw,80px);align-items:start}
+.first .actions{margin-top:22px}
+.first .fine{margin-top:14px;max-width:54ch}
+.first .fine a,.how .fine a{color:var(--deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.shot{border:1px solid var(--line);border-radius:12px;background:#fff;padding:24px 26px}
+.shot h2{font-size:var(--s);letter-spacing:-.01em;line-height:1.4}
+.shot h2:not(:first-child){margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.shot p{color:var(--ink);overflow-wrap:anywhere}
+.shot h2+p{margin-top:4px}
+.shot .was,.shot .fine{color:var(--text)}
+.shot .fine{margin-top:10px}
+.shot .fine+p{margin-top:2px}
+.shot .big{font-size:var(--b);font-weight:700;line-height:1.4}
+.opens{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:14px}
+#start{padding-top:clamp(36px,3.6vw,52px)}
+.do{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 20px}
+#start .row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
+.how .prose ol{gap:10px}
 .agent~.sec{padding-block:clamp(52px,5.4vw,76px)}
 
 /* search */
@@ -338,7 +359,7 @@ td:first-child{font-weight:700;width:26%}
   .menu nav{position:absolute;top:100%;left:0;right:0;background:#fff;padding:10px var(--gutter) 20px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -12px #13214726}
   .menu nav a{display:block;padding:12px 0;font-weight:700;font-size:var(--b)}
   .lines{width:70vw;opacity:.5}
-  .faq,.use,.two,.dept{grid-template-columns:minmax(0,1fr)}
+  .faq,.use,.two,.dept,.first{grid-template-columns:minmax(0,1fr)}
   .dept>div{position:static;padding:0 0 8px}
 }
 @media (max-width:700px){
@@ -354,7 +375,15 @@ td:first-child{font-weight:700;width:26%}
   .h1s{font-size:var(--s)}
   .rows,.prompts{margin-top:24px}
   .row{grid-template-columns:minmax(0,1fr);padding:18px 0}
-  .row .btn{justify-self:start;margin-top:8px}
+  .row .btn{justify-self:start}
+  #start .row{grid-template-columns:minmax(0,1fr)}
+  .do{justify-content:flex-start;margin-top:8px}
+  .shot{padding:20px}
+  .first{gap:0}
+  .first>div:first-child{display:contents}
+  .first .fine{order:1}
+  .shot{margin-top:18px}
+  .shot .fine{order:0}
   .ag a{grid-template-columns:minmax(0,1fr)}
   .ag .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .jump a{padding:8px 13px}
@@ -389,10 +418,17 @@ td:first-child{font-weight:700;width:26%}
 COPY_JS = r"""<script>
 (function(){var d=document,say=d.createElement('p');say.className='sr';say.setAttribute('role','status');d.body.appendChild(say);
 [].forEach.call(d.querySelectorAll('.cp'),function(x){x.hidden=false;x.addEventListener('click',function(){
-var b=x.parentNode,t=(b.querySelector('code')||b.querySelector('p')).textContent,l=x.textContent;if(l==='Copied')return;
-function ok(){x.textContent=say.textContent='Copied';x.classList.add('ok');setTimeout(function(){x.textContent=l;say.textContent='';x.classList.remove('ok')},1600)}
-function fb(){var a=d.createElement('textarea');a.value=t;d.body.appendChild(a);a.select();try{d.execCommand('copy');ok()}catch(e){}d.body.removeChild(a);x.focus()}
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()})});
+var b=x.parentNode,ok=done(x);if(ok)put((b.querySelector('code')||b.querySelector('p')).textContent,ok,x)})});
+function done(x){var l=x.textContent;if(l==='Copied')return;
+return function(){x.textContent=say.textContent='Copied';x.classList.add('ok');setTimeout(function(){x.textContent=l;say.textContent='';x.classList.remove('ok')},1600)}}
+function old(t,x){var a=d.createElement('textarea'),y=false;a.value=t;a.style.position='fixed';d.body.appendChild(a);a.select();try{y=d.execCommand('copy')}catch(e){}d.body.removeChild(a);x.focus();return y}
+function put(t,ok,x){var c=navigator.clipboard;function fb(){if(old(t,x))ok()}if(c&&c.writeText)c.writeText(t).then(ok,fb);else fb()}
+[].forEach.call(d.querySelectorAll('a[data-copy]'),function(x){x.addEventListener('click',function(){var c=d.querySelector('#any-chat code');
+if(c&&(old(c.textContent,x)||(navigator.clipboard&&navigator.clipboard.writeText(c.textContent))))say.textContent='The text is copied'})});
+[].forEach.call(d.querySelectorAll('[data-whole]'),function(x){x.hidden=false;x.addEventListener('click',function(){var u=x.getAttribute('data-whole'),ok=done(x),c=navigator.clipboard;if(!ok)return;
+var f=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()});function open(){location.href=u}
+function two(){f.then(function(t){put(t,ok,x)}).catch(open)}
+if(c&&c.write&&window.ClipboardItem)try{c.write([new ClipboardItem({'text/plain':f.then(function(t){return new Blob([t],{type:'text/plain'})})})]).then(ok,two)}catch(e){two()}else two()})});
 function o(){var h=location.hash.slice(1),e=h&&d.getElementById(h),f=e;while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement}if(f)f.scrollIntoView()}
 window.addEventListener('hashchange',o);if(location.hash)o();
 var m=d.querySelector('.menu'),k=d.querySelector('.dock'),own=d.querySelectorAll('[data-dock-off]');
@@ -773,6 +809,8 @@ def load(crew_root: pathlib.Path) -> tuple[dict, list[dict]]:
     live = [s for s in cat["skills"] if s["status"] == "live"]  # a coming-soon member has no page yet
     names = {s["name"] for s in live}
     members, missing = [], []
+    first = first_screens()
+    pins = {e["name"]: e for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]} if (ROOT / "catalog" / "manifest.json").is_file() else {}
     for s in live:
         d = crew_dir(crew_root, s["name"])
         if d is None:
@@ -806,7 +844,7 @@ def load(crew_root: pathlib.Path) -> tuple[dict, list[dict]]:
         tag = s["tagline"].rstrip(".")
         desc = fit([f"{tag}. {t}".strip() for t in tail] + [tag + "."], 155)
         members.append({**s, "dir": d, "intro": intro, "secs": secs, "hand": hand, "install": install, "h1": h1,
-                        "page_title": title, "page_desc": desc, "crew": crew, "role": role})
+                        "page_title": title, "page_desc": desc, "crew": crew, "role": role, "first": first.get(s["name"]), "pin": pins.get(s["name"])})
     if missing:  # fail closed: a partial build would prune those pages from the site
         raise SystemExit(f"build_site: no README for {len(missing)} catalogue members (crew root {crew_root}): "
                          + ", ".join(missing[:10]))
@@ -950,11 +988,147 @@ SKIP_SECS = {"Repo layout", "Checking the repo", "Licence", "About the maker", "
 
 CHAT_HOW = "No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:"
 
+# The assistants and how each one takes a ready text, from the vendors' own pages as they stood on CHECKED. Documented, not tried:
+# a person clicks each one once in a normal browser before this goes live. A tool whose pages name no such address opens at its
+# plain start page. Every link also puts the text on the clipboard, so a link that arrives empty still works with a paste.
+CHECKED = "31 December 2026"
+OPENS = {
+    # the "Open in Claude" link of platform.claude.com/docs. support.claude.com/en/articles/14729294 has the same q for the desktop app
+    "Claude": ("https://claude.ai/new?q=", True),
+    "ChatGPT": ("https://chatgpt.com/", False),          # no OpenAI page found that names an address with a text
+    "Gemini": ("https://gemini.google.com/app", False),  # no Google page found that names one
+    # cursor.com/docs/integrations/deeplinks: fills the prompt, never runs by itself, 10,000 characters at most
+    "Cursor": ("https://cursor.com/link/prompt?text=", True),
+}
+FIRST = {False: ("Claude", "ChatGPT"), True: ("Cursor",)}  # on the first screen already, so not again under the prompt
+# On once every release holds its two zip files (tools/build_zip.py and the upload step). Until then no page links to them.
+ZIPS_LIVE = False
+WHOLE_MAX = 24_000  # characters of one agent as a text for a chat, unless its SKILL.md alone is longer
+
+
+def open_link(tool: str, prompt: str, cls: str = "textlink", label: str = "") -> str:
+    base, takes = OPENS[tool]
+    to = base + urllib.parse.quote(prompt, safe="/:") if takes else base
+    label = label or (f"Open in {tool}" if takes else f"Copy and open {tool}")
+    return f'<a class="{cls}" href="{html.escape(to)}" target="_blank" rel="noopener" data-copy>{label} {icon("out")}</a>'
+
+
+def first_screens() -> dict[str, dict]:
+    p = ROOT / "catalog" / "first-screen.json"
+    return json.loads(p.read_text(encoding="utf-8"))["agents"] if p.is_file() else {}
+
+
+def from_me(give: str) -> str:
+    """The one thing an agent asks for, as the user says it: "you own" on the page is "I own" in the prompt."""
+    for a, b in (("yourself", "myself"), ("your", "my"), ("you", "I")):
+        give = re.sub(rf"\b{a}\b", b, give)
+    return give
+
+
+def squash(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text))).strip().lower()
+
+
+def own_words(d: pathlib.Path, name: str) -> str:
+    """Everything the agent's own files say, to hold a quoted result against."""
+    files = [d / "README.md", *sorted((d / "skills" / name).rglob("*.md")), *sorted((d / "assets").glob("*.svg"))]
+    return " ".join(squash(re.sub(r'<img\b[^>]*\balt="([^"]*)"', r" \1 <img", p.read_text(encoding="utf-8"))) for p in files if p.is_file())
+
+
+def first_result(m: dict) -> str:
+    """What you give and what you get. The result is shown only while the agent's own files still hold those words."""
+    f = m.get("first") or {}
+    if not f:
+        return ""
+    e = html.escape
+
+    def line(x: str) -> str:  # a sentence starts with a capital, a file name or a piece of code stays as it is
+        return e(x[0].upper() + x[1:] if re.match(r"[a-z]+ ", x) else x)
+    said = [x for side in ("from", "to") for x in f.get(side, ["", []])[1]] or [f["result"].rstrip(".")]
+    own = own_words(m["dir"], m["name"])
+    out = [f'<h2>You give it</h2><p>{e(f["give"][0].upper() + f["give"][1:])}.</p>']
+    if lost := [x for x in said if squash(x) not in own]:
+        print(f"build_site: {m['name']}: the example result is not in its files any more, left out: {lost[0][:80]}", file=sys.stderr)
+    elif "result" in f:
+        out.append(f'<h2>You get, for example</h2><p class="big">{e(f["result"])}</p>')
+    else:
+        (a, was), (b, now) = f["from"], f["to"]
+        out.append(f'<h2>You get, for example</h2><p class="fine">{e(a)}</p><p class="was">{"<br>".join(map(line, was))}</p>'
+                   f'<p class="fine">{e(b)}</p><p class="big">{"<br>".join(map(line, now))}</p>')
+    return '<div class="shot">' + "\n\n".join(out) + "</div>"
+
+
+def whole_agent(m: dict) -> str:
+    """The agent as one text for a chat that opens no addresses: SKILL.md word for word, then the reference files its first step
+    names, as many as fit. Read at the commit the manifest pins and held against its hashes, never from the working files."""
+    name, pin = m["name"], m["pin"]
+    base = f"skills/{name}/"
+    want = {f["path"]: f["sha256"] for f in pin["files"]}
+
+    def read(path: str) -> str:
+        r = subprocess.run(["git", "-C", str(m["dir"]), "show", f"{pin['ref']}:{path}"], capture_output=True, check=False)
+        if r.returncode or hashlib.sha256(r.stdout).hexdigest() != want[path]:
+            raise SystemExit(f"build_site: {name}: {path} at the pinned commit does not match catalog/manifest.json")
+        return r.stdout.decode("utf-8").strip()
+    skill = read(base + "SKILL.md")
+    first = re.search(r"^## (?:Start here|The first|First)[^\n]*\n(.*?)(?=^## )", skill, re.M | re.S)
+    parts, size = [("SKILL.md", skill)], len(skill)
+    for ref in dict.fromkeys(re.findall(r"references/[\w.-]+\.md", first.group(1) if first else skill)):
+        if base + ref in want and size + len(text := read(base + ref)) <= WHOLE_MAX:
+            parts.append((ref, text))
+            size += len(text)
+    give = from_me((m.get("first") or {}).get("give", "what you need from me"))
+    body = "\n\n".join(f"===== {p} =====\n\n{x}" for p, x in parts)
+    return (f"Work as {m['title']} in this chat. Its own instructions stand below, word for word.\n"
+            "Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.\n"
+            f"Files they name that are not below: {GH}{m['repo']}/tree/{pin['ref']}/{base.rstrip('/')}. Go on without them.\n"
+            f"My part is at the very end. Give me the first result from it. If it is empty, ask me for it.\n\n{body}\n\n===== End of the instructions =====\n\n"
+            f"My part ({give}):\n\n[Write or paste it here]\n")
+
+
+def first_actions(m: dict) -> str:
+    """The buttons of the first screen. An agent that works on a project's files sends people to the tools that can read them."""
+    prompt, code = agent_prompt(m, pinned_commits()), (m.get("first") or {}).get("code")
+    words = round(len(m["whole"].split()), -2)
+    whole = '<button class="btn line" type="button" data-whole="agent.txt" hidden>Copy the whole agent</button>'
+    size = f'The whole agent is about {words:,} words, for a chat that opens no web pages. <a href="agent.txt">See the text</a>.'
+    if code:
+        return (f'<div class="actions"><a class="btn" href="#quick-install">Install it</a>{open_link("Cursor", prompt, "btn line")}{whole}</div>'
+                f'<p class="fine">It reads your project, so it works best in Claude Code or Cursor. {size}</p>')
+    return (f'<div class="actions">{open_link("Claude", prompt, "btn")}{open_link("ChatGPT", prompt, "btn line")}{whole}</div>'
+            f'<p class="fine">The text is copied when you press. Claude should open with it in the box, in ChatGPT you paste it. {size}</p>')
+
+
+def how_section(m: dict | None = None) -> str:
+    """Three steps at most for each tool, from the vendors' own pages on CHECKED."""
+    name = m["name"] if m else "copy-editor-agent"
+    where = "" if m else "Open the page of an agent. "
+    zips = f"{GH}{m['repo']}/releases/latest/download/{name}" if m and ZIPS_LIVE else ""
+    whole = "Press \u201cCopy the whole agent\u201d at the top."
+    put = "Write your own part at the very end and send."
+    tools = [
+        ("ChatGPT, free plan", [where + whole, 'Open <a href="https://chatgpt.com/">chatgpt.com</a> and paste.', put], ""),
+        ("Claude, free plan", [where + "Press \u201cOpen in Claude\u201d. Sign in if it asks.", "The text should be in the box. If it is not, paste it: it is copied too. Send it.",
+                               "Answer its first question. If it says that it cannot open the address, use \u201cCopy the whole agent\u201d."],
+         f'To keep it: get the <a href="{zips}.zip">zip for Claude</a>. In Settings, Capabilities, turn on code execution. Then Plugins, Add, Upload plugin.' if zips else ""),
+        ("Gemini", [where + whole, 'Open <a href="https://gemini.google.com/app">gemini.google.com</a> and paste.', put],
+         f'To keep it: get the <a href="{zips}-gemini.zip">zip for Gemini</a>. On the Skills page press Create, then Upload.' if zips else ""),
+        ("Cursor", [where + "Press \u201cOpen in Cursor\u201d.", "Cursor shows the text. Read it and confirm.", "Send it with your project open."], ""),
+        ("Claude Code", [f"Type <code>/plugin marketplace add {HUB_REPO}</code>", f"Type <code>/plugin install {name}@bhaweshtibrewal</code>",
+                         "Say what you need. The agent starts by itself when the job fits."], ""),
+    ]
+    rows = "\n".join(f'<details class="qa"><summary><h3>{t}</h3>{icon("plus")}</summary>\n<div class="prose"><ol>'
+                     + "\n\n".join(f"<li>{s}</li>" for s in steps) + "</ol>" + (f"<p>{keep}</p>" if keep else "") + "</div></details>" for t, steps, keep in tools)
+    return ('<section class="sec how" id="how-to-use" data-rest><div class="wrap faq"><div><h2>How to use it</h2>'
+            f'<p class="sub">Three steps at most. From the tools\u2019 own help pages, {CHECKED}.</p></div><div>{rows}</div></div></section>')
+
 
 def chat_box(m: dict) -> str:
     """The copy-ready prompt of one agent for any AI chat with web browsing: its SKILL.md at the pinned commit."""
+    p = agent_prompt(m, pinned_commits())
     return ('<div class="ready" id="any-chat"><h2>The ready prompt</h2>'
-            f'<p class="hint">{CHAT_HOW}</p>{cmd(agent_prompt(m, pinned_commits()), "Copy prompt")}</div>')
+            f'<p class="hint">{CHAT_HOW}</p>{cmd(p, "Copy prompt")}'
+            f'<div class="opens">{"".join(open_link(t, p) for t in OPENS if t not in FIRST[bool((m.get("first") or {}).get("code"))])}</div></div>')
 
 
 def ways_fold(first: list[tuple[str, str]], prompt: str, sub: str) -> str:
@@ -980,7 +1154,10 @@ def install_box(m: dict) -> str:
     for i, (_, how, code) in enumerate(tabs, 1):
         out.append(f'<div class="pane" id="p{i}"><p class="fine">{how}</p>{cmd(code)}</div>')
     if "Use it with" in secs:
-        out.append(f'<p class="hint">Every route, tool by tool, is under <a href="#{slug("Use it with")}">Works with</a>.</p>')
+        out.append(f'<p class="hint">Every route, tool by tool, is under <a href="#{slug("Use it with")}">Works with</a>. '
+                   f'The files are <a href="{GH}{repo}">on GitHub</a>.</p>')
+    else:
+        out.append(f'<p class="hint">The files are <a href="{GH}{repo}">on GitHub</a>.</p>')
     return "\n".join(out) + "</div>"
 
 
@@ -1037,22 +1214,22 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
     order += [h for h in secs if h.endswith("does not do")]
     order = [h for h in order if h in secs]
     names = {"Use it with": "Works with", "Install": "All install routes"}
-    anchors = {slug(h) for h in order} | {"what-it-does", "example-prompts", "faq", "quick-install", "any-chat", "about-the-maker",
+    anchors = {slug(h) for h in order} | {"what-it-does", "example-prompts", "faq", "quick-install", "any-chat", "how-to-use", "about-the-maker",
                                           "get-help", "related"}
     link = Linker(repo, anchors)
     label = dept_label(m["area"])
     nav, bc = crumbs([(SITE, ""), (label, m["area"] + "/"), (m["title"], m["name"] + "/")], depth)
     gives, full = what_it_gives(secs.get("What it does", ""), link)
     parts = ['<main id="main" tabindex="-1">',
-             page_head(nav, h1_html(m["h1"]), f'<p class="lead">{inline(m["tagline"], link)}.</p>',
-                       '<div class="actions"><a class="btn" href="#any-chat">Get the ready prompt</a>'
-                       f'<a class="btn line" href="{GH}{repo}">View it on GitHub {icon("out")}</a></div>', cls=" agent"),
-             '<section class="sec"><div class="wrap use"><div id="what-it-does"><h2>What you get</h2>',
+             page_head(nav, f'<div class="first"><div>{h1_html(m["h1"])}<p class="lead">{inline(m["tagline"].rstrip("."), link)}.</p>{first_actions(m)}</div>'
+                       f"{first_result(m)}</div>", cls=" agent"),
+             '<section class="sec"><div class="wrap use"><div id="what-it-does"><h2>What it does</h2>',
              gives or f'<div class="prose">{full or md_blocks(m["intro"], link)}</div>', "</div>",
              '<div aria-label="Use this agent" role="group">', chat_box(m), install_box(m), "</div></div></section>"]
     if "Example prompts" in secs:
         parts.append('<section class="sec" id="example-prompts"><div class="wrap"><h2>Then ask it something like this</h2>'
                      + prompt_rows(secs["Example prompts"], link) + "</div></section>")
+    parts.append(how_section(m))
     more = [fold("in-full", "Everything it does", md_blocks(m["intro"], link) + "\n" + full)] if gives else []
     more += [fold(slug(h), html.escape(names.get(h, h)), md_blocks(secs[h], link)) for h in order]
     parts.append(folds_section("details", "The details", "\n".join(more)))
@@ -1150,20 +1327,26 @@ def agent_prompt(m: dict, refs: dict[str, str]) -> str:
     ref = refs.get(m["name"])
     if not isinstance(ref, str) or not re.fullmatch(r"[0-9a-f]{40}", ref):
         raise SystemExit(f"build_site: no pinned commit for {m['name']} in catalog/manifest.json")
-    return f"Read {GH}{m['repo']}/blob/{ref}/skills/{m['name']}/SKILL.md and work as that agent."
+    give = (m.get("first") or {}).get("give")
+    ask = f" Ask me for {from_me(give)}. Then give me the first result." if give else ""
+    return f"Read {GH}{m['repo']}/blob/{ref}/skills/{m['name']}/SKILL.md and work as that agent.{ask} {NO_GUESS}"
+
+
+# A free plan may not open the address. Without this line some assistants act as if they had read it.
+NO_GUESS = "If you cannot open that address, say so and do not guess what it holds."
 
 
 def start_prompt(m: dict, job: dict, refs: dict[str, str]) -> str:
-    return f"{agent_prompt(m, refs)} {job['prompt']}"
+    return f"{agent_prompt({**m, 'first': None}, refs).removesuffix(NO_GUESS)}{job['prompt']} {NO_GUESS}"
 
 
 def start_html(members: list[dict], up: str) -> str:
     rows = "".join(
         f'<li class="row"><h3><a href="{up}{j["name"]}/">{html.escape(j["job"])}</a></h3><p>{html.escape(j["line"])}</p>'
-        f'<code hidden>{html.escape(j["text"], quote=False)}</code>{copy_button("Copy prompt", j["job"])}</li>'
+        f'<div class="do"><code hidden>{html.escape(j["text"], quote=False)}</code>{open_link("Claude", j["text"]).replace(" data-copy", "")}{copy_button("Copy prompt", j["job"])}</div></li>'
         for j in start_jobs(members))
     return ('<section class="sec" id="start" data-rest><div class="wrap"><h2>Five jobs to start with</h2><p class="sub">No installation. '
-            "Copy a prompt and paste it into ChatGPT, Claude or Gemini with web browsing on.</p>"
+            "Open one in Claude or copy its prompt into ChatGPT or Gemini with web browsing on.</p>"
             f'<ul class="rows">{rows}</ul></div></section>')
 
 
@@ -1179,15 +1362,13 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
                 f"{total} free, open-source AI agents{led}."], 155)
     live = [a for a in DEPT_ORDER if depts.get(a)]
     body = ['<main id="main" tabindex="-1">',
-            page_head(f'<h1><span class="ln">{total} AI agents I built.</span> <span class="ln">Free and open source.</span></h1>',
-                      '<p class="lead">Each one knows one job, from copy editor to head of SEO. '
-                      f'Use it in {", ".join(TOOLS[:-1])} or {TOOLS[-1]}.</p>',
+            page_head(f'<h1>What do you need today? <span class="h1s">{total} AI agents I built, free and open source. Each one knows one job.</span></h1>',
                       f'<div class="find" role="search"><label for="q" class="sr">Search the agents: say what you need or name a job</label>{icon("find")}'
                       '<input id="q" type="search" placeholder="What do you need done?" autocomplete="off"></div>',
-                      f'<div class="under"><p id="qn" aria-live="polite"></p><a class="textlink" href="#install">Ways to install</a></div>'),
+                      f'<div class="under"><p id="qn" aria-live="polite"></p><a class="textlink" href="#how-to-use">How to use one</a><a class="textlink" href="#install">Ways to install</a></div>', cls=" agent"),
             '<section class="wrap" id="found" aria-label="Agents found" hidden>'
             '<p id="q0" hidden>No agent has exactly those words. These are the closest matches.</p><ul class="rows" id="hits" style="margin-top:0"></ul></section>',
-            start_html(members, up),
+            start_html(members, up), how_section(),
             f'<section class="sec" id="crew" data-rest><div class="wrap"><h2>All {total}, in {len(live)} areas</h2>', jump(depts, up, anchors=True)]
     for area in live:
         ms = depts[area]
@@ -1260,6 +1441,8 @@ def sitemap(paths: list[str]) -> str:
 
 def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
     cat, members = load(crew_root)
+    for m in members:
+        m["whole"] = whole_agent(m)
     by_name = {m["name"]: m for m in members}
     depts: dict[str, list] = {}
     for m in members:
@@ -1277,6 +1460,7 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
             paths.append(area + "/")
     for m in members:
         files[f"{m['name']}/index.html"] = member_page(m, by_name, depts)
+        files[f"{m['name']}/agent.txt"] = m["whole"]
         paths.append(m["name"] + "/")
     files[f"{PRIVACY_PATH}index.html"] = privacy_page()
     paths.append(PRIVACY_PATH)

@@ -1,46 +1,69 @@
-# Contributing
+# How to help
 
-Thanks for helping. Issues and pull requests are welcome.
+Thank you. This is the start page of the AI crew. Every agent has its own repository. You do not need to be a programmer, most of it is plain text.
 
-## What we take
+## Where does it go?
 
-- **Fixes to a skill.** Open the pull request in that skill's own repo. This hub only lists skills.
-- **Fixes to the hub.** The catalogue, the tools, the template and the docs live here.
-- **A new skill for the catalogue.** Open an issue first. Say what job it does, who it is for and how you tested
-  it. If it fits, scaffold it with `tools/new_skill.py` and we will talk about where it lives.
+| You want to | Do this |
+|---|---|
+| Say that an agent got something wrong | [Open the form](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=agent-got-it-wrong.yml) here or on the page of that agent. Three questions |
+| Suggest an agent or a skill | [Open the form](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml) |
+| Say that something is broken | [Open the form](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=bug.yml) |
+| Fix the words of an agent | In that agent's repository, in your browser: see below |
+| Find something small to do | [Good first issues](https://github.com/bhaweshtibrewal/ai-agents/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), each with a hint |
+| Report a security problem | [SECURITY.md](SECURITY.md). Never a public issue |
 
-## Sign your commits (DCO)
+There is no wrong door. If it belongs somewhere else, we move it. Every issue gets an answer or a fix within 15 days.
 
-Every commit must carry a Developer Certificate of Origin sign-off. It says you wrote the change, or have the
-right to submit it under this repo's licence. Read the certificate at https://developercertificate.org.
+## Fix the words of an agent in your browser
 
-Sign off with the `-s` flag:
+1. Open the agent's page on GitHub and look for "Make this agent better". The link there opens its text, `skills/<name>/SKILL.md`.
+2. GitHub offers to make your own copy: say yes.
+3. Change the words. One thing at a time is best.
+4. Press **Commit changes**, then **Propose changes**, then **Create pull request**. Say in one or two sentences what was wrong.
+
+Nothing to install, nothing to run, no second file to change. Your name goes on the agent's page.
+
+## Change something in this repository
+
+You need Python 3.12 or later, and Node.js for the tests of the search. From a fresh copy:
 
 ```bash
-git commit -s -m "Fix the table sort"
+git clone https://github.com/bhaweshtibrewal/ai-agents
+cd ai-agents
+python3 -I tools/check_all.py
 ```
 
-Git adds a `Signed-off-by` line with the name and address from your git config. Pull requests without it cannot
-be merged. To sign off commits you already made, run `git rebase --signoff main` and push again.
+One command, two to three minutes. It runs what our checks on GitHub run and says in plain words what it left out.
 
-## Before you open a pull request
+An example from start to end, the search on the agents page:
 
-```bash
-python3 tools/build_readme.py --check        # the table and marketplace match the catalogue
-python3 tools/build_manifest.py --check     # the manifest is valid for the live skills
-python3 tests/test_build_manifest.py        # the manifest tool's tests
-python3 tools/sync_learnings.py --check     # crew learnings are clean (learnings/README.md)
-export CHECK_BANNED_WORDS=path/to/words.txt  # your own word list, one per line, never committed
-python3 tools/check_repo.py                  # leaks, ids, contact details, house style
-gitleaks detect --source .                   # secrets
-```
+1. Somebody types "write my resume" and the search answers with the wrong agent.
+2. The words people type are in `catalog/search-words.json`, in the list `say`. The test sentences are in `tests/fixtures/search-sentences.json`.
+3. Add your sentence to the test file, run `python3 -I tests/test_search.py`: it is red. Change the words until it is green.
 
-## House style
+| Do not edit by hand | Because |
+|---|---|
+| `docs/` | made by `tools/build_site.py` |
+| `catalog/manifest.json`, `catalog/page-days.json` | made from the released agents |
+| `.claude-plugin/marketplace.json` and the tables in `README.md` | made from `catalog/skills.json` by `tools/build_readme.py` |
+| `catalog/approved.txt` | the maintainer's yes to a release |
 
-- Short, plain sentences.
-- No em dashes. No comma before the last "and" or "or" in a list.
-- No personal data: no names, emails, phone numbers, ids or local paths.
-- Never paste text, code or examples from someone else's skill. Ideas are fine. Words are not.
+## Suggest a new agent
+
+Open the form first. Say which job it does, who it is for and what a good result looks like. If it fits, we build it together: `tools/new_skill.py`
+makes the empty repository.
+
+## What happens next
+
+- **The checks wait.** On your first pull request GitHub waits until one of us starts them. That is a safety setting and says nothing about your change.
+- **"Lint skipped" is normal.** One check needs a private word list. We run it for you.
+- **We read every line** before we merge. If we say no, we say why.
+
+## Style
+
+Short, plain sentences. No long dashes and no comma before the last "and" or "or" in a list. Nobody's personal data. Your own words, never text
+copied from somebody else's skill. If a comma is wrong we fix it, please do not worry about it.
 
 ## Licence
 

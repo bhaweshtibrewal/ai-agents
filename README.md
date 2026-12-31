@@ -13,7 +13,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: 116 AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 116 AI agents</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/.github/issues/new?template=request-an-agent.yml">Request an agent</a></h3>
+<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 116 AI agents</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml">Suggest an agent</a></h3>
 
 <p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run in the hub: the crew counted by department from the catalogue." width="100%"></picture></p>
 
@@ -122,6 +122,17 @@ Or pick skills one at a time from inside a Claude Code session:
 ```
 
 Run `/plugin` to browse the marketplace. New skills show up there as they go live.
+
+## Make an agent better
+
+An agent gave you a wrong answer? A job is missing? You can help from your browser. No terminal and no setup.
+
+- **Tell us what went wrong:** [three short questions](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=agent-got-it-wrong.yml).
+- **Suggest an agent or a skill:** [open the form](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml).
+- **Fix the words yourself:** every agent's page has a link that opens its text. GitHub makes your copy and the pull request.
+- **Take a small task:** [good first issues](https://github.com/bhaweshtibrewal/ai-agents/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), each with a hint.
+
+Every issue gets an answer or a fix within 15 days. The names of the people who helped stand on the agent's page. [How it works](CONTRIBUTING.md).
 
 ## Is it safe?
 
@@ -401,6 +412,8 @@ tools/page_days.py                writes the day of each pinned commit for the s
 tools/pin_release.py              puts released versions of the agents into catalog/skills.json
 tools/auto_publish.py             brings new agent releases into this hub every hour (.github/workflows/auto-publish.yml)
 catalog/approved.txt              releases with changed code that the maintainer approved by hand, one commit a line
+tools/bring_back.py               keeps a change from outside when the pages are built again
+tools/check_all.py                runs every check of this repo with one command
 tools/new_skill.py                scaffolds a new skill repo from templates/skill-repo/
 tools/apply_seo.py                applies the README design and search skin (--seo-only: search blocks only)
 tools/check_repo.py               lint: leaks, ids, contact details, house style

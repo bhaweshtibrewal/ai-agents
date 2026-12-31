@@ -45,6 +45,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -241,6 +242,7 @@ def news(name: str, faced: bool, examples: bool, lint: bool) -> list[str]:
 # ---------- README ----------
 
 OPEN = ["Quick install", "Quick start", "Use it over MCP"]
+BETTER = "Make this agent better"  # drawn new on every build, like the pictures
 TAIL = ["About the maker", "Licence"]
 # (what the closed line says for each section it holds, in order). A pattern not listed lands under "More".
 FOLDS = [
@@ -339,6 +341,31 @@ def quick(slug: str) -> str:
     return f"```bash\nnpx skills add {slug}\n```\n\nEvery install route is under [Install](#install)."
 
 
+def people() -> dict:
+    return json.loads((HUB / "catalog/helpers.json").read_text(encoding="utf-8"))
+
+
+def better(name: str, title: str) -> list[str]:
+    """Where a reader says what is wrong and where they change it, both without a terminal. Then the names of those who did."""
+    repo = f"https://github.com/{OWNER}/{name}"
+    form = f"{repo}/issues/new?template=agent-got-it-wrong.yml&agent={urllib.parse.quote(title)}"
+    out = [f"## {BETTER}", "", "Did it get something wrong? You can help from your browser. No terminal and no setup.", "",
+           f"- **Tell us what went wrong:** [open the form]({form}). It asks three things: what you asked, what came back and what you expected.",
+           f"- **Fix the words yourself:** [open this agent's text]({repo}/edit/main/skills/{name}/SKILL.md), change it and press the green button. GitHub makes",
+           "  your own copy and the pull request.",
+           f"- **Suggest an agent we do not have:** [open the form]({HUB_URL}/issues/new?template=request-an-agent.yml).", "",
+           f"Every report gets an answer or a fix within 15 days. [How it works, in one page]({HUB_URL}/blob/main/CONTRIBUTING.md).", ""]
+    rows = people()["helpers"].get(name, [])
+    if rows:
+        out += ["**Made better by:**", ""]
+        for r in rows:
+            who = f"[{r['name']}](https://github.com/{r['login']})" if r.get("login") else r["name"]
+            pull = f" ([pull request {r['pull']}]({repo}/pull/{r['pull']}))" if r.get("pull") else ""
+            out.append(f"- {who}: {r['what']}{pull}")
+        out.append("")
+    return out
+
+
 def unface(text: str, slug: str) -> str:
     """A v3 README back to the plain sections readme() starts from, so a page can be built again from itself."""
     if not faced(text):
@@ -355,7 +382,7 @@ def unface(text: str, slug: str) -> str:
             if not m:
                 continue
             body = m[1]
-        if h == "Quick install" and body.strip() == quick(slug):
+        if h == BETTER or h == "Quick install" and body.strip() == quick(slug):
             continue
         out += [f"## {h}", "", body, ""]
     return "\n".join(out)
@@ -393,9 +420,10 @@ def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
         hit = [(h, said) for pat, said in group for h, _ in secs if h not in used and h not in TAIL and re.fullmatch(pat, h)]
         if hit:
             o += fold(listed(list(dict.fromkeys(s for _, s in hit))), [x for h, _ in hit for x in sec(h)])
-    rest = [h for h, _ in secs if h not in used and h not in TAIL]
+    rest = [h for h, _ in secs if h not in used and h not in TAIL and h != BETTER]
     if rest:
         o += fold("More", [x for h in rest for x in sec(h)])
+    o += better(name, meta["title"])
     for h in TAIL:
         if h in by:
             o += sec(h)
@@ -411,11 +439,55 @@ def lost(old: str, new: str) -> list[str]:
         body = re.sub(rf"(?<=^## What it does\n).*?(?=^<details>\n<summary><b>(?:{EVERYTHING}|{REPEAT})|^## )", "", body, flags=re.M | re.S)
         body = re.sub(rf"^<details>\n<summary><b>{REPEAT}</b></summary>.*?^</details>$", "", body, flags=re.M | re.S)
         body = re.sub(rf"^{OPEN_FOLD}$", "", body, flags=re.M)
+        body = re.sub(rf"^## {BETTER}\n.*?(?=^## )", "", body, flags=re.M | re.S)
     heads = [l for l in body.split("\n") if re.match(r"#{2,3} ", l)]
     links = set(re.findall(r"\]\(([^)\s]+)\)", body)) | set(re.findall(r"https?://[^\s)>\"'`]+", body))
     lines = set(new.split("\n"))
     text = [l for l in body.split("\n") if l.strip() and l not in lines and "social preview images" not in l and not l.startswith(SEE_ALL)]
     return [h for h in heads if h not in lines] + [u for u in sorted(links) if u not in new] + [f"text: {l[:80]}" for l in text]
+
+
+# ---------- changes that came from outside ----------
+
+def outsiders(repo: pathlib.Path, tip="HEAD") -> list[tuple[str, str, str]]:
+    """(commit, name, address) of every commit on this branch that is not the maker's and not a robot's."""
+    out = git(repo, "log", "--no-merges", "--format=%H%x1f%an%x1f%ae", tip)
+    rows = [tuple(l.split("\x1f")) for l in out.splitlines() if l]
+    return [r for r in rows if r[1] != MAKER and not r[2].endswith(f"+{OWNER}@users.noreply.github.com") and not r[1].endswith("[bot]")]
+
+
+def touched(repo: pathlib.Path, commit: str) -> dict[str, tuple[list[str], list[str]]]:
+    """{file: (lines taken out, lines put in)} of one commit. Lines of fewer than eight characters say nothing."""
+    out, file, body = {}, None, False
+    for l in git(repo, "-c", "core.quotePath=false", "show", "--format=", "--no-color", "--no-ext-diff", "--no-renames", "-U0", commit).splitlines():
+        if l.startswith("diff --git "):
+            file, body = None, False
+        elif not body and l.startswith(("--- a/", "+++ b/")):
+            file = l[6:].rstrip("\t")
+        elif l.startswith("@@"):
+            body = True
+        elif body and file and l[:1] in "+-" and len(l[1:].strip()) > 7:
+            out.setdefault(file, ([], []))[l[0] == "+"].append(l[1:].strip())
+    return out
+
+
+def outside_words(src: pathlib.Path, built: pathlib.Path) -> list[str]:
+    """What somebody from outside changed in the checkout and this build would undo: a line they wrote that is gone, or a line
+    they took out that is back. Such a line belongs in the spec (tools/bring_back.py puts it there) or in let_go."""
+    def lines(root, f):
+        p = root / f
+        return {l.strip() for l in p.read_text(encoding="utf-8", errors="replace").splitlines()} if p.is_file() else set()
+    bad, free = [], set(people()["let_go"])
+    for commit, who, _ in outsiders(src):
+        if commit in free:
+            continue
+        for f, (minus, plus) in touched(src, commit).items():
+            if f.startswith("assets/"):
+                continue
+            now, then = lines(src, f), lines(built, f)
+            bad += [f"{f}: a line by {who} ({commit[:9]}) would be lost: {l[:80]}" for l in plus if l in now and l not in then]
+            bad += [f"{f}: a line {who} took out ({commit[:9]}) would come back: {l[:80]}" for l in minus if l not in now and l in then]
+    return bad
 
 
 # ---------- assets ----------
@@ -840,6 +912,7 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_
     if tested := keys.get("tests") == tests_key and (repo / "tests/run_all.py").is_file():
         kept.append("repo tests")
     result = gates(name, repo, old, runs, tested)
+    result["outside words"] = outside_words(src, repo)
     keep = dst / "still"  # stills are for the screenshots only
     keep.mkdir()
     for p in assets.glob("*-static.svg"):

@@ -5,7 +5,7 @@
   "say": [
     ["refund; money back; angry customer; unhappy customer; upset customer; customer complaint; complaint; charged twice; chargeback; support inbox; support ticket; answer customer; reply customer; customer email; bad review; delete account; lost data; customer says", "customer-support-agent"],
     ["price; charge customer; how much charge; discount; raise price", "pricing-analyst-agent"],
-    ["hire; first employee; job description; job ad; job post; interview candidate; recruit", "talent-operations-agent head-of-people-agent"],
+    ["hire; first employee; job description; job ad; job post; interview candidate; recruit", "head-of-people-agent"],
     ["investor; raise money; fundraise; funding; pitch investor; seed round", "investor-relations-agent"],
     ["pitch deck; slide; deck", "presentation-designer-agent investor-relations-agent"],
     ["bug; test app; broken; crash; test before release", "qa-engineer-agent qa-lead-agent code-reviewer-agent"],

@@ -1079,23 +1079,53 @@ Every hand-back lists the open risks it saw and left alone, so nothing hides in 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Backend Engineer agent adds or fixes HTTP API routes so they are correct, fast and hard to abuse.
+**Which of your routes can a stranger call?** A server action counts as a route, and the page around it protects nothing. The
+script lists every door into your app and what is missing there:
 
-1. **Auth first.** Every handler answers who is calling, which tenant and whether they may act. TypeScript sketches
-   plus a FastAPI version. The same rule holds in any framework.
-2. **Safe writes.** Schema validation, only intended fields, conditional state changes and idempotent retries.
-3. **Bounded reads.** Capped limits, opaque cursor pagination and timeouts on every external call.
-4. **Webhooks.** Raw-body signature checks, replay checks, dedupe by event id and slow work handed to a job.
-5. **Rate limits and logs.** Per user and per key limits with 429 and Retry-After. Structured logs with no secrets.
-6. **Proof.** Each bug fix starts with a failing test. The hand-back shows real test output.
-7. **Free model endpoints.** Measured limits with dates, proven models only, fallbacks with timeouts, every answer
-   treated as hostile input and the security header traps checked.
-8. **Backend traps.** An env registry test, one price table, true error classes, literal-route checks and releases
-   from a pinned commit.
-9. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/backend-engineer-agent.md`, detects what it can
-   and asks at most 5 questions with defaults (never a secret, never over your edits).
+```text
+$ python3 scripts/route_audit.py --sample
+8 doors in 5 files. WHO 3, WHOSE 2, BODY 1, LIMIT 1, WAIT 1
 
-A worked invented bug fix ships in `references/worked-example.md`. It works on a branch and never deploys.
+action deleteProject()  (app/settings/actions.ts:10)
+  WHO   line 10: no check seen: anybody can call it
+  WHOSE line 12: an id from the caller picks the row, nothing ties it to the caller
+POST /api/webhooks/pay  (app/api/webhooks/pay/route.ts:3)
+  WHO   line 3: no signature or secret check seen
+action renameTeam()  (app/settings/actions.ts:5)
+  WHO   line 6: auth() is called, the answer is never tested
+GET /api/invoices/[id]  (app/api/invoices/[id]/route.ts:4)  checked by requireUser
+  WHOSE line 6: an id from the caller picks the row, nothing ties it to the caller
+```
+
+Shortened. It reads Next.js, Express, Hono, Fastify, FastAPI and Flask, runs nothing and changes nothing. It sees that a check
+exists, not that it is right. It does not know your database rules. "Not seen" is a place to look. Run it inside
+`skills/backend-engineer-agent/`.
+
+1. **The door list.** Every route and server action with five questions: who is calling, whose row it is, is the whole body
+   written, is there a limit and is there a timeout.
+2. **Doors people forget.** Server actions, middleware that can be skipped, a session that is asked and never tested and
+   webhooks with no signature, each with its source and its fix.
+3. **Failing test first.** No sign-in, another account, a changed id, two calls at once.
+4. **Safe writes.** Owner and old state in the write itself, named fields only.
+5. **Webhooks.** Raw body, signature, event id once, slow work in a job.
+6. **Rate limits, logs and cursors.** With sketches in TypeScript and Python.
+7. **Free model endpoints.** Measured limits, fallbacks and every answer treated as hostile.
+
+It works on a branch and never deploys.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/backend-engineer-agent
+cd backend-engineer-agent/skills/backend-engineer-agent
+python3 scripts/route_audit.py --sample | head -14
+```
 
 </details>
 
@@ -2286,9 +2316,17 @@ npx skills add bhaweshtibrewal/chief-technology-officer-agent
 
 ### What it does
 
+<h3>The worst one first</h3>
+
+<img align="right" src="assets/row-1.svg" alt="The worst one first: quoted from the worked example" width="470">
+
+You get the finding in plain words with what it means for a customer.
+
+<br clear="all">
+
 <h3>What is true today, with sources</h3>
 
-<img align="right" src="assets/row-1.svg" alt="What is true today, with sources: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="What is true today, with sources: quoted from the worked example" width="470">
 
 The plan starts from what the code does now with a file for each claim, and says what it could not find.
 
@@ -2296,7 +2334,7 @@ The plan starts from what the code does now with a file for each claim, and says
 
 <h3>A decision with the cost of changing it</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A decision with the cost of changing it: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A decision with the cost of changing it: quoted from the worked example" width="470">
 
 Every choice shows what it costs to reverse and how to leave, not only what it costs to build.
 
@@ -2304,17 +2342,9 @@ Every choice shows what it costs to reverse and how to leave, not only what it c
 
 <h3>Questions you can answer in a word</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Questions you can answer in a word: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Questions you can answer in a word: quoted from the worked example" width="470">
 
 What waits on you is a short list, each with a recommendation and a default if you say nothing.
-
-<br clear="all">
-
-<h3>Debt is written down with an owner</h3>
-
-<img align="right" src="assets/row-4.svg" alt="Debt is written down with an owner: quoted from the worked example" width="470">
-
-A shortcut becomes a register row with its impact, cost now, cost later and a review week.
 
 <br clear="all">
 
@@ -2323,21 +2353,32 @@ A shortcut becomes a register row with its impact, cost now, cost later and a re
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Chief Technology Officer agent turns goals into plans and keeps every technical claim honest.
+The Chief Technology Officer agent says what is true in the code and what to do next.
 
-1. **What is true today.** Each line has a source: a path with a line number or a dated record.
-2. **Engineering plan.** Lanes with one owner, their own files, an order and a gate. Security, money, migration and
-   legal work get their own lanes.
-3. **Decision records.** Options, trade-offs, licence, exit door, cost to run at 10x and cost of reversal.
-4. **Tech-debt and risk register.** A running list with impact, cost now versus later, owner and review date.
-5. **Go or no-go.** Every release line green with evidence, or no-go with the shortest path to go.
-6. **Switch register and truth sweep.** Every production switch tracked, every "done" claim re-checked.
-7. **Incident follow-through.** Blameless review actions from the reliability lead turned into lanes.
-8. **Licence limits.** Model and weight licences are checked for territory and field limits before a model is listed.
-9. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/chief-technology-officer-agent.md`, detects
-   what it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+1. **Truth sweep.** Proven live, code only or no evidence for each finished item, checked by a script.
+2. **Settings check.** Names the code reads that no config sets, and switches that hold two values.
+3. **Go or no-go.** A checklist where one red line is a no-go, with the shortest way out.
+4. **A goal cut to a week.** What is true today, the riskiest unknown first and how to undo each step.
+5. **Decision records.** Options with cost, cost to undo, exit door and cost at ten times the use.
+6. **How it really works.** A path through the code with file and line.
+7. **Switch register.** What each switch does, its safe value and what breaks.
+8. **Plans for more than one builder.** Lanes that never write the same file, with gates.
 
-A worked invented plan for adding SSO ships in `references/worked-example.md`.
+It writes plans and calls. It does not push, apply or flip.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-technology-officer-agent
+cd chief-technology-officer-agent/skills/chief-technology-officer-agent
+python3 scripts/truth_sweep.py --sample
+```
 
 </details>
 
@@ -2356,7 +2397,7 @@ Here is last night's incident review. Turn its actions into lanes and register r
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>What it does not do</b></summary>
 
 ## Cloud Cost Controller Agent
 
@@ -3130,27 +3171,35 @@ npx skills add bhaweshtibrewal/context-engineer-agent
 
 ### What it does
 
-<h3>Every card is a verbatim quote</h3>
+<h3>Faults nobody sees while working</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Every card is a verbatim quote: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Faults nobody sees while working: quoted from the worked example" width="470">
 
-Each card marks the source lines it holds, so an agent reads the exact words and never a summary.
-
-<br clear="all">
-
-<h3>You choose the ranges</h3>
-
-<img align="right" src="assets/row-2.svg" alt="You choose the ranges: a captured run" width="470">
-
-Each card is a named list of line ranges. A shared card sorts first, so everyone reads the common rules first.
+It finds imports that point nowhere, files that never load and lines you pay for twice.
 
 <br clear="all">
 
-<h3>It passes only when nothing is missing</h3>
+<h3>One section to move first</h3>
 
-<img align="right" src="assets/row-3.svg" alt="It passes only when nothing is missing: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="One section to move first: quoted from the worked example" width="470">
 
-Every non-blank source line must sit in a card and no card may be over the line cap.
+It names the section, the new file and when that file loads. The words stay the same.
+
+<br clear="all">
+
+<h3>A long spec, cut into cards</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A long spec, cut into cards: a captured run" width="470">
+
+Each card is a named list of line ranges with the exact words of the spec.
+
+<br clear="all">
+
+<h3>No line gets lost</h3>
+
+<img align="right" src="assets/row-4.svg" alt="No line gets lost: a captured run" width="470">
+
+A card set that forgot a section is caught, with the lines that are missing.
 
 <br clear="all">
 
@@ -3159,25 +3208,16 @@ Every non-blank source line must sit in a card and no card may be over the line 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill turns your coding agent into a context engineer for multi-agent work. It:
+The skill makes sure your agent carries only what its task needs. It:
 
-1. Cuts long plans, specs and instruction files into task cards of at most 150 lines that quote the source verbatim.
-2. Writes an index and proves coverage with a script: every line in a card, the source hash unchanged.
-3. Gets the file owner's acceptance before any agent uses the cards.
-4. Studies what fills each agent's starting context and proposes split plans that keep every word.
-5. Measures tokens per task before and after, so the saving is shown, not assumed.
-6. Re-cuts only the touched cards when the source changes, and says when not to split at all.
-7. Proposes test-command templates that cut repeated work.
-8. Designs the knowledge layout: one small core, task spokes, one home per fact, a precedence order and a conflict
-   list that owners decide. Ships a blank shared-facts template.
-9. Plans which tool servers to keep, park or load per project, with restore steps, to shrink the starting context.
-
-Two standard-library scripts ship with it: `cut_cards.py` writes cards from a ranges file and `coverage_check.py`
-proves every line is in a card, quoted verbatim, under the line cap. The caps (150 lines a card, 40 tool calls) are
-defaults you can change.
-
-The references folder holds the card template, how to run both scripts, the start-context study method, the knowledge
-layout, the blank shared-facts template, the tool server trim and a worked example.
+1. **Lists everything that loads before you type**, by size, with keep, move or fix for each (`scripts/start_context.py`).
+2. **Finds silent faults**: memory notes past the loading limit, broken imports, an `AGENTS.md` that never loads, skill
+   descriptions that are dropped and repeated lines.
+3. Says where each section goes: a rule for one kind of file, a skill or a card. Every word is kept.
+4. Cuts long specs into task cards of at most 150 lines that quote the source verbatim (`scripts/cut_cards.py`).
+5. Proves with a script that every line is in a card and nothing changed (`scripts/coverage_check.py`).
+6. Designs where each fact lives, with one home per fact. Conflicts are listed for you to decide.
+7. Plans which tool servers to keep, park or load per project, with the way back.
 
 </details>
 
@@ -3189,11 +3229,11 @@ wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/context-engineer-agent
-cd context-engineer-agent/examples
+cd context-engineer-agent/examples/start/acme
+python3 ../../../skills/context-engineer-agent/scripts/start_context.py --home ../settings | head -11
+cd "$(git rev-parse --show-toplevel)/examples"
 python3 ../skills/context-engineer-agent/scripts/cut_cards.py SPEC.md ranges-short.txt cards-short
 python3 ../skills/context-engineer-agent/scripts/coverage_check.py SPEC.md cards-short
-python3 ../skills/context-engineer-agent/scripts/cut_cards.py SPEC.md ranges.txt cards
-python3 ../skills/context-engineer-agent/scripts/coverage_check.py SPEC.md cards
 ```
 
 </details>
@@ -3201,18 +3241,16 @@ python3 ../skills/context-engineer-agent/scripts/coverage_check.py SPEC.md cards
 ### Example prompts
 
 ```text
-Cut task cards from docs/plan.md for the five builder tasks listed in docs/PLAN-tasks.md.
-Study what our agents load before their first task and propose a split plan that keeps every word.
-Write a test-command template so builders run only the tests for files they touched.
-Our AGENTS.md is 900 lines. Propose a split plan and show the tokens saved per task.
-Our agents load 25 tool servers at start. Plan which to keep, park or load per project, with restore steps.
-Design a core and spoke layout for our rules so every fact has one home, and list the conflicts for owners.
+Show me what loads at the start of this project and what to fix first.
+Move the database section out of CLAUDE.md word for word and show both totals.
+Cut cards for docs/billing-spec.md. Three tasks need different parts of it.
+Two files say different things about refunds. Find every such pair and ask me.
 ```
 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>What it does not do</b></summary>
 
 ## Context Librarian Agent
 
@@ -3520,35 +3558,35 @@ npx skills add bhaweshtibrewal/core-product-manager-agent
 
 ### What it does
 
-<h3>Every seat is walked</h3>
+<h3>Edge cases with the answer ready</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Every seat is walked: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Edge cases with the answer ready: quoted from the worked example" width="470">
 
-The spec names what the admin, the member, the viewer and an API key can each do, with no cell left empty.
+Each question on what breaks comes with a default for the spec and a short test.
+
+<br clear="all">
+
+<h3>One page says when it is done</h3>
+
+<img align="right" src="assets/row-2.svg" alt="One page says when it is done: quoted from the worked example" width="470">
+
+The spec holds tests you can click yourself, not a wish.
+
+<br clear="all">
+
+<h3>A way back is written down first</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A way back is written down first: quoted from the worked example" width="470">
+
+How to undo the change is in the spec before anybody builds it.
 
 <br clear="all">
 
 <h3>Provisional choices are labelled</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Provisional choices are labelled: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Provisional choices are labelled: quoted from the worked example" width="470">
 
 A number nobody has decided is marked provisional with an owner, so it is never mistaken for a decision.
-
-<br clear="all">
-
-<h3>A rollout with a way back</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A rollout with a way back: quoted from the worked example" width="470">
-
-The switch starts off, opens to your own accounts first and says in advance how to undo it.
-
-<br clear="all">
-
-<h3>Failure is decided up front</h3>
-
-<img align="right" src="assets/row-4.svg" alt="Failure is decided up front: quoted from the worked example" width="470">
-
-The spec says what happens when the job breaks, so a half-built file is never handed out.
 
 <br clear="all">
 
@@ -3557,21 +3595,43 @@ The spec says what happens when the job breaks, so a half-built file is never ha
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
+**Your developer says the import is done. Is it?** The agent writes 20 rows that break imports: a client called Null, a phone number
+with zeros in front, 5,000 characters in a note. You put them in, export and it says what your product did to them:
+
+```text
+$ python3 scripts/hard_rows.py sample
+  06 MISSING  a real family name that code reads as empty: did not come back. Did the import say so?
+  07 CHANGED  zeros in front: the zeros in front are gone: the field is stored as a number
+  17 CHANGED  5,003 characters: cut at 255 characters. Was the person told?
+```
+
+Shortened, from an invented export. Use a test account. It does not see the screen, mails or whether another account can see the
+rows. Before the build, `what-breaks.md` has 32 such questions by type of feature, each with a default answer. Run it inside
+`skills/core-product-manager-agent/`.
+
 The Core Product Manager agent owns what the core product does and proves it works.
 
-1. **Spec.** Every section, with a success line that is a runnable test.
-2. **Actor walk-through.** What each kind of user and agent sees, may do, cannot do, is recorded as and costs.
-3. **Invariants check.** Privacy, access, billing, permissions and records, ticked per spec.
-4. **Acceptance.** Proof scripts, production evidence and one verdict per row.
-5. **Defect and feedback triage.** Critical, Major or Minor severity and a defect card with owner and acceptance test.
-   User feedback is tagged to backlog items with repeat counts.
-6. **Rollout.** Ship dark, prove, then switch on in steps.
-7. **Backlog.** A proposed core backlog order with a reason per line. The CPO sets the final rank.
+1. **One-page spec.** Three tests you can click, what is left out, a time box and an undo.
+2. **What breaks.** 32 questions on import, invite, delete, payment, messages, lists and files, with sources.
+3. **Hard rows.** A script that writes 20 test rows and compares the export with what went in.
+4. **Actor walk-through.** What each kind of user and agent sees, may do and cannot do.
+5. **Acceptance.** One verdict per test, on the live product only.
+6. **Defects and feedback.** Critical, Major or Minor, a card with the test that must pass and feedback counted by account.
+7. **Rollout.** Switched off, proven, then on in steps.
 
-The actor table ships with two examples: a shared workspace with agents and a plain SaaS with admin, member, viewer
-and API key. A filled one-page spec shows the whole template once.
+</details>
 
-Specs and pages claim only what the capability status file marks Live. Each entry in that file cites its evidence.
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/core-product-manager-agent
+cd core-product-manager-agent/skills/core-product-manager-agent
+python3 scripts/hard_rows.py sample | grep -E "MISSING|CHANGED"
+```
 
 </details>
 
@@ -4686,8 +4746,8 @@ The agent works like a developer relations lead. It:
 1. Compares what your docs claim with what has actually been run, using three labels: proven, documented and untested.
 2. Ranks which tools and integrations to document next, by demand and effort.
 3. Runs connection tests and writes a record for each, so every "proven" label is backed.
-4. Runs your quickstarts end to end each week from a clean environment.
-5. Lists every command in the docs with `doc_commands.py` (file and line, blocks carrying the no-run marker skipped), re-runs them and fixes or files what fails.
+4. Runs your quickstart in a throwaway container with `run_docs.py`: pass, fail with the first error line, not run with the reason.
+5. Lists every command in the docs with `doc_commands.py` (file and line, blocks carrying the no-run marker skipped) and has eight usual failures with their fix.
 6. Turns repeat developer questions into docs fixes and checks listings after each release.
 7. Prepares fact sheets for developer community posts, written by a person.
 8. Tracks time to first successful call, steps to first success and the docs pages that end in a support question.
@@ -4699,6 +4759,22 @@ The agent works like a developer relations lead. It:
 
 Test record, quickstart run, docs audit and fact sheet templates plus a worked example are in
 `skills/developer-relations-lead-agent/references/`.
+
+**A new user says "does not work for me". On your machine it works.** The commands of your README run in an empty container, in order,
+as a stranger would type them. You see the first one that breaks and why:
+
+```text
+$ python3 scripts/run_docs.py scripts/sample-docs/quickstart.md --image node:22-alpine --copy scripts/sample-docs \
+    --values scripts/sample-docs/values.txt --success "message sent" --no-network --yes
+| 3 | quickstart.md:8 | `node cli.mjs login --token $POSTBOX_KEY` | FAIL: error: unknown option --token. Did you mean --api-key? |
+| 4 | quickstart.md:14 | `node cli.mjs serve` | serves: port 8787, left running |
+5 of 6 commands ran: 4 passed, 1 failed. 1 not run.
+FIRST SUCCESS: command 5, after 3 seconds of machine time and 5 commands to copy.
+```
+
+Shortened, with an invented tool. Without `--yes` you only get the plan. Nothing of your disk is mounted, test values are never printed
+and commands that publish or deploy are left out. With `--copy` the container has no network unless you add `--network`. It needs Docker and an image that is already on your machine. Run it inside
+`skills/developer-relations-lead-agent/`.
 
 </details>
 
@@ -4721,9 +4797,9 @@ python3 ../skills/developer-relations-lead-agent/scripts/doc_commands.py docs/ -
 ```text
 Test whether our API works from Cursor using the MCP server in packages/mcp. Write a test record and a short guide.
 
-Run both quickstarts in docs/quickstart/ in a clean Docker container and report every step that fails.
+Run the commands of my README in a clean container and tell me what a new developer would hit.
 
-List every shell command in docs/ with doc_commands.py, re-run them against our sandbox and fill in the results table.
+List every shell command in docs/ with file and line. Which of them still use the old flag?
 
 We are renaming the --token flag. Write the deprecation notice and a migration snippet you ran once.
 ```
@@ -6213,19 +6289,19 @@ npx skills add bhaweshtibrewal/head-of-seo-agent
 
 ### What it does
 
-<h3>Work ranked by what it moves</h3>
+<h3>The one change that opens it</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Work ranked by what it moves: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="The one change that opens it: quoted from the worked example" width="470">
 
-You get a short list with the biggest gap first, not a long list of every possible fix.
+Each closed door comes with what to change, and what would change nothing.
 
 <br clear="all">
 
-<h3>Tactics that do nothing are named</h3>
+<h3>Work ranked by what it moves</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Tactics that do nothing are named: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="Work ranked by what it moves: quoted from the worked example" width="470">
 
-A popular trick with no evidence behind it is listed as such and kept cheap.
+You get a short list with the biggest gap first, not a long list of every possible fix.
 
 <br clear="all">
 
@@ -6250,25 +6326,29 @@ Each month ends with one headline result and the one thing to do next.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The agent works like a head of SEO. It:
+1. Checks ten AI assistants against your robots.txt, page tags, headers and server log.
+2. Gives three robots.txt files to paste and shows where the switches in Search Console and the CDN are.
+3. Ranks at most three moves by evidence and names the tactics that do nothing, with the engine's own words.
+4. Builds a question bank from what buyers type and hands the best ones to the writer.
+5. Reviews titles, descriptions, canonicals, internal links and Core Web Vitals.
+6. Runs a move to a new domain or new URLs on a checklist.
+7. Writes the monthly page from runs that can be compared.
+8. Keeps a register of sources for a plan with many claims.
+9. **Self-setup.** It reads `.crew/profile.md` and `.crew/head-of-seo-agent.md` if they exist and asks at most 3 questions with defaults (never a secret, never over your edits).
 
-1. Checks what is live before planning: robots.txt, the sitemap, metadata, crawler rules and the last readout.
-2. Ranks the levers by evidence and names the tactics that do not move results.
-3. Sets a crawler policy with you and proves the code, robots.txt and firewall match it.
-4. Walks you through Search Console, Bing Webmaster Tools and IndexNow.
-5. Builds a question bank from real buyer questions and hands the best ones to content.
-6. Sets and reviews title, description, canonical and structured data standards.
-7. Plans an earned-mentions ladder and writes a monthly readout from comparable runs.
-8. Runs site migrations on a checklist: URL map, 301s, canonicals, sitemap swap, change of address and four weeks of watching.
-9. Keeps internal links healthy (no orphan pages) and reads Core Web Vitals by template.
-10. **Source library.** Every claim in the plan cites one graded register row: the exact sentence, official, measured or opinion, a verdict and the date read, plus dated method lessons.
-11. **Third-party placement gate.** No plan row places content on someone else's site until the current policy check
-    is done.
-12. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/head-of-seo-agent.md`, detects what it can and
-    asks at most 5 questions with defaults (never a secret, never over your edits).
+</details>
 
-References in `skills/head-of-seo-agent/references/` cover the levers, the crawler policy, title standards, the
-question bank, the migration checklist, the readout template and a worked example.
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/head-of-seo-agent
+cd head-of-seo-agent/skills/head-of-seo-agent/scripts/sample-site
+python3 ../ai_doors.py --robots robots.txt --page home.html --log access.log | head -13
+```
 
 </details>
 
@@ -6289,7 +6369,7 @@ Build our SEO source library from these three research reports and grade every s
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>What it does not do</b></summary>
 
 ## Homepage Messaging Strategist Agent
 
@@ -7250,9 +7330,17 @@ npx skills add bhaweshtibrewal/marketing-measurement-engineer-agent
 
 ### What it does
 
+<h3>What one order costs, by place</h3>
+
+<img align="right" src="assets/row-1.svg" alt="What one order costs, by place: quoted from the worked example" width="470">
+
+You count orders that arrived, not taps. Orders without a code get their own row.
+
+<br clear="all">
+
 <h3>Links that report the same way</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Links that report the same way: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="Links that report the same way: a captured run" width="470">
 
 It rejects a tag with capitals or an unlisted medium before the link goes out.
 
@@ -7260,33 +7348,24 @@ It rejects a tag with capitals or an unlisted medium before the link goes out.
 
 <h3>A tap is not a lead</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A tap is not a lead: a captured run" width="470">
+<img align="right" src="assets/row-3.svg" alt="A tap is not a lead: a captured run" width="470">
 
 The plan check fails when a click or tap is counted as a contact the business received.
 
 <br clear="all">
 
-<h3>Find which banner a lead came from</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Find which banner a lead came from: quoted from the worked example" width="470">
-
-Each asset gets a code that follows it from the banner to the lead record.
-
-<br clear="all">
-
-**What it won't do:** judging which creative wins (use the [Paid Media Manager Agent](https://github.com/bhaweshtibrewal/paid-media-manager-agent)) or the lead quality record (use the [Revenue Operations Analyst Agent](https://github.com/bhaweshtibrewal/revenue-operations-analyst-agent)).
+**What it won't do:** judging which creative wins (use the [Paid Media Manager Agent](https://github.com/bhaweshtibrewal/paid-media-manager-agent)) or events inside the product (use the [Product Analyst Agent](https://github.com/bhaweshtibrewal/product-analyst-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-- Defines each lead as a contact the business actually received, with taps and clicks kept as secondary signals.
-- Writes a tracking plan and checks it with `scripts/utm_matrix.py plan`: at least one key event and no tap counted as the lead.
-- Carries one asset code and the click id from every ad link to the landing page, the contact action and a prefilled chat reference, so a lead traces to its exact creative.
-- Builds tagged links from a matrix derived from your page routing table and lints them for case, spaces, vocabulary, personal data and double tagging.
-- Lists exclusions so tests and staff traffic never count as leads.
-- Covers the common traps: unregistered parameters, forms inside third-party frames and offline lead matching.
-- Audits every live destination page before any figure is quoted.
-- Keeps one tracker allowlist and a build test that fails on any analytics, ads, tag-manager or pixel id not on it.
+1. **The source in every form.** Hidden fields with source, campaign, code and click id, also for forms that a framework draws later.
+2. **The source in every chat.** WhatsApp and mail links end their ready text with a short reference.
+3. **Links from one table**, with every spelling mistake named before you post.
+4. **Cost for one lead by place**, with the leads that have no code in their own row.
+5. **A plan of events** in which no tap counts as a lead.
+6. **GA4, if you use it:** the one event, the parameter and where to register it.
+7. **A live audit** and a build test against tracking ids of another site.
 
 </details>
 
@@ -7299,9 +7378,8 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent
 cd marketing-measurement-engineer-agent/examples
-python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py plan plan-bad.csv
-python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py plan plan-good.csv
 python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py build matrix.csv
+python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py plan plan-bad.csv
 ```
 
 </details>
@@ -7309,6 +7387,8 @@ python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py bui
 ### Example prompts
 
 ```text
+Orders come in by form and by WhatsApp. Which of my posts, ads and flyers brought them? I work alone.
+
 We run search and social ads to four landing pages and leads arrive through a form and a chat button. Write the
 tracking plan, build our campaign links for next month and tell me what to fix before we call any page a lead source.
 
@@ -9146,27 +9226,27 @@ npx skills add bhaweshtibrewal/sales-engineer-agent
 
 ### What it does
 
-<h3>Questions sorted by who can answer</h3>
+<h3>An honest answer when you do not have it</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Questions sorted by who can answer: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="An honest answer when you do not have it: quoted from the worked example" width="470">
 
-Each question maps to a sourced answer or goes to the person who owns it, with the gaps listed for the account executive.
+Forty questions, each with where to look, both true answers and the cheapest step to close the gap.
+
+<br clear="all">
+
+<h3>It says what ships today</h3>
+
+<img align="right" src="assets/row-2.svg" alt="It says what ships today: quoted from the worked example" width="470">
+
+A missing feature is called missing, with a way round it.
 
 <br clear="all">
 
 <h3>A pilot with a stop rule</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A pilot with a stop rule: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A pilot with a stop rule: quoted from the worked example" width="470">
 
 The success plan fixes the criteria, how each is measured and when to stop, before the pilot starts.
-
-<br clear="all">
-
-<h3>Success measured from the log</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Success measured from the log: quoted from the worked example" width="470">
-
-At the review each criterion is marked met or missed from the integration log, not from memory.
 
 <br clear="all">
 
@@ -9175,18 +9255,47 @@ At the review each criterion is marked met or missed from the integration log, n
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
+**A buyer sends a security form and you have no SOC 2. What do you answer?** Forty questions come with where to look in your
+own code, an honest answer when you have it, an honest answer when you do not and the cheapest step that closes the gap.
+And before you point at your privacy page:
+
+```text
+$ python3 scripts/vendor_gap.py --sample
+IN YOUR CODE, NOT ON YOUR PAGE
+  Google Analytics     usually gets: what visitors do. Seen in index.html
+  OpenAI               usually gets: what users type. Seen in package.json
+  PostHog              usually gets: what users do. Seen in package.json
+```
+
+Shortened. It never opens a real `.env` file and never prints a value. Run it inside `skills/sales-engineer-agent/`.
+
 The Sales Engineer agent handles the technical side of a deal with answers you can trace.
 
 1. **Demo run sheets.** Pre-call checks and step-by-step sheets for a video, a sample workspace or a live test account.
 2. **Integration checks.** How a buyer's tool connects and what counts as proof.
 3. **Technical discovery.** Tools, data flows, private data and irreversible actions, per company.
 4. **Day-one setup.** A checklist that gets a trial running cleanly.
-5. **Security answer bank.** A sourced template for questionnaires, filled from your own code and pages.
-6. **Pilot success plans.** Criteria in the buyer's words, measures, dates and a stop rule, signed off first.
-7. **RFP intake.** Each question mapped to a bank row, gaps sent to security or legal, a draft with a gap list.
-8. **Technical objections.** What ships today, the workaround and "not shipped" said plainly.
+5. **Security answer bank.** 40 questions with two honest answers each, for a small product with no certificate.
+6. **Vendor check.** A script that finds companies in your code that your privacy page does not name.
+7. **Pilot success plans.** Criteria in the buyer's words, measures, dates and a stop rule, signed off first.
+8. **RFP intake.** Each question mapped to a bank row and a draft with the open points on top.
+9. **Technical objections.** What ships today, the workaround and "not shipped" said plainly.
 
 It writes Markdown files in your project. Every technical sentence names its source.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/sales-engineer-agent
+cd sales-engineer-agent/skills/sales-engineer-agent
+python3 scripts/vendor_gap.py --sample
+```
 
 </details>
 

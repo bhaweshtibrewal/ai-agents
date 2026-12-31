@@ -110,7 +110,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/backend-engineer-agent",
-        "sha": "d24223220e0c8f92fa037b027a7fa7d46eb9922f"
+        "sha": "a5cf8d148b332ae42c98adbd26aa9d840d35418c"
       },
       "description": "Checks auth and tenant access in every handler, writes rows safely, bounds reads with cursor pagination, handles races and idempotency, receives signed webhooks, sets rate limits and safe logs and proves each bug with a failing test.",
       "category": "engineering"
@@ -230,7 +230,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-technology-officer-agent",
-        "sha": "a40d4aff286ece9144d0c7d1ae5ffe503ad2739c"
+        "sha": "39f8c2c70e9a71b7816e459556d590d8fa2f2b8a"
       },
       "description": "Turns a business goal into an engineering plan of lanes with owners, order and gates, writes architecture decision records (ADR) with trade-offs, licence and cost of reversal, keeps a tech-debt and risk register, runs the release go or no-go, keeps the production switch register and ties every technical claim to evidence in the code.",
       "category": "engineering"
@@ -310,7 +310,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/context-engineer-agent",
-        "sha": "ecb67dd351c38604245e23278ba33319c1610a4c"
+        "sha": "244c6f35dc5c55ce26350c0cc13f00237b782dfa"
       },
       "description": "Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word.",
       "category": "operations"
@@ -330,7 +330,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/contracts-manager-agent",
-        "sha": "0ef37c71b5ada6ffd6215fcc31cebed259196331"
+        "sha": "9be7aa4c8f33dab737d63c42954308c74d22c483"
       },
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "category": "legal"
@@ -350,7 +350,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/core-product-manager-agent",
-        "sha": "143ffc790effd2d29cab391a604452be4ab9e21d"
+        "sha": "9362e2f7b45cb33337353117dca2ae3ad0dcc5ac"
       },
       "description": "Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags.",
       "category": "product"
@@ -460,7 +460,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/developer-relations-lead-agent",
-        "sha": "b98c2b5dc77e017603a5a0a51102877eb4293686"
+        "sha": "579ff98cb446e2c3d46ae89037eb7b191e9f1959"
       },
       "description": "Owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the quickstarts, the technical truth of every command in the docs, listing accuracy, developer questions turned into docs fixes and fact sheets for developer communities.",
       "category": "marketing"
@@ -610,7 +610,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/head-of-seo-agent",
-        "sha": "a11cbd4374af6755c4d926055ca223d62cec5ed3"
+        "sha": "e783b59b822a119a844afe67c95993394ac43f42"
       },
       "description": "Plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards, an earned-mentions ladder and a repeatable monthly AI-answer check.",
       "category": "marketing"
@@ -720,7 +720,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/marketing-measurement-engineer-agent",
-        "sha": "9943c42bdd5120cc4226914442e8707e8e426b6e"
+        "sha": "926200cac36d0fd2c0b4853d67e042b9bf2b3825"
       },
       "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset.",
       "category": "marketing"
@@ -910,7 +910,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/sales-engineer-agent",
-        "sha": "2332438218e8fd8ef0c55eeb3e9895860635d4a6"
+        "sha": "d89c14e63f6008201022c5d4451f260b48f9865c"
       },
       "description": "Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires.",
       "category": "sales"

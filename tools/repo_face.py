@@ -48,6 +48,7 @@ import tempfile
 from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_manifest as bm
 import crew_face as cf  # noqa: E402
 import face_spec as fs  # noqa: E402
 
@@ -458,6 +459,20 @@ def pictures(spec: dict, runs: dict, repo: pathlib.Path, assets: pathlib.Path, a
 
 # ---------- gates ----------
 
+def hub_gate(name: str, repo: pathlib.Path) -> list[str]:
+    """What the hub refuses, asked before the release: its own read_entry on a throwaway commit of the built files."""
+    with tempfile.TemporaryDirectory() as t:
+        d = pathlib.Path(shutil.copytree(repo, pathlib.Path(t, name), symlinks=True))
+        for c in (["init", "-q", "--template="], ["add", "-A", "-f"], ["-c", "user.name=x", "-c", "user.email=x@x", "-c", "commit.gpgsign=false", "commit", "-qm", "x"]):
+            subprocess.run(["git", "-C", str(d), *c], check=True, capture_output=True)
+        version = json.loads((d / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+        try:
+            bm.read_entry(dict(next(s for s in CAT["skills"] if s["name"] == name), version=version), [d.parent])
+        except bm.ManifestError as e:
+            return [x.strip() for x in str(e).splitlines()[1:]] or [str(e)]
+    return []
+
+
 def gates(name: str, repo: pathlib.Path, old: str, runs: dict, tested=False) -> dict:
     """tested: the repo's own tests were green on these same files, so they are not run again."""
     g = {}
@@ -492,6 +507,7 @@ def gates(name: str, repo: pathlib.Path, old: str, runs: dict, tested=False) -> 
         for d in sorted((repo / "skills").iterdir()):
             r = subprocess.run([exe, "validate", str(d)], capture_output=True, text=True)
             g["skill format"] += [] if r.returncode == 0 else [(r.stdout + r.stderr).strip()[:200]]
+    g["hub gate"] = hub_gate(name, repo) if name in {s["name"] for s in CAT["skills"]} else []
     g["gitleaks"] = gitleaks(repo)
     return {k: v for k, v in g.items() if v is not None}
 

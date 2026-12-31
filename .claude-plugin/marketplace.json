@@ -510,7 +510,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/fact-checker-agent",
-        "sha": "5623efe021a011f1fe191087c5bf689822512735"
+        "sha": "bca91fe981212dca9217b0b23ed6bc5b52b0c3c4"
       },
       "description": "Marks every claim in a research report Verified, Unverified or Wrong against its source before the report is merged, then blocks the merge while weak claims sit in the evidence. Owns the crew's claim ledger format.",
       "category": "product"
@@ -890,7 +890,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/sales-development-representative-agent",
-        "sha": "fa7db5838883adc1c4fccc6b9ae37eb2aba336aa"
+        "sha": "80248461594c0e662f3bf366beda43a8b88a1738"
       },
       "description": "Researches target companies from public sources within a fixed budget, scores them against your ideal customer, turns warm signals into account rows and drafts short first messages and follow-ups for a person to send.",
       "category": "sales"

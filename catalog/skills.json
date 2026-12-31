@@ -2129,7 +2129,7 @@
       "description": "Marks every claim in a research report Verified, Unverified or Wrong against its source before the report is merged, then blocks the merge while weak claims sit in the evidence. Owns the crew's claim ledger format.",
       "area": "product",
       "status": "live",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "type": "crew",
       "job_title": "Fact Checker",
       "keywords": [
@@ -3685,7 +3685,7 @@
       "description": "Researches target companies from public sources within a fixed budget, scores them against your ideal customer, turns warm signals into account rows and drafts short first messages and follow-ups for a person to send.",
       "area": "sales",
       "status": "live",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "keywords": [
         "AI SDR agent",
         "account research",

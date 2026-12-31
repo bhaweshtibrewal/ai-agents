@@ -1090,12 +1090,16 @@ def first_result(m: dict) -> str:
 
 def whole_agent(m: dict) -> str:
     """The agent as one text for a chat that opens no addresses: SKILL.md word for word, then the reference files its first step
-    names, as many as fit. Read at the commit the manifest pins and held against its hashes, never from the working files."""
+    names, as many as fit. Every file is held against the hash the manifest pins. A copy with that hash is the pinned file, so the
+    website can build from downloads without git. Any other working file is passed over and git is asked for the pinned commit."""
     name, pin = m["name"], m["pin"]
     base = f"skills/{name}/"
     want = {f["path"]: f["sha256"] for f in pin["files"]}
 
     def read(path: str) -> str:
+        here = m["dir"] / path
+        if here.is_file() and hashlib.sha256(data := here.read_bytes()).hexdigest() == want[path]:
+            return data.decode("utf-8").strip()
         r = subprocess.run(["git", "-C", str(m["dir"]), "show", f"{pin['ref']}:{path}"], capture_output=True, check=False)
         if r.returncode or hashlib.sha256(r.stdout).hexdigest() != want[path]:
             raise SystemExit(f"build_site: {name}: {path} at the pinned commit does not match catalog/manifest.json")

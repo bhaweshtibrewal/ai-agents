@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/usage-metering-engineer-agent",
  "description": "Reads agent session logs and reports calls, peak context and the four token types per run, per day and per task tag, with optional estimated cost. Read-only; never prints message text.",
@@ -131,7 +135,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
    },
    "name": "Is Usage Metering Engineer Agent free?"
   }
@@ -172,7 +176,7 @@ Bhawesh Tibrewal</a>
 
 <p>Cost comes from a dated list price or your own sheet and is always called an estimate.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> why a week cost more (use the <a href="https://github.com/bhaweshtibrewal/token-usage-analyst-agent">Token Usage Analyst Agent</a>) or ranking what to save across everything (use the <a href="https://github.com/bhaweshtibrewal/token-optimization-lead-agent">Token Optimization Lead Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> why a week cost more (use the <a href="../token-usage-analyst-agent/">Token Usage Analyst Agent</a>) or ranking what to save across everything (use the <a href="../token-optimization-lead-agent/">Token Optimization Lead Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/blob/4d3c682f8f14b06abdb197c86e9e74ed7079cb9a/skills/usage-metering-engineer-agent/SKILL.md and work as that agent. Ask me for the logs of the AI runs. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/blob/4d3c682f8f14b06abdb197c86e9e74ed7079cb9a/skills/usage-metering-engineer-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20the%20logs%20of%20the%20AI%20runs.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -232,7 +236,7 @@ DEAREST CALLS
 
 WHERE A FRESH START PAID MOST: before call 23 at 12:23, with 103.5k tokens in the session. State in a file, clear, go on: about $1.04 less (21%)</code></pre>
 <p>Shortened, from the invented logs in <code>examples/why</code>. The saving is an upper guess: a fresh session may have to open files again.</p>
-<p><b>Which of the three?</b> What to save first over everything: <a href="https://github.com/bhaweshtibrewal/token-optimization-lead-agent">Token Optimization Lead</a>. Why this week cost more than the last: <a href="https://github.com/bhaweshtibrewal/token-usage-analyst-agent">Token Usage Analyst</a>. What happened inside one run: <a href="https://github.com/bhaweshtibrewal/usage-metering-engineer-agent">Usage Metering Engineer</a>.</p>
+<p><b>Which of the three?</b> What to save first over everything: <a href="../token-optimization-lead-agent/">Token Optimization Lead</a>. Why this week cost more than the last: <a href="../token-usage-analyst-agent/">Token Usage Analyst</a>. What happened inside one run: <a href="https://github.com/bhaweshtibrewal/usage-metering-engineer-agent">Usage Metering Engineer</a>.</p>
 <p><b>Which runs were dear, and what for?</b></p>
 <pre><code>$ python3 scripts/token_meter.py why
 1. run-build [csv-export] about $10.82, 66% of all | 150 calls, largest context 377.2k

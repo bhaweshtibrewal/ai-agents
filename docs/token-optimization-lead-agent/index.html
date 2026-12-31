@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/token-optimization-lead-agent",
  "description": "Owns the rules that let agents do the same work on far fewer tokens without dropping a review or test: checkpoint and hard-stop thresholds, a model routing table, brief and card rules and the team's own budget.",
@@ -131,7 +135,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
    },
    "name": "Is Token Optimization Lead Agent free?"
   }
@@ -172,7 +176,7 @@ Bhawesh Tibrewal</a>
 
 <p>Anything outside the agreed methods is called a claim, and someone else checks the number.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> one dear run in detail (use the <a href="https://github.com/bhaweshtibrewal/usage-metering-engineer-agent">Usage Metering Engineer Agent</a>), the weekly report itself (use the <a href="https://github.com/bhaweshtibrewal/token-usage-analyst-agent">Token Usage Analyst Agent</a>) or rewriting briefs and context (use the <a href="https://github.com/bhaweshtibrewal/context-engineer-agent">Context Engineer Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> one dear run in detail (use the <a href="../usage-metering-engineer-agent/">Usage Metering Engineer Agent</a>), the weekly report itself (use the <a href="../token-usage-analyst-agent/">Token Usage Analyst Agent</a>) or rewriting briefs and context (use the <a href="../context-engineer-agent/">Context Engineer Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/token-optimization-lead-agent/blob/a3b52353c123a7e2af2e0c59541373abf020494b/skills/token-optimization-lead-agent/SKILL.md and work as that agent. Ask me for the folder an AI assistant works in. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/token-optimization-lead-agent/blob/a3b52353c123a7e2af2e0c59541373abf020494b/skills/token-optimization-lead-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20the%20folder%20an%20AI%20assistant%20works%20in.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -254,7 +258,7 @@ cp -R token-optimization-lead-agent/skills/token-optimization-lead-agent ~/.clau
 <p>Installer commands change between versions. If one fails, check it against your tool's docs.</p></div></details>
 <details class="qa" id="what-the-script-does-not-do"><summary><h3>What the script does not do</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p><code>quick_spend.py</code> ranks by price, not by raw tokens. It reads Claude Code logs or a usage CSV, prints counts only and changes nothing. It cannot see pictures, work outside the logs or whether a run was needed.</p>
-<p>Which of the three token agents? What to save first over everything: this one. Why this week cost more than the last: <a href="https://github.com/bhaweshtibrewal/token-usage-analyst-agent">Token Usage Analyst</a>. What happened inside one run: <a href="https://github.com/bhaweshtibrewal/usage-metering-engineer-agent">Usage Metering Engineer</a>.</p></div></details></div></div></section>
+<p>Which of the three token agents? What to save first over everything: this one. Why this week cost more than the last: <a href="../token-usage-analyst-agent/">Token Usage Analyst</a>. What happened inside one run: <a href="../usage-metering-engineer-agent/">Usage Metering Engineer</a>.</p></div></details></div></div></section>
 <section class="sec" id="faq"><div class="wrap faq"><h2>Questions</h2><div><details class="qa"><summary><h3>What is Token Optimization Lead Agent?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Token Optimization Lead Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reads your session logs or usage file, ranks the five biggest wastes by cost and changes one thing at a time, never dropping a review or test.</p></div></details>
 <details class="qa"><summary><h3>Is Token Optimization Lead Agent a Claude skill?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
@@ -269,6 +273,7 @@ cp -R token-optimization-lead-agent/skills/token-optimization-lead-agent ~/.clau
 <div class="prose"><p>Run <code>npx skills add bhaweshtibrewal/token-optimization-lead-agent</code>. The other routes are under <a href="#install">Install</a>: the Claude Code plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p></div></details>
 <details class="qa"><summary><h3>Is Token Optimization Lead Agent free?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p></div></details></div></div></section>
+<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows"><li class="ag"><a href="https://bhaweshtibrewal.com/resources/the-real-cost-of-ai-coding-sessions"><b>The real cost of AI coding sessions is context</b></a></li></ul></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">
 <li class="ag"><a href="../usage-metering-engineer-agent/"><b>Usage Metering Engineer Agent</b><span class="t">See when an agent run got expensive and what came right before</span></a></li>
 <li class="ag"><a href="../token-usage-analyst-agent/"><b>Token Usage Analyst Agent</b><span class="t">See why this week of AI agent work cost more than the last, in causes that add up</span></a></li>

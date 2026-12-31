@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent",
  "description": "Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads.",
@@ -107,7 +111,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into ~/.agents/skills/, then start the agent on a local model, for example with ollama launch opencode. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into ~/.agents/skills/, then start the agent on a local model, for example with ollama launch opencode."
    },
    "name": "Can Backend Hardening Engineer Agent run with a local model?"
   }
@@ -148,7 +152,7 @@ Bhawesh Tibrewal</a>
 
 <p>A Critical or High check you did not answer leaves the review marked as not done.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> who may see what or a threat model (use the <a href="https://github.com/bhaweshtibrewal/security-architect-agent">Security Architect Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> who may see what or a threat model (use the <a href="../security-architect-agent/">Security Architect Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/d85444c28067bd713ca1d2802a7c67eccfca0c20/skills/backend-hardening-engineer-agent/SKILL.md and work as that agent. Ask me for the code where money, stock or credit moves. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/d85444c28067bd713ca1d2802a7c67eccfca0c20/skills/backend-hardening-engineer-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20the%20code%20where%20money%2C%20stock%20or%20credit%20moves.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -248,6 +252,7 @@ cp -R backend-hardening-engineer-agent/skills/backend-hardening-engineer-agent ~
 <div class="prose"><p>Yes. Each of them loads Agent Skills folders, per its own docs. Copy <code>skills/backend-hardening-engineer-agent/</code> into <code>.agents/skills/</code> in your project, or into <code>~/.agents/skills/</code> for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow <code>AGENTS.md</code>.</p></div></details>
 <details class="qa"><summary><h3>Can Backend Hardening Engineer Agent run with a local model?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into <code>~/.agents/skills/</code>, then start the agent on a local model, for example with <code>ollama launch opencode</code>.</p></div></details></div></div></section>
+<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows"><li class="ag"><a href="https://bhaweshtibrewal.com/resources/web-app-hardening-checklist"><b>A web app hardening checklist: TLS, isolation headers, sign-out</b></a></li></ul></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">
 <li class="ag"><a href="../security-architect-agent/"><b>Security Architect Agent</b><span class="t">Find out whether a customer can put himself on the paid plan</span></a></li>
 <li class="ag"><a href="../security-lead-agent/"><b>Security Lead Agent</b><span class="t">Find out who can read what they should not in your app, before somebody else does</span></a></li>

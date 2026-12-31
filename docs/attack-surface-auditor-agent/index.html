@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/attack-surface-auditor-agent",
  "description": "Runs a consented read-only audit of what anyone on the internet can read from your own sites, repos, preview links and shared files, with paced probes, control-page comparison, bot challenge detection and masked evidence.",
@@ -131,7 +135,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
    },
    "name": "Is Attack Surface Auditor Agent free?"
   }
@@ -172,7 +176,7 @@ Bhawesh Tibrewal</a>
 
 <p>A host that challenges the bot is stopped and named as not checked, with the manual step to cover it.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> fixing what it finds (use the <a href="https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent">Backend Hardening Engineer Agent</a>) or rotating a leaked key (use the <a href="https://github.com/bhaweshtibrewal/secrets-security-engineer-agent">Secrets Security Engineer Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> fixing what it finds (use the <a href="../backend-hardening-engineer-agent/">Backend Hardening Engineer Agent</a>) or rotating a leaked key (use the <a href="../secrets-security-engineer-agent/">Secrets Security Engineer Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/attack-surface-auditor-agent/blob/36f547825eb370cc7c31650071a2f758ea62a5fb/skills/attack-surface-auditor-agent/SKILL.md and work as that agent. Ask me for a list of the sites and accounts I own. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/attack-surface-auditor-agent/blob/36f547825eb370cc7c31650071a2f758ea62a5fb/skills/attack-surface-auditor-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20a%20list%20of%20the%20sites%20and%20accounts%20I%20own.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -272,6 +276,7 @@ cp -R attack-surface-auditor-agent/skills/attack-surface-auditor-agent ~/.claude
 <div class="prose"><p>Run <code>npx skills add bhaweshtibrewal/attack-surface-auditor-agent</code>. The other routes are under <a href="#install">Install</a>: the Claude Code plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p></div></details>
 <details class="qa"><summary><h3>Is Attack Surface Auditor Agent free?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p></div></details></div></div></section>
+<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows"><li class="ag"><a href="https://bhaweshtibrewal.com/resources/audit-every-public-surface-you-own"><b>How to audit every public surface you own, step by step</b></a></li></ul></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">
 <li class="ag"><a href="../backend-hardening-engineer-agent/"><b>Backend Hardening Engineer Agent</b><span class="t">Find out whether one click can charge twice before a customer does</span></a></li>
 <li class="ag"><a href="../secrets-security-engineer-agent/"><b>Secrets Security Engineer Agent</b><span class="t">Find the leaked key in your repo without the scan printing the key itself</span></a></li>

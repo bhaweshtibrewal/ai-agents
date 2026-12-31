@@ -185,6 +185,7 @@ catalog/manifest.json             every live skill pinned: commit, file hashes, 
 .claude-plugin/marketplace.json   the Claude Code marketplace (generated from the catalogue)
 tools/build_readme.py             rebuilds the table, the install line and the marketplace list
 tools/build_manifest.py           builds and checks catalog/manifest.json from the skill repos
+tools/page_days.py                writes the day of each pinned commit for the sitemap (catalog/page-days.json)
 tools/pin_release.py              puts released versions of the agents into catalog/skills.json
 tools/auto_publish.py             brings new agent releases into this hub every hour (.github/workflows/auto-publish.yml)
 catalog/approved.txt              releases with changed code that the maintainer approved by hand, one commit a line

@@ -118,6 +118,48 @@ def test_sitemap_lists_every_page() -> None:
         assert f"{bs.BASE}{s['name']}/" in FILES["llms.txt"], s["name"]
 
 
+def test_sitemap_days_are_those_of_the_pinned_commits() -> None:
+    days = json.loads((ROOT / "catalog" / "page-days.json").read_text(encoding="utf-8"))["days"]
+    pins = {e["name"]: e["ref"] for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]}
+    for s in CATALOG["skills"]:
+        if s["status"] != "live":
+            continue
+        row = days.get(s["name"])
+        m = re.search(rf"<loc>{re.escape(bs.BASE + s['name'])}/</loc>(?:<lastmod>([^<]+)</lastmod>)?</url>", FILES["sitemap.xml"])
+        assert m and m.group(1) == (row["day"] if row and row["ref"] == pins[s["name"]] else None), s["name"]
+    assert bs.day_of({"ref": "a", "day": "2026-01-01"}, {"ref": "b"}) == "", "a day of another commit"
+    assert f"<loc>{bs.BASE}privacy/</loc></url>" in FILES["sitemap.xml"]
+
+
+def test_faq_data_has_no_markup() -> None:
+    seen = 0
+    for rel, page in FILES.items():
+        for b in re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', page, re.S) if rel.endswith(".html") else []:
+            for q in json.loads(b).get("mainEntity", []) if '"FAQPage"' in b else []:
+                seen += 1
+                text = q["acceptedAnswer"]["text"]
+                assert text and not re.search(r"</?(?:details|summary|b|table)\b", text), (rel, text[-80:])
+    assert seen > 100, seen
+
+
+def test_page_words() -> None:
+    w = json.loads((ROOT / "catalog" / "page-words.json").read_text(encoding="utf-8"))
+    names = {s["name"] for s in CATALOG["skills"]}
+    for n, row in w["pages"].items():
+        assert n in names, n
+        page = FILES[f"{n}/index.html"]
+        if row.get("title"):
+            assert f"<title>{html.escape(row['title'])}</title>" in page and row["job"], n
+        for g in row.get("guides", []):
+            assert f'href="https://bhaweshtibrewal.com/resources/{g}"' in page and w["guide_titles"][g], (n, g)
+
+
+def test_other_members_are_linked_on_this_site() -> None:
+    page = FILES["launch-planner-agent/index.html"]
+    assert 'href="../product-marketing-manager-agent/">' in page
+    assert f'href="{bs.GH}bhaweshtibrewal/product-marketing-manager-agent"' not in page
+
+
 def test_size_budget() -> None:
     # the home page also carries the search words of every agent and the five ready texts twice, so it has its own budget
     big = {rel: len(p.encode()) for rel, p in FILES.items()

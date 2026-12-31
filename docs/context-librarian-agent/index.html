@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/context-librarian-agent",
  "description": "Splits an always-loaded instruction file into a short loader plus topic parts word for word, then proves no line was lost or duplicated.",
@@ -131,7 +135,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
    },
    "name": "Is Context Librarian Agent free?"
   }
@@ -168,7 +172,7 @@ Bhawesh Tibrewal</a>
 
 <p>Safety rules and anything needed from the first message stay in the short file. The rest moves by topic.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> splitting long source documents into task cards or deciding where each fact should live (use the <a href="https://github.com/bhaweshtibrewal/context-engineer-agent">Context Engineer Agent</a>) or rewording rules that cause mistakes (use the <a href="https://github.com/bhaweshtibrewal/ai-performance-coach-agent">AI Performance Coach Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> splitting long source documents into task cards or deciding where each fact should live (use the <a href="../context-engineer-agent/">Context Engineer Agent</a>) or rewording rules that cause mistakes (use the <a href="../ai-performance-coach-agent/">AI Performance Coach Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/context-librarian-agent/blob/241c03df9a416ab42273aa4939c400e1ffb22f94/skills/context-librarian-agent/SKILL.md and work as that agent. Ask me for a rules file that got too long, such as CLAUDE.md. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/context-librarian-agent/blob/241c03df9a416ab42273aa4939c400e1ffb22f94/skills/context-librarian-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20a%20rules%20file%20that%20got%20too%20long%2C%20such%20as%20CLAUDE.md.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -267,6 +271,7 @@ cp -R context-librarian-agent/skills/context-librarian-agent ~/.claude/skills/</
 <div class="prose"><p>Run <code>npx skills add bhaweshtibrewal/context-librarian-agent</code>. The other routes are under <a href="#install">Install</a>: the Claude Code plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p></div></details>
 <details class="qa"><summary><h3>Is Context Librarian Agent free?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p></div></details></div></div></section>
+<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows"><li class="ag"><a href="https://bhaweshtibrewal.com/resources/save-as-you-go-for-ai-projects"><b>Save as you go: a written record that survives AI sessions</b></a></li><li class="ag"><a href="https://bhaweshtibrewal.com/resources/an-operating-manual-for-ai-agent-work"><b>An operating manual for AI agent work</b></a></li></ul></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">
 <li class="ag"><a href="../context-engineer-agent/"><b>Context Engineer Agent</b><span class="t">See what your coding agent loads before you type a word and what to move out</span></a></li>
 <li class="ag"><a href="../ai-performance-coach-agent/"><b>AI Performance Coach Agent</b><span class="t">See what you keep correcting in your AI agent, then fix the instruction once</span></a></li>

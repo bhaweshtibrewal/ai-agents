@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/security-architect-agent",
  "description": "Threat-models a web app design (data flow, trust boundaries, STRIDE, abuse cases, testable requirements) and reviews a design or diff against a ten-point secure-by-design checklist and a five-layer defence model, then reports holes with severity and the fix.",
@@ -107,7 +111,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into ~/.agents/skills/, then start the agent on a local model, for example with ollama launch opencode. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into ~/.agents/skills/, then start the agent on a local model, for example with ollama launch opencode."
    },
    "name": "Can Security Architect Agent run with a local model?"
   }
@@ -148,7 +152,7 @@ Bhawesh Tibrewal</a>
 
 <p>It reads the headers your site sends and names each one that is missing.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> trying every door of a running app (use the <a href="https://github.com/bhaweshtibrewal/security-lead-agent">Security Lead Agent</a>) or double charges and races (use the <a href="https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent">Backend Hardening Engineer Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> trying every door of a running app (use the <a href="../security-lead-agent/">Security Lead Agent</a>) or double charges and races (use the <a href="../backend-hardening-engineer-agent/">Backend Hardening Engineer Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/security-architect-agent/blob/2e92571386db6e26fe566a7733787195883998df/skills/security-architect-agent/SKILL.md and work as that agent. Ask me for what the app keeps and who may see it. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/security-architect-agent/blob/2e92571386db6e26fe566a7733787195883998df/skills/security-architect-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20what%20the%20app%20keeps%20and%20who%20may%20see%20it.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>

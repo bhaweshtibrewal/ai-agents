@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/compliance-manager-agent",
  "description": "Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review.",
@@ -131,7 +135,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
    },
    "name": "Is Compliance Manager Agent free?"
   }
@@ -168,7 +172,7 @@ Bhawesh Tibrewal</a>
 
 <p>Each step records what proves it happened, such as the sent message time or the job log id.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> drafting the legal documents or choosing the legal position (use the <a href="https://github.com/bhaweshtibrewal/head-of-legal-agent">Head of Legal Agent</a>) or contract clauses (use the <a href="https://github.com/bhaweshtibrewal/contracts-manager-agent">Contracts Manager Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> drafting the legal documents or choosing the legal position (use the <a href="../head-of-legal-agent/">Head of Legal Agent</a>) or contract clauses (use the <a href="../contracts-manager-agent/">Contracts Manager Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/compliance-manager-agent/blob/ccdb8401ce8367c96e25464b539efc6d2e9a3cab/skills/compliance-manager-agent/SKILL.md and work as that agent. Ask me for what happened and when it was noticed. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://cursor.com/link/prompt?text=Read%20https://github.com/bhaweshtibrewal/compliance-manager-agent/blob/ccdb8401ce8367c96e25464b539efc6d2e9a3cab/skills/compliance-manager-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20what%20happened%20and%20when%20it%20was%20noticed.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Cursor <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -272,6 +276,7 @@ cp -R compliance-manager-agent/skills/compliance-manager-agent ~/.claude/skills/
 <div class="prose"><p>Run <code>npx skills add bhaweshtibrewal/compliance-manager-agent</code>. The other routes are under <a href="#install">Install</a>: the Claude Code plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p></div></details>
 <details class="qa"><summary><h3>Is Compliance Manager Agent free?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p></div></details></div></div></section>
+<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows"><li class="ag"><a href="https://bhaweshtibrewal.com/resources/europes-ai-law-strict-rules-moved"><b>Europe&#x27;s AI law: the strict rules moved to December 2027</b></a></li></ul></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">
 <li class="ag"><a href="../head-of-legal-agent/"><b>Head of Legal Agent</b><span class="t">Find out which rules of OpenAI, Claude or Gemini your product breaks today</span></a></li>
 <li class="ag"><a href="../security-lead-agent/"><b>Security Lead Agent</b><span class="t">Find out who can read what they should not in your app, before somebody else does</span></a></li>

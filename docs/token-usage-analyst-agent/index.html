@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/token-usage-analyst-agent",
  "description": "Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools.",
@@ -131,7 +135,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
    },
    "name": "Is Token Usage Analyst Agent free?"
   }
@@ -168,7 +172,7 @@ Bhawesh Tibrewal</a>
 
 <p>Transcripts from a folder you did not name are skipped. No match gives "no data", not a guess.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> ranking what to save in dollars (use the <a href="https://github.com/bhaweshtibrewal/token-optimization-lead-agent">Token Optimization Lead Agent</a>) or taking one dear run apart (use the <a href="https://github.com/bhaweshtibrewal/usage-metering-engineer-agent">Usage Metering Engineer Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> ranking what to save in dollars (use the <a href="../token-optimization-lead-agent/">Token Optimization Lead Agent</a>) or taking one dear run apart (use the <a href="../usage-metering-engineer-agent/">Usage Metering Engineer Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/a60bdd04a172eb757cf55a8da16288464758a2ba/skills/token-usage-analyst-agent/SKILL.md and work as that agent. Ask me for the project folder with the logs of Claude Code. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/a60bdd04a172eb757cf55a8da16288464758a2ba/skills/token-usage-analyst-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20the%20project%20folder%20with%20the%20logs%20of%20Claude%20Code.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -233,7 +237,7 @@ WHERE THE DIFFERENCE OF +$7.14 COMES FROM
 ...
   without day07-acme this period is $3.70 (-21%). One session, not a habit: look at that one</code></pre>
 <p>Shortened, from the invented logs in <code>examples/acme</code> (five days against five). The causes add up to the difference. Prices are dated list prices and not your bill. It cannot see whether the work was worth it. <code>--save weeks.csv</code> keeps one line per week. <code>report</code> puts it on one page: the week, the dearest session with its dearest ten minutes and the moment its context grew too large, then one change.</p>
-<p><b>Which of the three?</b> What to save first over everything: <a href="https://github.com/bhaweshtibrewal/token-optimization-lead-agent">Token Optimization Lead</a>. Why this week cost more than the last: <a href="https://github.com/bhaweshtibrewal/token-usage-analyst-agent">Token Usage Analyst</a>. What happened inside one run: <a href="https://github.com/bhaweshtibrewal/usage-metering-engineer-agent">Usage Metering Engineer</a>.</p>
+<p><b>Which of the three?</b> What to save first over everything: <a href="../token-optimization-lead-agent/">Token Optimization Lead</a>. Why this week cost more than the last: <a href="https://github.com/bhaweshtibrewal/token-usage-analyst-agent">Token Usage Analyst</a>. What happened inside one run: <a href="../usage-metering-engineer-agent/">Usage Metering Engineer</a>.</p>
 <p><b>No week before?</b> <code>why</code> shows which part of one period is out of line:</p>
 <pre><code>$ python3 scripts/usage_meter.py why
 [ok] helpers against the main session: 2% of cost

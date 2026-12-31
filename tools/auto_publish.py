@@ -62,7 +62,7 @@ HUB_TAG = re.compile(r"catalog-v([1-9][0-9]{0,5})")
 AUTHOR_ID = "107643124"
 TITLE = "Auto publish needs a look"
 # all a build may change. A patch that touches anything else is refused, the tools and the workflows above all.
-MAY_CHANGE = re.compile(r"(catalog/(skills|manifest)\.json|README\.md|llms\.txt|CITATION\.cff|\.github/repo-meta\.json|"
+MAY_CHANGE = re.compile(r"(catalog/(skills|manifest|page-days)\.json|README\.md|llms\.txt|CITATION\.cff|\.github/repo-meta\.json|"
                         r"\.claude-plugin/marketplace\.json|docs/[A-Za-z0-9._/-]+|assets/[A-Za-z0-9._-]+\.(svg|png)|tools/hub-face/drawn\.json)")
 PAGE_MAX = 1024 * 1024
 APPROVED = ROOT / "catalog" / "approved.txt"
@@ -476,6 +476,7 @@ def build(plan: dict, state: pathlib.Path, work: pathlib.Path, full=False) -> bo
     steps = [("manifest", ["-I", "tools/build_manifest.py", "--repos-root", str(crew)]),
              ("README and marketplace", ["-I", "tools/build_readme.py"]),
              ("hub pictures", ["-I", "tools/repo_face.py", "hub", "--own-runs", *(["--redraw"] if full else [])]),
+             ("days of the sitemap", ["-I", "tools/page_days.py", "--crew-root", str(crew)]),
              ("site", ["-I", "tools/build_site.py", "--crew-root", str(crew)])]
     gates = [("manifest rebuilt and compared", ["-I", "tools/build_manifest.py", "--check", "--repos-root", str(crew)]),
              ("learnings", ["-I", "tools/sync_learnings.py", "--check"]),

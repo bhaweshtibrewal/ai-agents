@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/secrets-security-engineer-agent",
  "description": "Keeps secret values and raw personal data out of chats, logs, files and commits.",
@@ -139,7 +143,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Apache-2.0. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. Apache-2.0."
    },
    "name": "Is it free?"
   }
@@ -176,7 +180,7 @@ Bhawesh Tibrewal</a>
 
 <p>Deleting the line does not undo a leak, so you get the order to follow and the key is revoked first.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> a full security review of code (use the <a href="https://github.com/bhaweshtibrewal/security-engineer-agent">Security Engineer Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> a full security review of code (use the <a href="../security-engineer-agent/">Security Engineer Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/0a54672b17287803a035fe753ed8d622539e19b6/skills/secrets-security-engineer-agent/SKILL.md and work as that agent. Ask me for the repo or the folder to check before I publish. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/0a54672b17287803a035fe753ed8d622539e19b6/skills/secrets-security-engineer-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20the%20repo%20or%20the%20folder%20to%20check%20before%20I%20publish.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Claude <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy>Copy and open ChatGPT <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -281,6 +285,7 @@ cp -R secrets-security-engineer-agent/skills/secrets-security-engineer-agent ~/.
 <div class="prose"><p>No. It checks the working tree, staged files and config. Use gitleaks for the full git history.</p></div></details>
 <details class="qa"><summary><h3>Is it free?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes. Apache-2.0.</p></div></details></div></div></section>
+<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows"><li class="ag"><a href="https://bhaweshtibrewal.com/resources/refuse-secrets-at-the-door"><b>Refuse secrets at the door: block them inside your app&#x27;s messages</b></a></li></ul></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">
 <li class="ag"><a href="../security-lead-agent/"><b>Security Lead Agent</b><span class="t">Find out who can read what they should not in your app, before somebody else does</span></a></li>
 <li class="ag"><a href="../compliance-manager-agent/"><b>Compliance Manager Agent</b><span class="t">When a legal clock starts, know every deadline and who must act by when</span></a></li>

@@ -27,9 +27,13 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "author": {
+  "@id": "https://bhaweshtibrewal.com/#person",
   "@type": "Person",
   "name": "Bhawesh Tibrewal",
-  "url": "https://github.com/bhaweshtibrewal"
+  "sameAs": [
+   "https://github.com/bhaweshtibrewal"
+  ],
+  "url": "https://bhaweshtibrewal.com/"
  },
  "codeRepository": "https://github.com/bhaweshtibrewal/brand-designer-agent",
  "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs.",
@@ -131,7 +135,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too. <\/details> <details> <summary><b>Every install route<\/b><\/summary>"
+    "text": "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."
    },
    "name": "Is Brand Designer Agent free?"
   }
@@ -172,7 +176,7 @@ Bhawesh Tibrewal</a>
 
 <p>Covers are viewed side by side, so two that repeat a layout are caught before they ship.</p></li>
 
-</ul><p class="wont"><b>What it won't do:</b> inventing a new brand look (use the <a href="https://github.com/bhaweshtibrewal/brand-lead-agent">Brand Lead Agent</a>) or judging the finished files (use the <a href="https://github.com/bhaweshtibrewal/design-qa-reviewer-agent">Design QA Reviewer Agent</a>).</p>
+</ul><p class="wont"><b>What it won't do:</b> inventing a new brand look (use the <a href="../brand-lead-agent/">Brand Lead Agent</a>) or judging the finished files (use the <a href="../design-qa-reviewer-agent/">Design QA Reviewer Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
 <div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/brand-designer-agent/blob/144d27ba90abaa2ff7b8c9d3ae6350a18c1f53f3/skills/brand-designer-agent/SKILL.md and work as that agent. Ask me for the brand colours and one sentence about the product. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div><div class="opens"><a class="textlink" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy>Copy and open Gemini <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="https://cursor.com/link/prompt?text=Read%20https://github.com/bhaweshtibrewal/brand-designer-agent/blob/144d27ba90abaa2ff7b8c9d3ae6350a18c1f53f3/skills/brand-designer-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Ask%20me%20for%20the%20brand%20colours%20and%20one%20sentence%20about%20the%20product.%20Then%20give%20me%20the%20first%20result.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds." target="_blank" rel="noopener" data-copy>Open in Cursor <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -277,6 +281,7 @@ cp -R brand-designer-agent/skills/brand-designer-agent ~/.claude/skills/</code><
 <div class="prose"><p>Run <code>npx skills add bhaweshtibrewal/brand-designer-agent</code>. The other routes are under <a href="#install">Install</a>: the Claude Code plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p></div></details>
 <details class="qa"><summary><h3>Is Brand Designer Agent free?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p></div></details></div></div></section>
+<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows"><li class="ag"><a href="https://bhaweshtibrewal.com/resources/a-share-image-for-every-page"><b>A share image for every page, and how to refresh it</b></a></li></ul></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">
 <li class="ag"><a href="../brand-lead-agent/"><b>Brand Lead Agent</b><span class="t">See which of your brand colours people cannot read and the shade that works</span></a></li>
 <li class="ag"><a href="../design-qa-reviewer-agent/"><b>Design QA Reviewer Agent</b><span class="t">Find the button nobody can press and the text nobody can read on your page</span></a></li>

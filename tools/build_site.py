@@ -40,7 +40,8 @@ USER = HUB_REPO.split("/")[0]
 # Links between pages stay relative, so the same files work under any folder. --base overrides it.
 DEFAULT_BASE = f"https://{USER}.com/ai-agents/"
 BASE = DEFAULT_BASE
-PERSON = {"@type": "Person", "name": MAKER_NAME, "url": GH + USER}
+# One person, one id: the Person of the home page of his own site, so search engines join the two.
+PERSON = {"@type": "Person", "@id": f"https://{USER}.com/#person", "name": MAKER_NAME, "url": f"https://{USER}.com/", "sameAs": [GH + USER]}
 
 # The header, the footer and the phone bar are those of the maker's own site (its src/content/chrome.ts and site.ts), with
 # the same addresses in full, so a copy of these pages on another host leads to the same places.
@@ -676,12 +677,15 @@ def plain(md: str) -> str:
 
 
 class Linker:
-    """Rewrites README links for a page: on-page anchors stay, other anchors and relative paths go to GitHub."""
+    """Rewrites README links for a page: on-page anchors stay, other anchors and relative paths go to GitHub. The repo of another
+    member becomes its page here (pages: address of the repo -> address of the page)."""
 
-    def __init__(self, repo: str, anchors: set[str]):
-        self.repo, self.anchors = repo, anchors
+    def __init__(self, repo: str, anchors: set[str], pages: dict[str, str] | None = None):
+        self.repo, self.anchors, self.pages = repo, anchors, pages or {}
 
     def __call__(self, url: str) -> str:
+        if url.rstrip("/") in self.pages:
+            return self.pages[url.rstrip("/")]
         if url.startswith(("http://", "https://", "mailto:")):
             return url
         if url.startswith("#"):
@@ -806,6 +810,7 @@ def faq_pairs(body: str) -> list[tuple[str, str]]:
     pairs = []
     for chunk in re.split(r"^### ", body, flags=re.M)[1:]:
         q, _, a = chunk.partition("\n")
+        a = re.split(r"^\s*</?(?:details|summary)\b", a, maxsplit=1, flags=re.M)[0]  # the fold after the last question is no answer
         pairs.append((q.strip(), a.strip()))
     return pairs
 
@@ -836,12 +841,23 @@ def crew_dir(crew_root: pathlib.Path, name: str) -> pathlib.Path | None:
     return None
 
 
+def catalog_file(name: str, none: dict) -> dict:
+    p = ROOT / "catalog" / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else none
+
+
+def day_of(row: dict | None, pin: dict | None) -> str:
+    """The day of the pinned commit (tools/page_days.py), for the sitemap. Another commit than the pinned one = no day, never a wrong one."""
+    return row["day"] if row and pin and row["ref"] == pin.get("ref") else ""
+
+
 def load(crew_root: pathlib.Path) -> tuple[dict, list[dict]]:
     cat = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
     live = [s for s in cat["skills"] if s["status"] == "live"]  # a coming-soon member has no page yet
     names = {s["name"] for s in live}
     members, missing = [], []
     first = first_screens()
+    words, days = catalog_file("page-words.json", {"pages": {}, "guide_titles": {}}), catalog_file("page-days.json", {"days": {}})["days"]
     pins = {e["name"]: e for e in json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))["skills"]} if (ROOT / "catalog" / "manifest.json").is_file() else {}
     for s in live:
         d = crew_dir(crew_root, s["name"])
@@ -873,10 +889,14 @@ def load(crew_root: pathlib.Path) -> tuple[dict, list[dict]]:
             h1 = f"{s['title']}: free, open-source Claude Code plugin to {s['tagline'].split(': ', 1)[-1]}"
             title = fit([f"{s['title']}: free Claude Code plugin for AI agents", s["title"]], 60)
             tail = ["A free, open-source Claude Code plugin.", ""]
+        own = words["pages"].get(s["name"], {})
+        if own.get("title"):  # in the words people type, not the job title
+            title, h1 = own["title"], f"{s['title']}: {own['h1']}"
         tag = s["tagline"].rstrip(".")
         desc = fit([f"{tag}. {t}".strip() for t in tail] + [tag + "."], 155)
         members.append({**s, "dir": d, "intro": intro, "secs": secs, "hand": hand, "install": install, "h1": h1,
-                        "page_title": title, "page_desc": desc, "crew": crew, "role": role, "first": first.get(s["name"]), "pin": pins.get(s["name"])})
+                        "page_title": title, "page_desc": desc, "crew": crew, "role": role, "day": day_of(days.get(s["name"]), pins.get(s["name"])),
+                        "guides": [(words["guide_titles"][g], f"{HOME}resources/{g}") for g in own.get("guides", [])], "first": first.get(s["name"]), "pin": pins.get(s["name"])})
     if missing:  # fail closed: a partial build would prune those pages from the site
         raise SystemExit(f"build_site: no README for {len(missing)} catalogue members (crew root {crew_root}): "
                          + ", ".join(missing[:10]))
@@ -1250,7 +1270,7 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
     names = {"Use it with": "Works with", "Install": "All install routes"}
     anchors = {slug(h) for h in order} | {"what-it-does", "example-prompts", "faq", "quick-install", "any-chat", "how-to-use", "about-the-maker",
                                           "get-help", "related"}
-    link = Linker(repo, anchors)
+    link = Linker(repo, anchors, {GH + x["repo"]: f"{up}{x['name']}/" for x in by_name.values() if x["name"] != m["name"]})
     label = dept_label(m["area"])
     nav, bc = crumbs([(SITE, ""), (label, m["area"] + "/"), (m["title"], m["name"] + "/")], depth)
     gives, full = what_it_gives(secs.get("What it does", ""), link)
@@ -1281,6 +1301,9 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
                 break
             if n not in rel:
                 rel.append(n)
+    if m.get("guides"):
+        parts.append('<section class="sec" id="guides"><div class="wrap"><h2>Read more on this job</h2><ul class="rows">'
+                     + "".join(f'<li class="ag"><a href="{u}"><b>{html.escape(t)}</b></a></li>' for t, u in m["guides"]) + "</ul></div></section>")
     if rel:
         parts.append('<section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">')
         parts.extend(agent_row(by_name[n], up) for n in rel)
@@ -1334,7 +1357,7 @@ def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
                       f"Read {BASE}{area}/ and pick the right agent for my task.", "In Claude Code or in any AI chat."),
             "</div></section>", closing(), "</main>"]
     items = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc,
-             "url": BASE + area + "/", "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE},
+             "url": BASE + area + "/", "isPartOf": {"@type": "CollectionPage", "name": SITE, "url": BASE},
              "mainEntity": {"@type": "ItemList", "numberOfItems": len(ms), "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "name": m["title"], "url": BASE + m["name"] + "/"}
                  for i, m in enumerate(ms)]}}
@@ -1413,8 +1436,11 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
                 + ways_fold([("Add them all to Claude Code", f"/plugin marketplace add {HUB_REPO}"),
                              ("Then install one by name", "/plugin install launch-video-agent@bhaweshtibrewal")],
                             f"Read {BASE} and pick the right agent for my task.", f"All {total}, in Claude Code or in any AI chat.") + "</div></section>")
-    lds = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE, "description": desc,
-            "publisher": PERSON}]
+    # a folder of the maker's site is no web site of its own: Google takes a site name from the root only
+    lds = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": SITE, "url": BASE, "description": desc,
+            "isPartOf": {"@id": f"{HOME}#website"}, "author": PERSON,
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(live), "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": dept_label(a), "url": f"{BASE}{a}/"} for i, a in enumerate(live)]}}]
     if hub_faq:
         body.append(folds_section("faq", "Questions", faq_html(hub_faq, link)))
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -1465,8 +1491,9 @@ def llms_full(members: list[dict]) -> str:
     return "\n".join(out)
 
 
-def sitemap(paths: list[str]) -> str:
-    rows = "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in paths)
+def sitemap(paths: list[str], days: dict[str, str]) -> str:
+    """lastmod only where a real day is known: search engines stop believing dates that move on every build."""
+    rows = "".join(f"<url><loc>{BASE}{p}</loc>" + (f"<lastmod>{days[p]}</lastmod>" if days.get(p) else "") + "</url>\n" for p in paths)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + rows + "</urlset>\n")
 
@@ -1498,7 +1525,10 @@ def build(out: pathlib.Path, crew_root: pathlib.Path) -> dict[str, str]:
         paths.append(m["name"] + "/")
     files[f"{PRIVACY_PATH}index.html"] = privacy_page()
     paths.append(PRIVACY_PATH)
-    files["sitemap.xml"] = sitemap(paths)
+    # a list page is as new as its newest member, and has no day when one of them has none
+    newest = lambda ms: max(m["day"] for m in ms) if all(m["day"] for m in ms) else ""
+    files["sitemap.xml"] = sitemap(paths, {"": newest(members), **{a + "/": newest(ms) for a, ms in depts.items()},
+                                           **{m["name"] + "/": m["day"] for m in members}})
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
     files["search.json"] = search_json(members)
     files["llms.txt"] = llms_txt(members, depts)

@@ -120,3 +120,4 @@ vp-go-to-market-agent 20510a6d1793e8f40483213fe88296b757682b8a
 website-frontend-engineer-agent 7e9b395a1d4e9a57f8f44bde442de7aa27bb4b81
 website-migration-specialist-agent f9af5f547f8f3cd6fc84ac51c0f8f9af5c5b2b85
 website-strategist-agent fdb27428a137a1093df29f466fbdd5920e0c1ece
+opinion-police-agent 92542be888201386a57d08c5186686da6c0e8c03

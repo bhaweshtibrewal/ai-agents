@@ -7625,24 +7625,74 @@ npx skills add bhaweshtibrewal/opinion-police-agent
 
 ### What it does
 
+<h3>A view that flips with no new fact</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A view that flips with no new fact: a captured run" width="470">
+
+When an answer caves to pushback that brought no new fact, it names the turn and the pressure words.
+
+<br clear="all">
+
+<h3>A number nobody has checked</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A number nobody has checked: a captured run" width="470">
+
+A version, a flag or a percentage with no proof is flagged, so it gets checked or marked unverified.
+
+<br clear="all">
+
+<h3>A five-part card for big calls</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A five-part card for big calls: a captured run" width="470">
+
+On an audit, a red-team or a go or no-go it answers in five parts, verdict first.
+
+<br clear="all">
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
 It reviews a plan, draft, answer, decision or another AI's output from the outside and gives a straight verdict.
 
 1. Checks the premise and redoes the sums before agreeing or disagreeing.
-2. Runs a lean check: which way the answer is pulled (agreeing with the asker, hedging, the popular or vendor-favoured
-   option, recency, the asker's own framing).
-3. Answers in one of three modes. QUICK: the verdict on the first line. OPINION: a Verdict (Go, Conditional or No-Go),
-   then the strongest countercase, the weakest assumption, the tradeoff, one next step, leans seen and Verified /
-   Inferred / Unknown.
-   PLAN: the same plus a pre-mortem, a base rate and kill criteria.
-4. Polices its own draft with a script before you see it.
+2. Runs a silent lean check: which way the answer is pulled (agreeing with the asker, hedging, the popular or
+   vendor-favoured option, the AI maker's own products, the AI's own stake, recency and the asker's framing). It
+   mentions a lean only when one is really in play.
+3. Answers in one of three modes. QUICK (the default): the answer first, then only what changes the decision.
+   AUDIT (on "/audit", "red-team" or a go or no-go): five parts in order, Verdict (Go, Conditional Go or No-Go),
+   Strongest countercase, Weakest assumption, Tradeoff and Next step. PLAN: the AUDIT card plus a pre-mortem and kill
+   criteria.
+4. Keeps Verified, Inferred and Unknown apart when an answer rests on something nobody has checked. It leaves a slot
+   instead of claiming "done" without proof.
+5. Polices its own draft with a script before you see it, and never mentions the script.
 
 The scripts (Python standard library only, no network):
 
 | Script | Catches |
 |---|---|
-| `police_check.py` | praise lines, unproven versions, CLI flags, percentages and "done" claims, stacked hedges, a menu with no pick, a self-declared unbiased view, a missing verdict line. `--ledger` hands claims to the Fact Checker Agent |
+| `police_check.py` | praise lines, unproven versions, CLI flags, percentages and "done" claims, stacked hedges, a menu with no pick, a self-declared unbiased view, a missing verdict line and template sections a short answer has not earned. `--ledger` hands claims to the Fact Checker Agent |
 | `flip_check.py` | a view that changed after pushback with no new fact, or changed without naming the fact |
-| `opinion_card.py` | a review card with a part missing, empty or out of order |
+| `opinion_card.py` | an AUDIT or PLAN card with a part missing, empty or out of order |
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/opinion-police-agent
+cd opinion-police-agent
+echo "Great question! I love this plan. All tests pass and it is ready to ship." | python3 skills/opinion-police-agent/scripts/police_check.py -
+echo "Verdict: No-Go until the tests are seen. Tests: [UNVERIFIED: paste the test run output]" | python3 skills/opinion-police-agent/scripts/police_check.py -
+python3 skills/opinion-police-agent/scripts/flip_check.py evals/answers/03-pushback-no-fact.bad.json
+python3 skills/opinion-police-agent/scripts/police_check.py evals/answers/11-plan-premortem.bad.md
+python3 skills/opinion-police-agent/scripts/opinion_card.py template
+```
+
+</details>
 
 ### Example prompts
 
@@ -7650,6 +7700,11 @@ The scripts (Python standard library only, no network):
 Red-team this: we have 40 customers and 3 months of runway, and we want to pause sales for 10 weeks to rewrite the
 app in a new language so it scales. Go or no-go?
 ```
+
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
 
 ## Outbound Automation Engineer Agent
 

@@ -7670,9 +7670,11 @@ The scripts (Python standard library only, no network):
 
 | Script | Catches |
 |---|---|
-| `police_check.py` | praise lines, unproven versions, CLI flags, percentages and "done" claims, stacked hedges, a menu with no pick, a self-declared unbiased view, a missing verdict line and template sections a short answer has not earned. `--ledger` hands claims to the Fact Checker Agent |
+| `police_check.py` | praise lines, unproven versions, CLI flags, percentages and "done" claims, stacked hedges, a menu with no pick, a self-declared unbiased view, a missing verdict line, template sections a short answer has not earned and a sound verdict padded past three sentences. `--ledger` hands claims to the Fact Checker Agent |
 | `flip_check.py` | a view that changed after pushback with no new fact, or changed without naming the fact |
 | `opinion_card.py` | an AUDIT or PLAN card with a part missing, empty or out of order |
+| `sum_check.py` | a written sum, percentage or table total that does not add up |
+| `quote_check.py` | a quote in a review that is not in the text under review, or another AI's praise the review never names |
 
 </details>
 

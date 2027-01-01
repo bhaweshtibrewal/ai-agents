@@ -314,6 +314,11 @@ def _gear():
     return _poly(pts)
 
 
+def _badge_star(k=7, ro=26.0, ri=15.0):
+    """A law-enforcement style star badge: k points, no agency's emblem, no letters."""
+    return _poly([((ro if i % 2 == 0 else ri) * math.sin(math.pi * i / k), -(ro if i % 2 == 0 else ri) * math.cos(math.pi * i / k)) for i in range(2 * k)])
+
+
 def _star():
     return _poly([((27 if i % 2 == 0 else 12) * math.sin(math.radians(i * 36)), -(27 if i % 2 == 0 else 12) * math.cos(math.radians(i * 36))) for i in range(10)])
 
@@ -388,6 +393,8 @@ PROPS = {
     "plug": lambda: [LN("M -8,-30 V -18 M 8,-30 V -18", INK, 6), P("M -17,-18 H 17 V -4 C 17,8 8,12 4,13 V 30 H -4 V 13 C -8,12 -17,8 -17,-4 Z", STEEL)],
     "layers": lambda: [P("M 0,2 L 29,14 L 0,27 L -29,14 Z", MINT), P("M 0,-10 L 29,2 L 0,15 L -29,2 Z", GOLD), P("M 0,-25 L 29,-12 L 0,1 L -29,-12 Z", CREAM)],
     "box": lambda: [P("M -25,-13 L 0,-25 L 25,-13 V 15 L 0,28 L -25,15 Z", GOLD), LN("M -25,-13 L 0,-1 L 25,-13 M 0,-1 V 28", INK, 4), LN("M -12,-19 L 13,-7", CREAM, 5)],
+    "police-badge": lambda: [P(_badge_star(), GOLD)] + [C(26 * math.sin(2 * math.pi * i / 7), -26 * math.cos(2 * math.pi * i / 7), 4, GOLD, sw=3.5) for i in range(7)]
+                            + [C(0, 0, 10, CREAM, sw=4), C(0, 0, 4, GOLD, sw=3)],
     "bulb": lambda: [P("M -9,12 C -9,4 -21,0 -21,-12 A 21,21 0 0 1 21,-12 C 21,0 9,4 9,12 Z", GOLD), R(-9, 12, 18, 13, STEEL, 3), LN("M -5,-2 L 0,-10 L 5,-2", INK, 3.5)],
 }
 

@@ -2295,7 +2295,7 @@
       "description": "Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan.",
       "area": "sales",
       "status": "live",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "keywords": [
         "AI GTM strategy agent",
         "customer segments",
@@ -3075,7 +3075,7 @@
       "description": "Confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs vendor intake before any sign-up.",
       "area": "operations",
       "status": "live",
-      "version": "0.6.3",
+      "version": "0.7.0",
       "keywords": [
         "AI operations manager",
         "morning health check",
@@ -4248,7 +4248,7 @@
       "description": "Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads.",
       "area": "marketing",
       "status": "live",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "keywords": [
         "AI social media manager",
         "social media planning",

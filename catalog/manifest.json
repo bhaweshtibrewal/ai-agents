@@ -3480,14 +3480,14 @@
     {
       "name": "go-to-market-strategist-agent",
       "repo": "bhaweshtibrewal/go-to-market-strategist-agent",
-      "version": "0.7.0",
-      "ref": "21c3a045fd6a62bfa831a27f03260c9873e3564a",
+      "version": "0.8.0",
+      "ref": "41f592c926bcf22cbaf234d9aaa1cad19185b373",
       "kind": "instructions",
-      "bundle_sha256": "6ff0b945f4c4db8fbb85ef10d7e093d28d7e10c6f17d3d12d23e5d578a476dee",
+      "bundle_sha256": "8cc5500bb98f2eadaecde46cf077ae082c07fb54711e6397413a495314002d18",
       "files": [
         {
           "path": "skills/go-to-market-strategist-agent/SKILL.md",
-          "sha256": "e4fa85f4824008612c207553b0e5e271948cf26aed0433018b50faca96300cb2",
+          "sha256": "c6c3daa197730b5df89e63ea3834f4fef3199d17dd41bb2b97a6d109d9f1d4e9",
           "bytes": 9261
         },
         {
@@ -3542,8 +3542,8 @@
         },
         {
           "path": "skills/go-to-market-strategist-agent/scripts/update_rates.py",
-          "sha256": "d877a67824dec6704637b63a2549375f3f608184d921f6d415883dd6f441601e",
-          "bytes": 9039,
+          "sha256": "ce503cf083129c0af51c2874d36f96801b296ff50f84d035659e26f4c5ca5971",
+          "bytes": 9017,
           "kind": "script"
         }
       ]
@@ -4704,14 +4704,14 @@
     {
       "name": "operations-manager-agent",
       "repo": "bhaweshtibrewal/operations-manager-agent",
-      "version": "0.6.3",
-      "ref": "36c9c4d6ea6484c59b721cbc1c79ea84c438813f",
+      "version": "0.7.0",
+      "ref": "8d79a12bdd914264fdb09d58d449c0ad7b020437",
       "kind": "instructions",
-      "bundle_sha256": "b61a6e62c6aa36ae760db761621c98102ae307bd313e889e428ce9e0d4d328c0",
+      "bundle_sha256": "bb1e1bcbcf96763bc6ef546343d0cafb51115924836a3f025f06344890ea908a",
       "files": [
         {
           "path": "skills/operations-manager-agent/SKILL.md",
-          "sha256": "818bacf32b6792594ab64097768297c48c4f00af51ef11c7ff7c66782de62791",
+          "sha256": "272ca3d934fc61d2e0fe06ef68ef2718a32c153266a2014384f44403fbd5e7f8",
           "bytes": 8501
         },
         {
@@ -4748,8 +4748,8 @@
       "helpers": [
         {
           "path": "skills/operations-manager-agent/scripts/find_subscriptions.py",
-          "sha256": "a2c2f0761da8465fb921337733eda8a90241a17e06a1ab4d12ab36f986388e5c",
-          "bytes": 22985,
+          "sha256": "3cf7185cc1c47a736e1ea8f83bd7dcf3dc0b34dcf5a7f375eb67f38c189da6ce",
+          "bytes": 25482,
           "kind": "script"
         },
         {
@@ -6611,14 +6611,14 @@
     {
       "name": "social-media-manager-agent",
       "repo": "bhaweshtibrewal/social-media-manager-agent",
-      "version": "0.6.2",
-      "ref": "b0416ada561247649de16abbd123ddf6ba69ae37",
+      "version": "0.7.0",
+      "ref": "b1b872e4ab7eee76d6ae3c4a4931759aa139a7c1",
       "kind": "instructions",
-      "bundle_sha256": "cf08a6cf743ca8b67d85fe0f112dc0cbb9632ee20d8040628a4352df056c54f6",
+      "bundle_sha256": "f8bdbf873d7425d8fb38de50dbab8e620ad2539e1f23572068519451d65ceb7c",
       "files": [
         {
           "path": "skills/social-media-manager-agent/SKILL.md",
-          "sha256": "c98d81d05f5dc0bc97cca61b41263360161dad7be045b46192cbe2621481ca31",
+          "sha256": "0ee8c96b8465ac749165578d61ac6b960c416f47449f9677b8bc981207659135",
           "bytes": 7785
         },
         {
@@ -6683,8 +6683,8 @@
         },
         {
           "path": "skills/social-media-manager-agent/scripts/utm_check.py",
-          "sha256": "f9911081da22118252a3431fb33e1ad938078b001ad1fa36867e2942bfc802bf",
-          "bytes": 5678,
+          "sha256": "af1204448ce984602fba7abf02d52a3047aa272587226c0877468fb37a235213",
+          "bytes": 6343,
           "kind": "script"
         }
       ]

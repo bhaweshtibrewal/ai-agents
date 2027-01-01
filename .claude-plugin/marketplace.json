@@ -550,7 +550,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/go-to-market-strategist-agent",
-        "sha": "21c3a045fd6a62bfa831a27f03260c9873e3564a"
+        "sha": "41f592c926bcf22cbaf234d9aaa1cad19185b373"
       },
       "description": "Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan.",
       "category": "sales"
@@ -740,7 +740,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/operations-manager-agent",
-        "sha": "36c9c4d6ea6484c59b721cbc1c79ea84c438813f"
+        "sha": "8d79a12bdd914264fdb09d58d449c0ad7b020437"
       },
       "description": "Confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs vendor intake before any sign-up.",
       "category": "operations"
@@ -1020,7 +1020,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/social-media-manager-agent",
-        "sha": "b0416ada561247649de16abbd123ddf6ba69ae37"
+        "sha": "b1b872e4ab7eee76d6ae3c4a4931759aa139a7c1"
       },
       "description": "Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads.",
       "category": "marketing"

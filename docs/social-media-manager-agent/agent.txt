@@ -1,6 +1,6 @@
 Work as Social Media Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/social-media-manager-agent/tree/b0416ada561247649de16abbd123ddf6ba69ae37/skills/social-media-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/social-media-manager-agent/tree/b1b872e4ab7eee76d6ae3c4a4931759aa139a7c1/skills/social-media-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/social-media-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.2"
+  version: "0.7.0"
 ---
 
 # Social Media Manager Agent

@@ -3119,7 +3119,7 @@
       "description": "Gives an outside, no-flattery verdict on a plan, draft, decision or another AI's answer: names the likely lean of the AI and of the asker, says Go, Conditional or No-Go with the strongest countercase and keeps Verified, Inferred and Unknown apart. Small scripts catch flattery, unproven claims and a view that flips with no new fact.",
       "area": "operations",
       "status": "live",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "keywords": [
         "AI second opinion",
         "no-flattery review",

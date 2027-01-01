@@ -219,15 +219,19 @@ def pufferfish(c):
     return back, [MIR(fin)]
 
 
-def camel(c):
+def camel(c, outfit=None):
+    police = outfit == "police"
     back = [P("M 34,340 C 30,182 58,160 82,178 C 94,188 94,214 94,340 Z", c.s)]
-    back += torso(c, top=176) + arms(c)
+    if police:
+        back += torso(c, top=176, fill=UNIFORM) + [LIMB(REST, UNIFORM), C(62, 218, 9.5, c.b), LIMB(HOLD, UNIFORM)]
+    else:
+        back += torso(c, top=176) + arms(c)
     back.append(P("M 99,116 C 98,144 95,166 90,184 L 150,184 C 145,166 142,144 141,116 Z", c.b))
-    back += scarf(c, 176)
+    back += police_shirt() if police else scarf(c, 176)
     ear = [E(72, 42, 17, 9, c.b, rot=-28), E(73, 42, 8, 3.5, c.s, stroke=None, rot=-28)]
     back += ear + [MIR(ear)]
     back.append(P("M 84,50 C 84,22 156,22 156,50 C 156,76 166,92 166,112 C 166,138 146,150 120,150 C 94,150 74,138 74,112 C 74,92 84,76 84,50 Z", c.b))
-    back.append(P("M 103,30 Q 98,8 111,16 Q 115,2 124,13 Q 135,4 135,20 Q 144,20 138,32 Z", c.s))
+    back += police_cap() if police else [P("M 103,30 Q 98,8 111,16 Q 115,2 124,13 Q 135,4 135,20 Q 144,20 138,32 Z", c.s)]
     back.append(E(120, 122, 37, 25, c.l))
     back.append(LN("M 120,118 V 132 M 103,136 Q 112,143 120,132 Q 128,143 137,136", INK, 4))
     back.append(LN("M 105,106 l 7,5 M 135,106 l -7,5", INK, 4))
@@ -235,6 +239,38 @@ def camel(c):
     back += lash + [MIR(lash)]
     back += eyes(99, 66, 11.5, -5)
     return back, [C(*HAND, 10.5, c.b)]
+
+
+# ---------- outfits: an optional layer for one agent, pinned in the catalogue as "outfit" (default none) ----------
+
+UNIFORM = "#3558A0"  # a mid navy: dark enough to read as a uniform, light enough to keep its edge on the dark header
+
+
+def police_cap():
+    """A peaked police cap over the camel's head: navy crown, dark band, gold cord, black visor, a small gold star. No emblem, no text."""
+    band = mix(UNIFORM, INK, .5)
+    return [P("M 80,41 C 58,36 62,9 120,7 C 178,9 182,36 160,41 Z", UNIFORM),
+            LN("M 86,24 Q 120,13 154,24", mix(UNIFORM, "#FFFFFF", .3), 4),
+            R(84, 35, 72, 15, band, 3, sw=4.5),
+            LN("M 91,42 H 149", GOLD, 3.5), C(90, 42, 3, GOLD, sw=2.5), C(150, 42, 3, GOLD, sw=2.5),
+            P("M 83,49 Q 120,44 157,49 Q 152,62 120,61 Q 88,62 83,49 Z", INK, sw=4.5),
+            LN("M 96,53 Q 120,50 144,53", "#6B7A99", 2.5),
+            P(_star(), GOLD, sw=9, extra=' transform="translate(120,25) scale(.4)"')]
+
+
+def police_shirt():
+    """The uniform shirt's front: epaulettes, a collar, a dark tie with a gold pin, two buttoned chest pockets and a small gold star on the left chest."""
+    dark, tie = mix(UNIFORM, INK, .35), mix(UNIFORM, INK, .62)
+    epaulette = ['<g transform="rotate(-24 86 183)">' + R(72, 178, 28, 10, dark, 3, sw=4) + "</g>", C(96, 180, 2.8, GOLD, sw=2.5)]
+    pocket = [R(84, 203, 24, 22, UNIFORM, 2, sw=4), P("M 83,201 H 109 V 208 L 96,213 L 83,208 Z", dark, sw=4), C(96, 209, 2.6, GOLD, sw=2.2)]
+    collar = [P("M 93,175 L 120,194 L 106,207 L 88,186 Z", UNIFORM, sw=4.5)]
+    return (epaulette + [MIR(epaulette)] + pocket + [MIR(pocket)]
+            + [P("M 114,197 H 126 L 130,224 L 120,234 L 110,224 Z", tie, sw=4), R(112, 213, 16, 4, GOLD, 1, sw=2.5)]
+            + collar + [MIR(collar)] + [P("M 113,190 H 127 L 124,200 H 116 Z", tie, sw=4)]
+            + [P(_star(), GOLD, sw=9, extra=' transform="translate(146,193) scale(.3)"')])
+
+
+OUTFITS = {"police": {"camel"}}
 
 
 def squirrel(c):
@@ -456,10 +492,15 @@ def assign_props(skills: list[dict]) -> dict[str, str]:
     return out
 
 
-def character(area: str, prop: str | None, x=0.0, y=0.0, scale=1.0, crop=CROP) -> str:
+def character(area: str, prop: str | None, x=0.0, y=0.0, scale=1.0, crop=CROP, outfit: str | None = None) -> str:
     """The character as a nested <svg>: 260 x crop units, scaled. The bottom edge cuts the body (a bust)."""
     species = SPECIES[area]
-    back, front = CHAR[species](Pal(AREA[area]))
+    if outfit:
+        if species not in OUTFITS.get(outfit, ()):
+            raise SystemExit(f"crew_face: no outfit {outfit!r} drawn for the {species}")
+        back, front = CHAR[species](Pal(AREA[area]), outfit)
+    else:
+        back, front = CHAR[species](Pal(AREA[area]))
     mid = ""
     if prop:
         px, py = (200, 150) if species != "pufferfish" else (212, 142)
@@ -529,7 +570,7 @@ def header_svg(skill: dict, prop: str, theme: str) -> str:
     y0 = (h - block) / 2 + size * .76
     x0 = 470
     e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(skill["title"])}">',
-         STYLE, character(area, prop, 0, h - CROP * 1.72, 1.72)]
+         STYLE, character(area, prop, 0, h - CROP * 1.72, 1.72, outfit=skill.get("outfit"))]
     off = max(4, size * .045)
     for i, line in enumerate(lines):
         y = y0 + i * lh
@@ -731,7 +772,7 @@ def social_svg(skill: dict, prop: str, promise: str, cmd: str) -> str:
     y0 = (h - block) / 2 + size * .76
     e = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(skill["title"])}">', STYLE,
          f'<rect width="{w}" height="{h}" fill="{c["page"]}"/><circle cx="270" cy="400" r="330" fill="{accent}" opacity=".13"/>',
-         character(area, prop, -20, h - CROP * 2.35, 2.35)]
+         character(area, prop, -20, h - CROP * 2.35, 2.35, outfit=skill.get("outfit"))]
     for i, l in enumerate(lines):
         y = y0 + i * lh
         e.append(f'<text class="w" x="{n(x0 + off)}" y="{n(y + off)}" font-size="{n(size)}" fill="{accent}">{escape(l)}</text><text class="w" x="{x0}" y="{n(y)}" font-size="{n(size)}" fill="{c["fg"]}">{escape(l)}</text>')

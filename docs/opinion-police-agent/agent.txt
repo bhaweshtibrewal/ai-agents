@@ -1,6 +1,6 @@
 Work as Opinion Police Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/opinion-police-agent/tree/27bfa3aebe66c4f6a3834cb5ba5282d26fe697ce/skills/opinion-police-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/opinion-police-agent/tree/0e9a59c1b5bcdfcc5caa042ece6e3e1e5e0a6336/skills/opinion-police-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -22,7 +22,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/opinion-police-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Opinion Police Agent

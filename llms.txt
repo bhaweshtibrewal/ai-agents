@@ -1,6 +1,6 @@
 # The AI Crew
 
-> The AI Crew: 116 free AI agents with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Apache-2.0.
+> The AI Crew: 117 free AI agents with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Apache-2.0.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
 

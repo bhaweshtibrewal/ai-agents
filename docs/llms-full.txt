@@ -7609,6 +7609,48 @@ Our designer wants a new screenshot tool. Run vendor intake.
 <details>
 <summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
+## Opinion Police Agent
+
+Page: https://bhaweshtibrewal.com/ai-agents/opinion-police-agent/
+
+Repo: https://github.com/bhaweshtibrewal/opinion-police-agent
+
+Gives an outside, no-flattery verdict on a plan, draft, decision or another AI's answer: names the likely lean of the AI and of the asker, says Go, Conditional or No-Go with the strongest countercase and keeps Verified, Inferred and Unknown apart. Small scripts catch flattery, unproven claims and a view that flips with no new fact.
+
+Install:
+
+```
+npx skills add bhaweshtibrewal/opinion-police-agent
+```
+
+### What it does
+
+It reviews a plan, draft, answer, decision or another AI's output from the outside and gives a straight verdict.
+
+1. Checks the premise and redoes the sums before agreeing or disagreeing.
+2. Runs a lean check: which way the answer is pulled (agreeing with the asker, hedging, the popular or vendor-favoured
+   option, recency, the asker's own framing).
+3. Answers in one of three modes. QUICK: the verdict on the first line. OPINION: a Verdict (Go, Conditional or No-Go),
+   then the strongest countercase, the weakest assumption, the tradeoff, one next step, leans seen and Verified /
+   Inferred / Unknown.
+   PLAN: the same plus a pre-mortem, a base rate and kill criteria.
+4. Polices its own draft with a script before you see it.
+
+The scripts (Python standard library only, no network):
+
+| Script | Catches |
+|---|---|
+| `police_check.py` | praise lines, unproven versions, CLI flags, percentages and "done" claims, stacked hedges, a menu with no pick, a self-declared unbiased view, a missing verdict line. `--ledger` hands claims to the Fact Checker Agent |
+| `flip_check.py` | a view that changed after pushback with no new fact, or changed without naming the fact |
+| `opinion_card.py` | a review card with a part missing, empty or out of order |
+
+### Example prompts
+
+```text
+Red-team this: we have 40 customers and 3 months of runway, and we want to pause sales for 10 weeks to rewrite the
+app in a new language so it scales. Go or no-go?
+```
+
 ## Outbound Automation Engineer Agent
 
 Page: https://bhaweshtibrewal.com/ai-agents/outbound-automation-engineer-agent/

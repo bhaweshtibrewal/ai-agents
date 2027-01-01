@@ -140,6 +140,7 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 - [Executive Assistant Agent](https://bhaweshtibrewal.com/ai-agents/executive-assistant-agent/): Nothing falls off your list without you knowing
 - [Frontier Mode](https://bhaweshtibrewal.com/ai-agents/frontier-mode/): The working habits your coding agent is missing: plan, delegate, save and keep going
 - [Operations Manager Agent](https://bhaweshtibrewal.com/ai-agents/operations-manager-agent/): Find every subscription you pay for from one bank export, before the next one renews
+- [Opinion Police Agent](https://bhaweshtibrewal.com/ai-agents/opinion-police-agent/): A straight Go or No-Go on any plan or AI answer, with no flattery
 - [Spreadsheet Automation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/spreadsheet-automation-engineer-agent/): Let a script fill your team's sheet without breaking when someone edits it
 - [Task Brief Writer Agent](https://bhaweshtibrewal.com/ai-agents/task-brief-writer-agent/): See what your coding agent will trip over before it touches your repo
 - [Token Optimization Lead Agent](https://bhaweshtibrewal.com/ai-agents/token-optimization-lead-agent/): See your five biggest token wastes, what each one costs and what to change

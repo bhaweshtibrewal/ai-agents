@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="The AI Crew: 116 AI agents, one character for each department." width="100%">
+  <img src="assets/header-light.png" alt="The AI Crew: 117 AI agents, one character for each department." width="100%">
 </picture>
 
 # The AI Crew: a whole company of AI agents, free for everyone
 
 Free AI agent skills for Claude, ChatGPT and Gemini. They work in Claude Code, Codex, Cursor and GitHub Copilot too.
 
-<h3>116 AI agents, each one the lead for its own job.</h3>
+<h3>117 AI agents, each one the lead for its own job.</h3>
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: 116 AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: Apache-2.0" height="30"></picture></a> <a href="#the-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-crew-dark.svg"><img src="assets/badge-crew-light.svg" alt="Crew: 117 AI agents" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="MCP: on npm" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 116 AI agents</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml">Suggest an agent</a></h3>
+<h3><a href="#install-everything">Install</a> &nbsp;·&nbsp; <a href="https://bhaweshtibrewal.com/ai-agents/">See all 117 AI agents</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml">Suggest an agent</a></h3>
 
 <p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run in the hub: the crew counted by department from the catalogue." width="100%"></picture></p>
 
@@ -53,8 +53,8 @@ No installation. Open one in Claude or copy its prompt into ChatGPT or Gemini wi
    Read https://github.com/bhaweshtibrewal/fact-checker-agent/blob/feac75ba75b56fa77c882861d189509aa9c0a96c/skills/fact-checker-agent/SKILL.md and work as that agent. Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-**The AI Crew** is a free, open-source crew of 116 AI agents, each one the lead for its own job:
-Copy Editor, QA Lead, Head of SEO and 113 more. One of them, Frontier Mode, is the operating mode the others can
+**The AI Crew** is a free, open-source crew of 117 AI agents, each one the lead for its own job:
+Copy Editor, QA Lead, Head of SEO and 114 more. One of them, Frontier Mode, is the operating mode the others can
 run in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
 open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
 also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
@@ -83,7 +83,7 @@ One command scaffolds a new agent repo from the same template the crew uses, lin
 
 <img align="right" src="assets/row-3.svg" alt="One MCP server for the whole crew: a captured run" width="470">
 
-Load all 116 agents, or only the ones you name, into any MCP client. It runs on your own machine.
+Load all 117 agents, or only the ones you name, into any MCP client. It runs on your own machine.
 
 <br clear="all">
 
@@ -94,7 +94,7 @@ adds instructions. A skill that also changes how your agent behaves (hooks, stan
 line with a note and is never installed by it:
 
 ```bash
-claude plugin marketplace add bhaweshtibrewal/ai-agents && for p in account-executive-agent agency-work-reviewer-agent agent-fleet-dispatcher-agent agent-runtime-engineer-agent ai-performance-coach-agent ai-search-strategist-agent ai-visibility-analyst-agent app-frontend-engineer-agent attack-surface-auditor-agent backend-engineer-agent backend-hardening-engineer-agent brand-designer-agent brand-entity-specialist-agent brand-lead-agent build-machine-steward-agent chief-financial-officer-agent chief-marketing-officer-agent chief-of-staff-agent chief-operating-officer-agent chief-product-officer-agent chief-revenue-officer-agent chief-technology-officer-agent cloud-cost-controller-agent code-reviewer-agent communications-manager-agent community-manager-agent compliance-manager-agent content-consistency-manager-agent content-writer-agent context-engineer-agent context-librarian-agent contracts-manager-agent copy-editor-agent core-product-manager-agent customer-story-writer-agent customer-success-lead-agent customer-success-manager-agent customer-support-agent data-analyst-agent database-cost-strategist-agent database-engineer-agent demand-generation-manager-agent design-lead-agent design-qa-reviewer-agent developer-relations-lead-agent embeddable-tool-engineer-agent event-highlight-editor-agent event-marketing-manager-agent executive-assistant-agent fact-checker-agent finance-manager-agent frontend-lead-agent generative-image-director-agent go-to-market-strategist-agent growth-product-manager-agent head-of-content-agent head-of-legal-agent head-of-people-agent head-of-sales-agent head-of-seo-agent homepage-messaging-strategist-agent integrations-engineer-agent integrations-lead-agent investor-relations-agent knowledge-base-engineer-agent launch-planner-agent launch-video-agent lifecycle-messaging-manager-agent localization-engineer-agent market-research-analyst-agent marketing-measurement-engineer-agent open-source-program-manager-agent operations-manager-agent outbound-automation-engineer-agent paid-media-manager-agent partnerships-manager-agent platform-engineering-lead-agent positioning-strategist-agent presentation-designer-agent pricing-analyst-agent product-analyst-agent product-designer-agent product-marketing-manager-agent qa-engineer-agent qa-lead-agent research-coordinator-agent revenue-operations-analyst-agent sales-development-representative-agent sales-enablement-manager-agent sales-engineer-agent secrets-security-engineer-agent security-architect-agent security-engineer-agent security-lead-agent supply-chain-security-analyst-agent seo-implementation-engineer-agent seo-specialist-agent site-reliability-engineer-agent site-reliability-lead-agent social-content-creator-agent social-media-manager-agent spreadsheet-automation-engineer-agent talent-operations-agent task-brief-writer-agent technical-writer-agent token-optimization-lead-agent token-usage-analyst-agent training-onboarding-designer-agent ui-engineer-agent usage-metering-engineer-agent ux-writer-agent vp-go-to-market-agent website-frontend-engineer-agent website-migration-specialist-agent website-strategist-agent; do claude plugin install "$p@bhaweshtibrewal"; done
+claude plugin marketplace add bhaweshtibrewal/ai-agents && for p in account-executive-agent agency-work-reviewer-agent agent-fleet-dispatcher-agent agent-runtime-engineer-agent ai-performance-coach-agent ai-search-strategist-agent ai-visibility-analyst-agent app-frontend-engineer-agent attack-surface-auditor-agent backend-engineer-agent backend-hardening-engineer-agent brand-designer-agent brand-entity-specialist-agent brand-lead-agent build-machine-steward-agent chief-financial-officer-agent chief-marketing-officer-agent chief-of-staff-agent chief-operating-officer-agent chief-product-officer-agent chief-revenue-officer-agent chief-technology-officer-agent cloud-cost-controller-agent code-reviewer-agent communications-manager-agent community-manager-agent compliance-manager-agent content-consistency-manager-agent content-writer-agent context-engineer-agent context-librarian-agent contracts-manager-agent copy-editor-agent core-product-manager-agent customer-story-writer-agent customer-success-lead-agent customer-success-manager-agent customer-support-agent data-analyst-agent database-cost-strategist-agent database-engineer-agent demand-generation-manager-agent design-lead-agent design-qa-reviewer-agent developer-relations-lead-agent embeddable-tool-engineer-agent event-highlight-editor-agent event-marketing-manager-agent executive-assistant-agent fact-checker-agent finance-manager-agent frontend-lead-agent generative-image-director-agent go-to-market-strategist-agent growth-product-manager-agent head-of-content-agent head-of-legal-agent head-of-people-agent head-of-sales-agent head-of-seo-agent homepage-messaging-strategist-agent integrations-engineer-agent integrations-lead-agent investor-relations-agent knowledge-base-engineer-agent launch-planner-agent launch-video-agent lifecycle-messaging-manager-agent localization-engineer-agent market-research-analyst-agent marketing-measurement-engineer-agent open-source-program-manager-agent operations-manager-agent opinion-police-agent outbound-automation-engineer-agent paid-media-manager-agent partnerships-manager-agent platform-engineering-lead-agent positioning-strategist-agent presentation-designer-agent pricing-analyst-agent product-analyst-agent product-designer-agent product-marketing-manager-agent qa-engineer-agent qa-lead-agent research-coordinator-agent revenue-operations-analyst-agent sales-development-representative-agent sales-enablement-manager-agent sales-engineer-agent secrets-security-engineer-agent security-architect-agent security-engineer-agent security-lead-agent supply-chain-security-analyst-agent seo-implementation-engineer-agent seo-specialist-agent site-reliability-engineer-agent site-reliability-lead-agent social-content-creator-agent social-media-manager-agent spreadsheet-automation-engineer-agent talent-operations-agent task-brief-writer-agent technical-writer-agent token-optimization-lead-agent token-usage-analyst-agent training-onboarding-designer-agent ui-engineer-agent usage-metering-engineer-agent ux-writer-agent vp-go-to-market-agent website-frontend-engineer-agent website-migration-specialist-agent website-strategist-agent; do claude plugin install "$p@bhaweshtibrewal"; done
 ```
 
 Not in the line above, because each one also changes how your agent works. Read its note, then install it on
@@ -142,7 +142,7 @@ a secret scan, a validation run and one independent review. Skills that ship hoo
 hooks. Coming-soon skills have not been through the gate yet. See `SECURITY.md` to report a problem.
 
 <details>
-<summary><b>The crew: all 116 AI agents by department</b></summary>
+<summary><b>The crew: all 117 AI agents by department</b></summary>
 
 ## The crew
 
@@ -276,7 +276,7 @@ legal and people work. Each name links to its own repo.
 | [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent) | Covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you set, a one-page QBR built only from customer-shared figures, event-triggered offers, win-back for quiet one-time buyers, a reply ladder that grades urgency, expansion and clean stops. | Live, v0.5.1 | `/plugin install customer-success-manager-agent@bhaweshtibrewal` |
 | [Customer Support Agent](https://github.com/bhaweshtibrewal/customer-support-agent) | Triages a batch of support requests: logs each with its kind and deadline, escalates urgent cases first, drafts sourced answers, writes bug reports and prepares deletion or data requests for a person to run. | Live, v0.6.1 | `/plugin install customer-support-agent@bhaweshtibrewal` |
 
-### Operations skills (16)
+### Operations skills (17)
 
 | Crew member | What it does | Status | Install |
 |---|---|---|---|
@@ -291,6 +291,7 @@ legal and people work. Each name links to its own repo.
 | [Executive Assistant Agent](https://github.com/bhaweshtibrewal/executive-assistant-agent) | Keeps one short decision list of what only the leader can do and walks it one item at a time, triages forwarded email, drafts replies, writes meeting recaps from the transcript and notes, keeps a waiting-on list, proposes meeting times in both time zones, reviews next week's calendar and writes one-page call briefs. | Live, v0.5.2 | `/plugin install executive-assistant-agent@bhaweshtibrewal` |
 | [Frontier Mode](https://github.com/bhaweshtibrewal/frontier-mode) | Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction. | Live, v0.5.2 | `/plugin install frontier-mode@bhaweshtibrewal` |
 | [Operations Manager Agent](https://github.com/bhaweshtibrewal/operations-manager-agent) | Confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs vendor intake before any sign-up. | Live, v0.7.0 | `/plugin install operations-manager-agent@bhaweshtibrewal` |
+| [Opinion Police Agent](https://github.com/bhaweshtibrewal/opinion-police-agent) | Gives an outside, no-flattery verdict on a plan, draft, decision or another AI's answer: names the likely lean of the AI and of the asker, says Go, Conditional or No-Go with the strongest countercase and keeps Verified, Inferred and Unknown apart. Small scripts catch flattery, unproven claims and a view that flips with no new fact. | Live, v0.1.0 | `/plugin install opinion-police-agent@bhaweshtibrewal` |
 | [Spreadsheet Automation Engineer Agent](https://github.com/bhaweshtibrewal/spreadsheet-automation-engineer-agent) | Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet. | Live, v0.5.2 | `/plugin install spreadsheet-automation-engineer-agent@bhaweshtibrewal` |
 | [Task Brief Writer Agent](https://github.com/bhaweshtibrewal/task-brief-writer-agent) | Writes short briefs for coding sub-agents with a goal, read paths, write paths, a checkable finish line and save points, then lints them against a size cap. | Live, v0.5.2 | `/plugin install task-brief-writer-agent@bhaweshtibrewal` |
 | [Token Optimization Lead Agent](https://github.com/bhaweshtibrewal/token-optimization-lead-agent) | Owns the rules that let agents do the same work on far fewer tokens without dropping a review or test: checkpoint and hard-stop thresholds, a model routing table, brief and card rules and the team's own budget. | Live, v0.5.2 | `/plugin install token-optimization-lead-agent@bhaweshtibrewal` |
@@ -460,7 +461,7 @@ the marketplace add command and every skill repo's link back all point there; un
 
 ### What is The AI Crew?
 
-The AI Crew is a free, open-source crew of 116 AI agents, each one the lead for its own job. One of them, Frontier Mode, is the operating mode the others can run in. Each crew member is a small
+The AI Crew is a free, open-source crew of 117 AI agents, each one the lead for its own job. One of them, Frontier Mode, is the operating mode the others can run in. Each crew member is a small
 repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
 lists them all and works as one Claude Code marketplace.
 

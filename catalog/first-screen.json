@@ -73,6 +73,7 @@
   "localization-engineer-agent": {"give": "the text file of the app and the languages", "code": true, "result": "A cut-off reply is caught with the missing number, then a second pass fills the gap."},
   "market-research-analyst-agent": {"give": "the question and the decision it feeds", "result": "A tempting line about buyers switching tools, then who paid for it and why it is not used."},
   "marketing-measurement-engineer-agent": {"give": "the site and the places where you post", "result": "No order says where it came from, then a chat message arrives that ends with the flyer's code."},
+  "opinion-police-agent": {"give": "a plan, a draft or another AI's answer", "from": ["The draft says", ["Great question! I love this plan. All tests pass and it is ready to ship."]], "to": ["It answers instead", ["Verdict: No-Go until the tests are seen."]]},
   "open-source-program-manager-agent": {"give": "the folder or the list of tools to publish", "code": true, "result": "A folder to be made public shows a private term, a missing citation file and an unowned tool, then passes."},
   "operations-manager-agent": {"give": "a bank or card export of the last 13 months", "result": "What repeats, a price that rose, one vendor paid twice and two charges to check."},
   "outbound-automation-engineer-agent": {"give": "the exports of the tools you send mails from", "result": "Three people said no in one tool and are still open in another."},

@@ -44,8 +44,12 @@ def _section(text: str, head: str, body: str) -> str:
                   text, count=1, flags=re.M | re.S)
 
 
-def use_it_with(name: str, title: str, owner: str = "bhaweshtibrewal", market: str = "bhaweshtibrewal",
-                hub: str = "bhaweshtibrewal/ai-agents") -> str:
+_CATALOG = json.loads((pathlib.Path(__file__).resolve().parents[1] / "catalog/skills.json").read_text(encoding="utf-8"))
+HUB, MARKET = _CATALOG["hub"], _CATALOG["marketplace"]  # owner read from the catalogue, never typed here (names gate)
+
+
+def use_it_with(name: str, title: str, owner: str = HUB.split("/")[0], market: str = MARKET,
+                hub: str = HUB) -> str:
     folder = f"skills/{name}/"
     return "\n".join([
         f"{title} is one folder in the open Agent Skills format (`{folder}SKILL.md`), so {ANY} that loads that format "
@@ -124,7 +128,7 @@ LINES = [
      r"agents are under \[Use it with\]\(#use-it-with\)\.", f"It works in {ANY} that loads the open Agent Skills format. The routes are "
      "under [Use it with](#use-it-with)."),
     (r"It works as a Claude Code skill and plugin, and as plain instructions for other coding agents \(see `AGENTS\.md`\)\.",
-     f"It works as a skill in {ANY} that loads the Agent Skills format, and as plain instructions for any other agent (see `AGENTS.md`)."),
+     (f"It works as a skill in {ANY} that loads the Agent Skills format, and as plain instructions for any other agent (see `AGENTS.md`).")),
     (r"into any MCP client \(Claude Code, Claude Desktop, Cursor, Codex,\s+Gemini CLI and more\)", f"into {ANY} that speaks MCP"),
     (r"claude mcp add [\w.-]+ -- (npx -y [\w.-]+(?: --only [\w.-]+)?)", r"\1"),
     (r"Setup lines for other clients are in the", "Add the line as an MCP server in your assistant's settings. Setup lines for each kind of client are in the"),
@@ -181,7 +185,7 @@ REPO_LINES = {
                       ("agents that read `AGENTS.md` (Codex, Cursor and others).", "agents that read `AGENTS.md`."),
                       ("Claude Code users get the same method as a skill plus hooks.", "An agent that runs plugin hooks gets the same method as a skill plus hooks.")],
     "launch-video-agent": [("It works as a Claude Code skill and subagent, and as plain instructions for other coding agents",
-                            f"It works as a skill and subagent in {ANY} that loads them, and as plain instructions for any other agent"),
+                            (f"It works as a skill and subagent in {ANY} that loads them, and as plain instructions for any other agent")),
                            ("It runs inside a coding agent such as Claude Code and", "It runs inside any coding agent and"),
                            ("### 1. Claude Code plugin marketplace", "### 1. A plugin marketplace"),
                            ("### 4. Codex, Cursor and other agents", "### 4. Any other AI assistant or agent"),
@@ -227,7 +231,7 @@ REPO_LINES = {
 
 # SKILL.md bodies: only the crew-loading line is rewritten (dispatcher DECISION 2 Jan 2027 04:14 IST, within his 1 Jan 23:21
 # "pls dont name any ai tool" and 23:56 "YESSS"). Functional lines stay: the one format a single-tool agent reads, literal
-# program input and output, and format paths. Each changed SKILL.md needs its catalog/approved.txt line.
+# program input and output plus format paths. Each changed SKILL.md needs its catalog/approved.txt line.
 CREW_LOAD_OLD = "`claude mcp add crew -- npx -y {pkg}`"
 CREW_LOAD_NEW = "add `npx -y {pkg}` as an MCP server in the user's AI assistant"
 CREW_LOAD = re.compile(r"`claude mcp add crew -- npx -y ([\w.-]+)`")

@@ -1,6 +1,6 @@
 Work as Product Marketing Manager Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/product-marketing-manager-agent/tree/5f3e69e0d502076cdfe852bf45486c4d40aa90a6/skills/product-marketing-manager-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/product-marketing-manager-agent/tree/c60c24b2926c922dc6c403431cb613f17f02a17a/skills/product-marketing-manager-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/product-marketing-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Product Marketing Manager Agent

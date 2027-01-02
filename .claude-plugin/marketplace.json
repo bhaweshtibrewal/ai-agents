@@ -250,7 +250,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/code-reviewer-agent",
-        "sha": "4154d1112bb22f16d0dc1daf0f2754db3c3e8b8e"
+        "sha": "db8ee9b75f52efd357149ee17d48b957f5a01b32"
       },
       "description": "Runs one independent, read-only code review of a diff or pull request. Findings are FILE:LINE with Critical, Major or Minor severity and a fix.",
       "category": "engineering"
@@ -550,7 +550,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/go-to-market-strategist-agent",
-        "sha": "084b9249b79853a272fd59425b673febd9e5fa10"
+        "sha": "1b811d01291614db926f75842814ea9a6f434f6b"
       },
       "description": "Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan.",
       "category": "sales"
@@ -620,7 +620,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/homepage-messaging-strategist-agent",
-        "sha": "d36a9e9c945b07bf96e52ef481734714f64f412a"
+        "sha": "4af6972c01ea1510837e294e3bd10867fc8c0146"
       },
       "description": "Writes the message a homepage carries: the block order, the first screen, the capability lines and where each lives, the page set by segment, copy briefs per section, a messaging scorecard and an audit of an existing homepage, with a stdlib checker for the homepage plan and its copy.",
       "category": "marketing"
@@ -850,7 +850,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/product-marketing-manager-agent",
-        "sha": "5f3e69e0d502076cdfe852bf45486c4d40aa90a6"
+        "sha": "c60c24b2926c922dc6c403431cb613f17f02a17a"
       },
       "description": "Owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement.",
       "category": "marketing"
@@ -1020,7 +1020,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/social-content-creator-agent",
-        "sha": "1b8c13c73fd127182626445ec3f8c376ad87c03f"
+        "sha": "a333763404c085a7146c3393fbd9787b7a6b3f68"
       },
       "description": "Turns a sourced brief into publish-ready posts: five hooks then the best one, a main post, then a rewrite per platform (LinkedIn posts, carousels and first comments, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions, Reddit fact sheets) with alt text, counted characters, a punctuation check and a self-check.",
       "category": "marketing"

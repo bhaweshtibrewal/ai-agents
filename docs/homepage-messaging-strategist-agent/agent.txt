@@ -1,6 +1,6 @@
 Work as Homepage Messaging Strategist Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/tree/d36a9e9c945b07bf96e52ef481734714f64f412a/skills/homepage-messaging-strategist-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/tree/4af6972c01ea1510837e294e3bd10867fc8c0146/skills/homepage-messaging-strategist-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Homepage Messaging Strategist Agent

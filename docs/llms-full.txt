@@ -2604,7 +2604,7 @@ The builder fixed your findings. Check the fix round only.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Communications Manager Agent
 

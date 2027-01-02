@@ -16,6 +16,9 @@ XML and plist members read for names, paths, emails and phones (reported as file
 on the XML as written and with its tags taken out. Any other file that starts with a zip
 signature (.zip, .epub, .jar, whatever its extension) is opened the same way, and any other archive
 (gzip, so .tar.gz, 7z, rar, xz, bzip2 or zstd) is unreadable with its strings still scanned.
+Every zip, nested ones too, also gets the strings scan over its raw bytes (so the archive comment,
+member comments, extra fields and member names are read) and each member name gets the path and
+email checks. A file with a text type that holds a zip is unreadable and is still opened and read.
 A file with a known binary signature
 (image, font, media) is read only by a strings scan for names, paths and emails;
 a two- or three-byte signature (MZ, BM, ID3) counts only when the header behind it holds up.
@@ -282,9 +285,8 @@ OFFICE_EXT = {".docx", ".docm", ".dotx", ".pptx", ".pptm", ".potx", ".ppsx", ".x
 OFFICE_TEXT_MEMBERS = (".xml", ".rels", ".plist", ".txt")
 OFFICE_MAX_MEMBERS, OFFICE_MAX_MEMBER, OFFICE_MAX_TOTAL = 5000, 32 << 20, 256 << 20
 PLIST_MAX_NODES = 100_000
-ZIP_MAGIC = (b"PK\x03\x04", b"PK\x05\x06")
-# A top-level file that starts like a zip with members (or a spanned zip) is opened, whatever its extension.
-TOP_ZIP_MAGIC = (b"PK\x03\x04", b"PK\x07\x08")
+# A zip with members, an empty zip or a spanned zip: opened whatever its name says, at the top level or nested.
+ZIP_MAGIC = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
 # Archives the lint does not open: nested in an office file or a plist, or at the top level, one is unreadable.
 OTHER_ARCHIVES = (b"\x1f\x8b", b"7z\xbc\xaf\x27\x1c", b"Rar!\x1a\x07", b"\xfd7zXZ\x00", b"\x28\xb5\x2f\xfd")
 
@@ -864,16 +866,22 @@ def office_hits(shown_rel: str, data: bytes, budget: Budget, depth: int = 0) -> 
     handled like files: text gets the checks below, a nested office file is opened one level down
     (file!member!inner:line), a known binary gets the strings scan, and anything else is unreadable (a hit) with its
     strings still read."""
+    hits = strings_hits(shown_rel, data)  # the archive comment, member comments, extra fields and member names
     members = office_members(data, budget) if depth <= 1 else None
     if members is None:
-        return [f"{shown_rel}: unreadable: office file could not be opened safely"]
-    hits = []
+        return [f"{shown_rel}: unreadable: office file could not be opened safely"] + hits
     for name, kind, text, raw in members:
         member = display_path(name)
         where = f"{shown_rel}!{member}"
         if member != name:
             hits.append(f"{where}: names: [redacted]")
+        if has_path(name):  # the member is already named in where (redacted when it holds a name)
+            hits.append(f"{where}: path: member name")
+        if real_email(name):
+            hits.append(f"{where}: email: member name")
         if kind == "office":
+            if pathlib.PurePosixPath(name).suffix.lower() in TEXT_EXT:  # a text type holding a zip: fail closed
+                hits.append(f"{where}: unreadable: [redacted]")
             hits += office_hits(where, text, budget, depth + 1)
             continue
         if kind == "binary":
@@ -972,9 +980,14 @@ def main() -> int:
             kind, text = sniff(data, entry.suffix.lower(), budget)
         except OSError:
             data, kind, text = b"", "unreadable", None
-        if data[:4] in TOP_ZIP_MAGIC:  # a zip (.zip, .epub, a jar) is opened like a nested one, whatever its extension
-            kind, text = "office", data
-        elif other_archive(data):  # an archive the lint does not open (.tar.gz, .7z): a hit, its strings still read
+        if data.startswith(ZIP_MAGIC):  # a zip (.zip, .epub, a jar) is opened like a nested one, whatever its extension
+            if entry.suffix.lower() in TEXT_EXT:  # a text type holding a zip: fail closed, and still read what it holds
+                hits.append(f"{shown_rel}: unreadable: [redacted]")
+            else:
+                scanned += 1
+            hits += office_hits(shown_rel, data, budget)
+            continue
+        if other_archive(data):  # an archive the lint does not open (.tar.gz, .7z): a hit, its strings still read
             kind, text = "unreadable", data
         if kind == "binary":  # a known binary type: not counted as scanned, but its strings are read
             src, ok = binary_text_source(text or b"", budget)
@@ -987,9 +1000,6 @@ def main() -> int:
             hits += strings_hits(shown_rel, text or b"")
             continue
         scanned += 1
-        if kind == "office":
-            hits += office_hits(shown_rel, text, budget)
-            continue
         if data.startswith(b"bplist00"):  # its raw bytes too: a bytes value that is a known binary is read there
             hits += strings_hits(shown_rel, data)
         suffix = entry.suffix.lower()

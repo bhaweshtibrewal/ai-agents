@@ -756,6 +756,67 @@ def test_g02_a_top_level_tar_gz_is_unreadable_and_a_harmless_zip_passes():
         assert r.returncode == 1 and "bundle.tar.gz: unreadable: [redacted]" in r.stdout and leak_free(r), out(r)
 
 
+def test_g03_a_zip_archive_comment_is_read():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("readme.txt", "Nothing private here.\n")
+            z.comment = f" packed by {WORD} ".encode()
+        (root / "pack.zip").write_bytes(buf.getvalue())
+        r = timed_lint(root, tmp)
+        assert r.returncode == 1 and "pack.zip:" in r.stdout and ": names: [redacted]" in r.stdout, out(r)
+        assert leak_free(r), out(r)
+
+
+def test_g04_a_member_name_holding_an_email_is_a_hit_in_a_nested_zip_too():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        addr = "ana" + chr(64) + "company-a.com"
+        inner = zipbytes({f"to-{addr}.txt": "Nothing private here.\n"})
+        (root / "outer.zip").write_bytes(zipbytes({"inner.bin": inner}))
+        r = timed_lint(root, tmp)
+        assert r.returncode == 1 and f"outer.zip!inner.bin!to-{addr}.txt: email: member name" in r.stdout, out(r)
+
+
+def test_g05_a_text_extension_holding_a_zip_is_unreadable_and_still_read():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        (root / "notes.md").write_bytes(zipbytes({"a.txt": f"by {WORD}\n"}))
+        r = timed_lint(root, tmp)
+        so = r.stdout
+        assert r.returncode == 1 and "notes.md: unreadable: [redacted]" in so, out(r)
+        assert "notes.md!a.txt:1: names: [redacted]" in so and leak_free(r), out(r)
+
+
+def test_g06_a_spanned_zip_nested_in_a_zip_is_opened():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        inner = b"PK\x07\x08" + zipbytes({"a.txt": f"by {WORD}\n"})
+        (root / "outer.zip").write_bytes(zipbytes({"inner.bin": inner}))
+        r = timed_lint(root, tmp)
+        assert r.returncode == 1 and "outer.zip!inner.bin!a.txt:1: names: [redacted]" in r.stdout, out(r)
+        assert leak_free(r), out(r)
+
+
+def test_g07_an_empty_zip_is_opened_and_passes():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        root.mkdir()
+        (root / "empty.zip").write_bytes(zipbytes({}))
+        r = timed_lint(root, tmp)
+        assert r.returncode == 0 and "1 files scanned, 0 hits" in r.stderr, out(r)
+
+
 def test_wrapped_name_redacts_every_line_and_excerpt():
     with tempfile.TemporaryDirectory() as d:
         tmp = pathlib.Path(d)

@@ -1,6 +1,6 @@
 Work as Agent Fleet Dispatcher Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/tree/cc46b400a7250c925692ecff52af74bef74b9c01/skills/agent-fleet-dispatcher-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/tree/6ce63bc9a2a8533c9877a8a568fa2dcb4596ebf1/skills/agent-fleet-dispatcher-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.3"
+  version: "0.5.4"
 ---
 
 # Agent Fleet Dispatcher Agent

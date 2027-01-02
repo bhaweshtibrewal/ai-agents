@@ -12,7 +12,7 @@
       "description": "Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction.",
       "area": "operations",
       "status": "live",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "install_note": "adds ten hooks (on each prompt, after each tool call, before helper launches and shell commands, at each stop, before a compaction and after one) and a skill with standing work habits and saved context (.crew/) for helper agents. Read \"What this plugin changes\" in its README first. Each hook has an off switch.",
       "keywords": [
         "frontier mode for AI coding agents",
@@ -103,7 +103,7 @@
       "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.",
       "area": "marketing",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "keywords": [
         "AI reviewer for agency deliverables",
         "agency feedback fix list",
@@ -140,7 +140,7 @@
       "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches.",
       "area": "operations",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "type": "crew",
       "job_title": "Agent Fleet Dispatcher",
       "keywords": [

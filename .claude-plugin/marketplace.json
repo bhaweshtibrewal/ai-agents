@@ -10,7 +10,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/frontier-mode",
-        "sha": "dabb5630a009374a2a98c52d4140e19c6e3aaa71"
+        "sha": "56b0759363d6f20d82b99900b515b9e81d11a4a0"
       },
       "description": "Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction.",
       "category": "operations"
@@ -30,7 +30,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/agency-work-reviewer-agent",
-        "sha": "8bcd94ec361ef2f2c14ea32c6173a959c0c0db20"
+        "sha": "6bec9c7d9547ba66304fab353837a175bd826c49"
       },
       "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.",
       "category": "marketing"
@@ -40,7 +40,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/agent-fleet-dispatcher-agent",
-        "sha": "cc46b400a7250c925692ecff52af74bef74b9c01"
+        "sha": "6ce63bc9a2a8533c9877a8a568fa2dcb4596ebf1"
       },
       "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches.",
       "category": "operations"

@@ -248,3 +248,4 @@ homepage-messaging-strategist-agent 4af6972c01ea1510837e294e3bd10867fc8c0146
 social-content-creator-agent a333763404c085a7146c3393fbd9787b7a6b3f68
 product-marketing-manager-agent c60c24b2926c922dc6c403431cb613f17f02a17a
 code-reviewer-agent db8ee9b75f52efd357149ee17d48b957f5a01b32
+frontier-mode 56b0759363d6f20d82b99900b515b9e81d11a4a0

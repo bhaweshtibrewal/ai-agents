@@ -750,7 +750,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/opinion-police-agent",
-        "sha": "0e9a59c1b5bcdfcc5caa042ece6e3e1e5e0a6336"
+        "sha": "5ed5f1a7a802dae9276e3842421ae8cf741ffe67"
       },
       "description": "Gives an outside, no-flattery verdict on a plan, draft, decision or another AI's answer: names the likely lean of the AI and of the asker, says Go, Conditional or No-Go with the strongest countercase and keeps Verified, Inferred and Unknown apart. Small scripts catch flattery, unproven claims and a view that flips with no new fact.",
       "category": "operations"

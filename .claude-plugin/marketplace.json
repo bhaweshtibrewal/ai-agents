@@ -20,7 +20,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/account-executive-agent",
-        "sha": "78e36c6009cf39fde44aa902021d14525226425d"
+        "sha": "7daa8dc7b5e1cb60adb45c1bf4a88eb24042cff8"
       },
       "description": "Writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and keeps a sourced objection answer table.",
       "category": "sales"
@@ -30,7 +30,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/agency-work-reviewer-agent",
-        "sha": "bdfc02de65f75dd04eb7a79a56bca8a7daa5ccf4"
+        "sha": "8bcd94ec361ef2f2c14ea32c6173a959c0c0db20"
       },
       "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.",
       "category": "marketing"
@@ -40,7 +40,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/agent-fleet-dispatcher-agent",
-        "sha": "6a79c4988467293896a1b721cb74ed0d70d874db"
+        "sha": "cc46b400a7250c925692ecff52af74bef74b9c01"
       },
       "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches.",
       "category": "operations"
@@ -50,7 +50,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/agent-runtime-engineer-agent",
-        "sha": "fdda1efe2a0c794f1db38c49bb5bcbdfa2858dfb"
+        "sha": "08ed1e53e4738b3f0e2ef02986e436521313f0af"
       },
       "description": "Makes background jobs, queues, cron jobs, webhooks and always-on AI agent runs wake on the right event, run exactly once, post the right result and stay observable.",
       "category": "engineering"
@@ -60,7 +60,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ai-performance-coach-agent",
-        "sha": "d2985e0ccf2c5404e8b63404a60da9e096076a0f"
+        "sha": "4d1ca34aea893ed1e1ee4bbbfb1f180fd6dcff6a"
       },
       "description": "Makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after instruction edits that fix repeated mistakes at the source.",
       "category": "operations"
@@ -70,7 +70,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ai-search-strategist-agent",
-        "sha": "3716c658e95497d524073057c600ce548334b610"
+        "sha": "e13429030d4901d4adcba84b32b5a3764759418e"
       },
       "description": "Plans content that gets a brand quoted and linked by AI answer engines: a buyer question map, answer-first page briefs, first-party facts, page types with matching schema, a quality gate for pages at scale and fixes ranked by distance to being named.",
       "category": "marketing"
@@ -80,7 +80,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ai-visibility-analyst-agent",
-        "sha": "cfe90664f126f857f8a3ce6f77e3555645312475"
+        "sha": "0a7a4860e691f01fbf248907aae1944b81aab464"
       },
       "description": "Builds a fixed question set that tests whether AI answer engines name, cite and describe a brand correctly, then scores the saved answers into share of voice, citation rate and accuracy figures that compare month to month.",
       "category": "marketing"
@@ -90,7 +90,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/app-frontend-engineer-agent",
-        "sha": "4a9500d6efa434afb94d6d42cf4c1ff61bbeab78"
+        "sha": "1f209d6bc4a4bb58ffba641118ef935a051dfe83"
       },
       "description": "Builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time.",
       "category": "engineering"
@@ -100,7 +100,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/attack-surface-auditor-agent",
-        "sha": "458254e1f5487462a8aaffb3310a8aefa7657b40"
+        "sha": "06a5aebf442b9beaa490f27ee041fb3fd8573c83"
       },
       "description": "Runs a consented read-only audit of what anyone on the internet can read from your own sites, repos, preview links and shared files, with paced probes, control-page comparison, bot challenge detection and masked evidence.",
       "category": "security"
@@ -110,7 +110,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/backend-engineer-agent",
-        "sha": "dec0868f78639280a40e598dc753063604321444"
+        "sha": "f5a34d386f9b4cf612f276485695b95c0ef8cee0"
       },
       "description": "Checks auth and tenant access in every handler, writes rows safely, bounds reads with cursor pagination, handles races and idempotency, receives signed webhooks, sets rate limits and safe logs and proves each bug with a failing test.",
       "category": "engineering"
@@ -120,7 +120,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/backend-hardening-engineer-agent",
-        "sha": "5976d8fe3412b22ad327e96f8a0a73f5d79a45f8"
+        "sha": "7af676e487453997893b08aefddf1a3a8d65afe4"
       },
       "description": "Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads.",
       "category": "security"
@@ -140,7 +140,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/brand-entity-specialist-agent",
-        "sha": "8e7614217bf8b34a978ddde2792070fa2074c64d"
+        "sha": "ca279ac3ebf610885af65596ef886497dd9e8add"
       },
       "description": "Diagnoses why a brand does not come up first for its own name, then fixes the entity with one frozen fact sheet, matching profiles, a linked JSON-LD graph, corroborating listings and a realistic knowledge panel path.",
       "category": "marketing"
@@ -150,7 +150,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/brand-lead-agent",
-        "sha": "ab841d260d0d773610da90ab58e5c8821bf387a9"
+        "sha": "e334e6d05ed9eada272c3129fd593441f64c1d6d"
       },
       "description": "Keeps a brand consistent across site, product, social images, covers, slides and link previews.",
       "category": "design"
@@ -160,7 +160,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/build-machine-steward-agent",
-        "sha": "8050f3fb6c73f459ca322e8aee2d33729c084cea"
+        "sha": "28a2a87e2c20a49fba36029f65ca1d5d9003395b"
       },
       "description": "Owns a cleanup sweep that plans a dry run unless told to apply and moves project files to the trash, never deletes them, with safety checks before every removal.",
       "category": "operations"
@@ -170,7 +170,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-financial-officer-agent",
-        "sha": "6dc30fecad88e2ee3d60f47f0c45056801991060"
+        "sha": "b7f93bc2ac3a7e09f86e407b217e0e9649d470e2"
       },
       "description": "Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks).",
       "category": "finance"
@@ -180,7 +180,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-marketing-officer-agent",
-        "sha": "adcd1c50a87cf8d156fef7b13dfa4fbfb559584f"
+        "sha": "8c8c90176d9c7cf210be49441b9eafb95f294495"
       },
       "description": "Plans the quarter and the week, turns goals into one owner per task, scores channels and fixes a test budget with a stop line, frames spend decisions with options and a pick, reviews marketing work for truth, fit and voice before it ships, acts on the monthly AI-answer table and writes the weekly marketing review.",
       "category": "marketing"
@@ -200,7 +200,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-operating-officer-agent",
-        "sha": "9bfc694da6f2c0020b668c0325217fbd80694e77"
+        "sha": "c23ed33b0a2529c7718c34b1111922849d4969db"
       },
       "description": "Runs the weekly ops review, writes process changes into one owning file, settles conflicts between teams, checks monthly OKRs and leads blameless post-incident reviews.",
       "category": "operations"
@@ -210,7 +210,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-product-officer-agent",
-        "sha": "b6be5221700e6b13eb20cc66430ab4a8c23e41c1"
+        "sha": "cae369bf6a5636928d76b8d6c9b9fe667e848bd2"
       },
       "description": "Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief.",
       "category": "product"
@@ -220,7 +220,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-revenue-officer-agent",
-        "sha": "c12651103bfa6c3e3ef7b63aef1553319e13ddc7"
+        "sha": "d91d929f9d2785d038c017070f6ed2cdf2f8a38d"
       },
       "description": "Plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue review.",
       "category": "sales"
@@ -230,7 +230,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-technology-officer-agent",
-        "sha": "6da8a2de15323a4d128ededbd431681580057ebc"
+        "sha": "59df90c6ce82650655a1f85b9908416d445654b6"
       },
       "description": "Turns a business goal into an engineering plan of lanes with owners, order and gates, writes architecture decision records (ADR) with trade-offs, licence and cost of reversal, keeps a tech-debt and risk register, runs the release go or no-go, keeps the production switch register and ties every technical claim to evidence in the code.",
       "category": "engineering"
@@ -240,7 +240,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/cloud-cost-controller-agent",
-        "sha": "f1272a4b4995aeeebbc35db76cdac97122b19b3d"
+        "sha": "abd390ccf076e46a6c636a437c11eea918564c59"
       },
       "description": "Reads how much of each free-plan allowance you have used (CI minutes, deploys per day and any metered count you add) and warns before a limit blocks you. Also reviews a monthly cloud bill with a numeric why for each rise. Read only.",
       "category": "operations"
@@ -260,7 +260,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/communications-manager-agent",
-        "sha": "8a2e6e86edf90a567ac202aedc561c925bd11783"
+        "sha": "d87cba0d89f3938920dd44dac1ae4daa545aad22"
       },
       "description": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice.",
       "category": "marketing"
@@ -270,7 +270,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/community-manager-agent",
-        "sha": "5f303287b39002b97bee88ca5d2ffe39dc36a80e"
+        "sha": "a47390cf840b110782c7e416ea4c5f5888b5be73"
       },
       "description": "Runs the daily life of an online community (Slack, Discord or a forum): the join funnel, channel pins and topics, the weekly discussion question, ship notes, moderation by severity tier, routing questions to the right team, five weekly health numbers and a weekly digest.",
       "category": "marketing"
@@ -280,7 +280,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/compliance-manager-agent",
-        "sha": "62984753544f40d55d6cc8072ce43631e738078b"
+        "sha": "5535abd07ca89f3ed0bf69f7716adcad9cc93354"
       },
       "description": "Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review.",
       "category": "legal"
@@ -290,7 +290,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/content-consistency-manager-agent",
-        "sha": "9e8460e868872c8a443d4a40d3abe9d1a78815f9"
+        "sha": "aaa8991d50ebdbf8596721ddf8ae16da7038f2aa"
       },
       "description": "When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line.",
       "category": "marketing"
@@ -300,7 +300,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/content-writer-agent",
-        "sha": "d438e95602207f40249db0894ad86f62f1bd5df2"
+        "sha": "8ffc37ce31e8a5dabe3998de40779499d22f1597"
       },
       "description": "Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line.",
       "category": "marketing"
@@ -310,7 +310,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/context-engineer-agent",
-        "sha": "5407f9dc3602d6b8096afc56ffa129b1027bf66c"
+        "sha": "26b6ae65da10007b502e327bce22d2f798bb433e"
       },
       "description": "Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word.",
       "category": "operations"
@@ -320,7 +320,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/context-librarian-agent",
-        "sha": "843e51be893e09e5863d6ddd4a2278021ebfbabe"
+        "sha": "85808afaa5ef7891135b86af3813dbe079f3cea2"
       },
       "description": "Splits an always-loaded instruction file into a short loader plus topic parts word for word, then proves no line was lost or duplicated.",
       "category": "operations"
@@ -330,7 +330,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/contracts-manager-agent",
-        "sha": "8b32c2d1dc5990fb79feff216f6196e9204c8d61"
+        "sha": "e135623a1e0141e95d4fa478766c11cfca80848e"
       },
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "category": "legal"
@@ -340,7 +340,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/copy-editor-agent",
-        "sha": "6a3e6c48459a8f772bc328ef43f18193acc43060"
+        "sha": "233837a093e2900aab8e96875d727dd0700ac214"
       },
       "description": "Finds stock AI phrasing in drafts and unposted posts, suggests plain rewrites and applies only the fixes you approve, never touching anything already published.",
       "category": "marketing"
@@ -350,7 +350,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/core-product-manager-agent",
-        "sha": "31be81120ca0c39d8d1551b6c7d078fc8b9e539b"
+        "sha": "d879a745e39525f24144414a3091ea4e1b95d6a9"
       },
       "description": "Writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's invariants, accepts builds only on production evidence, triages defects and user feedback and plans rollouts behind feature flags.",
       "category": "product"
@@ -360,7 +360,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/customer-story-writer-agent",
-        "sha": "1c08f1d4e7b0401476b9cc095249981e17340d58"
+        "sha": "9ab75bda3ecca85245b52c8efe062b7341cbb863"
       },
       "description": "Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer's written yes to the exact version.",
       "category": "marketing"
@@ -370,7 +370,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/customer-success-lead-agent",
-        "sha": "83a91b04652e4efeefcfd66bfddf768e64bc7442"
+        "sha": "96937bb7152ade8f2beb1ce73c68cadc3d2b2a8f"
       },
       "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest.",
       "category": "customer-success"
@@ -380,7 +380,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/customer-success-manager-agent",
-        "sha": "e12a801982f0773342df978272a01d453a0b4a05"
+        "sha": "a8f782e8fb0ff83c9a899e0823a349e9c496b16f"
       },
       "description": "Covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you set, a one-page QBR built only from customer-shared figures, event-triggered offers, win-back for quiet one-time buyers, a reply ladder that grades urgency, expansion and clean stops.",
       "category": "customer-success"
@@ -390,7 +390,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/customer-support-agent",
-        "sha": "0e1061a2ce0fca51fedb036dff17d70f9416d23d"
+        "sha": "ac1cc4b348c85a233370cf4728dda603879816d0"
       },
       "description": "Triages a batch of support requests: logs each with its kind and deadline, escalates urgent cases first, drafts sourced answers, writes bug reports and prepares deletion or data requests for a person to run.",
       "category": "customer-success"
@@ -400,7 +400,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/data-analyst-agent",
-        "sha": "050a60869e6e21d3e9cd5b05ec251d77d8792552"
+        "sha": "9db0b8ae0e093b1bbb38b9eeee3efa41393f68f0"
       },
       "description": "Writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI report with a leader summary.",
       "category": "product"
@@ -410,7 +410,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/database-cost-strategist-agent",
-        "sha": "e9ca828c5e4269a4299407892602e964db9a3d1a"
+        "sha": "004035dec95962eb018a1eed27e25050273b5002"
       },
       "description": "Picks where each app keeps its data so it stays inside free plans: sorts providers by how they bill, checks headroom against your own limits, lists the guards that stop surprise bills and plans the step past free with 2x and 10x costs.",
       "category": "engineering"
@@ -420,7 +420,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/database-engineer-agent",
-        "sha": "05ae916cf6345ef78237fe700fa2c2c5a2f24ad4"
+        "sha": "0e40c1079395189a079992e3dcbbd51b3b14b7d4"
       },
       "description": "Writes forward-only migrations, row level security (RLS) policies, grants and indexes for multi-tenant data, plans zero-downtime changes, proves each change in a throwaway Postgres with a standard-library proof runner, writes rollback SQL with a schema diff and hands a human a read-only-first apply sheet.",
       "category": "engineering"
@@ -430,7 +430,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/demand-generation-manager-agent",
-        "sha": "6944ac50dc7a9e80c93b5ff8bbc1242fe02506bf"
+        "sha": "9a9f8bfbdc54baf9c4f0dc615463d369b59349ce"
       },
       "description": "Runs lead programmes for cold, in-funnel and existing-customer audiences.",
       "category": "marketing"
@@ -440,7 +440,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/design-lead-agent",
-        "sha": "caacb2d9bc688246885e9c0a4eff862cb6364ac4"
+        "sha": "cdb6f15f308bb428733601cff6a930de2599e6e0"
       },
       "description": "Owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships.",
       "category": "design"
@@ -450,7 +450,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/design-qa-reviewer-agent",
-        "sha": "201a99e3529622e3288fc52701194813a1406345"
+        "sha": "4a4e6fa33afacb40501889d3babfef539cd44cf4"
       },
       "description": "Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs.",
       "category": "design"
@@ -460,7 +460,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/developer-relations-lead-agent",
-        "sha": "07a2a49c6ffcd0a5351509b3bd178aae227a0ba2"
+        "sha": "3b19a3b807b38cd00ac2a32fb109249f2172d5cf"
       },
       "description": "Owns the developer journey for a product with an API, SDK, CLI or integrations: which tools get a guide first, connection tests that back every proven label, weekly runs of the quickstarts, the technical truth of every command in the docs, listing accuracy, developer questions turned into docs fixes and fact sheets for developer communities.",
       "category": "marketing"
@@ -470,7 +470,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/embeddable-tool-engineer-agent",
-        "sha": "3a1e1fe5ab6a3e33d683a89e6aa6f66578c85254"
+        "sha": "c4ef82fc0f72a13135257aa3a252d538817dd6d0"
       },
       "description": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads.",
       "category": "engineering"
@@ -490,7 +490,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/event-marketing-manager-agent",
-        "sha": "11bf68fa138aff20de8074a7df152f403865e456"
+        "sha": "663a366abffc5968012f99b2daa975ccb9df1855"
       },
       "description": "Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city.",
       "category": "marketing"
@@ -500,7 +500,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/executive-assistant-agent",
-        "sha": "0a7fd68b764cd385200d2c3b7a31319fc13dad79"
+        "sha": "b95815bad44cb991e124df5c2e672dd4ddf3597c"
       },
       "description": "Keeps one short decision list of what only the leader can do and walks it one item at a time, triages forwarded email, drafts replies, writes meeting recaps from the transcript and notes, keeps a waiting-on list, proposes meeting times in both time zones, reviews next week's calendar and writes one-page call briefs.",
       "category": "operations"
@@ -520,7 +520,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/finance-manager-agent",
-        "sha": "dcd34e7af708bb0d321e9ec1bffe7ededf6a1270"
+        "sha": "564e89300977fd044f7f3d66c7dca17be56096b0"
       },
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "category": "finance"
@@ -530,7 +530,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/frontend-lead-agent",
-        "sha": "9cfa53e042a3e53fd69e48f5a0c3593608482d57"
+        "sha": "de60138d06202e4cb474ce44d42dae1c549d2480"
       },
       "description": "Plans frontend work into small task cards linted the same way across the crew, reviews frontend branches against a written checklist with a performance budget and runs side-by-side parity reviews when a design is ported to code.",
       "category": "engineering"
@@ -550,7 +550,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/go-to-market-strategist-agent",
-        "sha": "41f592c926bcf22cbaf234d9aaa1cad19185b373"
+        "sha": "084b9249b79853a272fd59425b673febd9e5fa10"
       },
       "description": "Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan.",
       "category": "sales"
@@ -560,7 +560,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/growth-product-manager-agent",
-        "sha": "3e02d204cd3372ae592d21c36661d22c42a4106a"
+        "sha": "5b055537039c01ab879e474f65ae9b094100c05c"
       },
       "description": "Owns the first hour and the loops that bring new users: sign-up, onboarding, activation, invites, referral, lifecycle email and the free tier as users feel it.",
       "category": "product"
@@ -570,7 +570,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/head-of-content-agent",
-        "sha": "c1356fba0f8124fe6c8c390f1df58acdc4258e5a"
+        "sha": "4b67e3fda10d7b803fa74772ec0baad048b66efb"
       },
       "description": "Runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live.",
       "category": "marketing"
@@ -580,7 +580,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/head-of-legal-agent",
-        "sha": "55a25722210b9cfadca5350c052a03a02055473d"
+        "sha": "4eca7fa7eeeaa1357ea4324be94b041760b3a61b"
       },
       "description": "Answers legal questions by quoting the governing text, then gives options, one recommendation and the risk in one line.",
       "category": "legal"
@@ -590,7 +590,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/head-of-people-agent",
-        "sha": "cdaf591cbaf6d46799cd49b2abda389979502946"
+        "sha": "1c4dd43742e9e00e3393f52fa860adea120a0f79"
       },
       "description": "Holds every AI agent role to one charter standard with measurable KPIs, runs a weekly ownership check for gaps and overlaps and drafts the first human hiring material.",
       "category": "people"
@@ -600,7 +600,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/head-of-sales-agent",
-        "sha": "b45b08ad3e8c4aa668e7590ee26bcc406b0608a8"
+        "sha": "154874fe876d89b8a11aea95f3fea3679e7bcba8"
       },
       "description": "Designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review.",
       "category": "sales"
@@ -610,7 +610,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/head-of-seo-agent",
-        "sha": "32e6a825728b4462920fe0bb9b10d8e9895c2296"
+        "sha": "67a0ab454a62368ea1f1a0fb0dfb321c1af0c981"
       },
       "description": "Plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards, an earned-mentions ladder and a repeatable monthly AI-answer check.",
       "category": "marketing"
@@ -620,7 +620,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/homepage-messaging-strategist-agent",
-        "sha": "827f9672e34b5151ee6ab06b8ac5584c8d93007a"
+        "sha": "d36a9e9c945b07bf96e52ef481734714f64f412a"
       },
       "description": "Writes the message a homepage carries: the block order, the first screen, the capability lines and where each lives, the page set by segment, copy briefs per section, a messaging scorecard and an audit of an existing homepage, with a stdlib checker for the homepage plan and its copy.",
       "category": "marketing"
@@ -630,7 +630,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/integrations-engineer-agent",
-        "sha": "aa8568b3ff1f39ccadf97df4d68ea2c62f99285c"
+        "sha": "b4f39a34b4bd3b50e8192fb73b5478efa069f438"
       },
       "description": "Builds MCP tools and their output, OAuth sign-in for MCP clients, plugin packages, setup guides and scripted proof runs for how outside tools and AI clients connect to a product.",
       "category": "engineering"
@@ -640,7 +640,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/integrations-lead-agent",
-        "sha": "62084df95de4e3bfd39b52960e15548e60e03453"
+        "sha": "c64cfd1da37ef22bc4d4dcc2e29f09551a47fd1a"
       },
       "description": "Maps every way AI clients connect (MCP, OAuth, webhooks, plugins, REST), plans task briefs, reviews integration diffs, runs tool versioning and deprecation, keeps any published tool list in sync and labels every connection claim as proven, documented or untested.",
       "category": "engineering"
@@ -650,7 +650,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/investor-relations-agent",
-        "sha": "13237f65d8f13634b837464152e796c98db7e794"
+        "sha": "9546761bfceb07172109b67c2e56441dd588ef48"
       },
       "description": "Keeps an early-stage company ready for investors: a readiness checklist, a metrics pack from real data, a sourced narrative, the monthly update, a data room index, a public-source investor research tracker, honest answers to hard questions and round terms in plain words.",
       "category": "finance"
@@ -660,7 +660,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/knowledge-base-engineer-agent",
-        "sha": "a7de6553ce72328da16b721a48da0680dc21ca35"
+        "sha": "3377d11859c8426fbd86181c417f3cf975c16e83"
       },
       "description": "Builds and serves a team's knowledge base for AI tools: one note per lesson with topic indexes, exact copies of pasted sources and retrieval that agents can use.",
       "category": "engineering"
@@ -670,7 +670,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/launch-planner-agent",
-        "sha": "2bd420060d8617bbe7f29383076f4892192ff1a8"
+        "sha": "d09f9cd5adaf6ac9f12b9c2cd1e9632ae50c6085"
       },
       "description": "Plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links.",
       "category": "marketing"
@@ -690,7 +690,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/lifecycle-messaging-manager-agent",
-        "sha": "16ff2be36a2057672bdf5e2f5589405e3d6c377b"
+        "sha": "87c0d9f8778e65ef90b67160d5e85ac73983eab1"
       },
       "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back.",
       "category": "marketing"
@@ -700,7 +700,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/localization-engineer-agent",
-        "sha": "bfc9e092338b3c52163c162c682f3496b3da4501"
+        "sha": "538b021b2af13acc05df601701c1a2845c42fbdd"
       },
       "description": "Translates a site or app's strings with a language model and proves every answer landed on the right key.",
       "category": "engineering"
@@ -710,7 +710,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/market-research-analyst-agent",
-        "sha": "f70b330f47fec096bc9a0141fb4ef6d1c22aca14"
+        "sha": "b9a1355e9ca89f9fb1de4f6716c23c51c7f1d316"
       },
       "description": "Answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output and keeps a dated competitor register.",
       "category": "product"
@@ -720,7 +720,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/marketing-measurement-engineer-agent",
-        "sha": "28c2de1da4c23ec3f1a16925127a6ea95b5d4593"
+        "sha": "286819c37d39998d37156d4bc2f9c82edc2ecfcc"
       },
       "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset.",
       "category": "marketing"
@@ -730,7 +730,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/open-source-program-manager-agent",
-        "sha": "40779632c5758b50a0b677dd2fdded8f8dbe3655"
+        "sha": "e82c8025d87a6c77d2f563e4cbe7598f2f4acf28"
       },
       "description": "Takes internal skills, tools and code to public repos safely: proves what is yours versus third-party, flags non-commercial and no-licence material, rewrites fresh instead of sanitizing, runs a leak grep, a secret scan and one independent review, then ships each repo with licence, notice, citation, llms.txt, topics and catalogue entry.",
       "category": "engineering"
@@ -740,7 +740,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/operations-manager-agent",
-        "sha": "8d79a12bdd914264fdb09d58d449c0ad7b020437"
+        "sha": "92e48e3f14df642662d5aa25e17f407cd602f583"
       },
       "description": "Confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs vendor intake before any sign-up.",
       "category": "operations"
@@ -760,7 +760,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/outbound-automation-engineer-agent",
-        "sha": "41b97028be2104334f2ad4688e25e57d52e723bd"
+        "sha": "23f946b5d13a901bc29503fcf027900330182dcc"
       },
       "description": "Designs and runs a safe cold outbound engine: test mode by default, per-sender and per-domain caps, local send windows, a suppression list and a stop on any reply. It never sends by itself.",
       "category": "sales"
@@ -770,7 +770,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/paid-media-manager-agent",
-        "sha": "e1db8eecb129596c069cebaf52e43c4d173f49bd"
+        "sha": "f82985652cc1c56fc7b91a083ae98ba07e232b6c"
       },
       "description": "Plans and audits search, display and social ad accounts, builds the creative test grid, judges creatives on qualified leads joined to sales outcome, triages disapproved ads and hands ready-to-upload files to the people who run the account.",
       "category": "marketing"
@@ -780,7 +780,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/partnerships-manager-agent",
-        "sha": "82120c5ee17ec9c27a9caf58b7fee32337d69a77"
+        "sha": "9e71767c0e68b752499c54cd359fdf61c9a5df04"
       },
       "description": "Keeps marketplace, directory and registry listings true today with rule checks and timestamped proof. Runs partner programmes scored for fit with one-page briefs and a joint launch checklist.",
       "category": "sales"
@@ -790,7 +790,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/platform-engineering-lead-agent",
-        "sha": "5ac9492d4d86cb5346db6304b495f44543e8234d"
+        "sha": "ae8fc4444790c5fffbc0eb2ca445cdfd0dd01b2c"
       },
       "description": "Breaks a plan line into small task briefs for the backend, database and job engineers, reviews their diffs against a strict checklist, gates every schema change behind a proof and a rollback and keeps platform performance measured.",
       "category": "engineering"
@@ -800,7 +800,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/positioning-strategist-agent",
-        "sha": "eba3c197efef1a126f662111cfd6a8686cb6182d"
+        "sha": "e8a83e275f66109732f9febb1943b2a08a9d9403"
       },
       "description": "Decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters, a graded proof ledger, one promise in the buyer's own unit, a Proof Card, a Reader Path and a pass or fail scorecard.",
       "category": "marketing"
@@ -820,7 +820,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/pricing-analyst-agent",
-        "sha": "3f0ee23b6cb39f5c1b6f2ce755b6a7f51a6e5ed3"
+        "sha": "c941938143eb8f740e5e450991d78663324eff39"
       },
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "category": "sales"
@@ -830,7 +830,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/product-analyst-agent",
-        "sha": "eef5be9f55819bc2a4a2af4840ea079cab9f7532"
+        "sha": "78b38db55d262f608bc741248b0d7c0a9e884d06"
       },
       "description": "Writes metric definitions before anyone counts, keeps an event tracking plan checked against the code and the privacy policy, writes measurement plans for features and feature-flag rollouts, writes cohort retention and ordered funnel queries, specs dashboards and reads results honestly, with counts for small groups and no invented numbers.",
       "category": "product"
@@ -850,7 +850,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/product-marketing-manager-agent",
-        "sha": "be756e0a3e719f466c42e610ff50ef950eaf1fb3"
+        "sha": "5f3e69e0d502076cdfe852bf45486c4d40aa90a6"
       },
       "description": "Owns the whole product story end to end: positioning, the Reader Path, the messaging framework, the homepage and every web page, launches and sales enablement.",
       "category": "marketing"
@@ -860,7 +860,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/qa-engineer-agent",
-        "sha": "1ce147f68b5d377740b2ff1404d5ff3f522bdba1"
+        "sha": "62597d07a28f9ce06a61bbbe59c6110a51808ba0"
       },
       "description": "Runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as it was found.",
       "category": "engineering"
@@ -870,7 +870,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/qa-lead-agent",
-        "sha": "d459efa74702436385bf35fa0ea668e7c7ea86ea"
+        "sha": "d9393503ff0b37330b166d1824f24d2ba8f1ce3a"
       },
       "description": "Turns each feature's acceptance criteria into a proof plan, sizes proof by risk (money, sign-in, data loss, public pages), judges evidence clause by clause as VERIFIED, PARTIAL or FAILED, ranks bugs as Blocker, Major or Minor, designs release gates you can trust (prove each gate red once, check the deployed product) and keeps a flaky-test register.",
       "category": "engineering"
@@ -880,7 +880,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/research-coordinator-agent",
-        "sha": "fa29ee6e43f2913a90d0ebaf192fc5438bcf8eae"
+        "sha": "78837eac1e1141ebeb86a5b7c577c84a8d5a0fc6"
       },
       "description": "Splits a research question into narrow reader briefs run in parallel, caps each answer, checks every cited link and builds a claim ledger so only verified findings are merged.",
       "category": "product"
@@ -890,7 +890,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/revenue-operations-analyst-agent",
-        "sha": "eb47106298cf09f46d5790c3cd7ce1dceee73018"
+        "sha": "09c7fb7962926f0b9918e5af5c560bf6b728bad3"
       },
       "description": "Keeps every inbound lead routed once, owned by one person, stamped with its audience and stage at entry and traceable to its source.",
       "category": "sales"
@@ -900,7 +900,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/sales-development-representative-agent",
-        "sha": "9b89297bda98e446b3b1e8a0266dccd04e58235a"
+        "sha": "9e247c24e77fa1805c0db7e788f70c1d7888693f"
       },
       "description": "Researches target companies from public sources within a fixed budget, scores them against your ideal customer, turns warm signals into account rows and drafts short first messages and follow-ups for a person to send.",
       "category": "sales"
@@ -910,7 +910,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/sales-enablement-manager-agent",
-        "sha": "3d9df649001860c5ac7278ba093169d2738ee210"
+        "sha": "097a1d271103cd95aac10e4c2c45c6fb3095807a"
       },
       "description": "Turns what sales reps actually face into talk tracks, reply templates, leave-behinds and a meeting window kit for account meetings.",
       "category": "sales"
@@ -920,7 +920,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/sales-engineer-agent",
-        "sha": "8a531a76b874e0102b6228055445d5e48d5c0060"
+        "sha": "4ee62a630a0f024604a454736792733b98639131"
       },
       "description": "Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires.",
       "category": "sales"
@@ -930,7 +930,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/secrets-security-engineer-agent",
-        "sha": "520aa4516185e6b31bd5c3f60db4a8f650ea587f"
+        "sha": "6a0c18a449fe8ca78aa149c6a1333a1c06d514a6"
       },
       "description": "Keeps secret values and raw personal data out of chats, logs, files and commits.",
       "category": "security"
@@ -940,7 +940,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/security-architect-agent",
-        "sha": "249a0c7ed61b46c712cad96bb4c00287f2edff33"
+        "sha": "17780d6031d5997ea32bd0acbf2a8f7218b2d62d"
       },
       "description": "Threat-models a web app design (data flow, trust boundaries, STRIDE, abuse cases, testable requirements) and reviews a design or diff against a ten-point secure-by-design checklist and a five-layer defence model, then reports holes with severity and the fix.",
       "category": "security"
@@ -950,7 +950,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/security-engineer-agent",
-        "sha": "93fe283a55e3a39ca71c17c16a7d009034888f8f"
+        "sha": "d3410bb7b13142a2e03c9326349c0426add7f104"
       },
       "description": "Reads a diff line by line for who can reach what, writes probe tests that fail before a fix and pass after, checks database grants and row security on a throwaway Postgres, works dependency alerts with scoped upgrades, runs read-only exposure and header checks and scans for secret-shaped strings with masked output.",
       "category": "security"
@@ -960,7 +960,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/security-lead-agent",
-        "sha": "68ca4b1043d4b4600afd8b5f8790d8ad38b35c50"
+        "sha": "8f8cf678b46e5ce0c95bead4136e96661d428a5d"
       },
       "description": "Plans and judges security reviews of code changes that touch auth, access control, database grants, webhooks, uploads, payments, headers or dependencies. It returns a severity-rated verdict with a clear safe-to-merge line.",
       "category": "security"
@@ -970,7 +970,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/supply-chain-security-analyst-agent",
-        "sha": "c6e7de35df7a90644afc48527dc41b73e24b8470"
+        "sha": "5d7f63c90d1e8b810c31580cc9fbb1a303b0f9e4"
       },
       "description": "Checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files and the published advisories, verifies signatures, looks inside without running anything and gives one verdict with what was not checked.",
       "category": "security"
@@ -980,7 +980,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/seo-implementation-engineer-agent",
-        "sha": "8122f2b60a65009ac8a3dbe66235033a3bc11a76"
+        "sha": "1e28a224b87b1151b8c79750c7e59c87b955f12e"
       },
       "description": "Makes a website readable by search engines and AI answer engines, then proves it.",
       "category": "marketing"
@@ -990,7 +990,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/seo-specialist-agent",
-        "sha": "fa803f46a91e597e8543b5fe00e3151887897ddd"
+        "sha": "44d0c21a530f34a354dbf678071d920ecac816c8"
       },
       "description": "Runs the repeatable checks behind search and AI visibility: a weekly technical check (robots.txt, sitemap, llms.txt, canonicals, metadata, structured data, internal links), a monthly AI-answer run on the crew's shared schema, Search Console and Bing reads, per-publish checks and small metadata fixes, with standard-library scripts.",
       "category": "marketing"
@@ -1000,7 +1000,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/site-reliability-engineer-agent",
-        "sha": "53734e63256891b98e4049641b8fbf67e5547f6b"
+        "sha": "0f84e2c2bb361fbecf0ae285a57796a6742a36de"
       },
       "description": "Runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs with error budgets and burn-rate alerts, drafts change cards with every command dry-run first, keeps runbooks current and runs restore rehearsals.",
       "category": "engineering"
@@ -1010,7 +1010,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/site-reliability-lead-agent",
-        "sha": "745e311a03d83eb7be83ed39c431a7a82a25c12a"
+        "sha": "100f5087ffe54949fd169b029a6ce54d0946382f"
       },
       "description": "Keeps production up and recoverable: plans the daily health check and the deploy watch, writes production changes as change cards with before, proof and rollback, runs backups and restore tests, leads incident response on fixed clocks with a timed record, sequences launch days and region moves and watches free-tier capacity.",
       "category": "engineering"
@@ -1020,7 +1020,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/social-content-creator-agent",
-        "sha": "b0edddea37f112bc7d3651a259a69f3e018b0a2d"
+        "sha": "1b8c13c73fd127182626445ec3f8c376ad87c03f"
       },
       "description": "Turns a sourced brief into publish-ready posts: five hooks then the best one, a main post, then a rewrite per platform (LinkedIn posts, carousels and first comments, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions, Reddit fact sheets) with alt text, counted characters, a punctuation check and a self-check.",
       "category": "marketing"
@@ -1030,7 +1030,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/social-media-manager-agent",
-        "sha": "b1b872e4ab7eee76d6ae3c4a4931759aa139a7c1"
+        "sha": "d3cc5aab66e9440a7c56121ab0080fefe9418ace"
       },
       "description": "Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads.",
       "category": "marketing"
@@ -1040,7 +1040,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/spreadsheet-automation-engineer-agent",
-        "sha": "3fdfe7a636b315603b9871732e1a34ec0dc4dd1a"
+        "sha": "d23fd03639ff2d195277ac880251672699fba886"
       },
       "description": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet.",
       "category": "operations"
@@ -1050,7 +1050,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/talent-operations-agent",
-        "sha": "a35f1e3c1604a87c2691ff9390493c16f4c74075"
+        "sha": "05ab7464c44813c5b1521ee29a344077854c023f"
       },
       "description": "Writes and edits agent role files and playbooks from an agreed brief, keeps the roster in step, validates every change with a dry run and prints a Mermaid org chart from the roster.",
       "category": "people"
@@ -1060,7 +1060,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/task-brief-writer-agent",
-        "sha": "966a364f895845f655f4e1d7d84fc3402eee16b9"
+        "sha": "990e8213c818885713189ca35af4ce4dd8cc329f"
       },
       "description": "Writes short briefs for coding sub-agents with a goal, read paths, write paths, a checkable finish line and save points, then lints them against a size cap.",
       "category": "operations"
@@ -1070,7 +1070,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/technical-writer-agent",
-        "sha": "1e174c35423322ea4ec923e30fa71567ff841841"
+        "sha": "e8b78e52994293d9e64d3f2454f802f6499d0564"
       },
       "description": "Writes and maintains product docs from the code and tests: concepts, quickstarts, how-to pages, API references, integration guides and release notes with migration steps.",
       "category": "engineering"
@@ -1080,7 +1080,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/token-optimization-lead-agent",
-        "sha": "b8e24bc6b7a102627dc9fc65f7d23b5951345bd6"
+        "sha": "e56d66fa4c97ba5626e0e764308143985a8f3a28"
       },
       "description": "Owns the rules that let agents do the same work on far fewer tokens without dropping a review or test: checkpoint and hard-stop thresholds, a model routing table, brief and card rules and the team's own budget.",
       "category": "operations"
@@ -1100,7 +1100,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/training-onboarding-designer-agent",
-        "sha": "fc43fdaaf345d4d772fd683aef20559e9484aef4"
+        "sha": "b926a5ad1d63a8755ea6de7eb30cebfe21ec01c8"
       },
       "description": "Builds onboarding and training for new joiners, interns and partner staff: a day-one guide, a 30-60-90 plan with clear delegation lines, a give-and-withhold list for context packs and partner training run on a countdown from the session day.",
       "category": "people"
@@ -1110,7 +1110,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ui-engineer-agent",
-        "sha": "24b6cc39344625f184298040e688c6fa1702e519"
+        "sha": "0cecaa05507705818081e950faab78dd1b036ace"
       },
       "description": "Owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens.",
       "category": "engineering"
@@ -1130,7 +1130,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ux-writer-agent",
-        "sha": "e21bdfae46d2d742c13433348881257d3c6ce87a"
+        "sha": "9c2f0b694e9675f3931f461f6e539b73e7dd9084"
       },
       "description": "Writes every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, product emails and the API and tool error messages people or AI agents read.",
       "category": "design"
@@ -1140,7 +1140,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/vp-go-to-market-agent",
-        "sha": "20510a6d1793e8f40483213fe88296b757682b8a"
+        "sha": "bd8d010b7c069bedaa09c57f10c5dad6fa639a4b"
       },
       "description": "Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list.",
       "category": "sales"
@@ -1150,7 +1150,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/website-frontend-engineer-agent",
-        "sha": "7e9b395a1d4e9a57f8f44bde442de7aa27bb4b81"
+        "sha": "975b86d9ffa6d645948d1a8d250bb57ce907c46f"
       },
       "description": "Builds and audits marketing site pages: sections from a component kit, light and dark tones, accessible motion and charts, share images, search metadata and a whole-site finish audit for contrast, overflow and console errors.",
       "category": "engineering"
@@ -1160,7 +1160,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/website-migration-specialist-agent",
-        "sha": "f9af5f547f8f3cd6fc84ac51c0f8f9af5c5b2b85"
+        "sha": "653a0bbd714002691c04f5617ef6c44137f151db"
       },
       "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings.",
       "category": "engineering"
@@ -1170,7 +1170,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/website-strategist-agent",
-        "sha": "fdb27428a137a1093df29f466fbdd5920e0c1ece"
+        "sha": "144ffaf840f2695e4dc3dd5fe290e16ccd3fbbbb"
       },
       "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped.",
       "category": "marketing"

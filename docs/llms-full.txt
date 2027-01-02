@@ -227,7 +227,7 @@ Build a buyer-evidence list from this anonymised CRM pull: counts by organisatio
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Agency Work Reviewer Agent
 
@@ -328,7 +328,7 @@ and give me one document I can forward to the agency plus a record for us.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Agent Fleet Dispatcher Agent
 
@@ -421,7 +421,7 @@ Write the brief for one builder to add CSV export with the brief template. Tell 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Agent Runtime Engineer Agent
 
@@ -523,7 +523,7 @@ The agent writes small scripts to analyse uploads. Design a sandbox for them wit
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## AI Performance Coach Agent
 
@@ -748,7 +748,7 @@ Write the page brief for our pricing page and the prompts to re-ask next month.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## AI Visibility Analyst Agent
 
@@ -849,7 +849,7 @@ Plan this month's AI answer check from last month's run folder, with three repea
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## App Frontend Engineer Agent
 
@@ -1032,7 +1032,7 @@ Re-run last quarter's exposure audit after the fixes and show what changed.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Backend Engineer Agent
 
@@ -1146,7 +1146,7 @@ We want to call a free image model endpoint from our app. Measure its limit, pla
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Backend Hardening Engineer Agent
 
@@ -1241,7 +1241,7 @@ Give me a proof that two concurrent seat claims cannot both succeed, then tell m
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Brand Designer Agent
 
@@ -1444,7 +1444,7 @@ Plan the next five independent places our exact name should appear, with draft t
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Brand Lead Agent
 
@@ -1645,7 +1645,7 @@ Back up our skills and plugins into bare git repositories and write the restore 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Chief Financial Officer Agent
 
@@ -1758,7 +1758,7 @@ Work out our burn rate, runway and gross margin per plan. Add base, slow and fas
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Chief Marketing Officer Agent
 
@@ -1873,7 +1873,7 @@ Should we test a newsletter sponsorship or paid search first? Score both and set
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Chief of Staff Agent
 
@@ -2085,7 +2085,7 @@ Draft next quarter's OKRs for the support team with targets and data sources.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Chief Product Officer Agent
 
@@ -2186,7 +2186,7 @@ A customer wants built-in payroll. Check it against our gates and write the no w
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Chief Revenue Officer Agent
 
@@ -2298,7 +2298,7 @@ Run the pipeline review and the sales forecast for this week from crm.xlsx. Expl
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Chief Technology Officer Agent
 
@@ -2491,7 +2491,7 @@ Our cloud bill jumped this month. Here are the two exports. Tell me what rose an
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Code Reviewer Agent
 
@@ -2716,7 +2716,7 @@ Set up a weekly thought-leadership programme for our founder: pillars, a pick sh
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Community Manager Agent
 
@@ -2829,7 +2829,7 @@ A member posted someone's home address. What tier is this and what do we do now?
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Compliance Manager Agent
 
@@ -3018,7 +3018,7 @@ We have a new one-line company description. Swap it in everywhere current and le
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Content Writer Agent
 
@@ -3153,7 +3153,7 @@ Give me five title options for this article from different headline shapes, then
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Context Engineer Agent
 
@@ -3341,7 +3341,7 @@ These three rules in CLAUDE.md were replaced last month. Move them to an archive
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Contracts Manager Agent
 
@@ -3545,7 +3545,7 @@ Build a house style sheet from our last fifteen published posts, then run the st
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Core Product Manager Agent
 
@@ -3655,7 +3655,7 @@ Here are 40 support tickets from last month. Tag each to a backlog item, count r
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Customer Story Writer Agent
 
@@ -3758,7 +3758,7 @@ A customer praised us in a chat message. Turn it into a testimonial and draft th
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Customer Success Lead Agent
 
@@ -3868,7 +3868,7 @@ Read my support inbox of the last month. What is due first, and which reply time
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Customer Success Manager Agent
 
@@ -3982,7 +3982,7 @@ Grade these 15 replies urgent, soon or later. Urgent means a need within 30 days
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Customer Support Agent
 
@@ -4070,7 +4070,7 @@ This customer paid 30 for a month and could not log in for 6 days. He wants ever
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Data Analyst Agent
 
@@ -4176,7 +4176,7 @@ Activation fell from 46 to 41 percent this week. Break the fall down by sign-up 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Database Cost Strategist Agent
 
@@ -4289,7 +4289,7 @@ Our storage is at 86 percent of the free cap. Plan the next step and draft the u
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Database Engineer Agent
 
@@ -4369,7 +4369,7 @@ Our policies recurse and every read fails. Find the loop and fix it with a defin
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Demand Generation Manager Agent
 
@@ -4478,7 +4478,7 @@ journeys inside a 13-day window. Do not send anything.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Design Lead Agent
 
@@ -4692,7 +4692,7 @@ Check these five carousel images before we post them: contrast, crop, labels and
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Developer Relations Lead Agent
 
@@ -4801,7 +4801,7 @@ python3 ../skills/developer-relations-lead-agent/scripts/doc_commands.py docs/ -
 ### Example prompts
 
 ```text
-Test whether our API works from Cursor using the MCP server in packages/mcp. Write a test record and a short guide.
+Test whether our API works from an AI coding agent using the MCP server in packages/mcp. Write a test record and a short guide.
 
 Run the commands of my README in a clean container and tell me what a new developer would hit.
 
@@ -4813,7 +4813,7 @@ We are renaming the --token flag. Write the deprecation notice and a migration s
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Embeddable Tool Engineer Agent
 
@@ -4901,7 +4901,7 @@ the right, a short lead form after the result. No keys in the browser. Then lint
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Event Highlight Editor Agent
 
@@ -5115,7 +5115,7 @@ QR links for the flyer and table cards. Then build the stage deck from this run-
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Executive Assistant Agent
 
@@ -5214,7 +5214,7 @@ Review next week's calendar and tell me which meetings need a brief or an agenda
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Fact Checker Agent
 
@@ -5436,7 +5436,7 @@ Here are my invoices and the bank export. Who has not paid and what do I send th
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Frontend Lead Agent
 
@@ -5757,7 +5757,7 @@ Set up an experiment to test whether onboarding emails help. We get about 15 sig
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Growth Product Manager Agent
 
@@ -5849,7 +5849,7 @@ Pick our activation event from the last two months of events. Compare week-4 ret
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Head of Content Agent
 
@@ -5969,7 +5969,7 @@ We have one writer at two pieces a week. Plan next month and say what does not f
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Head of Legal Agent
 
@@ -6024,7 +6024,7 @@ A calm first 15 minutes: log it, find the deadline and check the sender is real.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-**You build on OpenAI, Claude or Gemini. Which of their rules do you break today?** You accepted them with the API key. Nine
+**You build on an AI model provider's API. Which of its rules do you break today?** You accepted them with the API key. Nine
 providers are read for you, each rule with its exact sentence and link:
 
 ```text
@@ -6082,7 +6082,7 @@ We added a dependency under a network copyleft licence. Can we ship our hosted p
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Head of People Agent
 
@@ -6179,7 +6179,7 @@ Draft an interview scorecard for our first human engineer.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Head of Sales Agent
 
@@ -6288,7 +6288,7 @@ Forecast this quarter from our open deals. We have no prices yet, so use deal co
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Head of SEO Agent
 
@@ -6372,7 +6372,7 @@ python3 ../ai_doors.py --robots robots.txt --page home.html --log access.log | h
 ### Example prompts
 
 ```text
-Set up an SEO and AI visibility plan for example.com before launch. We want ChatGPT and Perplexity to name us.
+Set up an SEO and AI visibility plan for example.com before launch. We want AI answer engines to name us.
 
 Should we block AI training crawlers but allow AI search crawlers? Show me how to prove our site does what we decide.
 
@@ -6494,7 +6494,7 @@ Here is my homepage draft. What would a stranger not understand, and in which or
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Integrations Engineer Agent
 
@@ -6589,7 +6589,7 @@ Our list_tasks MCP tool should also return each task's due date. Only members ma
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Integrations Lead Agent
 
@@ -6687,7 +6687,7 @@ Check our MCP server against the protected resource metadata and rate limit item
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Investor Relations Agent
 
@@ -6842,7 +6842,7 @@ An assistant that cannot connect gets a generated pack stamped with its build da
 
 1. **Ships a working read-only MCP server** (`scripts/serve.py`): search, fetch, core and version over a folder of Markdown notes.
    Every answer names the file and the lines.
-2. **Prints the lines to connect it** to Claude Code, Codex and clients with a JSON settings file (`--setup`).
+2. **Prints the lines to connect it** to coding agents and to clients with a JSON settings file (`--setup`).
 3. **Shows what an assistant would get** before you connect anything (`--try`).
 4. Refuses files outside the folder and files named like a secret, and blanks lines that look like a key.
 5. Helps you write the first notes: the five facts people get wrong most.
@@ -6851,7 +6851,7 @@ An assistant that cannot connect gets a generated pack stamped with its build da
 8. Builds an index of pointers for a large docs repo and fails CI when a file changed (`scripts/build_index.py`).
 
 The scripts use only the Python standard library and never write to your notes. Checked with the official MCP Python SDK 2.4.1 and
-Claude Code 2.1.331 on 31 Dec 2026. Other clients were not tried. Run the tests with `python3 tests/run_all.py`.
+one MCP client on 31 Dec 2026 (see Requirements). Run the tests with `python3 tests/run_all.py`.
 
 </details>
 
@@ -6874,7 +6874,7 @@ python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --out
 ### Example prompts
 
 ```text
-Serve the folder docs/ to Claude Code and Codex and prove that both give the same answer about refunds.
+Serve the folder docs/ to two coding agents and prove that both give the same answer about refunds.
 We have no notes yet. Ask me the five facts people get wrong most and write them.
 Show me what an assistant would get for 'cancel subscription' before we connect anything.
 Which of our notes say the same thing twice?
@@ -6970,7 +6970,7 @@ Our launch spiked for a day and then died. Plan directories and review sites for
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Launch Video Producer Agent
 
@@ -7156,7 +7156,7 @@ Many applicants stop at the document upload. Write a chat and email cadence and 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Localization Engineer Agent
 
@@ -7243,7 +7243,7 @@ Portuguese and add a build check that fails when any language has a gap.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Market Research Analyst Agent
 
@@ -7334,7 +7334,7 @@ Tear down this competitor from its public pages: pricing unit, positioning, buil
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Marketing Measurement Engineer Agent
 
@@ -7420,7 +7420,7 @@ Set up an asset code for each of our 12 ad creatives so every form and chat mess
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Open Source Program Manager Agent
 
@@ -7506,7 +7506,7 @@ file, then prepare the safe ones as public repos. Do not publish anything yet.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Operations Manager Agent
 
@@ -7607,7 +7607,7 @@ Our designer wants a new screenshot tool. Run vendor intake.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Opinion Police Agent
 
@@ -7796,7 +7796,7 @@ a test plan for today. Do not send anything.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Paid Media Manager Agent
 
@@ -7904,7 +7904,7 @@ video and ad text. Judge it on qualified leads from our lead-quality ledger.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Partnerships Manager Agent
 
@@ -8018,7 +8018,7 @@ Score these five tools as integration partners and draft a one-page brief for th
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Platform Engineering Lead Agent
 
@@ -8107,7 +8107,7 @@ The reports page is slow. Plan the work with a metric, a before number and a bud
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Positioning Strategist Agent
 
@@ -8429,7 +8429,7 @@ Run the scenario script on pricing/inputs.json and explain where the plan loses 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Product Analyst Agent
 
@@ -8521,7 +8521,7 @@ Write a weekly cohort retention query and a signed up to first task funnel with 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Product Designer Agent
 
@@ -8829,7 +8829,7 @@ We shipped the new settings page to staging. There is no plan. Check it on phone
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## QA Lead Agent
 
@@ -9017,7 +9017,7 @@ Find out what each of these four tools supports for single sign-on. Cap each ans
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Revenue Operations Analyst Agent
 
@@ -9127,7 +9127,7 @@ Build a lead-quality ledger for our two paid lead-form campaigns. A 14-day grace
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Sales Development Representative Agent
 
@@ -9228,7 +9228,7 @@ Write a four-touch slow-reveal sequence for account 014 with the four-block body
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Sales Enablement Manager Agent
 
@@ -9329,7 +9329,7 @@ meeting-day kit. Keep the window open for 10 days after.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Sales Engineer Agent
 
@@ -9435,7 +9435,7 @@ They asked if we support self-hosting and daily audit log export. Draft the answ
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Secrets Security Engineer Agent
 
@@ -9629,7 +9629,7 @@ Threat-model our new file sharing feature: sketch the data flow, mark trust boun
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Security Engineer Agent
 
@@ -9713,7 +9713,7 @@ This dependency alert came in today. Is the vulnerable function reachable? Fix i
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Security Lead Agent
 
@@ -9810,7 +9810,7 @@ We are adding file uploads next sprint. What security work happens before any co
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Supply Chain Security Analyst Agent
 
@@ -9896,7 +9896,7 @@ Look through my agent skills folder. Tell me which ones are a real problem and w
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## SEO Implementation Engineer Agent
 
@@ -10101,7 +10101,7 @@ Two of our pages show up for the same search. Which one should keep it?
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Site Reliability Engineer Agent
 
@@ -10204,7 +10204,7 @@ A scanner on rotating addresses keeps waking our backend. Draft one firewall rul
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Site Reliability Lead Agent
 
@@ -10318,7 +10318,7 @@ Connect this repo so a push to main deploys it, with a build that stops when a r
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Social Content Creator Agent
 
@@ -10441,7 +10441,7 @@ Write a 40-second reel script from this brief with a hook, a numbered body and a
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Social Media Manager Agent
 
@@ -10606,7 +10606,7 @@ Build the posting kit from week.csv so the poster has one folder per slot in ord
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Spreadsheet Automation Engineer Agent
 
@@ -10802,7 +10802,7 @@ Which of my agents may read mail or web pages and also run commands? Write the d
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Task Brief Writer Agent
 
@@ -11020,7 +11020,7 @@ Run docs_check.py on docs/ and fix every broken link.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Token Optimization Lead Agent
 
@@ -11341,7 +11341,7 @@ We train 80 partner staff on 2027-03-17 and start inviting on 2027-03-03. Build 
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## UI Engineer Agent
 
@@ -11692,7 +11692,7 @@ Write the confirmation dialog, success message and error for deleting a project,
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## VP Go-to-Market Agent
 
@@ -11806,7 +11806,7 @@ Our product costs 40 a month and teams sign up on their own. Product-led or sale
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Website Frontend Engineer Agent
 
@@ -11938,7 +11938,7 @@ Build the demo request form phone first and keep the homepage inside the perform
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Website Migration Specialist Agent
 
@@ -12037,7 +12037,7 @@ We are moving our site to a new host. Run the parity check on every page and pla
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Website Strategist Agent
 
@@ -12149,4 +12149,4 @@ Plan an honest comparison page with our main rival. Every cell with a source.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>

@@ -49,7 +49,7 @@
  "name": "Website Frontend Engineer Agent",
  "programmingLanguage": "Markdown",
  "url": "https://bhaweshtibrewal.com/ai-agents/website-frontend-engineer-agent/",
- "version": "0.5.2"
+ "version": "0.5.3"
 }
 </script>
 <script type="application/ld+json">
@@ -95,31 +95,15 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Website Frontend Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load SKILL.md folders. It also installs as a Claude Code plugin from the crew marketplace."
+    "text": "Yes. Website Frontend Engineer Agent is a skill in the open Agent Skills format, so any AI assistant or agent that loads SKILL.md folders can use it: coding agents, chat assistants that take skill uploads and local agents. One that does not load skills can follow AGENTS.md. Every route is under Use it with."
    },
-   "name": "Is Website Frontend Engineer Agent a Claude skill?"
+   "name": "Does Website Frontend Engineer Agent work with my AI assistant?"
   },
   {
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a SKILL.md, folder or .zip upload. On other ChatGPT plans, add SKILL.md to a Project (or as a skill where your plan has them) and ask it to follow the file. Every route is under Use it with."
-   },
-   "name": "Does Website Frontend Engineer Agent work with ChatGPT and Gemini?"
-  },
-  {
-   "@type": "Question",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Each of them loads Agent Skills folders, per its own docs. Copy skills/website-frontend-engineer-agent/ into .agents/skills/ in your project, or into ~/.agents/skills/ for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow AGENTS.md."
-   },
-   "name": "Does Website Frontend Engineer Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?"
-  },
-  {
-   "@type": "Question",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into ~/.agents/skills/, then start the agent on a local model, for example with ollama launch opencode."
+    "text": "Yes, through any local agent that loads skills. Copy the folder into ~/.agents/skills/ (or the folder that agent's docs name), then start the agent on a local model."
    },
    "name": "Can Website Frontend Engineer Agent run with a local model?"
   },
@@ -127,7 +111,7 @@
    "@type": "Question",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Run npx skills add bhaweshtibrewal/website-frontend-engineer-agent. The other routes are under Install: the Claude Code plugin marketplace, a manual copy or AGENTS.md."
+    "text": "Run npx skills add bhaweshtibrewal/website-frontend-engineer-agent. The other routes are under Install: a plugin marketplace, a manual copy or AGENTS.md."
    },
    "name": "How is Website Frontend Engineer Agent installed?"
   },
@@ -155,9 +139,7 @@ Bhawesh Tibrewal</a>
 <main id="main" tabindex="-1">
 <div class="head agent"><div class="wrap"><svg class="lines" viewBox="0 0 680 400" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><path d="M236 176H355l150 -150H700" stroke="#174df5" stroke-width="1.5" opacity=".75"/><circle cx="236" cy="176" r="3.6" fill="#fff" stroke="#174df5" stroke-width="1.8"/><path d="M300 183H378l116 -116H700" stroke="#789fff" stroke-width="1.5" opacity=".75"/><circle cx="300" cy="183" r="3.6" fill="#789fff"/><path d="M190 190H401l82 -82H700" stroke="#adc7ff" stroke-width="1.5" opacity=".75"/><circle cx="190" cy="190" r="3.6" fill="#adc7ff"/><path d="M262 197H424l48 -48H700" stroke="#174df5" stroke-width="1.5" opacity=".75"/><circle cx="262" cy="197" r="3.6" fill="#fff" stroke="#174df5" stroke-width="1.8"/><path d="M340 204H447l14 -14H700" stroke="#789fff" stroke-width="1.5" opacity=".75"/><circle cx="340" cy="204" r="3.6" fill="#789fff"/><path d="M210 211H450l20 20H700" stroke="#adc7ff" stroke-width="1.5" opacity=".75"/><circle cx="210" cy="211" r="3.6" fill="#adc7ff"/><path d="M286 218H439l54 54H700" stroke="#174df5" stroke-width="1.5" opacity=".75"/><circle cx="286" cy="218" r="3.6" fill="#fff" stroke="#174df5" stroke-width="1.8"/><path d="M240 225H428l88 88H700" stroke="#789fff" stroke-width="1.5" opacity=".75"/><circle cx="240" cy="225" r="3.6" fill="#789fff"/><path d="M320 232H417l122 122H700" stroke="#adc7ff" stroke-width="1.5" opacity=".75"/><circle cx="320" cy="232" r="3.6" fill="#adc7ff"/></svg>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">AI agents</a><span aria-hidden="true">/</span><a href="../engineering/">Engineering</a></nav>
-<div class="first"><div><h1>Website Frontend Engineer Agent<span class="sr">: </span><span class="h1s">free, open-source AI agent skill for website frontend engineer work</span></h1><p class="lead">See what your new site would lose before it replaces the live one.</p><div class="actions"><a class="btn" href="#quick-install">Install it</a><span class="copyto"><code hidden>Read https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/7e9b395a1d4e9a57f8f44bde442de7aa27bb4b81/skills/website-frontend-engineer-agent/SKILL.md and work as that agent. Ask me for the live site and the new one. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code><button class="btn line cp" type="button" hidden>Copy the agent</button></span><button class="btn line" type="button" data-whole="agent.txt" hidden>Copy the whole agent</button></div><p class="fine">It reads your project, so it works best in a coding agent that can open your files. The whole agent is about 1,600 words, for a chat that opens no web pages. <a href="agent.txt">See the text</a>.</p></div><div class="shot"><h2>You give it</h2><p>The live site and the new one.</p>
-
-<h2>You get, for example</h2><p class="fine">The audit</p><p class="was">span.badge &quot;Most popular&quot; 3.10:1, needs 4.5:1<br>6px wider than the viewport, widest element div.plan-row</p><p class="fine">After the fixes</p><p class="big">Fixed the badge token pairing and let the plan row wrap. Re-run: findings 0.</p></div></div>
+<div class="first"><div><h1>Website Frontend Engineer Agent<span class="sr">: </span><span class="h1s">free, open-source AI agent skill for website frontend engineer work</span></h1><p class="lead">See what your new site would lose before it replaces the live one.</p><div class="actions"><a class="btn" href="#quick-install">Install it</a><span class="copyto"><code hidden>Read https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/975b86d9ffa6d645948d1a8d250bb57ce907c46f/skills/website-frontend-engineer-agent/SKILL.md and work as that agent. Ask me for the live site and the new one. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code><button class="btn line cp" type="button" hidden>Copy the agent</button></span><button class="btn line" type="button" data-whole="agent.txt" hidden>Copy the whole agent</button></div><p class="fine">It reads your project, so it works best in a coding agent that can open your files. The whole agent is about 1,600 words, for a chat that opens no web pages. <a href="agent.txt">See the text</a>.</p></div><div class="shot"><h2>You give it</h2><p>The live site and the new one.</p></div></div>
 </div></div>
 <section class="sec"><div class="wrap use"><div id="what-it-does"><h2>What it does</h2>
 <ul class="gets"><li><h3>Each loss comes with its repair</h3>
@@ -179,7 +161,7 @@ Bhawesh Tibrewal</a>
 </ul><p class="wont"><b>What it won't do:</b> screens inside an app (use the <a href="../app-frontend-engineer-agent/">App Frontend Engineer Agent</a>), robots, sitemap and llms.txt (use the <a href="../seo-implementation-engineer-agent/">SEO Implementation Engineer Agent</a>) or moving a site to a new platform (use the <a href="../website-migration-specialist-agent/">Website Migration Specialist Agent</a>).</p>
 </div>
 <div aria-label="Use this agent" role="group">
-<div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In any AI assistant with web browsing on (web or app), paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/7e9b395a1d4e9a57f8f44bde442de7aa27bb4b81/skills/website-frontend-engineer-agent/SKILL.md and work as that agent. Ask me for the live site and the new one. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div></div>
+<div class="ready" id="any-chat"><h2>The ready prompt</h2><p class="hint">No install needed. In any AI assistant with web browsing on (web or app), paste this:</p><div class="cmd"><pre><code>Read https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/975b86d9ffa6d645948d1a8d250bb57ce907c46f/skills/website-frontend-engineer-agent/SKILL.md and work as that agent. Ask me for the live site and the new one. Then give me the first result. If you cannot open that address, say so and do not guess what it holds.</code></pre><button class="btn line small cp" type="button" hidden>Copy prompt</button></div></div>
 <div class="tabs" id="quick-install">
 <h2>Or install it</h2>
 <input type="radio" name="tab" id="t1" checked><label for="t1">npx</label>
@@ -232,7 +214,7 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R website-frontend-engineer-agent/skill
 
 <li>Say what you need. The agent starts by itself when the job fits.</li></ol></div></details></div></div></section>
 <section class="sec" id="details"><div class="wrap faq"><h2>The details</h2><div><details class="qa" id="in-full"><summary><h3>Everything it does</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-<div class="prose"><p><b>Website Frontend Engineer Agent</b> is a free, open-source AI agent skill. It builds marketing site pages from a component kit with light and dark tones, accessible motion, share images and search metadata, then audits the whole site. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see <a href="#use-it-with">Use it with</a>). An <code>AGENTS.md</code> copy covers other coding agents.</p>
+<div class="prose"><p><b>Website Frontend Engineer Agent</b> is a free, open-source AI agent skill. It builds marketing site pages from a component kit with light and dark tones, accessible motion, share images and search metadata, then audits the whole site. It works in any AI assistant or agent that loads the open Agent Skills format, local agents included (see <a href="#use-it-with">Use it with</a>). An <code>AGENTS.md</code> copy covers other coding agents.</p>
 <p><b>The new site looks better. What did it lose?</b> Before you publish, one command compares it with the site that is live now:</p>
 <pre><code>$ python3 scripts/live_diff.py --live scripts/sample-site/live --new scripts/sample-site/new
 STOP /glaze-calculator: gone: the new site answers 404. Bring it back or set a redirect
@@ -251,12 +233,12 @@ DO NOT PUBLISH YET.</code></pre>
 <details class="qa" id="how-it-works"><summary><h3>How it works</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><ol><li>The skill is one folder: <code>skills/website-frontend-engineer-agent/SKILL.md</code> plus 8 reference files that load only when a step needs them.</li><li>The agent loads it when a request matches the skill's description, or when it is asked for by name.</li><li>It follows the written workflow step by step and asks only for what is missing.</li><li>The skill is Markdown, one Python script (standard library) and one Node script that needs Playwright. No background process and no account.</li></ol></div></details>
 <details class="qa" id="use-it-with"><summary><h3>Works with</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-<div class="prose"><p>Website Frontend Engineer Agent is one folder in the open Agent Skills format (<code>skills/website-frontend-engineer-agent/SKILL.md</code>), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.</p>
-<div class="tw"><table><thead><tr><th>Where</th><th>How to add it</th><th>Docs</th></tr></thead><tbody><tr><td>Claude Code</td><td>Run <code>/plugin marketplace add bhaweshtibrewal/ai-agents</code> then <code>/plugin install website-frontend-engineer-agent@bhaweshtibrewal</code> or copy <code>skills/website-frontend-engineer-agent/</code> into <code>~/.claude/skills/</code></td><td><a href="https://code.claude.com/docs/en/skills">Skills</a></td></tr><tr><td>Claude apps (web, desktop, mobile)</td><td>Zip <code>skills/website-frontend-engineer-agent/</code> and upload it as a skill, with code execution on</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Using skills</a></td></tr><tr><td>Claude API</td><td>Upload the folder with the Skills API (<code>/v1/skills</code>)</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills</a></td></tr><tr><td>ChatGPT (Business, Enterprise, Healthcare and Edu)</td><td>Skills, then Add, then Upload from your computer</td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">Skills in ChatGPT</a></td></tr><tr><td>ChatGPT (other plans)</td><td>Add <code>SKILL.md</code> to a Project (or as a skill where your plan has them) and ask it to follow the file</td><td>n/a</td></tr><tr><td>Gemini app (web, Mac, mobile; 18 or over)</td><td>Upload <code>SKILL.md</code>, the folder or a <code>.zip</code> of it on the Skills page</td><td><a href="https://support.google.com/gemini/answer/17094296">Skills for Gemini Apps</a></td></tr><tr><td>Codex (CLI, IDE extension, app)</td><td>Copy the folder into <code>.agents/skills/</code> in the repo or <code>~/.agents/skills/</code></td><td><a href="https://learn.chatgpt.com/docs/build-skills">Codex skills</a></td></tr><tr><td>Antigravity and Gemini CLI</td><td>Copy the folder into <code>.agents/skills/</code> in the workspace or <code>~/.agents/skills/</code></td><td><a href="https://antigravity.google/docs/skills">Antigravity skills</a>, <a href="https://geminicli.com/docs/cli/skills/">Gemini CLI skills</a></td></tr><tr><td>Cursor (now Grok Build)</td><td>Copy the folder into <code>.agents/skills/</code> or <code>~/.cursor/skills/</code></td><td><a href="https://docs.grok.com/build/agents-window/skills">Skills</a></td></tr><tr><td>GitHub Copilot (VS Code, CLI, cloud agent, JetBrains)</td><td>Copy the folder into <code>.github/skills/</code>, <code>.agents/skills/</code> or <code>~/.copilot/skills/</code></td><td><a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills">About agent skills</a></td></tr><tr><td>Windsurf (now Devin Desktop)</td><td>Copy the folder into <code>.agents/skills/</code> or <code>~/.agents/skills/</code></td><td><a href="https://docs.devin.ai/desktop/cascade/skills">Skills</a></td></tr><tr><td>OpenCode, goose and other local agents</td><td>Copy the folder into <code>.agents/skills/</code> or <code>~/.agents/skills/</code>; on a local model run <code>ollama launch opencode</code></td><td><a href="https://opencode.ai/docs/skills/">OpenCode skills</a>, <a href="https://goose-docs.ai/docs/guides/context-engineering/using-skills">goose skills</a>, <a href="https://docs.ollama.com/integrations">Ollama</a></td></tr><tr><td>Any other agent</td><td>Point it at <code>AGENTS.md</code>, or paste <code>SKILL.md</code> into its instructions</td><td><a href="https://agents.md">AGENTS.md</a></td></tr></tbody></table></div>
-<p>One copy into the shared <code>.agents/skills/</code> folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose:</p>
+<div class="prose"><p>Website Frontend Engineer Agent is one folder in the open Agent Skills format (<code>skills/website-frontend-engineer-agent/SKILL.md</code>), so any AI assistant or agent that loads that format can use it as a skill. This repo's CI checks the format with the Agent Skills validator.</p>
+<div class="tw"><table><thead><tr><th>Where you work</th><th>How to add it</th></tr></thead><tbody><tr><td>A coding agent that loads skills</td><td>Copy <code>skills/website-frontend-engineer-agent/</code> into <code>.agents/skills/</code> in the project or <code>~/.agents/skills/</code> for every project, or into the skills folder your agent's docs name</td></tr><tr><td>An assistant with a plugin marketplace</td><td><code>/plugin marketplace add bhaweshtibrewal/ai-agents</code> then <code>/plugin install website-frontend-engineer-agent@bhaweshtibrewal</code></td></tr><tr><td>A chat assistant that takes skill uploads</td><td>Upload the folder, a <code>.zip</code> of it (ready on the <a href="https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/releases/latest">latest release</a>) or <code>SKILL.md</code> as a skill, with code execution on where it asks</td></tr><tr><td>A chat assistant without skills</td><td>Add <code>SKILL.md</code> to a project and ask it to follow the file</td></tr><tr><td>Any assistant that speaks MCP</td><td>Add <code>npx -y bhaweshtibrewal-crew --only website-frontend-engineer-agent</code> as an MCP server</td></tr><tr><td>A local agent on a local model</td><td>Copy the folder into the agent's skills folder, the same way as a coding agent</td></tr><tr><td>Any other agent</td><td>Point it at <code>AGENTS.md</code>, or paste <code>SKILL.md</code> into its instructions</td></tr></tbody></table></div>
+<p>One copy into the shared <code>.agents/skills/</code> folder serves every agent that reads it:</p>
 <pre><code>git clone https://github.com/bhaweshtibrewal/website-frontend-engineer-agent
 mkdir -p ~/.agents/skills &amp;&amp; cp -R website-frontend-engineer-agent/skills/website-frontend-engineer-agent ~/.agents/skills/</code></pre>
-<p>Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.</p></div></details>
+<p>Helper scripts run only where the agent can run code. Some hosted assistants give them no internet access.</p></div></details>
 <details class="qa" id="install"><summary><h3>All install routes</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><h3>1. From the crew marketplace (all agents)</h3>
 <pre><code>/plugin marketplace add bhaweshtibrewal/ai-agents
@@ -268,23 +250,19 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R website-frontend-engineer-agent/skill
 <pre><code>npx skills add bhaweshtibrewal/website-frontend-engineer-agent</code></pre>
 <h3>4. Manual copy</h3>
 <pre><code>git clone https://github.com/bhaweshtibrewal/website-frontend-engineer-agent
-cp -R website-frontend-engineer-agent/skills/website-frontend-engineer-agent ~/.claude/skills/</code></pre>
-<p>For one project only, copy into <code>&lt;project&gt;/.claude/skills/</code> instead.</p>
-<h3>5. Codex, Gemini CLI, Cursor, Copilot and other agents</h3>
-<p>Copy <code>skills/website-frontend-engineer-agent/</code> into <code>.agents/skills/</code> (one project) or <code>~/.agents/skills/</code> (all projects). The route for each tool is under <a href="#use-it-with">Use it with</a>. An agent that does not load skills can follow <code>AGENTS.md</code>.</p>
+cp -R website-frontend-engineer-agent/skills/website-frontend-engineer-agent ~/.agents/skills/</code></pre>
+<p>For one project only, copy into <code>&lt;project&gt;/.agents/skills/</code> instead. An agent that reads skills from another folder names it in its docs.</p>
+<h3>5. Any other AI assistant or agent</h3>
+<p>Copy <code>skills/website-frontend-engineer-agent/</code> into <code>.agents/skills/</code> (one project) or <code>~/.agents/skills/</code> (all projects). The routes are under <a href="#use-it-with">Use it with</a>. An agent that does not load skills can follow <code>AGENTS.md</code>.</p>
 <p>Installer commands change between versions. If one fails, check it against your tool's docs.</p></div></details></div></div></section>
 <section class="sec" id="faq"><div class="wrap faq"><h2>Questions</h2><div><details class="qa"><summary><h3>What is Website Frontend Engineer Agent?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Website Frontend Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It builds marketing site pages from a component kit with light and dark tones, accessible motion, share images and search metadata, then audits the whole site.</p></div></details>
-<details class="qa"><summary><h3>Is Website Frontend Engineer Agent a Claude skill?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-<div class="prose"><p>Yes. Website Frontend Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load <code>SKILL.md</code> folders. It also installs as a Claude Code plugin from the crew marketplace.</p></div></details>
-<details class="qa"><summary><h3>Does Website Frontend Engineer Agent work with ChatGPT and Gemini?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-<div class="prose"><p>Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a <code>SKILL.md</code>, folder or <code>.zip</code> upload. On other ChatGPT plans, add <code>SKILL.md</code> to a Project (or as a skill where your plan has them) and ask it to follow the file. Every route is under <a href="#use-it-with">Use it with</a>.</p></div></details>
-<details class="qa"><summary><h3>Does Website Frontend Engineer Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-<div class="prose"><p>Yes. Each of them loads Agent Skills folders, per its own docs. Copy <code>skills/website-frontend-engineer-agent/</code> into <code>.agents/skills/</code> in your project, or into <code>~/.agents/skills/</code> for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow <code>AGENTS.md</code>.</p></div></details>
+<details class="qa"><summary><h3>Does Website Frontend Engineer Agent work with my AI assistant?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+<div class="prose"><p>Yes. Website Frontend Engineer Agent is a skill in the open Agent Skills format, so any AI assistant or agent that loads <code>SKILL.md</code> folders can use it: coding agents, chat assistants that take skill uploads and local agents. One that does not load skills can follow <code>AGENTS.md</code>. Every route is under <a href="#use-it-with">Use it with</a>.</p></div></details>
 <details class="qa"><summary><h3>Can Website Frontend Engineer Agent run with a local model?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-<div class="prose"><p>Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into <code>~/.agents/skills/</code>, then start the agent on a local model, for example with <code>ollama launch opencode</code>.</p></div></details>
+<div class="prose"><p>Yes, through any local agent that loads skills. Copy the folder into <code>~/.agents/skills/</code> (or the folder that agent's docs name), then start the agent on a local model.</p></div></details>
 <details class="qa"><summary><h3>How is Website Frontend Engineer Agent installed?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
-<div class="prose"><p>Run <code>npx skills add bhaweshtibrewal/website-frontend-engineer-agent</code>. The other routes are under <a href="#install">Install</a>: the Claude Code plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p></div></details>
+<div class="prose"><p>Run <code>npx skills add bhaweshtibrewal/website-frontend-engineer-agent</code>. The other routes are under <a href="#install">Install</a>: a plugin marketplace, a manual copy or <code>AGENTS.md</code>.</p></div></details>
 <details class="qa"><summary><h3>Is Website Frontend Engineer Agent free?</h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
 <div class="prose"><p>Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.</p></div></details></div></div></section>
 <section class="sec" id="related"><div class="wrap"><h2>Related agents</h2><ul class="rows">

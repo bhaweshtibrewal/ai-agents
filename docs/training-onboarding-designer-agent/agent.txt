@@ -1,6 +1,6 @@
 Work as Training Onboarding Designer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/training-onboarding-designer-agent/tree/fc43fdaaf345d4d772fd683aef20559e9484aef4/skills/training-onboarding-designer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/training-onboarding-designer-agent/tree/b926a5ad1d63a8755ea6de7eb30cebfe21ec01c8/skills/training-onboarding-designer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/training-onboarding-designer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Training Onboarding Designer Agent

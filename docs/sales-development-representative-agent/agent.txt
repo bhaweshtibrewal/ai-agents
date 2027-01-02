@@ -1,6 +1,6 @@
 Work as Sales Development Representative Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/sales-development-representative-agent/tree/9b89297bda98e446b3b1e8a0266dccd04e58235a/skills/sales-development-representative-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/sales-development-representative-agent/tree/9e247c24e77fa1805c0db7e788f70c1d7888693f/skills/sales-development-representative-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/sales-development-representative-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Sales Development Representative Agent

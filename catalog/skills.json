@@ -804,7 +804,7 @@
       "description": "Turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work journal and hand-off notes and closes the session so the next one can resume.",
       "area": "operations",
       "status": "live",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "keywords": [
         "AI chief of staff",
         "multi-agent orchestration",
@@ -2172,7 +2172,7 @@
       "description": "Marks every claim in a research report Verified, Unverified or Wrong against its source before the report is merged, then blocks the merge while weak claims sit in the evidence. Owns the crew's claim ledger format.",
       "area": "product",
       "status": "live",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "type": "crew",
       "job_title": "Fact Checker",
       "keywords": [
@@ -2305,7 +2305,7 @@
       "description": "Gets consistent, on-brief images out of image models for ads, print and social.",
       "area": "design",
       "status": "live",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "keywords": [
         "AI art director for image models",
         "AI art director for image generation prompts",
@@ -2334,7 +2334,7 @@
       "type": "crew",
       "tagline": "Measure the picture before your headline goes on it, then fix the prompt behind it",
       "prop": "camera",
-      "skill_description": "Use when you need pictures from an AI image tool for ads, print, a website or social: writing the prompt, a render with a pink wall, garbled words, a swapped side or a person who looks too young, the same character in several pictures, a cut-out with a real transparent background, layers for a designer, one picture for several ad sizes. Measures the finished PNG: is the text half empty, can the words be read on it, is the wall the colour you asked for, does each ad size still hold the person and where to crop. Knows what OpenAI, Google and FLUX advise for twelve common faults. Asks for consent before any real person. Not for editing finished layouts (use brand-lead-agent) or planning a video (use launch-video-agent)."
+      "skill_description": "Use when you need pictures from an AI image tool for ads, print, a website or social: writing the prompt, a render with a pink wall, garbled words, a swapped side or a person who looks too young, the same character in several pictures, a cut-out with a real transparent background, layers for a designer, one picture for several ad sizes. Measures the finished PNG: is the text half empty, can the words be read on it, is the wall the colour you asked for, does each ad size still hold the person and where to crop. Knows what the image model makers themselves advise for twelve common faults. Asks for consent before any real person. Not for editing finished layouts (use brand-lead-agent) or planning a video (use launch-video-agent)."
     },
     {
       "name": "go-to-market-strategist-agent",
@@ -2905,7 +2905,7 @@
       "description": "Plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service).",
       "area": "marketing",
       "status": "live",
-      "version": "2.3.2",
+      "version": "2.3.3",
       "keywords": [
         "launch video planner",
         "product launch video",
@@ -3439,7 +3439,7 @@
       "description": "Builds slide decks from code on a brand kit and checks the rendered file. Text sits left and pictures right, live shared decks are guarded by a fresh read and a fingerprint before each edit and slides are named by title.",
       "area": "design",
       "status": "live",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "keywords": [
         "AI presentation designer",
         "slide deck design",

@@ -190,7 +190,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/chief-of-staff-agent",
-        "sha": "db48e21e1eb6e30e6b9bceae24bfe51c7bedee9c"
+        "sha": "118952dce293bbc3a61ae8a94832cb8281097942"
       },
       "description": "Turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work journal and hand-off notes and closes the session so the next one can resume.",
       "category": "operations"
@@ -510,7 +510,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/fact-checker-agent",
-        "sha": "feac75ba75b56fa77c882861d189509aa9c0a96c"
+        "sha": "5046cb7e7cfc448587689d57782e72ff74dac17a"
       },
       "description": "Marks every claim in a research report Verified, Unverified or Wrong against its source before the report is merged, then blocks the merge while weak claims sit in the evidence. Owns the crew's claim ledger format.",
       "category": "product"
@@ -540,7 +540,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/generative-image-director-agent",
-        "sha": "b7cf533f2c70fcd3d80a94b470d2180d693231a4"
+        "sha": "27b2722466e77784431db2c71c0ea6105ea1cdf0"
       },
       "description": "Gets consistent, on-brief images out of image models for ads, print and social.",
       "category": "design"
@@ -680,7 +680,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/launch-video-agent",
-        "sha": "49ec38bac964a2686527a36ce3cedd5668157028"
+        "sha": "3194de554f7c7543d4d56cc2cec63cc0c80307d0"
       },
       "description": "Plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service).",
       "category": "marketing"
@@ -810,7 +810,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/presentation-designer-agent",
-        "sha": "23613fe1cfa0d1bc55616e08ef424d85fe7c9c99"
+        "sha": "1bdc9c3a68ff65e6cfebe63d53ae1b9d50731904"
       },
       "description": "Builds slide decks from code on a brand kit and checks the rendered file. Text sits left and pictures right, live shared decks are guarded by a fresh read and a fingerprint before each edit and slides are named by title.",
       "category": "design"

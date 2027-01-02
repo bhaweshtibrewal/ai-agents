@@ -1974,7 +1974,7 @@ Close the session. Write the journal lines and a hand-off note for every unfinis
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Chief Operating Officer Agent
 
@@ -5312,7 +5312,7 @@ Re-run the ledger check with a 90 day limit and tell me which pricing claims nee
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Finance Manager Agent
 
@@ -5587,7 +5587,7 @@ $ python3 scripts/render_check.py banner-first.png --text left --wall "#FFFFFF" 
 ```
 
 Shortened. The sample is a drawn picture: `python3 make_samples.py .` inside `examples/` makes it, so you can repeat the run. For the fix there is a table: twelve
-faults with what OpenAI, Google and FLUX themselves advise, read on 31 December 2026. The script reads PNG files on your machine.
+faults with what three image model makers themselves advise, read on 31 December 2026. The script reads PNG files on your machine.
 It does not see hands, faces, spelling or logos. It makes no picture.
 
 **What the scripts do not see:** `render_check.py` reads PNG only and finds a person only on a plain background. `prompt_lint.py` reads the words of a prompt, never the image. It knows a fixed list of English words.
@@ -5629,7 +5629,7 @@ I need the same shop owner in six pictures. Give me the description block and te
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Go-to-Market Strategist Agent
 
@@ -8330,7 +8330,7 @@ Build a one-page PDF summary and a price sheet spreadsheet on the same brand kit
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Pricing Analyst Agent
 

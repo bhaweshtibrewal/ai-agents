@@ -196,7 +196,8 @@ if any(unicodedata.normalize("NFKC", _strip_cf(w)) != w or any(unicodedata.categ
 
 # Optional allowlist. CHECK_ALLOW_PATTERNS names a local file of regular expressions, one per line (# starts a
 # comment). A names hit counts as allowed only when one allow span holds the whole hit; names are found on the
-# original line, so an allow span never hides a second name or a name that only partly overlaps it. It fails
+# original line, so an allow span never hides a second name or a name that only partly overlaps it. Phones, emails,
+# the em dash and the oxford comma go the same way: one allow span on that one line must hold the whole match. It fails
 # closed like the word list: set but missing, unreadable, empty or holding a bad pattern stops the run. The
 # patterns are never printed.
 ALLOW: list = []
@@ -365,6 +366,29 @@ def has_phone(raw: str) -> bool:
             continue
         digits = [k for k in range(*m.span()) if line[k].isascii() and line[k].isdigit()]
         if sum(1 for k in digits if not any(a <= k < b for a, b in dates)) >= 10:
+            return True
+    return False
+
+
+def has_emdash(raw: str, code: bool) -> bool:
+    """The em dash on the line as a reader sees it (normalize), or, outside code files, its escape as written. A dash
+    that one allow span on the raw line holds whole is not a hit (a demo that shows the mistake on purpose); the escape
+    is matched on raw, the character on seen with its raw source span. With no allow list this is the plain check."""
+    char = RE_EMDASH.search(normalize(raw)) is not None
+    escs = [] if code else [m.span() for m in RE_EMDASH_ESC.finditer(raw)]
+    if not (char or escs):
+        return False
+    if not ALLOW:
+        return True
+    spans = [m.span() for pat in ALLOW for m in pat.finditer(raw)]
+    if any(not _allowed(raw, None, a, b, spans) for a, b in escs):
+        return True
+    if char:
+        line, src = seen(raw)
+        found = list(RE_EMDASH.finditer(line))
+        if not found:  # normalize saw a dash that seen did not place: fail closed
+            return True
+        if any(not _allowed(raw, src, *m.span(), spans) for m in found):
             return True
     return False
 
@@ -1026,7 +1050,7 @@ def main() -> int:
                         break
                 if RE_VIEWS.search(raw):
                     hit("views", None)
-            if style and (RE_EMDASH.search(normalize(raw)) or (suffix not in CODE_EXT and RE_EMDASH_ESC.search(raw))):
+            if style and has_emdash(raw, suffix in CODE_EXT):
                 hit("em-dash", None)
             if has_path(raw):  # paths, emails and phones are read as written and as a reader sees them
                 hit("path", None)
@@ -1046,12 +1070,18 @@ def main() -> int:
             flat = re.sub(r"(?<!\n)\n(?!\n)", " ", prose)
             line_ends = []
             end = 0
-            for line in text.splitlines(keepends=True):
+            raw_lines = text.splitlines(keepends=True)
+            for line in raw_lines:
                 end += len(line)
                 line_ends.append(end)
             for m in RE_OXFORD.finditer(flat):
                 first = bisect.bisect_right(line_ends, m.start()) + 1
                 line_no = bisect.bisect_left(line_ends, m.end()) + 1
+                # allowed only when the match sits on one line and one allow span on that raw line holds it whole
+                if ALLOW and first == line_no and line_no <= len(raw_lines):
+                    start = line_ends[line_no - 1] - len(raw_lines[line_no - 1])
+                    if _allowed(raw_lines[line_no - 1], None, m.start() - start, m.end() - start):
+                        continue
                 secret = not secret_lines.isdisjoint(range(first, line_no + 1))
                 shown = "[redacted]" if secret or mentions_name(m.group(0)) else m.group(0).strip()[-100:]
                 hits.append(f"{shown_rel}:{line_no}: oxford: {shown}")

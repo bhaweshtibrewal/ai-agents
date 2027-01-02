@@ -892,6 +892,57 @@ def test_truncated_inflate_spends_budget_and_stops():
             start.assert_not_called()
 
 
+# (h) allow spans excuse a long dash or a serial comma only where one span on that line holds the whole match -------
+# A demo that shows the mistake on purpose (a lint's "before" example) needs them; no allow pattern = no change.
+
+BS = chr(92)
+ESC = BS + "u2014"  # the JSON escape form, six characters on the line
+SERIAL = "red, green," + " and blue"
+
+
+def test_h01_an_allowed_long_dash_passes_in_escape_and_character_form_and_an_unallowed_one_still_hits():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        allow = ('(?<="t": ")runs ' + BS + BS + 'u2014 upgrade(?=")\n'
+                 f"^Alpha {EM} beta(?= ok)\n")
+        make(root, {"a.json": '{"t": "runs ' + ESC + ' upgrade"}\n',
+                    "b.json": '{"t": "other ' + ESC + ' text"}\n',
+                    "c.md": f"Alpha {EM} beta ok\n",
+                    "d.md": f"Gamma {EM} delta\n",
+                    "e.md": f"Alpha {EM} beta ok, then x {EM} y\n"})
+        r = lint(root, tmp, allow=allow)
+        so = r.stdout
+        assert "a.json" not in so and "c.md:1" not in so, out(r)
+        for f in ("b.json", "d.md", "e.md"):
+            assert f"{f}:1: em-dash" in so, (f, out(r))
+
+
+def test_h02_an_allowed_serial_comma_passes_and_an_unallowed_one_still_hits():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        allow = SERIAL + "(?= are fine)\n"
+        make(root, {"a.md": SERIAL + " are fine\n",
+                    "b.md": "cats, dogs," + " or fish\n"})
+        r = lint(root, tmp, allow=allow)
+        so = r.stdout
+        assert "a.md" not in so and "b.md:1: oxford" in so, out(r)
+
+
+def test_h03_an_allow_pattern_for_one_line_does_not_excuse_another_line():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        allow = ('(?<="a": ")x ' + BS + BS + 'u2014 y(?=")\n' + SERIAL + "(?= are fine)\n")
+        make(root, {"a.json": '{"a": "x ' + ESC + ' y",\n "b": "x ' + ESC + ' y"}\n',
+                    "m.md": SERIAL + " are fine\n\n" + SERIAL + " are not\n"})
+        r = lint(root, tmp, allow=allow)
+        so = r.stdout
+        assert "a.json:1:" not in so and "a.json:2: em-dash" in so, out(r)
+        assert "m.md:1:" not in so and "m.md:3: oxford" in so, out(r)
+
+
 if __name__ == "__main__":
     failed = 0
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]

@@ -1092,7 +1092,7 @@
         "repo": "bhaweshtibrewal/token-usage-analyst-agent",
         "sha": "045b8daed0100d14d3e370e92586af597eaa48a7"
       },
-      "description": "Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools.",
+      "description": "Measures how a team of AI agents spends tokens, for AI coding agent usage logs.",
       "category": "operations"
     },
     {

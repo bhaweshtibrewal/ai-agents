@@ -896,16 +896,14 @@ def load(crew_root: pathlib.Path) -> tuple[dict, list[dict]]:
         crew = s.get("type", "crew") == "crew"
         if crew:
             h1 = f"{s['title']}: free, open-source AI agent skill for {role_words(role)} work"
-            title = fit([f"{s['title']}: free AI agent skill for Claude and ChatGPT",
-                         f"{s['title']}: free Claude and ChatGPT skill",
-                         f"{s['title']}: free Claude skill", s["title"]], 60)
-            tail = ["A free, open-source agent skill for Claude, ChatGPT, Gemini and Codex.",
-                    "A free, open-source Claude skill that also works in ChatGPT and Gemini.",
-                    "A free, open-source Claude skill."]
+            title = fit([f"{s['title']}: free AI agent skill for any AI assistant",
+                         f"{s['title']}: free AI agent skill", s["title"]], 60)
+            tail = ["A free, open-source agent skill for any AI assistant or agent.",
+                    "A free, open-source AI agent skill."]
         else:
-            h1 = f"{s['title']}: free, open-source Claude Code plugin to {s['tagline'].split(': ', 1)[-1]}"
-            title = fit([f"{s['title']}: free Claude Code plugin for AI agents", s["title"]], 60)
-            tail = ["A free, open-source Claude Code plugin.", ""]
+            h1 = f"{s['title']}: free, open-source coding agent plugin to {s['tagline'].split(': ', 1)[-1]}"
+            title = fit([f"{s['title']}: free plugin for AI coding agents", s["title"]], 60)
+            tail = ["A free, open-source plugin for AI coding agents.", ""]
         own = words["pages"].get(s["name"], {})
         if own.get("title"):  # in the words people type, not the job title
             title, h1 = own["title"], f"{s['title']}: {own['h1']}"
@@ -1045,7 +1043,6 @@ def jump(depts: dict, up: str, here: str = "", anchors: bool = False) -> str:
     return '<nav class="jump" aria-label="Areas">' + "".join(out) + "</nav>"
 
 
-TOOLS = ["Claude", "ChatGPT", "Gemini", "Codex", "Cursor", "Copilot"]  # the routes every crew README lists
 
 # ---------------------------------------------------------------- pages
 
@@ -1053,31 +1050,19 @@ SKIP_SECS = {"Repo layout", "Checking the repo", "Licence", "About the maker", "
              "Rules it follows", "Changelog", "Test", "Use", "Rebuilding the catalogue"}
 
 
-CHAT_HOW = "No install needed. In ChatGPT, Gemini or Claude (web or app) with web browsing on, paste this:"
+CHAT_HOW = "No install needed. In any AI assistant with web browsing on (web or app), paste this:"
 
-# The assistants and how each one takes a ready text, from the vendors' own pages as they stood on CHECKED. Documented, not tried:
-# a person clicks each one once in a normal browser before this goes live. A tool whose pages name no such address opens at its
-# plain start page. Every link also puts the text on the clipboard, so a link that arrives empty still works with a paste.
-CHECKED = "31 December 2026"
-OPENS = {
-    # the "Open in Claude" link of platform.claude.com/docs. support.claude.com/en/articles/14729294 has the same q for the desktop app
-    "Claude": ("https://claude.ai/new?q=", True),
-    "ChatGPT": ("https://chatgpt.com/", False),          # no OpenAI page found that names an address with a text
-    "Gemini": ("https://gemini.google.com/app", False),  # no Google page found that names one
-    # cursor.com/docs/integrations/deeplinks: fills the prompt, never runs by itself, 10,000 characters at most
-    "Cursor": ("https://cursor.com/link/prompt?text=", True),
-}
-FIRST = {False: ("Claude", "ChatGPT"), True: ("Cursor",)}  # on the first screen already, so not again under the prompt
+# No button opens one vendor's chat (his rule, 1 Jan 2027 23:21: name no AI tool). Every button copies the text; the person
+# pastes it into the assistant they use. The vendor deep links this replaced are in git history (catalog-v24).
 # On once every release holds its two zip files (tools/build_zip.py and the upload step). Until then no page links to them.
 ZIPS_LIVE = True
 WHOLE_MAX = 24_000  # characters of one agent as a text for a chat, unless its SKILL.md alone is longer
 
 
-def open_link(tool: str, prompt: str, cls: str = "textlink", label: str = "") -> str:
-    base, takes = OPENS[tool]
-    to = base + urllib.parse.quote(prompt, safe="/:") if takes else base
-    label = label or (f"Open in {tool}" if takes else f"Copy and open {tool}")
-    return f'<a class="{cls}" href="{html.escape(to)}" target="_blank" rel="noopener" data-copy>{label} {icon("out")}</a>'
+def copy_link(prompt: str, label: str = "Copy the agent", cls: str = "btn") -> str:
+    """A button that copies the ready text (kept beside it, hidden). Shown once the page script runs, like every Copy button."""
+    return (f'<span class="copyto"><code hidden>{html.escape(prompt, quote=False)}</code>'
+            f'<button class="{cls} cp" type="button" hidden>{label}</button></span>')
 
 
 def first_screens() -> dict[str, dict]:
@@ -1168,46 +1153,46 @@ def first_actions(m: dict) -> str:
     whole = '<button class="btn line" type="button" data-whole="agent.txt" hidden>Copy the whole agent</button>'
     size = f'The whole agent is about {words:,} words, for a chat that opens no web pages. <a href="agent.txt">See the text</a>.'
     if code:
-        return (f'<div class="actions"><a class="btn" href="#quick-install">Install it</a>{open_link("Cursor", prompt, "btn line")}{whole}</div>'
-                f'<p class="fine">It reads your project, so it works best in Claude Code or Cursor. {size}</p>')
-    return (f'<div class="actions">{open_link("Claude", prompt, "btn")}{open_link("ChatGPT", prompt, "btn line")}{whole}</div>'
-            f'<p class="fine">The text is copied when you press. Claude should open with it in the box, in ChatGPT you paste it. {size}</p>')
+        return (f'<div class="actions"><a class="btn" href="#quick-install">Install it</a>{copy_link(prompt, cls="btn line")}{whole}</div>'
+                f'<p class="fine">It reads your project, so it works best in a coding agent that can open your files. {size}</p>')
+    return (f'<div class="actions">{copy_link(prompt)}{whole}</div>'
+            f'<p class="fine">The text is copied when you press. Paste it into any AI assistant with web browsing on and send. {size}</p>')
 
 
 def how_section(m: dict | None = None) -> str:
-    """Three steps at most for each tool, from the vendors' own pages on CHECKED."""
+    """Three steps at most for each kind of assistant. No brand is named: the steps are the same in every one of a kind."""
     name = m["name"] if m else "copy-editor-agent"
     where = "" if m else "Open the page of an agent. "
     zips = f"{GH}{m['repo']}/releases/latest/download/{name}" if m and ZIPS_LIVE else ""
-    whole = "Press \u201cCopy the whole agent\u201d at the top."
     put = "Write your own part at the very end and send."
     tools = [
-        ("ChatGPT, free plan", [where + whole, 'Open <a href="https://chatgpt.com/">chatgpt.com</a> and paste.', put], ""),
-        ("Claude, free plan", [where + "Press \u201cOpen in Claude\u201d. Sign in if it asks.", "The text should be in the box. If it is not, paste it: it is copied too. Send it.",
-                               "Answer its first question. If it says that it cannot open the address, use \u201cCopy the whole agent\u201d."],
-         f'To keep it: get the <a href="{zips}.zip">zip for Claude</a>. In Settings, Capabilities, turn on code execution. Then Plugins, Add, Upload plugin.' if zips else ""),
-        ("Gemini", [where + whole, 'Open <a href="https://gemini.google.com/app">gemini.google.com</a> and paste.', put],
-         f'To keep it: get the <a href="{zips}-gemini.zip">zip for Gemini</a>. On the Skills page press Create, then Upload.' if zips else ""),
-        ("Cursor", [where + "Press \u201cOpen in Cursor\u201d.", "Cursor shows the text. Read it and confirm.", "Send it with your project open."], ""),
-        ("Claude Code", [f"Type <code>/plugin marketplace add {HUB_REPO}</code>", f"Type <code>/plugin install {name}@bhaweshtibrewal</code>",
-                         "Say what you need. The agent starts by itself when the job fits."], ""),
+        ("A chat assistant with web browsing", [where + "Press \u201cCopy the agent\u201d at the top.", "Open your AI assistant and paste.",
+                                                 "Answer its first question. If it says that it cannot open the address, use \u201cCopy the whole agent\u201d."], ""),
+        ("A chat assistant without web pages", [where + "Press \u201cCopy the whole agent\u201d at the top.", "Open your AI assistant and paste.", put], ""),
+        ("A chat assistant that takes skill uploads", [where + "Download a zip below.", "Upload it where your assistant adds skills or plugins, with code execution on where it asks.",
+                                                        "Say what you need. The agent starts by itself when the job fits."],
+         (f'The zips: <a href="{zips}.zip">skill folder zip</a> (the folder at the root) and <a href="{zips}-gemini.zip">SKILL.md zip</a> '
+          "(SKILL.md at the root). Your assistant\u2019s help page says which one it takes.") if zips else ""),
+        ("A coding agent", [f"Copy the skill folder into <code>~/.agents/skills/</code>, or into the skills folder your agent\u2019s docs name.",
+                            "Start the agent in your project.", "Say what you need. The agent starts by itself when the job fits."], ""),
+        ("An assistant with a plugin marketplace", [f"Type <code>/plugin marketplace add {HUB_REPO}</code>", f"Type <code>/plugin install {name}@bhaweshtibrewal</code>",
+                                                     "Say what you need. The agent starts by itself when the job fits."], ""),
     ]
     rows = "\n".join(f'<details class="qa"><summary><h3>{t}</h3>{icon("plus")}</summary>\n<div class="prose"><ol>'
                      + "\n\n".join(f"<li>{s}</li>" for s in steps) + "</ol>" + (f"<p>{keep}</p>" if keep else "") + "</div></details>" for t, steps, keep in tools)
     return ('<section class="sec how" id="how-to-use" data-rest><div class="wrap faq"><div><h2>How to use it</h2>'
-            f'<p class="sub">Three steps at most. From the tools\u2019 own help pages, {CHECKED}.</p></div><div>{rows}</div></div></section>')
+            '<p class="sub">Three steps at most, the same in every assistant of a kind.</p></div><div>{rows}</div></div></section>'.replace("{rows}", rows))
 
 
 def chat_box(m: dict) -> str:
     """The copy-ready prompt of one agent for any AI chat with web browsing: its SKILL.md at the pinned commit."""
     p = agent_prompt(m, pinned_commits())
     return ('<div class="ready" id="any-chat"><h2>The ready prompt</h2>'
-            f'<p class="hint">{CHAT_HOW}</p>{cmd(p, "Copy prompt")}'
-            f'<div class="opens">{"".join(open_link(t, p) for t in OPENS if t not in FIRST[bool((m.get("first") or {}).get("code"))])}</div></div>')
+            f'<p class="hint">{CHAT_HOW}</p>{cmd(p, "Copy prompt")}</div>')
 
 
 def ways_fold(first: list[tuple[str, str]], prompt: str, sub: str) -> str:
-    """The ways to install, closed until somebody wants them: the Claude Code lines and the prompt for a chat."""
+    """The ways to install, closed until somebody wants them: the plugin marketplace lines and the prompt for a chat."""
     items = "".join(f"<div><h3>{h}</h3>{cmd(c)}</div>" for h, c in first)
     return (f'<details class="fold" id="install"><summary><span><b>Ways to install</b><span>{sub}</span></span>{icon("plus")}</summary>'
             f'<div class="ways">{items}<div id="any-chat"><h3>Use it in any AI chat</h3><p class="hint">{CHAT_HOW}</p>{cmd(prompt)}</div></div></details>')
@@ -1216,12 +1201,12 @@ def ways_fold(first: list[tuple[str, str]], prompt: str, sub: str) -> str:
 def install_box(m: dict) -> str:
     """The install lines as tabs, one per tool family. Every line is made from the catalogue, none from the member's README."""
     secs, name, repo = m["secs"], m["name"], m["repo"]
-    tabs = [("npx" if m["install"].startswith("npx") else "Claude Code", "Install in one line", m["install"])]
+    tabs = [("npx" if m["install"].startswith("npx") else "One line", "Install in one line", m["install"])]
     if m["install"].startswith("npx"):
         folder = repo.split("/")[1]
-        tabs += [("Claude Code", "Add the crew marketplace, then install this agent",
+        tabs += [("Plugin marketplace", "Add the crew marketplace, then install this agent",
                   f"/plugin marketplace add {HUB_REPO}\n/plugin install {name}@bhaweshtibrewal"),
-                 ("Codex, Cursor, Copilot", "One copy into the shared .agents/skills folder",
+                 ("Coding agents", "One copy into the shared .agents/skills folder",
                   f"git clone https://github.com/{repo}\nmkdir -p ~/.agents/skills && cp -R {folder}/skills/{name} ~/.agents/skills/")]
     out = ['<div class="tabs" id="quick-install">', "<h2>Or install it</h2>"]
     for i, (lab, _, _) in enumerate(tabs, 1):
@@ -1229,7 +1214,7 @@ def install_box(m: dict) -> str:
     for i, (_, how, code) in enumerate(tabs, 1):
         out.append(f'<div class="pane" id="p{i}"><p class="fine">{how}</p>{cmd(code)}</div>')
     if "Use it with" in secs:
-        out.append(f'<p class="hint">Every route, tool by tool, is under <a href="#{slug("Use it with")}">Works with</a>. '
+        out.append(f'<p class="hint">Every route is under <a href="#{slug("Use it with")}">Works with</a>. '
                    f'The files are <a href="{GH}{repo}">on GitHub</a>.</p>')
     else:
         out.append(f'<p class="hint">The files are <a href="{GH}{repo}">on GitHub</a>.</p>')
@@ -1353,13 +1338,13 @@ def member_page(m: dict, by_name: dict, depts: dict) -> str:
 def dept_meta(area: str, ms: list[dict]) -> tuple[str, str, str]:
     lab = dept_label(area).lower()
     n = len(ms)
-    title = fit([f"Free Claude skills for {lab}: {n} AI agent skills", f"Free Claude skills for {lab}"], 60)
+    title = fit([f"Free AI agent skills for {lab}: {n} open-source skills", f"Free AI agent skills for {lab}"], 60)
     roles = [re.sub(r" Agent$", "", x["title"]) for x in ms[:3]]
     lst = roles[0] if len(roles) == 1 else ", ".join(roles[:-1]) + " and " + roles[-1]
-    desc = fit([f"{n} free, open-source AI agent skills for {lab}, including {lst}. They work as Claude skills and in ChatGPT and Gemini.",
-                f"{n} free, open-source AI agent skills for {lab}. They work as Claude skills and in ChatGPT, Gemini and Codex.",
+    desc = fit([f"{n} free, open-source AI agent skills for {lab}, including {lst}. They work in any AI assistant or agent.",
+                f"{n} free, open-source AI agent skills for {lab}. They work in any AI assistant or agent.",
                 f"{n} free, open-source AI agent skills for {lab}."], 155)
-    h1 = f"Free Claude skills for {lab}: {n} open-source AI agent skills"
+    h1 = f"Free AI agent skills for {lab}: {n} open-source skills for any AI assistant"
     return title, desc, h1
 
 
@@ -1370,15 +1355,15 @@ def dept_page(area: str, ms: list[dict], total: int, depts: dict) -> str:
     lab = dept_label(area)
     nav, bc = crumbs([(SITE, ""), (lab, area + "/")], depth)
     body = ['<main id="main" tabindex="-1">',
-            page_head(nav, h1_html(h1), '<p class="lead">Pick one, copy its prompt and paste it into ChatGPT, Claude or Gemini with web '
+            page_head(nav, h1_html(h1), '<p class="lead">Pick one, copy its prompt and paste it into any AI assistant with web '
                       "browsing on.</p>", cls=" agent"),
             f'<section class="sec" id="agents" aria-label="{lab} agents"><div class="wrap"><ul class="rows" style="margin-top:0">',
             *[agent_row(m, up) for m in ms], "</ul></div></section>", which_html(ms, up),
             '<section class="sec"><div class="wrap"><h2>Other areas</h2>', jump(depts, up, area),
             f'<p class="actions"><a class="textlink" href="{up}">See all {total} AI agents</a></p>',
-            ways_fold([("Add them all to Claude Code", f"/plugin marketplace add {HUB_REPO}"),
+            ways_fold([("Add them all from the plugin marketplace", f"/plugin marketplace add {HUB_REPO}"),
                        ("Then install one by name", "/plugin install <name>@bhaweshtibrewal")],
-                      f"Read {BASE}{area}/ and pick the right agent for my task.", "In Claude Code or in any AI chat."),
+                      f"Read {BASE}{area}/ and pick the right agent for my task.", "In an assistant with a plugin marketplace or in any AI chat."),
             "</div></section>", closing(), "</main>"]
     items = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc,
              "url": BASE + area + "/", "isPartOf": {"@type": "CollectionPage", "name": SITE, "url": BASE},
@@ -1530,15 +1515,15 @@ def outcome_page(o: dict, by: dict[str, dict], refs: dict[str, str], everyone: l
     n = {2: "Two", 3: "Three"}[len({s["agent"] for s in o["steps"]})]
     body = ['<main id="main" tabindex="-1">', page_head(
         nav, f'<div class="first"><div><h1>{e(o["h1"])}</h1><p class="lead">{e(o["end"])}</p><div class="need"><h2>You need</h2><ul>{need}</ul></div>'
-        f'<div class="actions">{open_link("Claude", prompt, "btn", "Start in Claude")}{open_link("ChatGPT", prompt, "btn line")}'
+        f'<div class="actions">{copy_link(prompt, "Copy the start text")}'
         '<button class="btn line" type="button" data-whole="agent.txt" hidden>Copy the whole start text</button></div>'
-        f'<p class="fine">Free, no installation. Claude opens with the text in the box, in ChatGPT you paste it. Add your papers and send. The whole start text is '
+        f'<p class="fine">Free, no installation. Paste it into any AI assistant with web browsing on, add your papers and send. The whole start text is '
         f'about {words:,} words with the agents in it, for a chat that opens no web pages. <a href="agent.txt">See it</a>.</p></div>{example_shot(o)}</div>', cls=" agent"),
         f'<section class="sec" id="steps"><div class="wrap"><h2>{n} agents, one conversation</h2><p class="sub">They work one after the other. Where it matters they stop and you decide.</p>'
         f'<ol class="steps">{steps}</ol><details class="fold" id="any-chat"><summary><span><b>Read the start text</b><span>What the buttons copy, word for word.</span></span>{icon("plus")}</summary>'
         f'<div class="ways one">{cmd(prompt)}</div></details></div></section>',
         '<section class="sec" id="example"><div class="wrap faq"><div><h2>The example, all of it</h2><p class="sub">The company, the people and the papers are invented. '
-        'The answers are real: one conversation with Claude and this start text. Only commas, dashes and layout were edited.</p></div><div>'
+        'The answers are real: one conversation with an AI assistant and this start text. Only commas, dashes and layout were edited.</p></div><div>'
         + fold("went-in", "What went in", "".join(f"<p>{e(x)}</p>" for x in given_got[0].split("\n") if x.strip()))
         + fold("first-answer", "The first answer, up to the question", run_html(first)) + fold("the-reply", "What the person decided", f"<p>{e(reply.strip())}</p>")
         + fold("last-page", "The last page", run_html(last)) + "</div></div></section>",
@@ -1566,22 +1551,22 @@ def do_html(up: str) -> str:
 def start_html(members: list[dict], up: str) -> str:
     rows = "".join(
         f'<li class="row"><h3><a href="{up}{j["name"]}/">{html.escape(j["job"])}</a></h3><p>{html.escape(j["line"])}</p>'
-        f'<div class="do"><code hidden>{html.escape(j["text"], quote=False)}</code>{open_link("Claude", j["text"]).replace(" data-copy", "")}{copy_button("Copy prompt", j["job"])}</div></li>'
+        f'<div class="do"><code hidden>{html.escape(j["text"], quote=False)}</code>{copy_button("Copy prompt", j["job"])}</div></li>'
         for j in start_jobs(members))
     return ('<section class="sec" id="start" data-rest><div class="wrap"><h2>Five jobs to start with</h2><p class="sub">No installation. '
-            "Open one in Claude or copy its prompt into ChatGPT or Gemini with web browsing on.</p>"
+            "Copy a prompt into any AI assistant with web browsing on.</p>"
             f'<ul class="rows">{rows}</ul></div></section>')
 
 
 def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) -> str:
     up = "./"
     link = Linker(HUB_REPO, {"crew", "faq", "install"})
-    title = f"{SITE}: free Claude skills and AI agents"
+    title = f"{SITE}: free AI agent skills"
     total = len(members)
     led = ", each one the lead for its own job"
     desc = fit([f"{total} free, open-source AI agents{led}, from copy editor to head of SEO. "
-                f"Claude skills that also work in ChatGPT, Gemini and Codex.",
-                f"{total} free, open-source AI agents{led}. Claude skills that also work in ChatGPT and Gemini.",
+                f"Skills for any AI assistant or agent.",
+                f"{total} free, open-source AI agents{led}. Skills for any AI assistant or agent.",
                 f"{total} free, open-source AI agents{led}."], 155)
     live = [a for a in DEPT_ORDER if depts.get(a)]
     body = ['<main id="main" tabindex="-1">',
@@ -1599,9 +1584,9 @@ def home_page(members: list[dict], depts: dict, hub_faq: list[tuple[str, str]]) 
                     '<ul class="rows">' + "".join(agent_row(m, up) for m in ms) + "</ul></section>")
     body.append("</div></section>")
     body.append('<section class="sec"><div class="wrap">'
-                + ways_fold([("Add them all to Claude Code", f"/plugin marketplace add {HUB_REPO}"),
+                + ways_fold([("Add them all from the plugin marketplace", f"/plugin marketplace add {HUB_REPO}"),
                              ("Then install one by name", "/plugin install launch-video-agent@bhaweshtibrewal")],
-                            f"Read {BASE} and pick the right agent for my task.", f"All {total}, in Claude Code or in any AI chat.") + "</div></section>")
+                            f"Read {BASE} and pick the right agent for my task.", f"All {total}, in an assistant with a plugin marketplace or in any AI chat.") + "</div></section>")
     # a folder of the maker's site is no web site of its own: Google takes a site name from the root only
     lds = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": SITE, "url": BASE, "description": desc,
             "isPartOf": {"@id": f"{HOME}#website"}, "author": PERSON,
@@ -1632,11 +1617,11 @@ def not_found(members: list[dict]) -> str:
 def llms_txt(members: list[dict], depts: dict) -> str:
     out = [f"# {SITE}", "",
            f"> {SITE} is a free, open-source library of AI agent skills, each with a job title, in the open Agent Skills "
-           "format (SKILL.md). Each skill works as a Claude skill and a Claude Code skill, and in other agents that load "
+           "format (SKILL.md). Each skill works in any AI assistant or agent that loads "
            "the format. Apache-2.0.", "", MAKER_TXT, "",
            f"- [Home]({BASE}): the whole crew by department, with the install lines",
            f"- [Full text for agents]({BASE}llms-full.txt): every skill's description, install line and example prompts",
-           f"- [Hub repo]({GH}{HUB_REPO}): the catalogue and the Claude Code marketplace", ""]
+           f"- [Hub repo]({GH}{HUB_REPO}): the catalogue and the plugin marketplace", ""]
     out += [f"## Whole jobs, two or three agents in one conversation ({BASE})", ""]
     out += [f"- [{o['h1']}]({BASE}{DO}{o['slug']}/): {o['line']}" for o in outcomes()] + [""]
     for area in DEPT_ORDER:

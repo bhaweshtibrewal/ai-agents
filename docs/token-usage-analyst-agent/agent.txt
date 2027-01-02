@@ -190,6 +190,6 @@ Measure the same numbers about two weeks after a change and say whether each one
 
 ===== End of the instructions =====
 
-My part (the project folder with the logs of Claude Code):
+My part (the project folder with my coding agent's session logs):
 
 [Write or paste it here]

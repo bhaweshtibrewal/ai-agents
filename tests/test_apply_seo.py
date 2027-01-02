@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("apply_seo", ROOT / "tools" / "apply_seo.py")
 seo = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(seo)
+nt = seo.nt
 
 TMP = tempfile.TemporaryDirectory()
 NAME = "demo-reviewer-agent"
@@ -109,12 +110,11 @@ def test_readme_blocks_written() -> None:
     assert f"Does {TITLE} work outside Claude Code?" not in text
     for q, _ in seo.seo_faq({"title": TITLE, "name": NAME}):
         assert text.count(f"### {q}") == 1, f"FAQ entry missing or doubled: {q}"
-    assert text.index(f"### What is {TITLE}?") < text.index(f"### Is {TITLE} a Claude skill?") < text.index("### Does it send anything anywhere?")
+    assert text.index(f"### What is {TITLE}?") < text.index(f"### Does {TITLE} work with my AI assistant?") < text.index("### Does it send anything anywhere?")
     assert seo.PLATFORM_LINE in text and "It reviews drafts against a checklist" in text
     assert seo.QUICK_NEW in text and seo.QUICK_OLD not in text
     assert seo.INSTALL5_NEW.format(name=NAME) in text
-    for url in seo.DOCS.values():
-        assert url in text, f"doc link missing from Use it with: {url}"
+    assert nt.names(text) == [], f"an AI tool is named: {nt.names(text)}"  # his rule, 1 Jan 2027
 
 
 def test_second_run_changes_nothing() -> None:
@@ -139,7 +139,7 @@ def test_llms_keeps_extra_lines() -> None:
     run(repo, cat)
     text = (repo / "llms.txt").read_text(encoding="utf-8")
     assert "- [helper.py](y): standard-library helper script" in text and "Made by someone." in text
-    assert "> old summary" not in text and "ChatGPT" in text.split("\n")[2]
+    assert "> old summary" not in text and "any AI assistant or agent" in text.split("\n")[2]
     assert text.index("## Use it with") < text.index("## Docs")
 
 
@@ -150,7 +150,7 @@ def test_citation_only_keywords_change() -> None:
     assert text.startswith(CFF.split("keywords:")[0])
     kws = re.findall(r'^  - "(.*)"$', text, re.M)
     assert kws[:2] == ["AI draft reviewer", "draft review checklist"]
-    for k in ("Claude skill", "ChatGPT skill", "Gemini skill", "Codex skill", "AGENTS.md"):
+    for k in ("AI agent skill", "AI assistant skill", "coding agent skill", "AGENTS.md"):
         assert k in kws
     assert len(kws) == len({k.lower() for k in kws})
 
@@ -160,7 +160,7 @@ def test_meta_keeps_other_keys() -> None:
     run(repo, cat)
     meta = json.loads((repo / ".github" / "repo-meta.json").read_text(encoding="utf-8"))
     assert meta["homepage"] == META["homepage"] and meta["social_preview"] == META["social_preview"]
-    assert meta["description"].startswith(f"{TITLE}: AI draft reviewer, an AI agent skill for Claude, ChatGPT")
+    assert meta["description"].startswith(f"{TITLE}: AI draft reviewer, an AI agent skill for any AI assistant or agent")
     assert meta["topics"][:3] == ["draft-review", "editing", "checklist"] and meta["topics"][-1] == "xtarvrse"
 
 
@@ -180,7 +180,7 @@ def test_hand_written_definition_kept() -> None:
     readme.write_text(readme.read_text(encoding="utf-8").replace(OLD_DEF, hand), encoding="utf-8")
     r = run(repo, cat)
     text = readme.read_text(encoding="utf-8")
-    assert hand in text and text.count(seo.PLATFORM_LINE) == 1
+    assert hand in text and text.count(seo.PLATFORM_LINE) == 1 and "local agents included" in seo.PLATFORM_LINE  # the platform line is written tool-neutral
     assert any("hand-written" in n for n in r["notes"])
 
 
@@ -201,15 +201,15 @@ def test_faq_section_added_when_missing() -> None:
     r = run(repo, cat)
     new = readme.read_text(encoding="utf-8")
     assert new.count("## FAQ") == 1 and new.index("## Use it with") < new.index("## FAQ") < new.index("## Install")
-    assert f"### Is {TITLE} a Claude skill?" in new and any("FAQ" in n for n in r["notes"])
+    assert f"### Does {TITLE} work with my AI assistant?" in new and any("FAQ" in n for n in r["notes"])
     assert run(repo, cat)["written"] == []
 
 
-def test_claude_code_route_adds_the_marketplace_first() -> None:
+def test_marketplace_route_adds_the_marketplace_first() -> None:
     repo, cat = fresh()
     run(repo, cat)
     text = (repo / "README.md").read_text(encoding="utf-8")
-    row = next(x for x in text.split("\n") if x.startswith("| Claude Code |"))
+    row = next(x for x in text.split("\n") if x.startswith("| An assistant with a plugin marketplace |"))
     assert row.index("/plugin marketplace add") < row.index(f"/plugin install {NAME}@bhaweshtibrewal")
 
 

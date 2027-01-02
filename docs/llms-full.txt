@@ -8,7 +8,7 @@ Page: https://bhaweshtibrewal.com/ai-agents/frontier-mode/
 
 Repo: https://github.com/bhaweshtibrewal/frontier-mode
 
-Frontier Mode puts your AI coding agent in frontier mode: plan, delegate, save and keep going. One skill and ten standard-library hooks size every ask, brief helper agents with short task cards, keep limits, save state on disk, survive compaction and never end a turn idle. For Claude Code. Apache-2.0.
+Frontier Mode puts your AI coding agent in frontier mode: plan, delegate, save and keep going. One skill and ten standard-library hooks size every ask, brief helper agents with short task cards, keep limits, save state on disk, survive compaction and never end a turn idle. For AI coding agents that run plugin hooks. Apache-2.0.
 
 Install:
 
@@ -11122,7 +11122,7 @@ Page: https://bhaweshtibrewal.com/ai-agents/token-usage-analyst-agent/
 
 Repo: https://github.com/bhaweshtibrewal/token-usage-analyst-agent
 
-Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools.
+Measures how a team of AI agents spends tokens, for AI coding agent usage logs.
 
 Install:
 

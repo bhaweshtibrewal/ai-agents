@@ -132,6 +132,6 @@ Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/research-co
 
 ===== End of the instructions =====
 
-My part (a report from ChatGPT, Gemini or a person):
+My part (a report from an AI research tool or a person):
 
 [Write or paste it here]

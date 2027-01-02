@@ -155,6 +155,6 @@ Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/ai-visibili
 
 ===== End of the instructions =====
 
-My part (a product name and what ChatGPT or another AI says about it):
+My part (a product name and what an AI assistant says about it):
 
 [Write or paste it here]

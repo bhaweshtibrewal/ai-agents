@@ -52,6 +52,7 @@ from xml.sax.saxutils import escape, quoteattr
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_manifest as bm
 import crew_face as cf  # noqa: E402
+import neutral as nt  # noqa: E402
 import face_spec as fs  # noqa: E402
 
 HUB = pathlib.Path(__file__).resolve().parents[1]
@@ -64,8 +65,8 @@ HUB_URL = f"https://github.com/{HUB_REPO}"
 SITE_URL = f"https://{OWNER}.com/ai-agents/"
 NPM_URL = f"https://www.npmjs.com/package/{OWNER}-crew"
 CREW = f"{MAKER}'s AI Crew"
-SKILL_FOR = "AI agent skill for Claude, ChatGPT and Gemini"  # what people search for: it stands in the first line under the title
-WORKS = f"{SKILL_FOR}. Works in Claude Code, Codex, Cursor and GitHub Copilot too."
+SKILL_FOR = "AI agent skill for any AI assistant or agent"  # no AI tool is named on any public text (his rule, 1 Jan 2027): tools/neutral.py
+WORKS = f"{SKILL_FOR}."
 CREW_N = cf.crew_n(CAT["skills"])
 PHONE = "(max-width: 600px)"
 PHONE_COLS = 46
@@ -135,18 +136,18 @@ def improve_route(text: str, name: str) -> str:
 SEE_EVERY = f"> **See every agent in {MAKER}'s AI Crew:** [the crew hub]({HUB_URL}) · [the website with every agent]({SITE_URL})"
 OVER_MCP = """## Use it over MCP
 
-Load this agent, or the whole AI crew, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
-Gemini CLI and more) with the free local MCP server [{o}-crew](https://github.com/{o}/{o}-crew).
+Load this agent, or the whole AI crew, into any AI assistant or agent that speaks MCP with the free local MCP server
+[{o}-crew](https://github.com/{o}/{o}-crew).
 It runs on your own machine and checks every file against the hub catalogue.
 
 ```bash
 # this agent only
-claude mcp add {short} -- npx -y {o}-crew --only {name}
+npx -y {o}-crew --only {name}
 # the whole crew
-claude mcp add crew -- npx -y {o}-crew
+npx -y {o}-crew
 ```
 
-Setup lines for other clients are in the [MCP server README](https://github.com/{o}/{o}-crew#readme).
+Add the line as an MCP server in your assistant's settings. Setup lines for each kind of client are in the [MCP server README](https://github.com/{o}/{o}-crew#readme).
 
 """
 
@@ -272,6 +273,8 @@ def news(name: str, faced: bool, examples: bool, lint: bool, title="", old="") -
 OPEN = ["Quick install", "Quick start", "Use it over MCP"]
 BETTER = "Make this agent better"  # drawn new on every build, like the pictures
 TAIL = ["About the maker", "Licence"]
+REQUIRES = "Requirements"  # drawn from the catalogue's "requires" on every build
+NEUTRAL = "- The public text no longer names specific AI tools: it says any AI assistant or agent."
 # (what the closed line says for each section it holds, in order). A pattern not listed lands under "More".
 FOLDS = [
     [(r"What this plugin changes", "What this plugin changes: read this before you install")],
@@ -279,7 +282,7 @@ FOLDS = [
     [(r"When to use it", "when to use it"), (r"Example prompts", "example prompts")],
     [(r".* compared with .*", "how it compares"), (r"What .* does not do", "what it does not do")],
     [(r"Run (it|the audit) .*", "run it on every commit")],
-    [(r"Use it with", "Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents")],
+    [(r"Use it with", "Use it with any AI assistant or agent")],
     [(r"FAQ", "FAQ")],
     [(r"Install", "every install route"), (r"Use", "use"), (r"Test", "tests")],
     [(r"Repo layout", "repo layout"), (r"Rebuilding the catalogue", "rebuilding the catalogue"), (r"Checking the repo", "checks"), (r"Changelog", "changelog")],
@@ -459,9 +462,12 @@ def readme(old: str, spec: dict, meta: dict, folder: pathlib.Path) -> str:
         hit = [(h, said) for pat, said in group for h, _ in secs if h not in used and h not in TAIL and re.fullmatch(pat, h)]
         if hit:
             o += fold(listed(list(dict.fromkeys(s for _, s in hit))), [x for h, _ in hit for x in sec(h)])
-    rest = [h for h, _ in secs if h not in used and h not in TAIL and h != BETTER]
+    rest = [h for h, _ in secs if h not in used and h not in TAIL and h not in (BETTER, REQUIRES)]
     if rest:
         o += fold("More", [x for h in rest for x in sec(h)])
+    if meta.get("requires"):  # his pick 2 Jan 02:19: the one format a script reads today, named once and deep in the page
+        used.add(REQUIRES)
+        o += [f"## {REQUIRES}", "", meta["requires"].strip(), ""]
     o += better(name, meta["title"])
     for h in TAIL:
         if h in by:
@@ -584,11 +590,15 @@ def hub_gate(name: str, repo: pathlib.Path) -> list[str]:
     return []
 
 
+def _title(name: str) -> str:
+    return next((s["title"] for s in CAT["skills"] if s["name"] == name), name)
+
+
 def gates(name: str, repo: pathlib.Path, old: str, runs: dict, tested=False) -> dict:
     """tested: the repo's own tests were green on these same files, so they are not run again."""
     g = {}
     new = (repo / "README.md").read_text(encoding="utf-8")
-    g["lost"] = lost(uncount(rename(old)), new)
+    g["lost"] = lost(nt.readme(uncount(rename(old)), name, _title(name)), new)
     tree = [p for p in repo.rglob("*") if p.is_file()]
     texts = {p.relative_to(repo).as_posix(): p.read_text(encoding="utf-8") for p in tree if p.suffix in TEXT | {".svg", ".csv"} and p.name != "LICENSE"}
     g["long dash"] = [k for k, t in texts.items() if chr(0x2014) in t]
@@ -684,7 +694,7 @@ def plain_skill(text: str, name: str) -> str:
     """SKILL.md without what a release rewrites: the description, the version and the crew lines."""
     text = re.sub(r"^description:.*?(?=^\S)", "", text, count=1, flags=re.M | re.S)
     text = re.sub(r"^\s+version:.*$", "", text, count=1, flags=re.M)
-    return improve_route(uncount(rename(text)), name)
+    return nt.skill_key_text(improve_route(uncount(rename(text)), name))
 
 
 def work_key(repo: pathlib.Path, folder: pathlib.Path) -> str:
@@ -928,6 +938,8 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_
             t2 = uncount(rename(t))
             if p.name in ("SKILL.md", "AGENTS.md"):
                 t2 = improve_route(t2, name)
+            if p.name == "SKILL.md":
+                t2 = nt.skill_text(t2)  # the crew-loading line names no AI tool (tools/neutral.py)
             if t2 != t:
                 p.write_text(t2, encoding="utf-8")
     lint, ours = repo / "tools/check_repo.py", (HUB / "tools/check_repo.py").read_bytes()
@@ -938,6 +950,8 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_
     older = old_python(repo)
     released = bool(git(src, "tag", "--list", "v" + json.loads((src / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]))
     said = news(name, faced(old), (folder / "examples").is_dir(), stale, page_title(spec, skill["title"]), old)
+    if nt.names(old) and NEUTRAL not in said:  # the release that takes the names out says so, and words alone stay a patch
+        said = [NEUTRAL] + [s for s in said if not s.startswith("- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew")]
     if older:
         said.append("- The checks on GitHub also run on Python 3.9, the Python that comes with a Mac.")
     version = raise_version(repo, name, date, said, faced(old), released)
@@ -959,8 +973,9 @@ def build(folder: pathlib.Path, out: pathlib.Path, date: str, full=False, allow_
               ("mcp", "MCP", "ON NPM", NPM_URL), ("site", "WEBSITE", f"{OWNER}.com".upper(), home)]
     write_badges(assets, badges, skill["area"])
     pictures(spec, runs, src, assets, cf.AREA[skill["area"]])
-    meta = {"title": skill["title"], "tagline": skill["tagline"], "badges": badges, "row_w": 470}
-    (repo / "README.md").write_text(readme(uncount(rename(unface(old, f"{OWNER}/{name}"))), spec, meta, folder), encoding="utf-8")
+    meta = {"title": skill["title"], "tagline": skill["tagline"], "badges": badges, "row_w": 470, "requires": skill.get("requires", "")}
+    (repo / "README.md").write_text(readme(nt.readme(uncount(rename(unface(old, f"{OWNER}/{name}"))), name, skill["title"]), spec, meta, folder), encoding="utf-8")
+    nt.fix_repo(repo, title=skill["title"])  # every face file, the README above included: no AI tool is named
     tests_key = work_key(repo, folder)
     if tested := keys.get("tests") == tests_key and (repo / "tests/run_all.py").is_file():
         kept.append("repo tests")

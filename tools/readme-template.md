@@ -7,7 +7,7 @@
 
 # The AI Crew: a whole company of AI agents, free for everyone
 
-Free AI agent skills for Claude, ChatGPT and Gemini. They work in Claude Code, Codex, Cursor and GitHub Copilot too.
+Free AI agent skills for any AI assistant or agent: coding agents, chat assistants and local agents.
 
 <h3>{{crew_n}} AI agents, each one the lead for its own job.</h3>
 
@@ -24,10 +24,10 @@ Free AI agent skills for Claude, ChatGPT and Gemini. They work in Claude Code, C
 **The AI Crew** is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job:
 Copy Editor, QA Lead, Head of SEO and {{more_n}} more. One of them, Frontier Mode, is the operating mode the others can
 run in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
-open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
-also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
-agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
-whole crew by department and installs it in Claude Code in one line.
+open Agent Skills format (`SKILL.md`), so the same file works in any AI assistant or agent that loads that format:
+coding agents, chat assistants that take skill uploads and local agents. Each repo also ships an `AGENTS.md` copy for any
+other agent. This repo is the front door: it lists the whole crew by department and loads it into your assistant in one
+line.
 
 ## What you get
 
@@ -57,28 +57,21 @@ Load all {{crew_n}} agents, or only the ones you name, into any MCP client. It r
 
 ## Install everything
 
-One line in your terminal adds the crew marketplace to Claude Code and installs every live skill that only
-adds instructions. A skill that also changes how your agent behaves (hooks, standing habits) is listed under the
-line with a note and is never installed by it:
+Load the whole crew into any AI assistant or agent that speaks MCP with the free local MCP server
+[bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew), listed on the official MCP registry.
+Add this line as an MCP server in your assistant's settings. It runs on your own machine; add `--only <agent>` to load
+one agent:
+
+```bash
+npx -y bhaweshtibrewal-crew
+```
+
+In an assistant with a plugin marketplace, add the crew marketplace, then install the agents you want. A skill that
+also changes how your agent behaves (hooks, standing habits) is listed under the lines with a note:
 
 {{install}}
 
-Or load the whole crew into any MCP client (Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI and more) with the
-free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew), listed on the
-official MCP registry. It runs on your own machine; add `--only <agent>` to load one agent:
-
-```bash
-claude mcp add crew -- npx -y bhaweshtibrewal-crew
-```
-
-Or pick skills one at a time from inside a Claude Code session:
-
-```text
-/plugin marketplace add bhaweshtibrewal/ai-agents
-/plugin install launch-video-agent@bhaweshtibrewal
-```
-
-Run `/plugin` to browse the marketplace. New skills show up there as they go live.
+New skills show up in the marketplace as they go live.
 
 ## Make an agent better
 
@@ -103,8 +96,7 @@ hooks. Coming-soon skills have not been through the gate yet. See `SECURITY.md` 
 
 ## The crew
 
-Every crew member is an AI agent skill with one job, grouped by department below: Claude skills, ChatGPT skills and
-Gemini skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
+Every crew member is an AI agent skill with one job, grouped by department below: skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
 legal and people work. Each name links to its own repo.
 
 {{skills}}
@@ -119,28 +111,22 @@ files and run `python3 tools/build_readme.py`.
 
 ## Which AI agents can use these skills?
 
-Any agent that loads the open Agent Skills format can use every skill here. The table lists the tools whose own docs
-say they load `SKILL.md` folders today, and how to add a skill to each one. Each skill repo has the same table with its
-own paths, under "Use it with".
+Any AI assistant or agent that loads the open Agent Skills format can use every skill here. How to add a skill
+depends on the kind of assistant, not on its brand. Each skill repo has the same table with its own paths, under
+"Use it with".
 
-| Tool | How to add a skill | Docs |
-|---|---|---|
-| Claude Code | The install line above, or copy `skills/<skill>/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
-| Claude apps (web, desktop, mobile) | Zip the skill folder and upload it, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
-| ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
-| ChatGPT (other plans) | Add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file | n/a |
-| Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
-| Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
-| Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
-| Cursor (now Grok Build) | Copy the folder into `.agents/skills/` or `~/.cursor/skills/` | [Skills](https://docs.grok.com/build/agents-window/skills) |
-| GitHub Copilot (VS Code, CLI, cloud agent, JetBrains) | Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/` | [About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Windsurf (now Devin Desktop) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Skills](https://docs.devin.ai/desktop/cascade/skills) |
-| OpenCode, goose and other local agents | Copy the folder into `.agents/skills/`; on a local model run `ollama launch opencode` | [OpenCode skills](https://opencode.ai/docs/skills/), [goose skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills), [Ollama](https://docs.ollama.com/integrations) |
-| Any other agent | Point it at the skill's `AGENTS.md`, or paste `SKILL.md` into its instructions | [AGENTS.md](https://agents.md) |
+| Where you work | How to add a skill |
+|---|---|
+| A coding agent that loads skills | Copy `skills/<skill>/` into `.agents/skills/` in the project or `~/.agents/skills/` for every project, or into the skills folder your agent's docs name |
+| An assistant with a plugin marketplace | The marketplace lines above |
+| A chat assistant that takes skill uploads | Upload the skill folder, a `.zip` of it or `SKILL.md` as a skill, with code execution on where it asks |
+| A chat assistant without skills | Add `SKILL.md` to a project and ask it to follow the file |
+| Any assistant that speaks MCP | Add `npx -y bhaweshtibrewal-crew` as an MCP server |
+| A local agent on a local model | Copy the folder into the agent's skills folder, the same way as a coding agent |
+| Any other agent | Point it at the skill's `AGENTS.md`, or paste `SKILL.md` into its instructions ([AGENTS.md](https://agents.md)) |
 
-Each skill repo checks the format in CI with the Agent Skills validator. For every other tool the route follows that
-tool's linked docs. Frontier Mode is the exception: its hooks run in Claude Code only.
+Each skill repo checks the format in CI with the Agent Skills validator. Where the folder goes follows your agent's own
+docs. Frontier Mode is the exception: its hooks run in one coding agent today, named in its README.
 
 ## Official releases
 
@@ -160,12 +146,10 @@ Every skill repo also works on its own.
 
 - **Open skills installer.** `npx skills add` with the skill's own repo, for example `npx skills add bhaweshtibrewal/launch-video-agent`.
   Run it against the skill's own repo, not this hub.
-- **Shared skills folder.** Clone the skill repo and copy `skills/<skill>/` into `~/.agents/skills/`. Codex,
-  Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose all read that folder.
-- **Claude Code by hand.** Copy `skills/<skill>/` into `~/.claude/skills/` (all projects) or
-  `<project>/.claude/skills/` (one project).
-- **Upload.** The Claude apps, ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app take an
-  uploaded skill folder. See [Which AI agents can use these skills?](#which-ai-agents-can-use-these-skills)
+- **Shared skills folder.** Clone the skill repo and copy `skills/<skill>/` into `~/.agents/skills/`. Many coding
+  agents and local agents read that folder; an agent that reads another one names it in its docs.
+- **Upload.** Chat assistants that take skill uploads take the skill folder or a `.zip` of it. See
+  [Which AI agents can use these skills?](#which-ai-agents-can-use-these-skills)
 - **Other agents.** Each skill repo has an `AGENTS.md` with the same workflow in plain instructions. Point your
   agent at it.
 
@@ -193,7 +177,7 @@ See `CONTRIBUTING.md` for how to propose a skill for this catalogue.
 README.md                         this page (the table is generated)
 catalog/skills.json               every skill: name, repo, description, area, status, version
 catalog/manifest.json             every live skill pinned: commit, file hashes, bundle hash (generated)
-.claude-plugin/marketplace.json   the Claude Code marketplace (generated from the catalogue)
+.claude-plugin/marketplace.json   the plugin marketplace (generated from the catalogue)
 tools/build_readme.py             rebuilds the table, the install line and the marketplace list
 tools/build_manifest.py           builds and checks catalog/manifest.json from the skill repos
 tools/page_days.py                writes the day of each pinned commit for the sitemap (catalog/page-days.json)
@@ -249,8 +233,8 @@ the marketplace add command and every skill repo's link back all point there; un
 ### What is The AI Crew?
 
 The AI Crew is a free, open-source crew of {{crew_n}} AI agents, each one the lead for its own job. One of them, Frontier Mode, is the operating mode the others can run in. Each crew member is a small
-repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
-lists them all and works as one Claude Code marketplace.
+repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a plugin manifest. This hub
+lists them all and works as one plugin marketplace.
 
 ### What is an agent skill?
 
@@ -259,32 +243,21 @@ matches the skill's description. It can carry reference files and templates that
 
 ### How are all the skills installed at once?
 
-Run the one line under [Install everything](#install-everything). It adds the crew marketplace to Claude Code
-and installs every live skill that only adds instructions. Skills that also add hooks are listed under that line
-with a note and are installed one by one.
+Load the MCP server under [Install everything](#install-everything): one line gives your assistant the whole crew.
+In an assistant with a plugin marketplace, the marketplace lines there install every live skill that only adds
+instructions. Skills that also add hooks are listed under them with a note and are installed one by one.
 
-### Are these Claude skills?
+### Which AI assistants and agents can use these skills?
 
-Yes. Every crew member is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude
-API all load `SKILL.md` folders. The hub is also a Claude Code plugin marketplace, so one line installs the crew.
-
-### Do the skills work with ChatGPT and Gemini?
-
-Yes, on the plans that have skills. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload a skill
-folder. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On other
-ChatGPT plans, add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file.
-
-### Which AI agents can load these skills?
-
-Claude Code, the Claude apps, the Claude API, ChatGPT, the Gemini app, Codex, Antigravity, Gemini CLI, Cursor (now
-Grok Build), GitHub Copilot, Devin Desktop (once Windsurf), OpenCode and goose each say in their own docs that they
-load Agent Skills folders. The routes and doc links are in [the table above](#which-ai-agents-can-use-these-skills).
-Any other coding agent can follow a skill's `AGENTS.md` file.
+Any AI assistant or agent that loads the open Agent Skills format: coding agents, chat assistants that take skill
+uploads and local agents. One that does not load skills can follow a skill's `AGENTS.md` file, and any assistant that
+speaks MCP can load the crew from the local MCP server. The routes are in
+[the table above](#which-ai-agents-can-use-these-skills).
 
 ### Can the skills run with a local model?
 
-Yes, through a local agent that loads skills, such as OpenCode or goose. Copy a skill into `~/.agents/skills/`, then
-start the agent on a local model, for example with `ollama launch opencode`.
+Yes, through any local agent that loads skills. Copy a skill into `~/.agents/skills/` (or the folder that agent's docs
+name), then start the agent on a local model.
 
 ### Are the skills free?
 

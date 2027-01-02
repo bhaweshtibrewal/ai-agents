@@ -7,7 +7,7 @@
 
 # The AI Crew: a whole company of AI agents, free for everyone
 
-Free AI agent skills for Claude, ChatGPT and Gemini. They work in Claude Code, Codex, Cursor and GitHub Copilot too.
+Free AI agent skills for any AI assistant or agent: coding agents, chat assistants and local agents.
 
 <h3>117 AI agents, each one the lead for its own job.</h3>
 
@@ -21,33 +21,33 @@ Free AI agent skills for Claude, ChatGPT and Gemini. They work in Claude Code, C
 
 ## Five jobs to start with
 
-No installation. Open one in Claude or copy its prompt into ChatGPT or Gemini with web browsing on.
+No installation. Copy a prompt into any AI assistant with web browsing on.
 
-1. **Say what your product is** with [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent). Who it is for, what they use today and why yours is worth the switch. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/eba3c197efef1a126f662111cfd6a8686cb6182d/skills/positioning-strategist-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Help%20me%20say%20what%20my%20product%20is%20and%20who%20it%20is%20for.%20I%20may%20have%20no%20customers%20yet%2C%20so%20mark%20every%20guess.%20Start%20by%20asking%20me%20at%20most%20five%20short%20questions.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
+1. **Say what your product is** with [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent). Who it is for, what they use today and why yours is worth the switch.
 
    ```text
    Read https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/eba3c197efef1a126f662111cfd6a8686cb6182d/skills/positioning-strategist-agent/SKILL.md and work as that agent. Help me say what my product is and who it is for. I may have no customers yet, so mark every guess. Start by asking me at most five short questions. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-2. **Fix your homepage words** with [Homepage Messaging Strategist Agent](https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent). A first screen a stranger understands, then the rest of the page. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/827f9672e34b5151ee6ab06b8ac5584c8d93007a/skills/homepage-messaging-strategist-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Rewrite%20the%20words%20on%20my%20homepage%20so%20a%20stranger%20understands%20them.%20Ask%20me%20for%20the%20text%20of%20the%20page%20and%20who%20it%20is%20for.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
+2. **Fix your homepage words** with [Homepage Messaging Strategist Agent](https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent). A first screen a stranger understands, then the rest of the page.
 
    ```text
    Read https://github.com/bhaweshtibrewal/homepage-messaging-strategist-agent/blob/827f9672e34b5151ee6ab06b8ac5584c8d93007a/skills/homepage-messaging-strategist-agent/SKILL.md and work as that agent. Rewrite the words on my homepage so a stranger understands them. Ask me for the text of the page and who it is for. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-3. **Plan a launch** with [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent). A dated list of places to post, also for one person with no budget. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/launch-planner-agent/blob/2bd420060d8617bbe7f29383076f4892192ff1a8/skills/launch-planner-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Plan%20my%20launch.%20I%20work%20alone%20and%20have%20no%20budget.%20Ask%20me%20for%20the%20date%2C%20what%20I%20launch%20and%20which%20channels%20I%20already%20have.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
+3. **Plan a launch** with [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent). A dated list of places to post, also for one person with no budget.
 
    ```text
    Read https://github.com/bhaweshtibrewal/launch-planner-agent/blob/2bd420060d8617bbe7f29383076f4892192ff1a8/skills/launch-planner-agent/SKILL.md and work as that agent. Plan my launch. I work alone and have no budget. Ask me for the date, what I launch and which channels I already have. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-4. **Write to first customers** with [Sales Development Representative Agent](https://github.com/bhaweshtibrewal/sales-development-representative-agent). A short list of people worth writing to and a first email for each. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/9b89297bda98e446b3b1e8a0266dccd04e58235a/skills/sales-development-representative-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Help%20me%20write%20to%20my%20first%20ten%20possible%20customers.%20Ask%20me%20what%20I%20sell%20and%20who%20it%20is%20for%2C%20then%20show%20me%20how%20to%20pick%20the%20ten%20and%20draft%20the%20first%20email.%20Send%20nothing.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
+4. **Write to first customers** with [Sales Development Representative Agent](https://github.com/bhaweshtibrewal/sales-development-representative-agent). A short list of people worth writing to and a first email for each.
 
    ```text
    Read https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/9b89297bda98e446b3b1e8a0266dccd04e58235a/skills/sales-development-representative-agent/SKILL.md and work as that agent. Help me write to my first ten possible customers. Ask me what I sell and who it is for, then show me how to pick the ten and draft the first email. Send nothing. If you cannot open that address, say so and do not guess what it holds.
    ```
 
-5. **Check the facts in a text** with [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent). Every number and claim checked against a source before you publish. [Open in Claude](https://claude.ai/new?q=Read%20https://github.com/bhaweshtibrewal/fact-checker-agent/blob/feac75ba75b56fa77c882861d189509aa9c0a96c/skills/fact-checker-agent/SKILL.md%20and%20work%20as%20that%20agent.%20Check%20every%20number%20and%20claim%20in%20the%20text%20I%20paste%20next.%20Tell%20me%20which%20are%20supported%2C%20which%20are%20wrong%20and%20which%20have%20no%20source.%20If%20you%20cannot%20open%20that%20address%2C%20say%20so%20and%20do%20not%20guess%20what%20it%20holds.)
+5. **Check the facts in a text** with [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent). Every number and claim checked against a source before you publish.
 
    ```text
    Read https://github.com/bhaweshtibrewal/fact-checker-agent/blob/feac75ba75b56fa77c882861d189509aa9c0a96c/skills/fact-checker-agent/SKILL.md and work as that agent. Check every number and claim in the text I paste next. Tell me which are supported, which are wrong and which have no source. If you cannot open that address, say so and do not guess what it holds.
@@ -56,10 +56,10 @@ No installation. Open one in Claude or copy its prompt into ChatGPT or Gemini wi
 **The AI Crew** is a free, open-source crew of 117 AI agents, each one the lead for its own job:
 Copy Editor, QA Lead, Head of SEO and 114 more. One of them, Frontier Mode, is the operating mode the others can
 run in: it plans, delegates, saves context and keeps going. Every skill is one folder in the
-open Agent Skills format (`SKILL.md`), so the same file works as a Claude skill in Claude Code and the Claude apps. It
-also works as a ChatGPT or Gemini skill on the plans that have skills, and in Codex, Cursor, GitHub Copilot and local
-agents. Each repo also ships an `AGENTS.md` copy for any other coding agent. This repo is the front door: it lists the
-whole crew by department and installs it in Claude Code in one line.
+open Agent Skills format (`SKILL.md`), so the same file works in any AI assistant or agent that loads that format:
+coding agents, chat assistants that take skill uploads and local agents. Each repo also ships an `AGENTS.md` copy for any
+other agent. This repo is the front door: it lists the whole crew by department and loads it into your assistant in one
+line.
 
 ## What you get
 
@@ -89,39 +89,34 @@ Load all 117 agents, or only the ones you name, into any MCP client. It runs on 
 
 ## Install everything
 
-One line in your terminal adds the crew marketplace to Claude Code and installs every live skill that only
-adds instructions. A skill that also changes how your agent behaves (hooks, standing habits) is listed under the
-line with a note and is never installed by it:
+Load the whole crew into any AI assistant or agent that speaks MCP with the free local MCP server
+[bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew), listed on the official MCP registry.
+Add this line as an MCP server in your assistant's settings. It runs on your own machine; add `--only <agent>` to load
+one agent:
 
 ```bash
-claude plugin marketplace add bhaweshtibrewal/ai-agents && for p in account-executive-agent agency-work-reviewer-agent agent-fleet-dispatcher-agent agent-runtime-engineer-agent ai-performance-coach-agent ai-search-strategist-agent ai-visibility-analyst-agent app-frontend-engineer-agent attack-surface-auditor-agent backend-engineer-agent backend-hardening-engineer-agent brand-designer-agent brand-entity-specialist-agent brand-lead-agent build-machine-steward-agent chief-financial-officer-agent chief-marketing-officer-agent chief-of-staff-agent chief-operating-officer-agent chief-product-officer-agent chief-revenue-officer-agent chief-technology-officer-agent cloud-cost-controller-agent code-reviewer-agent communications-manager-agent community-manager-agent compliance-manager-agent content-consistency-manager-agent content-writer-agent context-engineer-agent context-librarian-agent contracts-manager-agent copy-editor-agent core-product-manager-agent customer-story-writer-agent customer-success-lead-agent customer-success-manager-agent customer-support-agent data-analyst-agent database-cost-strategist-agent database-engineer-agent demand-generation-manager-agent design-lead-agent design-qa-reviewer-agent developer-relations-lead-agent embeddable-tool-engineer-agent event-highlight-editor-agent event-marketing-manager-agent executive-assistant-agent fact-checker-agent finance-manager-agent frontend-lead-agent generative-image-director-agent go-to-market-strategist-agent growth-product-manager-agent head-of-content-agent head-of-legal-agent head-of-people-agent head-of-sales-agent head-of-seo-agent homepage-messaging-strategist-agent integrations-engineer-agent integrations-lead-agent investor-relations-agent knowledge-base-engineer-agent launch-planner-agent launch-video-agent lifecycle-messaging-manager-agent localization-engineer-agent market-research-analyst-agent marketing-measurement-engineer-agent open-source-program-manager-agent operations-manager-agent opinion-police-agent outbound-automation-engineer-agent paid-media-manager-agent partnerships-manager-agent platform-engineering-lead-agent positioning-strategist-agent presentation-designer-agent pricing-analyst-agent product-analyst-agent product-designer-agent product-marketing-manager-agent qa-engineer-agent qa-lead-agent research-coordinator-agent revenue-operations-analyst-agent sales-development-representative-agent sales-enablement-manager-agent sales-engineer-agent secrets-security-engineer-agent security-architect-agent security-engineer-agent security-lead-agent supply-chain-security-analyst-agent seo-implementation-engineer-agent seo-specialist-agent site-reliability-engineer-agent site-reliability-lead-agent social-content-creator-agent social-media-manager-agent spreadsheet-automation-engineer-agent talent-operations-agent task-brief-writer-agent technical-writer-agent token-optimization-lead-agent token-usage-analyst-agent training-onboarding-designer-agent ui-engineer-agent usage-metering-engineer-agent ux-writer-agent vp-go-to-market-agent website-frontend-engineer-agent website-migration-specialist-agent website-strategist-agent; do claude plugin install "$p@bhaweshtibrewal"; done
+npx -y bhaweshtibrewal-crew
 ```
 
-Not in the line above, because each one also changes how your agent works. Read its note, then install it on
-its own if you want it:
-
-- **Frontier Mode**: adds ten hooks (on each prompt, after each tool call, before helper launches and shell commands, at each stop, before a compaction and after one) and a skill with standing work habits and saved context (.crew/) for helper agents. Read "What this plugin changes" in its README first. Each hook has an off switch.
-
-  ```bash
-  claude plugin install frontier-mode@bhaweshtibrewal
-  ```
-
-Or load the whole crew into any MCP client (Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI and more) with the
-free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew), listed on the
-official MCP registry. It runs on your own machine; add `--only <agent>` to load one agent:
-
-```bash
-claude mcp add crew -- npx -y bhaweshtibrewal-crew
-```
-
-Or pick skills one at a time from inside a Claude Code session:
+In an assistant with a plugin marketplace, add the crew marketplace, then install the agents you want. A skill that
+also changes how your agent behaves (hooks, standing habits) is listed under the lines with a note:
 
 ```text
 /plugin marketplace add bhaweshtibrewal/ai-agents
-/plugin install launch-video-agent@bhaweshtibrewal
+/plugin install <agent>@bhaweshtibrewal
 ```
 
-Run `/plugin` to browse the marketplace. New skills show up there as they go live.
+Run `/plugin` to browse the marketplace. Every live skill that only adds instructions installs this way.
+
+Each of these also changes how your agent works. Read its note, then install it on its own if you want it:
+
+- **Frontier Mode**: adds ten hooks (on each prompt, after each tool call, before helper launches and shell commands, at each stop, before a compaction and after one) and a skill with standing work habits and saved context (.crew/) for helper agents. Read "What this plugin changes" in its README first. Each hook has an off switch.
+
+  ```text
+  /plugin install frontier-mode@bhaweshtibrewal
+  ```
+
+New skills show up in the marketplace as they go live.
 
 ## Make an agent better
 
@@ -146,8 +141,7 @@ hooks. Coming-soon skills have not been through the gate yet. See `SECURITY.md` 
 
 ## The crew
 
-Every crew member is an AI agent skill with one job, grouped by department below: Claude skills, ChatGPT skills and
-Gemini skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
+Every crew member is an AI agent skill with one job, grouped by department below: skills for engineering, security, product, design, marketing, sales, customer success, operations, finance,
 legal and people work. Each name links to its own repo.
 
 ### Engineering skills (23)
@@ -295,7 +289,7 @@ legal and people work. Each name links to its own repo.
 | [Spreadsheet Automation Engineer Agent](https://github.com/bhaweshtibrewal/spreadsheet-automation-engineer-agent) | Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet. | Live, v0.5.2 | `/plugin install spreadsheet-automation-engineer-agent@bhaweshtibrewal` |
 | [Task Brief Writer Agent](https://github.com/bhaweshtibrewal/task-brief-writer-agent) | Writes short briefs for coding sub-agents with a goal, read paths, write paths, a checkable finish line and save points, then lints them against a size cap. | Live, v0.5.2 | `/plugin install task-brief-writer-agent@bhaweshtibrewal` |
 | [Token Optimization Lead Agent](https://github.com/bhaweshtibrewal/token-optimization-lead-agent) | Owns the rules that let agents do the same work on far fewer tokens without dropping a review or test: checkpoint and hard-stop thresholds, a model routing table, brief and card rules and the team's own budget. | Live, v0.5.2 | `/plugin install token-optimization-lead-agent@bhaweshtibrewal` |
-| [Token Usage Analyst Agent](https://github.com/bhaweshtibrewal/token-usage-analyst-agent) | Measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools. | Live, v0.7.3 | `/plugin install token-usage-analyst-agent@bhaweshtibrewal` |
+| [Token Usage Analyst Agent](https://github.com/bhaweshtibrewal/token-usage-analyst-agent) | Measures how a team of AI agents spends tokens, for AI coding agent usage logs. | Live, v0.7.3 | `/plugin install token-usage-analyst-agent@bhaweshtibrewal` |
 | [Usage Metering Engineer Agent](https://github.com/bhaweshtibrewal/usage-metering-engineer-agent) | Reads agent session logs and reports calls, peak context and the four token types per run, per day and per task tag, with optional estimated cost. Read-only; never prints message text. | Live, v0.6.1 | `/plugin install usage-metering-engineer-agent@bhaweshtibrewal` |
 
 ### Finance skills (3)
@@ -332,28 +326,22 @@ files and run `python3 tools/build_readme.py`.
 
 ## Which AI agents can use these skills?
 
-Any agent that loads the open Agent Skills format can use every skill here. The table lists the tools whose own docs
-say they load `SKILL.md` folders today, and how to add a skill to each one. Each skill repo has the same table with its
-own paths, under "Use it with".
+Any AI assistant or agent that loads the open Agent Skills format can use every skill here. How to add a skill
+depends on the kind of assistant, not on its brand. Each skill repo has the same table with its own paths, under
+"Use it with".
 
-| Tool | How to add a skill | Docs |
-|---|---|---|
-| Claude Code | The install line above, or copy `skills/<skill>/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
-| Claude apps (web, desktop, mobile) | Zip the skill folder and upload it, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
-| ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
-| ChatGPT (other plans) | Add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file | n/a |
-| Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
-| Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
-| Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
-| Cursor (now Grok Build) | Copy the folder into `.agents/skills/` or `~/.cursor/skills/` | [Skills](https://docs.grok.com/build/agents-window/skills) |
-| GitHub Copilot (VS Code, CLI, cloud agent, JetBrains) | Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/` | [About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Windsurf (now Devin Desktop) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Skills](https://docs.devin.ai/desktop/cascade/skills) |
-| OpenCode, goose and other local agents | Copy the folder into `.agents/skills/`; on a local model run `ollama launch opencode` | [OpenCode skills](https://opencode.ai/docs/skills/), [goose skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills), [Ollama](https://docs.ollama.com/integrations) |
-| Any other agent | Point it at the skill's `AGENTS.md`, or paste `SKILL.md` into its instructions | [AGENTS.md](https://agents.md) |
+| Where you work | How to add a skill |
+|---|---|
+| A coding agent that loads skills | Copy `skills/<skill>/` into `.agents/skills/` in the project or `~/.agents/skills/` for every project, or into the skills folder your agent's docs name |
+| An assistant with a plugin marketplace | The marketplace lines above |
+| A chat assistant that takes skill uploads | Upload the skill folder, a `.zip` of it or `SKILL.md` as a skill, with code execution on where it asks |
+| A chat assistant without skills | Add `SKILL.md` to a project and ask it to follow the file |
+| Any assistant that speaks MCP | Add `npx -y bhaweshtibrewal-crew` as an MCP server |
+| A local agent on a local model | Copy the folder into the agent's skills folder, the same way as a coding agent |
+| Any other agent | Point it at the skill's `AGENTS.md`, or paste `SKILL.md` into its instructions ([AGENTS.md](https://agents.md)) |
 
-Each skill repo checks the format in CI with the Agent Skills validator. For every other tool the route follows that
-tool's linked docs. Frontier Mode is the exception: its hooks run in Claude Code only.
+Each skill repo checks the format in CI with the Agent Skills validator. Where the folder goes follows your agent's own
+docs. Frontier Mode is the exception: its hooks run in one coding agent today, named in its README.
 
 ## Official releases
 
@@ -373,12 +361,10 @@ Every skill repo also works on its own.
 
 - **Open skills installer.** `npx skills add` with the skill's own repo, for example `npx skills add bhaweshtibrewal/launch-video-agent`.
   Run it against the skill's own repo, not this hub.
-- **Shared skills folder.** Clone the skill repo and copy `skills/<skill>/` into `~/.agents/skills/`. Codex,
-  Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose all read that folder.
-- **Claude Code by hand.** Copy `skills/<skill>/` into `~/.claude/skills/` (all projects) or
-  `<project>/.claude/skills/` (one project).
-- **Upload.** The Claude apps, ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app take an
-  uploaded skill folder. See [Which AI agents can use these skills?](#which-ai-agents-can-use-these-skills)
+- **Shared skills folder.** Clone the skill repo and copy `skills/<skill>/` into `~/.agents/skills/`. Many coding
+  agents and local agents read that folder; an agent that reads another one names it in its docs.
+- **Upload.** Chat assistants that take skill uploads take the skill folder or a `.zip` of it. See
+  [Which AI agents can use these skills?](#which-ai-agents-can-use-these-skills)
 - **Other agents.** Each skill repo has an `AGENTS.md` with the same workflow in plain instructions. Point your
   agent at it.
 
@@ -406,7 +392,7 @@ See `CONTRIBUTING.md` for how to propose a skill for this catalogue.
 README.md                         this page (the table is generated)
 catalog/skills.json               every skill: name, repo, description, area, status, version
 catalog/manifest.json             every live skill pinned: commit, file hashes, bundle hash (generated)
-.claude-plugin/marketplace.json   the Claude Code marketplace (generated from the catalogue)
+.claude-plugin/marketplace.json   the plugin marketplace (generated from the catalogue)
 tools/build_readme.py             rebuilds the table, the install line and the marketplace list
 tools/build_manifest.py           builds and checks catalog/manifest.json from the skill repos
 tools/page_days.py                writes the day of each pinned commit for the sitemap (catalog/page-days.json)
@@ -462,8 +448,8 @@ the marketplace add command and every skill repo's link back all point there; un
 ### What is The AI Crew?
 
 The AI Crew is a free, open-source crew of 117 AI agents, each one the lead for its own job. One of them, Frontier Mode, is the operating mode the others can run in. Each crew member is a small
-repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a Claude Code plugin manifest. This hub
-lists them all and works as one Claude Code marketplace.
+repo with a `SKILL.md` workflow, an `AGENTS.md` copy for other agents and a plugin manifest. This hub
+lists them all and works as one plugin marketplace.
 
 ### What is an agent skill?
 
@@ -472,32 +458,21 @@ matches the skill's description. It can carry reference files and templates that
 
 ### How are all the skills installed at once?
 
-Run the one line under [Install everything](#install-everything). It adds the crew marketplace to Claude Code
-and installs every live skill that only adds instructions. Skills that also add hooks are listed under that line
-with a note and are installed one by one.
+Load the MCP server under [Install everything](#install-everything): one line gives your assistant the whole crew.
+In an assistant with a plugin marketplace, the marketplace lines there install every live skill that only adds
+instructions. Skills that also add hooks are listed under them with a note and are installed one by one.
 
-### Are these Claude skills?
+### Which AI assistants and agents can use these skills?
 
-Yes. Every crew member is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude
-API all load `SKILL.md` folders. The hub is also a Claude Code plugin marketplace, so one line installs the crew.
-
-### Do the skills work with ChatGPT and Gemini?
-
-Yes, on the plans that have skills. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload a skill
-folder. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On other
-ChatGPT plans, add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file.
-
-### Which AI agents can load these skills?
-
-Claude Code, the Claude apps, the Claude API, ChatGPT, the Gemini app, Codex, Antigravity, Gemini CLI, Cursor (now
-Grok Build), GitHub Copilot, Devin Desktop (once Windsurf), OpenCode and goose each say in their own docs that they
-load Agent Skills folders. The routes and doc links are in [the table above](#which-ai-agents-can-use-these-skills).
-Any other coding agent can follow a skill's `AGENTS.md` file.
+Any AI assistant or agent that loads the open Agent Skills format: coding agents, chat assistants that take skill
+uploads and local agents. One that does not load skills can follow a skill's `AGENTS.md` file, and any assistant that
+speaks MCP can load the crew from the local MCP server. The routes are in
+[the table above](#which-ai-agents-can-use-these-skills).
 
 ### Can the skills run with a local model?
 
-Yes, through a local agent that loads skills, such as OpenCode or goose. Copy a skill into `~/.agents/skills/`, then
-start the agent on a local model, for example with `ollama launch opencode`.
+Yes, through any local agent that loads skills. Copy a skill into `~/.agents/skills/` (or the folder that agent's docs
+name), then start the agent on a local model.
 
 ### Are the skills free?
 

@@ -565,7 +565,7 @@ def test_a_new_member_gets_the_crew_lines():
 Things.
 """
     page = rf.first_readme(new, "x-agent")
-    assert "banner" not in page and "shields.io" not in page and rf.SEE_EVERY in page and "--only x-agent" in page and "claude mcp add x --" in page
+    assert "banner" not in page and "shields.io" not in page and rf.SEE_EVERY in page and "npx -y bhaweshtibrewal-crew --only x-agent" in page and "claude mcp add" not in page
     assert rf.sections(page)[0].startswith('<div align="center">\n\n# X Agent') and rf.first_readme(page, "x-agent") == page
     with tempfile.TemporaryDirectory() as tmp:
         repo = pathlib.Path(tmp)

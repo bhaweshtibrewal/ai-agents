@@ -172,20 +172,16 @@ def table(data: dict) -> str:
 
 
 def install_block(data: dict) -> str:
-    """The install-everything line, then each skill with an install_note on its own line."""
+    """The marketplace lines (slash commands, no one tool's CLI), then each skill with an install_note on its own line."""
     mk = data["marketplace"]
-    plain = [s["name"] for s in live(data) if not s.get("install_note")]
     noted = [s for s in live(data) if s.get("install_note")]
-    line = f'claude plugin marketplace add {data["hub"]}'
-    if plain:
-        line += f' && for p in {" ".join(plain)}; do claude plugin install "$p@{mk}"; done'
-    out = ["```bash", line, "```"]
+    out = ["```text", f'/plugin marketplace add {data["hub"]}', f"/plugin install <agent>@{mk}", "```", "",
+           "Run `/plugin` to browse the marketplace. Every live skill that only adds instructions installs this way."]
     if noted:
-        out += ["", "Not in the line above, because each one also changes how your agent works. Read its note, then install it on",
-                "its own if you want it:", ""]
+        out += ["", "Each of these also changes how your agent works. Read its note, then install it on its own if you want it:", ""]
         for s in noted:
             out += [f"- **{s.get('title') or s['name']}**: {s['install_note'].strip()}", "",
-                    "  ```bash", f"  claude plugin install {s['name']}@{mk}", "  ```"]
+                    "  ```text", f"  /plugin install {s['name']}@{mk}", "  ```"]
     return "\n".join(out)
 
 
@@ -201,13 +197,12 @@ def start_block(data: dict) -> str:
     if missing := [j["name"] for j in jobs if j["name"] not in by]:
         sys.exit("build_readme: catalog/start-here.json names agents that are not live: " + ", ".join(missing))
     refs = manifest_refs(data)  # stops the build when a pinned commit is missing
-    out = ["## Five jobs to start with", "", "No installation. Open one in Claude or copy its prompt into ChatGPT or Gemini with web browsing on.", ""]
+    out = ["## Five jobs to start with", "", "No installation. Copy a prompt into any AI assistant with web browsing on.", ""]
     for i, j in enumerate(jobs, 1):
         s = by[j["name"]]
         text = (f"Read https://github.com/{s['repo']}/blob/{refs[s['name']]}/skills/{s['name']}/SKILL.md and work as that agent. {j['prompt']} "
                 "If you cannot open that address, say so and do not guess what it holds.")  # the same words as NO_GUESS in build_site.py
-        out += [f"{i}. **{j['job']}** with [{s['title']}](https://github.com/{s['repo']}). {j['line']} "
-                f"[Open in Claude](https://claude.ai/new?q={urllib.parse.quote(text, safe='/:')})", "", "   ```text", f"   {text}", "   ```", ""]
+        out += [f"{i}. **{j['job']}** with [{s['title']}](https://github.com/{s['repo']}). {j['line']}", "", "   ```text", f"   {text}", "   ```", ""]
     return "\n".join(out)
 
 

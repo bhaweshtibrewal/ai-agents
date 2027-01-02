@@ -71,6 +71,9 @@ import struct
 import subprocess
 import sys
 import tempfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import neutral as nt  # noqa: E402
 from xml.sax.saxutils import escape, quoteattr
 
 HUB = pathlib.Path(__file__).resolve().parent.parent
@@ -87,8 +90,8 @@ NAME_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 TOPIC_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,49}")
 TOKEN_RE = re.compile(r"\{\{([a-z0-9_]+)\}\}")
 EM_DASH = chr(0x2014)
-BASE_TOPICS = ["ai-agent", "ai-agents", "agent-skills", "claude-code", "claude-code-skill", "claude-code-plugin",
-               "claude-skills", "agents-md", "ai-worker", "open-source", "xtarvrse"]
+BASE_TOPICS = ["ai-agent", "ai-agents", "agent-skills", "ai-assistant", "agent-skill", "skill-md",
+               "ai-coding-agent", "agents-md", "ai-worker", "open-source", "xtarvrse"]
 
 # ---------- search set (SPEC section 3 and 4) ----------
 # Every tool named here says in its own docs that it loads Agent Skills folders (SKILL.md). The doc links are the
@@ -112,16 +115,16 @@ DOCS = {
 }
 # Platform topics for a crew repo: searched terms whose topic pages are small enough for a new repo to be seen.
 # 10 of them plus "xtarvrse" leave 9 slots for the job and output topics from the catalogue.
-PLATFORM_TOPICS = ["agent-skills", "claude-skills", "claude-code-skill", "agents-md", "codex-skills", "chatgpt-skills",
-                   "gemini-skills", "cursor-skills", "copilot-skills", "ai-agent-skills"]
+PLATFORM_TOPICS = ["agent-skills", "ai-assistant", "agent-skill", "agents-md", "skill-md", "ai-coding-agent",
+                   "ai-agent-skills", "llm-agent", "ai-tools", "prompt-engineering"]
 # Topics that are platform or house terms, never job terms: dropped from a catalogue list before the job slots fill.
 NON_JOB_TOPICS = set(BASE_TOPICS) | set(PLATFORM_TOPICS) | {
     "ai-workers", "claude-code-plugins", "claude-code-skills", "claude-skill", "agent-skill", "skills", "skill-md",
     "codex", "chatgpt", "gemini", "gemini-cli", "antigravity", "cursor", "copilot", "github-copilot", "opencode",
     "claude", "anthropic", "openai", "llm", "mcp"}
-PLATFORM_KEYWORDS = ["AI agent skill", "Agent Skills format", "Claude skill", "Claude Code skill", "ChatGPT skill",
-                     "Gemini skill", "Codex skill", "AGENTS.md"]
-PLATFORM_LIST = "Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot"
+PLATFORM_KEYWORDS = ["AI agent skill", "Agent Skills format", "AI assistant skill", "coding agent skill", "SKILL.md",
+                     "AGENTS.md"]
+PLATFORM_LIST = "any AI assistant or agent"  # no AI tool is named on public text (his rule, 1 Jan 2027): tools/neutral.py
 USE_HEAD = "## Use it with"
 FONT = "Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "Menlo, Consolas, 'DejaVu Sans Mono', monospace"
@@ -265,8 +268,8 @@ def gather(repo: pathlib.Path, catalog: dict[str, dict], date: str | None) -> di
     keywords = entry.get("keywords")
     if not keywords:
         role = re.sub(r"\s+agent$", "", title, flags=re.I)
-        keywords = [f"{role} AI agent", f"{role} agent skill", "AI agent skill", "Claude Code skill",
-                    "Claude Code plugin", f"{area} AI worker", "open-source AI worker", "AGENTS.md instructions"]
+        keywords = [f"{role} AI agent", f"{role} agent skill", "AI agent skill", "AI assistant skill",
+                    "coding agent plugin", f"{area} AI worker", "open-source AI worker", "AGENTS.md instructions"]
         derived.append("keywords")
     topics = entry.get("topics")
     if not topics:
@@ -356,21 +359,28 @@ def new_lead(title: str, job: str) -> str:
     return f"**{title}**{job} is a free, open-source AI agent skill."
 
 
-PLATFORM_LINE = ("It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, "
-                 "Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). "
-                 "An `AGENTS.md` copy covers other coding agents.")
+# Earlier generator output that named AI tools: still recognised, rewritten tool-neutral (his rule, 1 Jan 2027).
+PLATFORM_LINE_NAMED = ("It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, "
+                       "Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). "
+                       "An `AGENTS.md` copy covers other coding agents.")
+PLATFORM_LINE = nt.text(PLATFORM_LINE_NAMED)
 
 
 QUICK_OLD = ("It works as a Claude Code skill and plugin, and as plain instructions for other coding agents (see `AGENTS.md`).\n"
              "Every install route is under [Install](#install).")
 QUICK_OLD_LINE1 = QUICK_OLD.split("\n")[0]
-QUICK_NEW = ("It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot\n"
-             "and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).")
+QUICK_NAMED = ("It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot\n"
+               "and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).")
+QUICK_NEW = nt.text(QUICK_NAMED)
+QUICK_OLD_NEUTRAL = nt.text(QUICK_OLD)  # what a repo outside the crew is given
 INSTALL5_OLD = ("### 5. Codex, Cursor and other agents\n\n"
                 "Point the agent at `AGENTS.md`, or copy it into your project's agent instructions.")
-INSTALL5_NEW = ("### 5. Codex, Gemini CLI, Cursor, Copilot and other agents\n\n"
-                "Copy `skills/{name}/` into `.agents/skills/` (one project) or `~/.agents/skills/` (all projects). The route for each\n"
-                "tool is under [Use it with](#use-it-with). An agent that does not load skills can follow `AGENTS.md`.")
+INSTALL5_NAMED = ("### 5. Codex, Gemini CLI, Cursor, Copilot and other agents\n\n"
+                  "Copy `skills/{name}/` into `.agents/skills/` (one project) or `~/.agents/skills/` (all projects). The route for each\n"
+                  "tool is under [Use it with](#use-it-with). An agent that does not load skills can follow `AGENTS.md`.")
+INSTALL5_NEW = nt.text(INSTALL5_NAMED)
+INSTALL5_OLD_NEUTRAL = nt.text(INSTALL5_OLD)
+PLUGIN_BADGE = "[![plugin](https://img.shields.io/badge/agent-plugin-30363d)](.claude-plugin/plugin.json)"
 
 
 def doc_links(keys: str, labels: str) -> str:
@@ -381,46 +391,8 @@ def doc_links(keys: str, labels: str) -> str:
 
 
 def use_it_with(v: dict) -> str:
-    """The README "Use it with" section: one short route per tool, each with the tool's own doc link."""
-    name, owner, title = v["name"], v["owner"], v["title"]
-    folder = f"skills/{name}/"
-    rows = [
-        ("Claude Code", f"Run `/plugin marketplace add {HUB_REPO}` then `/plugin install {name}@bhaweshtibrewal` or copy `{folder}` into `~/.claude/skills/`", "claude_code", "Skills"),
-        ("Claude apps (web, desktop, mobile)", f"Zip `{folder}` and upload it as a skill, with code execution on", "claude_apps", "Using skills"),
-        ("Claude API", "Upload the folder with the Skills API (`/v1/skills`)", "claude_api", "Agent Skills"),
-        ("ChatGPT (Business, Enterprise, Healthcare and Edu)", "Skills, then Add, then Upload from your computer", "chatgpt", "Skills in ChatGPT"),
-        ("ChatGPT (other plans)", "Add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file", "", ""),
-        ("Gemini app (web, Mac, mobile; 18 or over)", f"Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page", "gemini_app", "Skills for Gemini Apps"),
-        ("Codex (CLI, IDE extension, app)", "Copy the folder into `.agents/skills/` in the repo or `~/.agents/skills/`", "codex", "Codex skills"),
-        ("Antigravity and Gemini CLI", "Copy the folder into `.agents/skills/` in the workspace or `~/.agents/skills/`", "antigravity+gemini_cli", "Antigravity skills+Gemini CLI skills"),
-        ("Cursor (now Grok Build)", "Copy the folder into `.agents/skills/` or `~/.cursor/skills/`", "cursor", "Skills"),
-        ("GitHub Copilot (VS Code, CLI, cloud agent, JetBrains)", "Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/`", "copilot", "About agent skills"),
-        ("Windsurf (now Devin Desktop)", "Copy the folder into `.agents/skills/` or `~/.agents/skills/`", "devin", "Skills"),
-        ("OpenCode, goose and other local agents", "Copy the folder into `.agents/skills/` or `~/.agents/skills/`; on a local model run `ollama launch opencode`", "opencode+goose+ollama", "OpenCode skills+goose skills+Ollama"),
-        ("Any other agent", "Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions", "agents_md", "AGENTS.md"),
-    ]
-    table = "| Where | How to add it | Docs |\n|---|---|---|\n" + "\n".join(
-        f"| {w} | {how} | {doc_links(key, label)} |" for w, how, key, label in rows)
-    parts = [
-        USE_HEAD,
-        "",
-        f"{title} is one folder in the open Agent Skills format (`{folder}SKILL.md`), so any agent that loads that "
-        "format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format "
-        "with the Agent Skills validator.",
-        "",
-        table,
-        "",
-        "One copy into the shared `.agents/skills/` folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin "
-        "Desktop, OpenCode and goose:",
-        "",
-        "```bash",
-        f"git clone https://github.com/{owner}/{name}",
-        f"mkdir -p ~/.agents/skills && cp -R {name}/{folder.rstrip('/')} ~/.agents/skills/",
-        "```",
-    ]
-    if v.get("has_code"):
-        parts += ["", "Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access."]
-    return "\n".join(parts)
+    """The README "Use it with" section: one route per kind of assistant, no AI tool named (tools/neutral.py)."""
+    return USE_HEAD + "\n\n" + nt.use_it_with(v["name"], v["title"], v["owner"])
 
 
 def use_it_with_llms(v: dict) -> str:
@@ -428,32 +400,21 @@ def use_it_with_llms(v: dict) -> str:
     return "\n".join([
         USE_HEAD,
         "",
-        f"- Claude Code, the Claude apps and the Claude API: load `skills/{name}/SKILL.md` (Agent Skills format)",
-        "- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill",
-        "- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`",
+        f"- {nt.ANY[0].upper() + nt.ANY[1:]} that loads the Agent Skills format: load `skills/{name}/SKILL.md`",
+        "- A chat assistant that takes skill uploads: upload the skill folder as a skill",
+        "- A coding agent or a local agent: copy the folder into `.agents/skills/`",
         "- Any other agent: follow `AGENTS.md`",
     ])
 
 
 def seo_faq(v: dict) -> list[tuple[str, str]]:
-    title, name = v["title"], v["name"]
-    return [
-        (f"Is {title} a Claude skill?",
-         f"Yes. {title} is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude "
-         "API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace."),
-        (f"Does {title} work with ChatGPT and Gemini?",
-         "Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app "
-         "(web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On other ChatGPT plans, "
-         "add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file. Every route is "
-         "under [Use it with](#use-it-with)."),
-        (f"Does {title} work with Codex, Cursor, GitHub Copilot or Gemini CLI?",
-         f"Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/{name}/` into `.agents/skills/` "
-         "in your project, or into `~/.agents/skills/` for every project. Cursor is now called Grok Build, and Gemini "
-         "CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow `AGENTS.md`."),
-        (f"Can {title} run with a local model?",
-         "Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into "
-         "`~/.agents/skills/`, then start the agent on a local model, for example with `ollama launch opencode`."),
-    ]
+    return [nt.faq_any(v["title"]), nt.faq_local(v["title"])]
+
+
+def faq_named(title: str) -> set[str]:
+    """Earlier per-tool FAQ questions: dropped, nt.faq_any stands for them."""
+    return {f"Is {title} a Claude skill?", f"Does {title} work with ChatGPT and Gemini?",
+            f"Does {title} work with Codex, Cursor, GitHub Copilot or Gemini CLI?", f"Does {title} work outside Claude Code?"}
 
 
 # ---------- banner ----------
@@ -607,7 +568,7 @@ def text_blocks(v: dict, banner_ext: str) -> dict[str, str]:
     if v.get("crew", True):
         definition = f"{new_lead(title, job)} {as_sentence(v['short'])} {PLATFORM_LINE}"
     else:
-        definition = f"{old_lead(title, job)} {as_sentence(v['short'])}"
+        definition = f"{nt.text(old_lead(title, job))} {as_sentence(v['short'])}"
     ver = v["version"].replace("-", "--")
     has_log = (v["repo"] / "CHANGELOG.md").is_file()
     changelog = "CHANGELOG.md" if has_log else "#changelog"
@@ -615,7 +576,7 @@ def text_blocks(v: dict, banner_ext: str) -> dict[str, str]:
         f"[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-30363d)](LICENSE)",
         f"[![Version {v['version']}](https://img.shields.io/badge/version-{ver}-30363d)]({changelog})",
         f"[![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-30363d)](skills/{name}/SKILL.md)",
-        f"[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-30363d)](.claude-plugin/plugin.json)",
+        PLUGIN_BADGE,
         f"[![Checks](https://github.com/{owner}/{name}/actions/workflows/check.yml/badge.svg)](https://github.com/{owner}/{name}/actions/workflows/check.yml)",
     ])
     old = v["old"]
@@ -652,12 +613,12 @@ def text_blocks(v: dict, banner_ext: str) -> dict[str, str]:
     not_section = (f"## What {title} does not do\n\n" + "\n".join(f"- {x}" for x in not_for)) if not_for else ""
     faq = [
         (f"What is {title}?", f"{title} is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. {as_sentence(v['short'])}"),
-        (f"How is {title} installed?", f"Run `{v['install_cmd']}`. The other routes are under [Install](#install): the Claude Code plugin marketplace, a manual copy or `AGENTS.md`."),
+        (f"How is {title} installed?", f"Run `{v['install_cmd']}`. The other routes are under [Install](#install): a plugin marketplace, a manual copy or `AGENTS.md`."),
     ]
     if v.get("crew", True):
         faq += seo_faq(v)
     else:
-        faq.append((f"Does {title} work outside Claude Code?", "The repo ships an `AGENTS.md` file with the same workflow as plain instructions. Any coding agent that reads `AGENTS.md`, or accepts pasted instructions, can follow it. The skill format itself is validated in this repo's CI."))
+        faq.append((f"Does {title} work with other coding agents?", "The repo ships an `AGENTS.md` file with the same workflow as plain instructions. Any coding agent that reads `AGENTS.md`, or accepts pasted instructions, can follow it. The skill format itself is validated in this repo's CI."))
     faq.append((f"Is {title} free?", "Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too."))
     faq += [(x["q"], x["a"]) for x in entry.get("faq") or []]
     faq_md = "\n\n".join(f"### {q}\n\n{a}" for q, a in faq)
@@ -679,8 +640,8 @@ def text_blocks(v: dict, banner_ext: str) -> dict[str, str]:
                                    for k in (citation_keywords(kw) if v.get("crew", True) else kw)),
         "use_it_with": use_it_with(v) if v.get("crew", True) else "",
         "use_it_with_llms": use_it_with_llms(v) if v.get("crew", True) else "",
-        "quick_install_note": QUICK_NEW if v.get("crew", True) else QUICK_OLD,
-        "install_other": INSTALL5_NEW.format(name=name) if v.get("crew", True) else INSTALL5_OLD,
+        "quick_install_note": QUICK_NEW if v.get("crew", True) else QUICK_OLD_NEUTRAL,
+        "install_other": INSTALL5_NEW.format(name=name) if v.get("crew", True) else INSTALL5_OLD_NEUTRAL,
     }
 
 
@@ -737,6 +698,10 @@ def seo_readme(text: str, v: dict) -> tuple[str, list[str]]:
     t = text_blocks_min(v)
     # 1. quick-install note and Install step 5 (only the exact template text, or our own earlier output). A lone
     # first line of the old note (some repos dropped the second line) becomes the platform line.
+    for named in (QUICK_NAMED, QUICK_OLD_NEUTRAL):
+        text = text.replace(named, QUICK_NEW, 1)
+    text = text.replace(PLATFORM_LINE_NAMED, PLATFORM_LINE)
+    text = text.replace(INSTALL5_NAMED.format(name=v["name"]), INSTALL5_NEW.format(name=v["name"]), 1)
     if QUICK_OLD in text:
         text = text.replace(QUICK_OLD, QUICK_NEW, 1)
     elif QUICK_OLD_LINE1 + "\n" in text and PLATFORM_LINE not in text:
@@ -776,6 +741,8 @@ def seo_readme(text: str, v: dict) -> tuple[str, list[str]]:
         tail = None
         if para.startswith(old):
             tail = para[len(old):].strip()
+        elif para.startswith(nt.text(old)):
+            tail = para[len(nt.text(old)):].strip()
         elif para.startswith(new):
             tail = para[len(new):].strip()
             if tail.endswith(PLATFORM_LINE):
@@ -819,7 +786,7 @@ def seo_readme(text: str, v: dict) -> tuple[str, list[str]]:
             else:
                 cur.append(line)
         managed = dict(seo_faq(v))
-        drop = {f"Does {title} work outside Claude Code?"}
+        drop = faq_named(title)
         out, done = [], set()
         for ent in entries:
             q = ent[0][4:].strip()
@@ -851,7 +818,7 @@ def text_blocks_min(v: dict) -> dict[str, str]:
         h1 = f"{title}: {kw[0]}"
     elif v.get("crew", True):
         # The primary keyword only repeats the title: name the search phrase people type instead.
-        h1 = f"{title}: AI agent skill for Claude, ChatGPT and Gemini"
+        h1 = f"{title}: AI agent skill for any AI assistant"
         if len(h1) > 70:
             h1 = f"{title}: AI agent skill"
     else:
@@ -894,6 +861,20 @@ def seo_meta(text: str | None, v: dict) -> str:
     return json.dumps(meta, indent=2, ensure_ascii=False) + "\n"
 
 
+def _neutral(rel: str, text: str, v: dict) -> str:
+    """No AI tool is named on any face file (tools/neutral.py): the last step before a write."""
+    if rel == "README.md":
+        return nt.readme(text, v["name"], v["title"])
+    if rel == "CITATION.cff":
+        return nt.citation(text)
+    if rel == ".github/repo-meta.json":
+        d = json.loads(text)
+        d["topics"] = nt.topics(d.get("topics", []))
+        d["description"] = nt.text(d.get("description", ""))
+        return json.dumps(d, indent=2, ensure_ascii=False) + "\n"
+    return nt.text(text)
+
+
 def apply_seo_only(repo: pathlib.Path, catalog: dict[str, dict], date: str | None, dry: bool) -> dict:
     """The SEO blocks only. Hand-written README sections, AGENTS.md, banners and every other file are not touched."""
     v = gather(repo, catalog, date)
@@ -921,6 +902,7 @@ def apply_seo_only(repo: pathlib.Path, catalog: dict[str, dict], date: str | Non
     jobs.append((".github/repo-meta.json", seo_meta(meta.read_text(encoding="utf-8") if meta.is_file() else None, v)))
     import difflib
     for rel, text in jobs:
+        text = _neutral(rel, text, v)
         out = repo / rel
         before = out.read_text(encoding="utf-8") if out.is_file() else ""
         if before == text:
@@ -969,6 +951,7 @@ def apply(repo: pathlib.Path, catalog: dict[str, dict], only: set[str], png: boo
             lines[at:at] = ["", ident]
             jobs.append(("AGENTS.md", "\n".join(lines) + "\n"))
     for rel, text in jobs:
+        text = _neutral(rel, text, v)
         self_check(v["name"], rel, text)
         out = repo / rel
         out.parent.mkdir(parents=True, exist_ok=True)

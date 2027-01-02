@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "The AI Crew"
-abstract: "The AI Crew: 117 free AI agents with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Apache-2.0."
+abstract: "The AI Crew: 117 free AI agents with job titles for any AI assistant or agent: coding agents, chat assistants and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line loads the crew into any assistant that speaks MCP. Apache-2.0."
 authors:
   - given-names: "Bhawesh"
     family-names: "Tibrewal"
@@ -13,13 +13,9 @@ date-released: 2026-12-30
 keywords:
   - "agent skills"
   - "AI agent skills"
-  - "Claude skills"
-  - "Claude Code skills"
-  - "Claude Code plugin marketplace"
-  - "ChatGPT skills"
-  - "Gemini skills"
-  - "Codex skills"
   - "Agent Skills format"
+  - "plugin marketplace"
+  - "MCP server"
   - "SKILL.md"
   - "AGENTS.md"
   - "AI agents"

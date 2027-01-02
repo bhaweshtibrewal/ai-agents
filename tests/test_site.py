@@ -326,8 +326,7 @@ def test_pages_that_start_with_a_job() -> None:
             assert f"/blob/{pins[s['agent']]}/skills/{s['agent']}/SKILL.md" in prompt and s["do"] in prompt and s["do"] in whole, (rel, s["agent"])
             assert s.get("stop", "") in prompt and html.escape(s.get("stop", "")) in page, rel
             assert f'href="../../{s["agent"]}/"' in page and f'href="../{rel}"' in FILES[f"{s['agent']}/index.html"], (rel, s["agent"])
-        assert f'href="https://claude.ai/new?q={bs.urllib.parse.quote(prompt, safe="/:")}' in page.replace("&amp;", "&"), rel
-        assert len(re.search(r'href="(https://claude\.ai/new\?q=[^"]*)"', page).group(1)) < 4000, (rel, "an address a browser may cut")
+        assert "Copy the start text</button>" in page and html.escape(prompt, quote=False) in page, (rel, "the button copies the start text")
         assert bs.NO_GUESS in prompt and whole.rstrip().endswith("[Write or paste it here]") and len(whole) < 30_000, rel
         assert "npx" not in whole and "suggest_improvement" not in whole, (rel, "a chat has no use for these parts")
         assert "is invented" in page or "are invented" in page, rel
@@ -356,7 +355,7 @@ def test_first_screen_of_every_agent() -> None:
         assert 10 <= len(f["give"]) <= 100 and not f["give"].endswith(".") and f["give"][0] == f["give"][0].lower() or f["give"].startswith("CSV"), (name, f["give"])
         assert set(f) <= {"give", "code", "from", "to", "result"} and ("result" in f) != ("from" in f and "to" in f), name
         assert 'data-whole="agent.txt" hidden' in head and '<a href="agent.txt">See the text</a>' in head, name
-        assert ("Install it" in head and "Open in Cursor" in head) if f.get("code") else ("Open in Claude" in head and "Copy and open ChatGPT" in head), name
+        assert ("Install it" in head if f.get("code") else "Install it" not in head) and "Copy the agent</button>" in head, name
         assert not re.search(r",\s+(and|or)\s", f["give"]), (name, "a comma before the last and")
     assert bs.from_me("a few mails you wrote yourself and your logo") == "a few mails I wrote myself and my logo"
     m = {"name": "x-agent", "dir": TMP, "first": {"give": "a text", "result": "Words nobody wrote."}}
@@ -384,18 +383,29 @@ def test_whole_agent_is_the_pinned_text() -> None:
         raise AssertionError("built from a file that is not the pinned one")
 
 
+def bs_names(text: str) -> list[str]:
+    spec_ = importlib.util.spec_from_file_location("neutral", ROOT / "tools" / "neutral.py")
+    nt = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(nt)
+    return nt.names(text)
+
+
 def test_ways_to_open_claim_only_what_is_documented() -> None:
-    """A link carries the text only where the vendor's own pages have that address. The others say "Copy and open". Each page links its two zips."""
+    """No button opens one vendor's chat and no page names an AI tool (his rule, 1 Jan 2027). Every button copies the ready text."""
+    vendor = re.compile(r"claude\.ai/new|chatgpt\.com|gemini\.google\.com|cursor\.com/link")
+    for rel, text in FILES.items():
+        if rel.endswith(".html"):
+            own = text.split('id="what-it-does"')[0] if rel.count("/") == 1 and not rel.startswith(("do/", bs.DO)) else text  # member README parts follow the pinned repo
+            assert not vendor.search(own), (rel, "a link to one vendor's chat")
+            own = re.sub(r"<h2>You get, for example</h2>.*?</div>", " ", own, flags=re.S)  # his pick 2 Jan 02:19: a tool as the example's topic may stay
+            seen = html.unescape(re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", own, flags=re.S))
+            assert not (left := bs_names(seen)), (rel, left[:5])
     page = html.unescape(FILES["fact-checker-agent/index.html"])
     prompt = re.search(r'id="any-chat".*?<code>(.*?)</code>', page, re.S).group(1)
-    for tool, (base, takes) in bs.OPENS.items():
-        href, label = re.search(rf'<a class="[^"]*" href="({re.escape(base)}[^"]*)" target="_blank" rel="noopener" data-copy>([^<]*) <svg', page).groups()
-        assert label == (f"Open in {tool}" if takes else f"Copy and open {tool}"), label
-        assert (bs.urllib.parse.unquote(href[len(base):]) == prompt) if takes else href == base, (tool, href)
-        assert len(href) < 2000, (tool, len(href))
+    assert re.search(r'<span class="copyto"><code hidden>' + re.escape(prompt) + r'</code><button class="btn cp"', page), "the first button copies the same text"
     for rel in ("index.html", "fact-checker-agent/index.html"):
         how = FILES[rel][FILES[rel].index('id="how-to-use"'):].split("</section>")[0]
-        assert how.count("<details") == 5 and bs.CHECKED in how, rel
+        assert how.count("<details") == 5, rel
         assert all(1 <= ol.count("<li>") <= 3 for ol in re.findall(r"<ol>.*?</ol>", how, re.S)), rel
     assert bs.ZIPS_LIVE  # the zips of all releases are up since 31 December 2026, ship_repos.sh adds them to each new one
     try:

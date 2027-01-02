@@ -76,7 +76,7 @@ git clone https://github.com/{{owner}}/{{name}}
 cp -R {{name}}/skills/{{name}} ~/.claude/skills/
 ```
 
-For one project only, copy into `<project>/.claude/skills/` instead.
+For one project only, copy into `<project>/.agents/skills/` instead. An agent that reads skills from another folder names it in its docs.
 
 {{install_other}}
 

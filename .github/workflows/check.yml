@@ -101,6 +101,9 @@ jobs:
       - name: Ready zip tests (same input, same bytes)
         run: python3 -I tests/test_build_zip.py
 
+      - name: Repository scanner fails closed
+        run: python3 -I tests/test_check_repo.py
+
       - name: No instruction promotes anybody (lint tests)
         run: python3 -I tests/test_maker_line.py
 

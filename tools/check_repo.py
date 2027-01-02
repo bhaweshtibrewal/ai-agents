@@ -246,8 +246,8 @@ def mentions_name(text: str) -> bool:
     return any(rx.search(text) or rx.search(seen) for rx in NAME_RXS)
 
 
-def cross_line_names(text: str) -> list[int]:
-    """Lines where a two-word name starts and runs on into the next line (a hard-wrapped paragraph)."""
+def cross_line_names(text: str, secret_lines: set[int] | None = None) -> list[int]:
+    """Return banned lines and mark all wrapped names, even allowed ones, as secret."""
     if not MULTI_RXS:
         return []
     lines = [" ".join(normalize(t).split()) for t in text.splitlines()]
@@ -262,8 +262,12 @@ def cross_line_names(text: str) -> list[int]:
         for m in rx.finditer(joined):
             a, b = m.start(1), m.end(1)
             first, last = bisect.bisect_right(starts, a) - 1, bisect.bisect_right(starts, b - 1) - 1
-            if first != last and not any(x <= a and b <= y for x, y in spans):
-                found.add(first + 1)
+            if first != last:
+                covered = range(first + 1, last + 2)
+                if secret_lines is not None:
+                    secret_lines.update(covered)
+                if not any(x <= a and b <= y for x, y in spans):
+                    found.update(covered)
     return sorted(found)
 
 
@@ -562,6 +566,8 @@ def _inflate(blob: bytes, budget: Budget, keep: bool = True, cap: int = OFFICE_M
     """(what inflated, ok), every output byte counted against the file's budget. ok is False on a zlib error, a
     stream that does not end or more output than the cap or the budget allows; what inflated before that is still
     returned to be scanned (keep=False drops the output, as for pixels). Bytes after the stream's end are returned."""
+    if budget.bytes <= 0:
+        return b"", False
     z, out, got, ok, step = zlib.decompressobj(), [], 0, True, 1 << 14
     room = budget.room(cap)
     try:
@@ -580,7 +586,8 @@ def _inflate(blob: bytes, budget: Budget, keep: bool = True, cap: int = OFFICE_M
                 break
     except (zlib.error, OverflowError):
         ok = False
-    return b"".join(out), ok and z.eof and budget.take(got)
+    within_budget = budget.take(got)
+    return b"".join(out), ok and z.eof and within_budget
 
 
 def _png_parts(data: bytes, budget: Budget):
@@ -747,7 +754,7 @@ def _git(root: pathlib.Path, *args: str) -> bytes:
                           capture_output=True, check=True).stdout
 
 
-def iter_entries(root: pathlib.Path) -> list[pathlib.PurePosixPath]:
+def iter_entries(root: pathlib.Path, hits: list[str]) -> list[pathlib.PurePosixPath]:
     """Every path to check, relative to root. git's list (tracked plus untracked, not ignored) only when root is the
     top of the work tree; otherwise the whole folder, where skipped folders are not entered and a symlinked folder is
     listed, never followed."""
@@ -761,8 +768,15 @@ def iter_entries(root: pathlib.Path) -> list[pathlib.PurePosixPath]:
         listed = None
     if listed is not None:
         return listed
+    if os.path.lexists(root / ".git"):
+        sys.exit("check_repo: git file listing failed at the repository root")
+
+    def onerror(error: OSError) -> None:
+        rel = pathlib.Path(error.filename).relative_to(root).as_posix()
+        hits.append(f"{display_path(rel)}: unreadable: cannot list directory")
+
     found = []
-    for dp, dns, fns in os.walk(root):
+    for dp, dns, fns in os.walk(root, onerror=onerror):
         here = pathlib.Path(dp)
         links = [d for d in dns if (here / d).is_symlink()]
         dns[:] = [d for d in dns if d not in SKIP_DIRS and d not in links]
@@ -771,9 +785,9 @@ def iter_entries(root: pathlib.Path) -> list[pathlib.PurePosixPath]:
     return sorted(found)
 
 
-def iter_files(root: pathlib.Path):
+def iter_files(root: pathlib.Path, entries):
     """The regular files to read: never a symlink. What is text is decided by content (read_text)."""
-    for rel in iter_entries(root):
+    for rel in entries:
         p = root / rel
         if not p.is_symlink() and p.is_file():
             yield p
@@ -800,7 +814,7 @@ RE_MAKER_CREDIT = re.compile(r"\bMade by \w+ \w+\. (?:Source|For help)\b", re.IG
 MAKER_FREE_DIRS = {"references", "assets", "templates", "scripts", "examples"}
 
 
-def maker_line_hits(root: pathlib.Path) -> list[str]:
+def maker_line_hits(root: pathlib.Path, entries) -> list[str]:
     """No instruction promotes anybody. A repo with no skills/<name>/SKILL.md (the hub) has nothing to check."""
     skills = sorted(root.glob("skills/*/SKILL.md"))
     if not skills:
@@ -816,7 +830,7 @@ def maker_line_hits(root: pathlib.Path) -> list[str]:
             hits.append(f"{rel}: maker-line: the last line is not the plain fact of who made it")
         if any(r.search(" ".join(text.split())) for r in RE_PROMOTE) or RE_PROFILE.search(text):
             hits.append(f"{rel}: maker-line: an instruction promotes somebody")
-    for p in iter_files(root):
+    for p in iter_files(root, entries):
         rel = p.relative_to(root)
         inside = rel.parts[2:-1] if rel.parts[0] == "skills" else rel.parts[:-1]
         if not MAKER_FREE_DIRS.intersection(inside[:1]):
@@ -878,13 +892,14 @@ def office_hits(shown_rel: str, data: bytes, budget: Budget, depth: int = 0) -> 
         raw_lines = text.splitlines()
         bare_lines = _tags_to(text, "").splitlines()
         spaced_lines = _tags_to(text, " | ").splitlines()
-        for i in cross_line_names(_tags_to(text, "")):
-            hits.append(f"{shown_rel}!{member}:{i}: names: [redacted]")
+        secret_lines = set()
+        wrapped = set(cross_line_names(text, secret_lines))
+        wrapped.update(cross_line_names(_tags_to(text, ""), secret_lines))
         for i, raw in enumerate(raw_lines, 1):
             bare = bare_lines[i - 1] if i <= len(bare_lines) else ""
             spaced = spaced_lines[i - 1] if i <= len(spaced_lines) else raw
-            named = has_name(raw) or has_name(bare)
-            secret = named or mentions_name(raw) or mentions_name(bare)
+            named = i in wrapped or has_name(raw) or has_name(bare)
+            secret = named or i in secret_lines or mentions_name(raw) or mentions_name(bare)
             if named:
                 hits.append(f"{shown_rel}!{member}:{i}: names: [redacted]")
             for kind, test, rx in (("path", has_path, RE_PATH), ("email", real_email, RE_EMAIL)):
@@ -924,7 +939,8 @@ def main() -> int:
     reel = not args.generic
     hits: list[str] = []
     scanned = 0
-    for entry in iter_entries(root):
+    entries = iter_entries(root, hits)
+    for entry in entries:
         p, rel = root / entry, entry.as_posix()
         shown_rel = display_path(rel)
         if shown_rel != rel:  # every path, whether or not its contents are read
@@ -971,11 +987,14 @@ def main() -> int:
         # LICENSE, and a *.license file that really holds a licence text, keep their own punctuation
         style = rel not in STYLE_EXEMPT and not (suffix == ".license" and RE_LICENCE_TEXT.search(text[:4000]))
         norm_lines = []
-        for i in cross_line_names(text):
-            hits.append(f"{shown_rel}:{i}: names: [redacted]")
+        secret_lines = set()
+        wrapped = set(cross_line_names(text, secret_lines))
         for i, raw in enumerate(text.splitlines(), 1):
-            named = has_name(raw) or mentions_name(raw)  # print nothing of a line that holds a name, allowed or not
-            if has_name(raw):
+            banned = i in wrapped or has_name(raw)
+            named = banned or i in secret_lines or mentions_name(raw)
+            if named:
+                secret_lines.add(i)
+            if banned:
                 hits.append(f"{shown_rel}:{i}: names: [redacted]")
 
             def hit(kind, m, named=named, raw=raw, i=i):
@@ -1006,9 +1025,16 @@ def main() -> int:
                 prose = re.sub(r"<!\[CDATA\[(.*?)\]\]>", lambda t: " " * 9 + t.group(1) + " " * 3, text, flags=re.S)
                 prose = re.sub(r"<[^>]*>", lambda t: re.sub(r"[^\n]", " ", t.group(0)), prose)
             flat = re.sub(r"(?<!\n)\n(?!\n)", " ", prose)
+            line_ends = []
+            end = 0
+            for line in text.splitlines(keepends=True):
+                end += len(line)
+                line_ends.append(end)
             for m in RE_OXFORD.finditer(flat):
-                line_no = text.count("\n", 0, m.end() - 1) + 1
-                shown = "[redacted]" if mentions_name(m.group(0)) else m.group(0).strip()[-100:]
+                first = bisect.bisect_right(line_ends, m.start()) + 1
+                line_no = bisect.bisect_left(line_ends, m.end()) + 1
+                secret = not secret_lines.isdisjoint(range(first, line_no + 1))
+                shown = "[redacted]" if secret or mentions_name(m.group(0)) else m.group(0).strip()[-100:]
                 hits.append(f"{shown_rel}:{line_no}: oxford: {shown}")
         if captions and rel != "tools/check_repo.py":
             whole = " " + " ".join(words(text)) + " "
@@ -1016,7 +1042,7 @@ def main() -> int:
                 if f" {c} " in whole:
                     ln = next((i for i, nl in norm_lines if f" {c} " in nl), 0)
                     hits.append(f"{shown_rel}:{ln}: caption: matches a study caption ({len(c.split())} words)")
-    hits += maker_line_hits(root)
+    hits += maker_line_hits(root, entries)
     for h in hits:
         print(h)
     if args.generic:

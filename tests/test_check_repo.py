@@ -719,6 +719,81 @@ def test_f21_zip_directory_entries_are_read_and_nested_archives_go_by_magic():
         assert "c.docx!word/media/a.gz: unreadable: " in so and leak_free(r), out(r)
 
 
+def test_wrapped_name_redacts_every_line_and_excerpt():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        body = "zzfirst\nzzmiddle\nzzlast, apples," + " and pears " + EM + " ana" + chr(64) + "company-a.com"
+        make(root, {"a.md": body})
+        (root / "b.docx").write_bytes(zipbytes({"word/document.xml": f"<t>{body}</t>"}))
+        r = lint(root, tmp, b"zzfirst zzmiddle zzlast\n")
+        assert r.returncode == 1 and "zzlast" not in out(r), out(r)
+        for path in ("a.md", "b.docx!word/document.xml"):
+            for i in range(1, 4):
+                assert f"{path}:{i}: names: [redacted]" in r.stdout, out(r)
+            assert f"{path}:3: email: [redacted]" in r.stdout, out(r)
+        for kind in ("oxford", "em-dash"):
+            assert f"a.md:3: {kind}: [redacted]" in r.stdout, out(r)
+
+        phrase = "zzfirst zzmiddle zzlast"
+        r = lint(root, tmp, phrase.encode(), allow=phrase)
+        assert r.returncode == 1 and "names:" not in out(r) and "zzlast" not in out(r), out(r)
+
+
+def test_git_listing_failure_never_walks():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = repo(tmp, {"ok.md": "fine"})
+        (root / ".git/index").write_bytes(b"broken")
+        r = lint(root, tmp)
+        assert r.returncode and "git" in r.stderr.lower(), out(r)
+
+
+def synthetic_scanner(tmp):
+    import runpy
+    from unittest.mock import patch
+    words = tmp / "words.txt"
+    words.write_text(WORD)
+    with patch.dict(os.environ, {"CHECK_BANNED_WORDS": str(words)}, clear=True):
+        return runpy.run_path(str(HUB / "tools/check_repo.py"))
+
+
+def test_walk_reports_each_unreadable_directory():
+    import contextlib
+    from unittest.mock import patch
+
+    def walk(root, onerror=None):
+        if onerror:
+            for name in ("one", "two"):
+                onerror(PermissionError(13, "denied", str(root / name)))
+        yield root, [], ["ok.md"]
+
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        scanner = synthetic_scanner(tmp)
+        make(tmp, {"ok.md": "fine"})
+        output = io.StringIO()
+        with patch.object(os, "walk", walk), patch.object(sys, "argv", ["lint", "--generic", "--root", d]), \
+                contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+            status = scanner["main"]()
+        assert status and all(f"{name}: unreadable" in output.getvalue() for name in ("one", "two")), output.getvalue()
+
+
+def test_truncated_inflate_spends_budget_and_stops():
+    import zlib
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as d:
+        scanner = synthetic_scanner(pathlib.Path(d))
+        budget = scanner["Budget"]()
+        budget.bytes = 4
+        blob = zlib.compress(b"abcd")
+        assert scanner["_inflate"](blob[:-1], budget) == (b"abcd", False)
+        assert budget.bytes == 0
+        with patch.object(zlib, "decompressobj") as start:
+            assert scanner["_inflate"](blob, budget) == (b"", False)
+            start.assert_not_called()
+
+
 if __name__ == "__main__":
     failed = 0
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]

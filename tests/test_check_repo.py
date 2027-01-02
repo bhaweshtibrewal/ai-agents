@@ -719,6 +719,43 @@ def test_f21_zip_directory_entries_are_read_and_nested_archives_go_by_magic():
         assert "c.docx!word/media/a.gz: unreadable: " in so and leak_free(r), out(r)
 
 
+def test_g01_a_top_level_zip_is_opened_whatever_its_extension():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        (root / "notes.zip").write_bytes(zipbytes({"notes.txt": f"Written by {WORD} for the team.\n"}))
+        (root / "book.epub").write_bytes(zipbytes({"mimetype": "application/epub+zip",
+                                                   "OEBPS/ch1.xhtml": f"<p>Story by {WORD}</p>"}))
+        (root / "spanned.bin").write_bytes(b"PK\x07\x08" + zipbytes({"a.txt": f"by {WORD}\n"}))
+        r = timed_lint(root, tmp)
+        so = r.stdout
+        assert r.returncode == 1 and "notes.zip!notes.txt:1: names: [redacted]" in so, out(r)
+        assert "book.epub!OEBPS/ch1.xhtml:1: names: [redacted]" in so, out(r)
+        assert "spanned.bin!a.txt:1: names: [redacted]" in so and leak_free(r), out(r)
+
+
+def test_g02_a_top_level_tar_gz_is_unreadable_and_a_harmless_zip_passes():
+    import gzip
+    import tarfile
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        (root / "fine.zip").write_bytes(zipbytes({"readme.txt": "Nothing private here.\n", "data/": ""}))
+        r = timed_lint(root, tmp)
+        assert r.returncode == 0, out(r)
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as t:
+            body = f"by {WORD}\n".encode()
+            info = tarfile.TarInfo("notes.txt")
+            info.size = len(body)
+            t.addfile(info, io.BytesIO(body))
+        (root / "bundle.tar.gz").write_bytes(gzip.compress(buf.getvalue()))
+        r = timed_lint(root, tmp)
+        assert r.returncode == 1 and "bundle.tar.gz: unreadable: [redacted]" in r.stdout and leak_free(r), out(r)
+
+
 def test_wrapped_name_redacts_every_line_and_excerpt():
     with tempfile.TemporaryDirectory() as d:
         tmp = pathlib.Path(d)

@@ -13,8 +13,11 @@ order mark) is decoded and a binary plist gives its strings. A file with no know
 signature that is valid UTF-8 once its NUL bytes are taken out is text too; text gets every
 check. Zip-based office and iWork files (.docx, .pptx, .xlsx, .key and the rest) have their
 XML and plist members read for names, paths, emails and phones (reported as file!member:line),
-on the XML as written and with its tags taken out. A file with a known binary signature
-(image, font, archive, media) is read only by a strings scan for names, paths and emails;
+on the XML as written and with its tags taken out. Any other file that starts with a zip
+signature (.zip, .epub, .jar, whatever its extension) is opened the same way, and any other archive
+(gzip, so .tar.gz, 7z, rar, xz, bzip2 or zstd) is unreadable with its strings still scanned.
+A file with a known binary signature
+(image, font, media) is read only by a strings scan for names, paths and emails;
 a two- or three-byte signature (MZ, BM, ID3) counts only when the header behind it holds up.
 Anything the lint cannot fully read is a hit ("unreadable"), never a skip: a file that is
 neither text nor a known binary, a file with a text type (.md, .json, .py ...) whose content
@@ -280,7 +283,9 @@ OFFICE_TEXT_MEMBERS = (".xml", ".rels", ".plist", ".txt")
 OFFICE_MAX_MEMBERS, OFFICE_MAX_MEMBER, OFFICE_MAX_TOTAL = 5000, 32 << 20, 256 << 20
 PLIST_MAX_NODES = 100_000
 ZIP_MAGIC = (b"PK\x03\x04", b"PK\x05\x06")
-# Archives the lint does not open: nested in an office file or a plist, one is unreadable.
+# A top-level file that starts like a zip with members (or a spanned zip) is opened, whatever its extension.
+TOP_ZIP_MAGIC = (b"PK\x03\x04", b"PK\x07\x08")
+# Archives the lint does not open: nested in an office file or a plist, or at the top level, one is unreadable.
 OTHER_ARCHIVES = (b"\x1f\x8b", b"7z\xbc\xaf\x27\x1c", b"Rar!\x1a\x07", b"\xfd7zXZ\x00", b"\x28\xb5\x2f\xfd")
 
 
@@ -967,6 +972,10 @@ def main() -> int:
             kind, text = sniff(data, entry.suffix.lower(), budget)
         except OSError:
             data, kind, text = b"", "unreadable", None
+        if data[:4] in TOP_ZIP_MAGIC:  # a zip (.zip, .epub, a jar) is opened like a nested one, whatever its extension
+            kind, text = "office", data
+        elif other_archive(data):  # an archive the lint does not open (.tar.gz, .7z): a hit, its strings still read
+            kind, text = "unreadable", data
         if kind == "binary":  # a known binary type: not counted as scanned, but its strings are read
             src, ok = binary_text_source(text or b"", budget)
             if not ok:

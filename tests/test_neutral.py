@@ -120,9 +120,19 @@ for f in ("README.md", "llms.txt", "AGENTS.md"):
     check(nt.names(t) == [], f"template {f} names no AI tool")
 cat = json.loads((ROOT / "catalog/skills.json").read_text(encoding="utf-8"))
 left = [s["name"] for s in cat["skills"] if s["name"] != "opinion-police-agent"
-        and nt.names(" ".join(str(s.get(k, "")) for k in ("tagline", "description", "seo_description", "skill_description", "keywords")))
+        and nt.names(" ".join(str(s.get(k, "")) for k in ("tagline", "description", "seo_description", "keywords")))
         + [x for x in s.get("topics", []) if nt.NAMED_TOPIC.search(x)]]
 check(left == [], f"catalogue: no AI tool in public fields {left}")
+# skill_description is not the hub's text: a build copies it from the SKILL.md at each member's pin.
+# These three still name one tool there, each for a reason; take a name out when its release lands.
+SKILL_NAMED = {
+    "frontier-mode": "its hooks run in one tool only, said in its Requirements line",
+    "token-usage-analyst-agent": "reads one tool's session logs; the neutral SKILL.md release is still to ship",
+    "generative-image-director-agent": "the image model is a literal option of its script; on an upgrade branch",
+}
+named = [s["name"] for s in cat["skills"] if s["name"] != "opinion-police-agent"
+         and s["name"] not in SKILL_NAMED and nt.names(str(s.get("skill_description", "")))]
+check(named == [], f"catalogue: no AI tool in skill_description outside the known three {named}")
 wrapped = nt.readme("## Notes\n\nfrom the invented logs. It reads\nClaude Code logs, prints counts only. Ships Claude list prices.\n", "usage-metering-engineer-agent", "U")
 check(nt.names(wrapped) == [] and "(see Requirements)" in wrapped, "one repo's prose, across a line break " + wrapped)
 kept = nt.readme("$ provider_rules.py check --uses gemini,openai\n", "head-of-legal-agent", "H")
@@ -133,5 +143,5 @@ fixed = nt.skill_text(line + "Reads Claude Code logs today.\n")
 check(nt.names(fixed.splitlines()[0]) == [] and "add `npx -y bhaweshtibrewal-crew` as an MCP server" in fixed, "SKILL.md crew line " + fixed)
 check("Reads Claude Code logs today." in fixed and nt.skill_text(fixed) == fixed, "SKILL.md functional line kept, idempotent")
 check(nt.skill_key_text(fixed) == nt.skill_key_text(line + "Reads Claude Code logs today.\n"), "test key ignores the crew line form")
-print("FAILED" if FAIL else "ALL PASS", len(FAIL))
+print("FAILED" if FAIL else "ALL PASS", len(FAIL), FAIL if FAIL else "")
 sys.exit(1 if FAIL else 0)

@@ -1,6 +1,6 @@
 Work as Sales Engineer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/sales-engineer-agent/tree/4ee62a630a0f024604a454736792733b98639131/skills/sales-engineer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/sales-engineer-agent/tree/c9be6a421195618bbd68576ca41c7b29c252e3bc/skills/sales-engineer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/sales-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.3"
+  version: "0.5.4"
 ---
 
 # Sales Engineer Agent

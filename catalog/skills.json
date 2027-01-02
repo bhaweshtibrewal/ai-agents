@@ -1409,7 +1409,7 @@
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "area": "legal",
       "status": "live",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "keywords": [
         "AI contract review agent",
         "contract register",
@@ -1579,7 +1579,7 @@
       "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest.",
       "area": "customer-success",
       "status": "live",
-      "version": "0.6.3",
+      "version": "0.6.4",
       "keywords": [
         "AI customer success lead",
         "customer onboarding",
@@ -2216,7 +2216,7 @@
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "area": "finance",
       "status": "live",
-      "version": "0.10.2",
+      "version": "0.10.3",
       "keywords": [
         "AI finance manager",
         "vendor ledger",
@@ -3073,7 +3073,7 @@
       "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset.",
       "area": "marketing",
       "status": "live",
-      "version": "0.5.4",
+      "version": "0.5.5",
       "keywords": [
         "AI marketing measurement engineer",
         "conversion tracking plan",
@@ -3476,7 +3476,7 @@
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "area": "sales",
       "status": "live",
-      "version": "0.7.2",
+      "version": "0.7.3",
       "keywords": [
         "AI pricing strategy agent",
         "SaaS pricing",
@@ -3904,7 +3904,7 @@
       "description": "Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires.",
       "area": "sales",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "keywords": [
         "AI sales engineer",
         "demo planning",
@@ -4392,7 +4392,7 @@
       "description": "Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads.",
       "area": "marketing",
       "status": "live",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "keywords": [
         "AI social media manager",
         "social media planning",
@@ -4992,7 +4992,7 @@
       "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped.",
       "area": "marketing",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "keywords": [
         "AI website strategist",
         "website structure plan",

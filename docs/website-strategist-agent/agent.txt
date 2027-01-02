@@ -1,6 +1,6 @@
 Work as Website Strategist Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/website-strategist-agent/tree/144ffaf840f2695e4dc3dd5fe290e16ccd3fbbbb/skills/website-strategist-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/website-strategist-agent/tree/b8aec0eacc087a556694a8183590bc9db41d90fc/skills/website-strategist-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/website-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.3"
+  version: "0.5.4"
 ---
 
 # Website Strategist Agent

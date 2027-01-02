@@ -330,7 +330,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/contracts-manager-agent",
-        "sha": "e135623a1e0141e95d4fa478766c11cfca80848e"
+        "sha": "614ba6819b2b1aef65b0c7e77fd11652e410fe4a"
       },
       "description": "Keeps the contract register with renewal and notice-to-cancel dates, reads vendor terms and DPAs, reviews NDAs, MSAs, order forms and customer DPAs against a positions playbook, drafts redlines and options memos for custom requests, tracks signatures and plans subprocessor notices.",
       "category": "legal"
@@ -370,7 +370,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/customer-success-lead-agent",
-        "sha": "96937bb7152ade8f2beb1ce73c68cadc3d2b2a8f"
+        "sha": "90d73c9016a56f28b29f0e85e9d68c66826711a5"
       },
       "description": "Plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score, renewal and churn-risk reviews and a weekly feedback digest.",
       "category": "customer-success"
@@ -520,7 +520,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/finance-manager-agent",
-        "sha": "564e89300977fd044f7f3d66c7dca17be56096b0"
+        "sha": "9365abe8201270bba4bbea3dd796785c904b5eff"
       },
       "description": "Keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated.",
       "category": "finance"
@@ -720,7 +720,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/marketing-measurement-engineer-agent",
-        "sha": "286819c37d39998d37156d4bc2f9c82edc2ecfcc"
+        "sha": "284d6fde69f8eff8851cf770509f3fc618d2637b"
       },
       "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset.",
       "category": "marketing"
@@ -820,7 +820,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/pricing-analyst-agent",
-        "sha": "c941938143eb8f740e5e450991d78663324eff39"
+        "sha": "2d1c740eaee520d99719668a51bf574fb994d64c"
       },
       "description": "Prepares pricing decisions for an owner: cost floor per unit as measured, planning and worst case, a dated market range, two or three options with arithmetic and labelled scenarios, one recommendation, plan table checks and allowance reviews.",
       "category": "sales"
@@ -920,7 +920,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/sales-engineer-agent",
-        "sha": "4ee62a630a0f024604a454736792733b98639131"
+        "sha": "c9be6a421195618bbd68576ca41c7b29c252e3bc"
       },
       "description": "Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires.",
       "category": "sales"
@@ -1030,7 +1030,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/social-media-manager-agent",
-        "sha": "d3cc5aab66e9440a7c56121ab0080fefe9418ace"
+        "sha": "257f0172444cc939fa4487f4a32fe7f97ce2b754"
       },
       "description": "Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads.",
       "category": "marketing"
@@ -1170,7 +1170,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/website-strategist-agent",
-        "sha": "144ffaf840f2695e4dc3dd5fe290e16ccd3fbbbb"
+        "sha": "b8aec0eacc087a556694a8183590bc9db41d90fc"
       },
       "description": "Plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep audit of what shipped.",
       "category": "marketing"

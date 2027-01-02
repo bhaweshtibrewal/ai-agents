@@ -1,6 +1,6 @@
 Work as Customer Success Lead Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/customer-success-lead-agent/tree/96937bb7152ade8f2beb1ce73c68cadc3d2b2a8f/skills/customer-success-lead-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/customer-success-lead-agent/tree/90d73c9016a56f28b29f0e85e9d68c66826711a5/skills/customer-success-lead-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/customer-success-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.3"
+  version: "0.6.4"
 ---
 
 # Customer Success Lead Agent

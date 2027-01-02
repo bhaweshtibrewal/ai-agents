@@ -54,7 +54,7 @@ Before a compaction it tells the summary what to carry over, so the next turn st
 | Short task cards | Under about 6,000 characters. Paths, not pastes. One tag per deliverable chain. |
 | Limits and checkpoints | About 40 calls then hand back. Hard stop at 75 calls or any compaction. |
 | Hand-back means done | Read the handoff. Never message a finished helper. Fresh helper for the next step. |
-| Ship fast, then test | First version fast. Touched tests only. Full suite once per branch. |
+| Preview early, done in full | First version fast, labelled a preview. Done means the ask in full, with evidence. Touched tests only. Full suite once per branch. |
 | Lean review | Builder self-checks, then one independent reviewer given the code, never the builder's own verdict. `FILE:LINE \| severity \| problem \| fix` findings, one fix round, no audit of an audit. Ordinary work ships first. Full checks for money, legal, security and migrations. |
 | Ask only real questions | Money, legal, messages to people, pushes and deploys, real choices. One recommended option. |
 | Save as you go | Decisions and state go to disk the moment they happen. Nine-file folder standard. |
@@ -94,7 +94,7 @@ Use frontier-mode for this. Add CSV export to the reports page and cover it with
 ```
 
 ```text
-Wrap up: save the state of this task so another session can pick it up.
+wrap up everything
 ```
 
 ```text
@@ -11528,12 +11528,11 @@ $ python3 scripts/token_meter.py why
    change: clear before a break and choose model and effort at the start
 ```
 
-From the invented logs in `examples/why`. Every dollar is booked to one of five causes, at a dated list price. It reads
-Claude Code logs, prints counts only and changes nothing. It cannot see pictures or whether a run was needed.
+From the invented logs in `examples/why`. Every dollar is booked to one of five causes, at a dated list price. It reads one coding agent's session logs (see Requirements), prints counts only and changes nothing. It cannot see pictures or whether a run was needed.
 
 1. **Takes one run apart** (`timeline`): the five dearest calls, what came before each and where a fresh start would have paid.
    **Ranks the dearest runs** (`why`): five causes that add up to 100%, what was seen and one change per run.
-2. Ships Claude list prices with the date they were read. Your own sheet works too (`--prices`). It is always an estimate.
+2. Ships one model maker's list prices with the date they were read. Your own sheet works too (`--prices`). It is always an estimate.
 3. Counts each model request once, also when the log repeats it or a resumed session copied it.
 4. Reports calls, peak context and the four token types (new input, cache-write input, cache-read input, output) per run, per day
    or per task tag.
@@ -11543,7 +11542,7 @@ Claude Code logs, prints counts only and changes nothing. It cannot see pictures
 8. Prints numbers, ids and file names without their folder. It never prints message text and never changes a log.
 
 **Supported logs:** JSON Lines with a `message.usage` block (`input_tokens`, `cache_creation_input_tokens`,
-`cache_read_input_tokens`, `output_tokens`), as Claude Code session transcripts write. Other formats are untested;
+`cache_read_input_tokens`, `output_tokens`), as one coding agent's session transcripts write (see Requirements). Other formats are untested;
 lines that do not match are skipped and counted. When nothing was read it says so and ends with exit code 2.
 
 </details>
@@ -11577,7 +11576,7 @@ Which runs went past 150k tokens this week?
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## UX Writer Agent
 

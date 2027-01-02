@@ -3300,20 +3300,20 @@
     {
       "name": "frontier-mode",
       "repo": "bhaweshtibrewal/frontier-mode",
-      "version": "0.5.2",
-      "ref": "cfcf2437ae18d241d07115fe53596943fa459b5e",
+      "version": "0.6.0",
+      "ref": "dabb5630a009374a2a98c52d4140e19c6e3aaa71",
       "kind": "plugin-with-hooks",
-      "bundle_sha256": "e469413df8d4a825e31ef3e1580e31720c7539105f3c232dd9e2f142a8b68ba8",
+      "bundle_sha256": "9d19459c59b6568973222153e4df342e51fdcb529b20c3e114c15aae003a5a27",
       "files": [
         {
           "path": "skills/frontier-mode/SKILL.md",
-          "sha256": "2b3e7d9805e26057f11798ab434cc95d14a317910a951b6edd93b006be86da72",
-          "bytes": 21275
+          "sha256": "ecd770e7e426b545d21e1a255951c457a1a7bcd41ee2cd8eb4e331fcbb29b345",
+          "bytes": 17615
         },
         {
           "path": "skills/frontier-mode/references/away-mode.md",
-          "sha256": "2370d6ec2c9d5df3c711cc66e5914c54cf3829ad271a29dceddf0ff96d8c9d48",
-          "bytes": 1549
+          "sha256": "3757f58e3066e2b49531dcc3402484c9de1bc8ef7b88430b64e205c1397dac02",
+          "bytes": 5598
         },
         {
           "path": "skills/frontier-mode/references/communication.md",
@@ -3322,18 +3322,28 @@
         },
         {
           "path": "skills/frontier-mode/references/context-management.md",
-          "sha256": "b713465dd1f3cbdbac1b31b461a49da62efa3161533ceec1a3a9e098a35c9c85",
-          "bytes": 4420
+          "sha256": "c56a82a53ce59a8e141468a4cf06db04863fa0497c01f844ad1f967c226a8ff0",
+          "bytes": 4811
+        },
+        {
+          "path": "skills/frontier-mode/references/crew.md",
+          "sha256": "9ead7a898bc55f80b3b22d15181a220323bd9c405344d51ae4d34ce8134edbec",
+          "bytes": 1935
         },
         {
           "path": "skills/frontier-mode/references/folder-standard.md",
-          "sha256": "72d5417669f5659c35291ed9762160a3b7c9d3f23f0472a60016af179b3505bd",
-          "bytes": 3066
+          "sha256": "dcbe0ec642c7e47bc033902c01d73f00319dd8d10048dd29f7091ec1193ceb1c",
+          "bytes": 3244
         },
         {
           "path": "skills/frontier-mode/references/gates.md",
-          "sha256": "d531ac3e0186aa7d6d0e7283dff56ceb74da804f52769ff312884233425a02b3",
-          "bytes": 2760
+          "sha256": "59b3046e3ded0e385b4e7dfb7abd00ba5eefeb5bb628fc9b84eb391163fccf09",
+          "bytes": 2829
+        },
+        {
+          "path": "skills/frontier-mode/references/hooks.md",
+          "sha256": "540756410a17480fb915f49e2dc90981f2f341561886ff8b84fa368dc070af36",
+          "bytes": 2682
         },
         {
           "path": "skills/frontier-mode/references/landing.md",
@@ -3342,13 +3352,13 @@
         },
         {
           "path": "skills/frontier-mode/references/limits.md",
-          "sha256": "abb9c391882ae7ce2f5ed9ff43668a6d7a1abd8ebd01305f3b105bfd6ed1fd13",
-          "bytes": 3043
+          "sha256": "ea28b3905d807a3f955b00d644ad7470def57ef834e233dfe6577cea5f608001",
+          "bytes": 3502
         },
         {
           "path": "skills/frontier-mode/references/machine-capacity.md",
-          "sha256": "6b8acb5f9de8ef0b22887fbbb3a5c788cb57985a7ef25ff07d3dc15bffe689a6",
-          "bytes": 1407
+          "sha256": "c58d3a32f5888e06815254075792f2d707e4e3b80283518f109b0a28329148fd",
+          "bytes": 1459
         },
         {
           "path": "skills/frontier-mode/references/publishing.md",
@@ -3357,33 +3367,33 @@
         },
         {
           "path": "skills/frontier-mode/references/review.md",
-          "sha256": "02089035e4a95fda93dd215b70617dbc06a39fd21d01b4186655ffc57b3d8563",
-          "bytes": 3284
+          "sha256": "9f6e58f5e9a25bbf3808c6a43233d9da9a67c298d76bbe22d358b44b76522900",
+          "bytes": 3715
         },
         {
           "path": "skills/frontier-mode/references/save-as-you-go.md",
-          "sha256": "6a1173ebb846f1f92d412dbc6adde5f19f25b9495b0a9f678c9c71318b4a02a0",
-          "bytes": 2677
+          "sha256": "02ea058a84ecf19f78b87d2b6ba25c04a1df6c8b01b2d48b445b733cea671124",
+          "bytes": 2784
         },
         {
           "path": "skills/frontier-mode/references/self-setup.md",
-          "sha256": "449575eb7dc635c72f9ca0161f521186dea94f89b0f1b0f9f4a31033a1bf30aa",
-          "bytes": 2719
+          "sha256": "8f9d691d92f6c86221714b702c0ba9147c17b5402bb04f2aaea277e8c3d0e861",
+          "bytes": 2766
         },
         {
           "path": "skills/frontier-mode/references/sizing.md",
-          "sha256": "ebf8796cd28c9ec57a905a80dbda80e62af56cfd890f1b541b48c404d14bd069",
-          "bytes": 2891
+          "sha256": "5c90e1d8e6393d9bc4832610fc182661455926dfdcbe5b901bd12705382ed6be",
+          "bytes": 3173
         },
         {
           "path": "skills/frontier-mode/references/task-cards.md",
-          "sha256": "85974ab09dd31f50205d60cc9f94ebfc4fd42599bb6d1c80826cd9a885577adc",
-          "bytes": 2661
+          "sha256": "de574f8ca78026b7cd7e4821c8747dedf1b4df5f6e0c3457cdee0cbb3d137f37",
+          "bytes": 2830
         },
         {
           "path": "skills/frontier-mode/references/templates/handoff.md",
-          "sha256": "d2b128d1a8cf4b239171c599f946df1efa6f7e37627dadd2587af54bdc8d3bd7",
-          "bytes": 719
+          "sha256": "b4e89c614aa4bda0f6c3723a2f32cc98420e2fd74d5663607c5818f7a416a5b1",
+          "bytes": 811
         },
         {
           "path": "skills/frontier-mode/references/templates/nine-files.md",
@@ -3392,8 +3402,8 @@
         },
         {
           "path": "skills/frontier-mode/references/templates/task-card.md",
-          "sha256": "90dfb55079590fdd7f2b47345be6f9e12d89240840c698dc8499f7e30d25159e",
-          "bytes": 871
+          "sha256": "080101cb929b7e8cca98bdb3512ce39659081a629cf67d6574729ec6fd151278",
+          "bytes": 1131
         },
         {
           "path": "skills/frontier-mode/references/token-economy.md",
@@ -7309,15 +7319,15 @@
     {
       "name": "usage-metering-engineer-agent",
       "repo": "bhaweshtibrewal/usage-metering-engineer-agent",
-      "version": "0.6.1",
-      "ref": "1a64df4f67444e998ced4a317e5c9e56c9949efb",
+      "version": "0.6.3",
+      "ref": "4165f60b969a55ef855a500a1107d1efaf37fff6",
       "kind": "instructions",
-      "bundle_sha256": "abc733f4a06d13fea03c030769590fcd565ed99c592c89f69bc3be5fd15d720a",
+      "bundle_sha256": "984b4e9531a5d3195e2275c56d9f3b56e207bb84b75922c42f1ad0d57d149aff",
       "files": [
         {
           "path": "skills/usage-metering-engineer-agent/SKILL.md",
-          "sha256": "95289182afef41c6f86a72ae679c985b49ce3105cb08a77f70fa25a9c917a558",
-          "bytes": 8218
+          "sha256": "7921a8562e1f22a5acc7d32f4188bbfcfa4cde48e4eac2e85b984cf3f9a59cfb",
+          "bytes": 8243
         },
         {
           "path": "skills/usage-metering-engineer-agent/references/counting-rules.md",
@@ -7349,8 +7359,8 @@
         },
         {
           "path": "skills/usage-metering-engineer-agent/scripts/token_meter.py",
-          "sha256": "b5527fc97318daffa02189ed427ca6a40e074ff847e40eb4cb0d098bd1fadbd8",
-          "bytes": 35071,
+          "sha256": "820c6402a342981a8f1036713376620bc9209fd5b01f2f6d6b24ca7e81e4fc61",
+          "bytes": 35214,
           "kind": "script"
         }
       ]

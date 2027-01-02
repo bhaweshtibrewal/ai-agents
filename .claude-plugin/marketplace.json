@@ -10,7 +10,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/frontier-mode",
-        "sha": "cfcf2437ae18d241d07115fe53596943fa459b5e"
+        "sha": "dabb5630a009374a2a98c52d4140e19c6e3aaa71"
       },
       "description": "Frontier mode for your AI coding agent: plan, delegate, save and keep going. One skill and ten hooks that size every ask, brief helpers with task cards, save state and survive compaction.",
       "category": "operations"
@@ -1120,7 +1120,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/usage-metering-engineer-agent",
-        "sha": "1a64df4f67444e998ced4a317e5c9e56c9949efb"
+        "sha": "4165f60b969a55ef855a500a1107d1efaf37fff6"
       },
       "description": "Reads agent session logs and reports calls, peak context and the four token types per run, per day and per task tag, with optional estimated cost. Read-only; never prints message text.",
       "category": "operations"

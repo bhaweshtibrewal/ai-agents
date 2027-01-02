@@ -1,6 +1,6 @@
 Work as Research Coordinator Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/research-coordinator-agent/tree/78837eac1e1141ebeb86a5b7c577c84a8d5a0fc6/skills/research-coordinator-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/research-coordinator-agent/tree/73a5974dc16e63ca628f9583b2ceef7b5140cb78/skills/research-coordinator-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/research-coordinator-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.4"
+  version: "0.5.6"
 ---
 
 # Research Coordinator Agent

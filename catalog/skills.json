@@ -451,7 +451,7 @@
       "description": "Checks auth and tenant access in every handler, writes rows safely, bounds reads with cursor pagination, handles races and idempotency, receives signed webhooks, sets rate limits and safe logs and proves each bug with a failing test.",
       "area": "engineering",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "keywords": [
         "AI backend engineer",
         "API route builder",
@@ -1278,7 +1278,7 @@
       "description": "Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line.",
       "area": "marketing",
       "status": "live",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "keywords": [
         "AI content writer with sources",
         "blog post writer",
@@ -3740,7 +3740,7 @@
       "description": "Splits a research question into narrow reader briefs run in parallel, caps each answer, checks every cited link and builds a claim ledger so only verified findings are merged.",
       "area": "product",
       "status": "live",
-      "version": "0.5.4",
+      "version": "0.5.6",
       "type": "crew",
       "job_title": "Research Coordinator",
       "keywords": [
@@ -4732,7 +4732,7 @@
       "description": "Owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens.",
       "area": "engineering",
       "status": "live",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "keywords": [
         "AI design system engineer",
         "design tokens",

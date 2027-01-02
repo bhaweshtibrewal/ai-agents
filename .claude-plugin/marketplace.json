@@ -110,7 +110,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/backend-engineer-agent",
-        "sha": "f5a34d386f9b4cf612f276485695b95c0ef8cee0"
+        "sha": "094187104e387140a5d37d0f94739fe12a8b3f7d"
       },
       "description": "Checks auth and tenant access in every handler, writes rows safely, bounds reads with cursor pagination, handles races and idempotency, receives signed webhooks, sets rate limits and safe logs and proves each bug with a failing test.",
       "category": "engineering"
@@ -300,7 +300,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/content-writer-agent",
-        "sha": "8ffc37ce31e8a5dabe3998de40779499d22f1597"
+        "sha": "1ec7778c37d45eca008a9aa958adf2e68a31f73e"
       },
       "description": "Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line.",
       "category": "marketing"
@@ -880,7 +880,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/research-coordinator-agent",
-        "sha": "78837eac1e1141ebeb86a5b7c577c84a8d5a0fc6"
+        "sha": "73a5974dc16e63ca628f9583b2ceef7b5140cb78"
       },
       "description": "Splits a research question into narrow reader briefs run in parallel, caps each answer, checks every cited link and builds a claim ledger so only verified findings are merged.",
       "category": "product"
@@ -1110,7 +1110,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ui-engineer-agent",
-        "sha": "0cecaa05507705818081e950faab78dd1b036ace"
+        "sha": "9ba21f7ec322dae958e288d72aab2abd8afdc38b"
       },
       "description": "Owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens.",
       "category": "engineering"

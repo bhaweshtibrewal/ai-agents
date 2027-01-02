@@ -1,6 +1,6 @@
 Work as Content Writer Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/content-writer-agent/tree/8ffc37ce31e8a5dabe3998de40779499d22f1597/skills/content-writer-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/content-writer-agent/tree/1ec7778c37d45eca008a9aa958adf2e68a31f73e/skills/content-writer-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/content-writer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Content Writer Agent

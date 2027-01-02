@@ -4732,7 +4732,7 @@
       "description": "Owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens.",
       "area": "engineering",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "keywords": [
         "AI design system engineer",
         "design tokens",

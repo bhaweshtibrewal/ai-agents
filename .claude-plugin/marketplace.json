@@ -1110,7 +1110,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ui-engineer-agent",
-        "sha": "9ba21f7ec322dae958e288d72aab2abd8afdc38b"
+        "sha": "420626e8a7038475149c57f99c765dfc782f76b0"
       },
       "description": "Owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens.",
       "category": "engineering"

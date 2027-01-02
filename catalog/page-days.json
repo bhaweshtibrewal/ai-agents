@@ -111,7 +111,7 @@
   "token-optimization-lead-agent": {"ref": "e56d66fa4c97ba5626e0e764308143985a8f3a28", "day": "2027-01-02"},
   "token-usage-analyst-agent": {"ref": "a93862d9d69a991feb1cb7a4171d796068d31c66", "day": "2027-01-02"},
   "training-onboarding-designer-agent": {"ref": "b926a5ad1d63a8755ea6de7eb30cebfe21ec01c8", "day": "2027-01-02"},
-  "ui-engineer-agent": {"ref": "9ba21f7ec322dae958e288d72aab2abd8afdc38b", "day": "2027-01-02"},
+  "ui-engineer-agent": {"ref": "420626e8a7038475149c57f99c765dfc782f76b0", "day": "2027-01-02"},
   "usage-metering-engineer-agent": {"ref": "4165f60b969a55ef855a500a1107d1efaf37fff6", "day": "2027-01-02"},
   "ux-writer-agent": {"ref": "1339a906b700e66a44cdf0071d2bc9c1ac58d47f", "day": "2027-01-02"},
   "vp-go-to-market-agent": {"ref": "71d2a9bdac1c1e2172382ab5c3372fdd78effacd", "day": "2027-01-02"},

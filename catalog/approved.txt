@@ -251,3 +251,6 @@ code-reviewer-agent db8ee9b75f52efd357149ee17d48b957f5a01b32
 frontier-mode 56b0759363d6f20d82b99900b515b9e81d11a4a0
 agency-work-reviewer-agent 6bec9c7d9547ba66304fab353837a175bd826c49
 agent-fleet-dispatcher-agent 6ce63bc9a2a8533c9877a8a568fa2dcb4596ebf1
+ai-performance-coach-agent a915d3e6120b9b347fafc185c9db17b09115e24d
+ai-search-strategist-agent f388e36e8ea7f4c175393b63da5c6827827126c8
+ai-visibility-analyst-agent f960c6ddf1c772a0705e6923d1b417489e9883fb

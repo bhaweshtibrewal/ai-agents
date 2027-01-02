@@ -109,7 +109,7 @@
   "task-brief-writer-agent": {"ref": "990e8213c818885713189ca35af4ce4dd8cc329f", "day": "2027-01-02"},
   "technical-writer-agent": {"ref": "e8b78e52994293d9e64d3f2454f802f6499d0564", "day": "2027-01-02"},
   "token-optimization-lead-agent": {"ref": "e56d66fa4c97ba5626e0e764308143985a8f3a28", "day": "2027-01-02"},
-  "token-usage-analyst-agent": {"ref": "045b8daed0100d14d3e370e92586af597eaa48a7", "day": "2027-01-01"},
+  "token-usage-analyst-agent": {"ref": "a93862d9d69a991feb1cb7a4171d796068d31c66", "day": "2027-01-02"},
   "training-onboarding-designer-agent": {"ref": "b926a5ad1d63a8755ea6de7eb30cebfe21ec01c8", "day": "2027-01-02"},
   "ui-engineer-agent": {"ref": "0cecaa05507705818081e950faab78dd1b036ace", "day": "2027-01-02"},
   "usage-metering-engineer-agent": {"ref": "1a64df4f67444e998ced4a317e5c9e56c9949efb", "day": "2027-01-01"},

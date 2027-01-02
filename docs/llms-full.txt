@@ -11199,8 +11199,7 @@ $ python3 scripts/usage_meter.py why
 [ok] largest tool results: Bash 4,000 tokens, 0 over 10,000
 ```
 
-Shortened, from the invented logs in `examples/acme`. Eight splits, each with a threshold and one change to try. It reads Claude
-Code logs of this folder only and never prints text. It cannot see pictures or whether a run was needed.
+Shortened, from the invented logs in `examples/acme`. Eight splits, each with a threshold and one change to try. It reads one coding agent's session logs (see Requirements) of this folder only and never prints text. It cannot see pictures or whether a run was needed.
 
 The skill shows where the tokens of your AI agents go. It:
 
@@ -11247,7 +11246,7 @@ Write the weekly report with a command beside every table.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Training Onboarding Designer Agent
 

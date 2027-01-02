@@ -1090,7 +1090,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/token-usage-analyst-agent",
-        "sha": "045b8daed0100d14d3e370e92586af597eaa48a7"
+        "sha": "a93862d9d69a991feb1cb7a4171d796068d31c66"
       },
       "description": "Measures how a team of AI agents spends tokens, for AI coding agent usage logs.",
       "category": "operations"

@@ -540,7 +540,7 @@
       "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs.",
       "area": "design",
       "status": "live",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "keywords": [
         "AI brand design agent",
         "social media banner sizes",
@@ -2053,7 +2053,7 @@
       "description": "Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts.",
       "area": "marketing",
       "status": "live",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "keywords": [
         "AI event highlight video editor",
         "event highlight reel",
@@ -3564,7 +3564,7 @@
       "description": "Turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from.",
       "area": "design",
       "status": "live",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "keywords": [
         "AI product designer",
         "UI states",
@@ -4216,7 +4216,7 @@
       "description": "Runs the repeatable checks behind search and AI visibility: a weekly technical check (robots.txt, sitemap, llms.txt, canonicals, metadata, structured data, internal links), a monthly AI-answer run on the crew's shared schema, Search Console and Bing reads, per-publish checks and small metadata fixes, with standard-library scripts.",
       "area": "marketing",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.5",
       "keywords": [
         "AI SEO agent for technical audits",
         "technical SEO audit",

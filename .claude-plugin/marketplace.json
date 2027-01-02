@@ -130,7 +130,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/brand-designer-agent",
-        "sha": "c1b8bd6c84183f781bf96e716c251573a27a8203"
+        "sha": "950ece8da2831f01bb6131de65dee03d86e96329"
       },
       "description": "Turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print flyers and simple figures for docs.",
       "category": "design"
@@ -480,7 +480,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/event-highlight-editor-agent",
-        "sha": "18de7f66615601ee3ae8cadd3206f97f91060c72"
+        "sha": "6d84b88a573fc90fe5300bf20415fa41de1c0ea6"
       },
       "description": "Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts.",
       "category": "marketing"
@@ -840,7 +840,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/product-designer-agent",
-        "sha": "d8ddbac4af57b9333643176da376943008cac3fe"
+        "sha": "32f5bb640ea68b2ec52a1b220ad3bc7a4de137f7"
       },
       "description": "Turns a spec into screens people can use: user flows, every state of every screen, rendered options to pick from and a hand-off engineers can build from.",
       "category": "design"
@@ -990,7 +990,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/seo-specialist-agent",
-        "sha": "44d0c21a530f34a354dbf678071d920ecac816c8"
+        "sha": "be62aa51535bed63cdefd07cfa06dfb35e71bb66"
       },
       "description": "Runs the repeatable checks behind search and AI visibility: a weekly technical check (robots.txt, sitemap, llms.txt, canonicals, metadata, structured data, internal links), a monthly AI-answer run on the crew's shared schema, Search Console and Bing reads, per-publish checks and small metadata fixes, with standard-library scripts.",
       "category": "marketing"

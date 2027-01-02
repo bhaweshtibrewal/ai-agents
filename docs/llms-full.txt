@@ -5010,7 +5010,7 @@ Plan the cuts for a 120 BPM licensed track so the film lands between 60 and 70 s
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Event Marketing Manager Agent
 

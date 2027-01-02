@@ -9,6 +9,7 @@ Run standalone: python3 -I tests/test_check_repo.py
 """
 from __future__ import annotations
 
+import contextlib
 import io
 import os
 import pathlib
@@ -333,7 +334,7 @@ def test_e04_content_not_the_extension_decides_what_is_binary():
         tmp = pathlib.Path(d)
         root = tmp / "plain"
         make(root, {"ok.md": "Fine.\n", "notes.png": f"really text {EM} here\n", "font.woff2": "a /" + "Users/x path\n"})
-        (root / "real.png").write_bytes(PNG + b"\x00" * 8 + b" a, b," + b" and c")
+        (root / "real.png").write_bytes(whole_png() + b" a, b," + b" and c")
         r = lint(root, tmp)
         so = r.stdout
         assert "notes.png:1: em-dash" in so and "font.woff2:1: path" in so and "real.png" not in so, out(r)
@@ -529,7 +530,7 @@ def test_f13_short_magics_and_text_extensions_cannot_hide_text():
         (real / "a.bmp").write_bytes(bmp_1x1())
         (real / "b.mp3").write_bytes(b"ID3\x04\x00\x00\x00\x00\x00\x0a" + b"\x00" * 10 + b"\xff\xfb\x90\x00" + b"\x00" * 64)
         (real / "c.exe").write_bytes(pe_stub())
-        (real / "d.png").write_bytes(PNG + b"\x00" * 16)
+        (real / "d.png").write_bytes(whole_png())
         r = lint(real, tmp)
         assert r.returncode == 0, out(r)
 
@@ -581,6 +582,12 @@ def png_file(chunks: list) -> bytes:
     return b"\x89PNG\r\n\x1a\n" + body
 
 
+def whole_png() -> bytes:
+    import zlib
+    return png_file([(b"IHDR", b"\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00"),
+                     (b"IDAT", zlib.compress(b"\x00" * 4)), (b"IEND", b"")])
+
+
 def test_f16_image_pixels_are_noise_but_image_metadata_and_trailing_bytes_are_read():
     import struct, zlib
     noise = b"xx ana" + b"@company-a.com xx " + WORD.encode() + b" xx /" + b"Users/ana xx"  # inside compressed pixels
@@ -621,7 +628,7 @@ def test_f17_office_members_are_read_by_content_not_by_name():
         inner = zipbytes({"xl/sharedStrings.xml": f"<sst><si><t>by {WORD}</t></si></sst>"})
         (root / "b.pptx").write_bytes(zipbytes({"ppt/slides/slide1.xml": "<p:sld/>",
                                                 "ppt/embeddings/Microsoft_Excel_Worksheet1.xlsx": inner}))
-        (root / "c.docx").write_bytes(zipbytes({"word/document.xml": "<w:t>ok</w:t>", "word/media/image2.png": PNG + b"\x00" * 8,
+        (root / "c.docx").write_bytes(zipbytes({"word/document.xml": "<w:t>ok</w:t>", "word/media/image2.png": whole_png(),
                                                 "customXml/item1": "<?xml version='1.0'?><a>fine</a>"}))
         r = lint(root, tmp)
         so = r.stdout
@@ -941,6 +948,145 @@ def test_h03_an_allow_pattern_for_one_line_does_not_excuse_another_line():
         so = r.stdout
         assert "a.json:1:" not in so and "a.json:2: em-dash" in so, out(r)
         assert "m.md:1:" not in so and "m.md:3: oxford" in so, out(r)
+
+
+# (i) four ways past the lint found on 2 Jan 2027: a broken PNG, UTF-16, a zip behind other bytes, bzip2 and LZMA ---
+IHDR = (b"IHDR", b"\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00")
+
+
+def hit(r: subprocess.CompletedProcess, start: str, kind: str) -> bool:
+    return any(l.startswith(start) and f": {kind}: " in l for l in r.stdout.splitlines())
+
+
+def test_i01_a_broken_png_is_unreadable_and_its_inflated_text_is_still_read():
+    import struct, zlib
+    ztxt = (b"zTXt", b"Comment\x00\x00" + zlib.compress(b"x" * 50 + b" by " + WORD.encode() + b" " + b"y" * 50))
+    itxt = (b"iTXt", b"Comment\x00\x01\x00\x00\x00" + zlib.compress(b"ana" + b"@company-a.com " + b"y" * 50))
+    cut_chunk = struct.pack(">I", 5000) + b"IDAT" + b"short"  # says 5000 bytes, holds 5
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        (root / "a.png").write_bytes(png_file([IHDR, ztxt]))  # no IEND
+        (root / "b.png").write_bytes(png_file([IHDR, ztxt, itxt]) + cut_chunk)
+        (root / "c.png").write_bytes(png_file([IHDR]))  # nothing private, still not whole
+        (root / "d.png").write_bytes(png_file([IHDR, (b"IEND", b"")]).replace(b"\r\n", b"\n", 1))  # signature damaged
+        (root / "e.docx").write_bytes(zipbytes({"word/media/i.png": png_file([IHDR, ztxt])}))
+        (root / "whole.png").write_bytes(whole_png())
+        r = timed_lint(root, tmp)
+        for f in ("a.png", "b.png", "c.png", "d.png", "e.docx!word/media/i.png"):
+            assert hit(r, f + ":", "unreadable"), (f, out(r))
+        for f in ("a.png", "b.png", "e.docx!word/media/i.png"):
+            assert hit(r, f + ":", "names"), (f, out(r))
+        assert hit(r, "b.png:", "email") and "whole.png" not in out(r) and leak_free(r), out(r)
+
+
+def test_i02_bytes_taken_as_utf16_are_scanned_as_written_too():
+    plain = (f"by {WORD} /" + "Users/ana/x ana" + "@company-a.com ").encode()
+    plain += b" " * (len(plain) % 2)
+    half = b"".join(bytes((c, 0)) for c in b"ordinary words here, nothing else. " * 20)  # no byte order mark
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        (root / "le.txt").write_bytes(b"\xff\xfe" + plain)  # one-byte text behind a mark: reads as other characters
+        (root / "be.txt").write_bytes(b"\xfe\xff" + plain)
+        (root / "none.txt").write_bytes(half + plain)
+        (root / "m.docx").write_bytes(zipbytes({"word/document.xml": b"\xff\xfe" + plain}))
+        (root / "fine.txt").write_bytes("Nothing private: café, नमस्ते.\n".encode("utf-16"))
+        r = timed_lint(root, tmp)
+        for f in ("le.txt", "be.txt", "none.txt", "m.docx!word/document.xml"):
+            for kind in ("names", "path", "email"):
+                assert hit(r, f + ":", kind), (f, kind, out(r))
+        assert "fine.txt" not in out(r) and leak_free(r), out(r)
+
+
+def test_i03_a_zip_behind_other_bytes_is_opened_whatever_the_file_looks_like():
+    import plistlib
+    inner = zipbytes({"notes.txt": "a" * 300 + f"\nby {WORD}\n"})
+    assert WORD.encode() not in inner  # packed: no strings scan can see it
+    png = whole_png()
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        (root / "a.png").write_bytes(png + inner)
+        (root / "b.gif").write_bytes(b"GIF89a\x01\x00\x01\x00" + inner)
+        (root / "c.pyz").write_bytes(b"#!/usr/bin/env python3\n" + inner)
+        (root / "d.docx").write_bytes(zipbytes({"word/media/i.png": png + inner}))
+        (root / "e.plist").write_bytes(plistlib.dumps({"k": png + inner}, fmt=plistlib.FMT_BINARY))
+        (root / "f.png").write_bytes(png + inner.replace(b"PK\x01\x02", b"PK\x01\x00"))  # a zip that does not open
+        (root / "fine.png").write_bytes(png + b"\x00 trailing bytes, no zip PK")
+        r = timed_lint(root, tmp)
+        for f in ("a.png!notes.txt:2", "b.gif!notes.txt:2", "c.pyz!notes.txt:2", "d.docx!word/media/i.png!notes.txt:2"):
+            assert f"{f}: names: [redacted]" in r.stdout, (f, out(r))
+        for f in ("e.plist", "f.png"):
+            assert hit(r, f + ":", "unreadable"), (f, out(r))
+        assert "fine.png" not in out(r) and leak_free(r), out(r)
+
+
+def test_i04_a_hidden_zip_spends_the_budget_of_its_file():
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as d:
+        scanner = synthetic_scanner(pathlib.Path(d))
+        data = b"GIF89a\x01\x00" + zipbytes({"a.txt": "a" * 5000, "b.txt": "b" * 5000})
+        budget = scanner["Budget"]()
+        budget.bytes = 6000
+        hits = scanner["office_hits"]("x.gif", data, budget)
+        assert hits and "unreadable" in hits[0] and budget.bytes < 6000, hits
+        with patch.dict(scanner["main"].__globals__, {"OFFICE_MAX_TOTAL": 6000}), \
+                patch.object(sys, "argv", ["lint", "--generic", "--root", d]):
+            (pathlib.Path(d) / "x.gif").write_bytes(data)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+                status = scanner["main"]()
+        assert status == 1 and "x.gif: unreadable: " in output.getvalue(), output.getvalue()
+
+
+def test_i05_a_member_packed_with_bzip2_or_lzma_is_refused_unopened_and_the_rest_is_read():
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d)
+        root = tmp / "plain"
+        make(root, {"ok.md": "Fine.\n"})
+        for f, method in (("bz.zip", zipfile.ZIP_BZIP2), ("lz.zip", zipfile.ZIP_LZMA)):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("big.txt", bytes(1 << 20), compress_type=method)
+                z.writestr("notes.txt", f"by {WORD}\n")
+            (root / f).write_bytes(buf.getvalue())
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+            z.writestr("plain.txt", "Stored and fine.\n")
+        (root / "stored.zip").write_bytes(buf.getvalue())
+        r = timed_lint(root, tmp)
+        for f in ("bz.zip", "lz.zip"):
+            assert f"{f}!big.txt: unreadable: [redacted]" in r.stdout, (f, out(r))
+            assert f"{f}!notes.txt:1: names: [redacted]" in r.stdout, (f, out(r))
+        assert "stored.zip" not in out(r) and leak_free(r), out(r)
+        scanner = synthetic_scanner(tmp)
+        with patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("unpacked")):
+            one = (root / "bz.zip").read_bytes()
+            infos = zipfile.ZipFile(io.BytesIO(one)).infolist()[:1]
+            with patch.object(zipfile.ZipFile, "infolist", lambda self: infos):
+                members = scanner["office_members"](one, scanner["Budget"]())
+        assert [m[:2] for m in members] == [("big.txt", "unreadable")], members
+
+
+
+def test_i06_emails_are_found_as_the_pattern_finds_them_and_a_long_run_stays_fast():
+    import random
+    import time
+    with tempfile.TemporaryDirectory() as d:
+        scanner = synthetic_scanner(pathlib.Path(d))
+        rng = random.Random(7)
+        for _ in range(20000):
+            text = "".join(rng.choice("ab1.-_@@ ,co\u00e9") for _ in range(rng.randrange(40)))
+            want = [m.span() for m in scanner["RE_EMAIL"].finditer(text)]
+            assert [m.span() for m in scanner["emails"](text)] == want, text
+        began = time.monotonic()
+        assert scanner["strings_hits"]("x", b"\xff\xfe" + b"a" * 400000 + b"!") == []
+        assert time.monotonic() - began < 10  # the pattern alone needs minutes
 
 
 if __name__ == "__main__":

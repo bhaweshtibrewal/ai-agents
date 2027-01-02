@@ -60,7 +60,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ai-performance-coach-agent",
-        "sha": "4d1ca34aea893ed1e1ee4bbbfb1f180fd6dcff6a"
+        "sha": "a915d3e6120b9b347fafc185c9db17b09115e24d"
       },
       "description": "Makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after instruction edits that fix repeated mistakes at the source.",
       "category": "operations"
@@ -70,7 +70,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ai-search-strategist-agent",
-        "sha": "e13429030d4901d4adcba84b32b5a3764759418e"
+        "sha": "f388e36e8ea7f4c175393b63da5c6827827126c8"
       },
       "description": "Plans content that gets a brand quoted and linked by AI answer engines: a buyer question map, answer-first page briefs, first-party facts, page types with matching schema, a quality gate for pages at scale and fixes ranked by distance to being named.",
       "category": "marketing"
@@ -80,7 +80,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ai-visibility-analyst-agent",
-        "sha": "0a7a4860e691f01fbf248907aae1944b81aab464"
+        "sha": "f960c6ddf1c772a0705e6923d1b417489e9883fb"
       },
       "description": "Builds a fixed question set that tests whether AI answer engines name, cite and describe a brand correctly, then scores the saved answers into share of voice, citation rate and accuracy figures that compare month to month.",
       "category": "marketing"

@@ -228,7 +228,7 @@
       "description": "Makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after instruction edits that fix repeated mistakes at the source.",
       "area": "operations",
       "status": "live",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "keywords": [
         "AI agent performance review",
         "AI agent KPIs",
@@ -273,7 +273,7 @@
       "description": "Plans content that gets a brand quoted and linked by AI answer engines: a buyer question map, answer-first page briefs, first-party facts, page types with matching schema, a quality gate for pages at scale and fixes ranked by distance to being named.",
       "area": "marketing",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "type": "crew",
       "job_title": "AI Search Strategist",
       "keywords": [
@@ -318,7 +318,7 @@
       "description": "Builds a fixed question set that tests whether AI answer engines name, cite and describe a brand correctly, then scores the saved answers into share of voice, citation rate and accuracy figures that compare month to month.",
       "area": "marketing",
       "status": "live",
-      "version": "0.6.3",
+      "version": "0.6.4",
       "type": "crew",
       "job_title": "AI Visibility Analyst",
       "keywords": [

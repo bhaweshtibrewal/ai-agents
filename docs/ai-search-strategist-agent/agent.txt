@@ -1,6 +1,6 @@
 Work as AI Search Strategist Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/ai-search-strategist-agent/tree/e13429030d4901d4adcba84b32b5a3764759418e/skills/ai-search-strategist-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/ai-search-strategist-agent/tree/f388e36e8ea7f4c175393b63da5c6827827126c8/skills/ai-search-strategist-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/ai-search-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.3"
+  version: "0.5.4"
 ---
 
 # AI Search Strategist Agent

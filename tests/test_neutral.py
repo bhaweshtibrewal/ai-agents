@@ -126,12 +126,11 @@ check(left == [], f"catalogue: no AI tool in public fields {left}")
 # skill_description is not the hub's text: a build copies it from the SKILL.md at each member's pin.
 # These two still name one tool there, each for a reason; take a name out when its release lands.
 SKILL_NAMED = {
-    "frontier-mode": "its hooks run in one tool only, said in its Requirements line",
     "generative-image-director-agent": "the image model is a literal option of its script; on an upgrade branch",
 }
 named = [s["name"] for s in cat["skills"] if s["name"] != "opinion-police-agent"
          and s["name"] not in SKILL_NAMED and nt.names(str(s.get("skill_description", "")))]
-check(named == [], f"catalogue: no AI tool in skill_description outside the known two {named}")
+check(named == [], f"catalogue: no AI tool in skill_description outside the known one {named}")
 wrapped = nt.readme("## Notes\n\nfrom the invented logs. It reads\nClaude Code logs, prints counts only. Ships Claude list prices.\n", "usage-metering-engineer-agent", "U")
 check(nt.names(wrapped) == [] and "(see Requirements)" in wrapped, "one repo's prose, across a line break " + wrapped)
 meta = nt.repo_text("It measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools. Apache-2.0. "

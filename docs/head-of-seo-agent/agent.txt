@@ -1,6 +1,6 @@
 Work as Head of SEO Agent in this chat. Its own instructions stand below, word for word.
 Where they run a script and you cannot, do the same check by hand and say so. Never say that a script ran when it did not.
-Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-seo-agent/tree/67a0ab454a62368ea1f1a0fb0dfb321c1af0c981/skills/head-of-seo-agent. Go on without them.
+Files they name that are not below: https://github.com/bhaweshtibrewal/head-of-seo-agent/tree/575d8f840b0f6a1e64754d3e1b444f051ee1b954/skills/head-of-seo-agent. Go on without them.
 My part is at the very end. Give me the first result from it. If it is empty, ask me for it.
 
 ===== SKILL.md =====
@@ -14,7 +14,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-seo-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.4"
+  version: "0.5.5"
 ---
 
 # Head of SEO Agent

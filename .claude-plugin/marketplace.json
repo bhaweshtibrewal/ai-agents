@@ -280,7 +280,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/compliance-manager-agent",
-        "sha": "5535abd07ca89f3ed0bf69f7716adcad9cc93354"
+        "sha": "04626826c839708dfc8c3e03b092dd9ba6aa583a"
       },
       "description": "Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review.",
       "category": "legal"
@@ -450,7 +450,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/design-qa-reviewer-agent",
-        "sha": "4a4e6fa33afacb40501889d3babfef539cd44cf4"
+        "sha": "60049e303df11f3f587cfc44715dae9b0c0bdc0a"
       },
       "description": "Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs.",
       "category": "design"
@@ -610,7 +610,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/head-of-seo-agent",
-        "sha": "67a0ab454a62368ea1f1a0fb0dfb321c1af0c981"
+        "sha": "575d8f840b0f6a1e64754d3e1b444f051ee1b954"
       },
       "description": "Plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards, an earned-mentions ladder and a repeatable monthly AI-answer check.",
       "category": "marketing"
@@ -870,7 +870,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/qa-lead-agent",
-        "sha": "d9393503ff0b37330b166d1824f24d2ba8f1ce3a"
+        "sha": "9a2f5735956a74435ae3ac371ec390c3595d4444"
       },
       "description": "Turns each feature's acceptance criteria into a proof plan, sizes proof by risk (money, sign-in, data loss, public pages), judges evidence clause by clause as VERIFIED, PARTIAL or FAILED, ranks bugs as Blocker, Major or Minor, designs release gates you can trust (prove each gate red once, check the deployed product) and keeps a flaky-test register.",
       "category": "engineering"
@@ -1040,7 +1040,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/spreadsheet-automation-engineer-agent",
-        "sha": "d23fd03639ff2d195277ac880251672699fba886"
+        "sha": "7f9ab9216cb9b8dc93f2fd2a9ad3a1fc91e8b95c"
       },
       "description": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet.",
       "category": "operations"
@@ -1130,7 +1130,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/ux-writer-agent",
-        "sha": "9c2f0b694e9675f3931f461f6e539b73e7dd9084"
+        "sha": "1339a906b700e66a44cdf0071d2bc9c1ac58d47f"
       },
       "description": "Writes every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, product emails and the API and tool error messages people or AI agents read.",
       "category": "design"
@@ -1140,7 +1140,7 @@
       "source": {
         "source": "github",
         "repo": "bhaweshtibrewal/vp-go-to-market-agent",
-        "sha": "bd8d010b7c069bedaa09c57f10c5dad6fa639a4b"
+        "sha": "71d2a9bdac1c1e2172382ab5c3372fdd78effacd"
       },
       "description": "Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list.",
       "category": "sales"

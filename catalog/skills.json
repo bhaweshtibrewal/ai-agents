@@ -1195,7 +1195,7 @@
       "description": "Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review.",
       "area": "legal",
       "status": "live",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "keywords": [
         "AI compliance tracking agent",
         "compliance calendar",
@@ -1925,7 +1925,7 @@
       "description": "Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs.",
       "area": "design",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "type": "crew",
       "job_title": "Design QA Reviewer",
       "keywords": [
@@ -2607,7 +2607,7 @@
       "description": "Plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards, an earned-mentions ladder and a repeatable monthly AI-answer check.",
       "area": "marketing",
       "status": "live",
-      "version": "0.5.4",
+      "version": "0.5.5",
       "keywords": [
         "AI SEO strategy agent",
         "AI search visibility",
@@ -3696,7 +3696,7 @@
       "description": "Turns each feature's acceptance criteria into a proof plan, sizes proof by risk (money, sign-in, data loss, public pages), judges evidence clause by clause as VERIFIED, PARTIAL or FAILED, ranks bugs as Blocker, Major or Minor, designs release gates you can trust (prove each gate red once, check the deployed product) and keeps a flaky-test register.",
       "area": "engineering",
       "status": "live",
-      "version": "0.6.3",
+      "version": "0.6.4",
       "keywords": [
         "AI QA lead",
         "test plan",
@@ -4437,7 +4437,7 @@
       "description": "Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet.",
       "area": "operations",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "keywords": [
         "AI spreadsheet automation engineer",
         "Google Sheets automation",
@@ -4821,7 +4821,7 @@
       "description": "Writes every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, product emails and the API and tool error messages people or AI agents read.",
       "area": "design",
       "status": "live",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "keywords": [
         "AI UX writing agent",
         "microcopy",
@@ -4865,7 +4865,7 @@
       "description": "Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list.",
       "area": "sales",
       "status": "live",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "keywords": [
         "AI go-to-market agent",
         "go-to-market plan",

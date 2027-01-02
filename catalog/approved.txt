@@ -249,3 +249,5 @@ social-content-creator-agent a333763404c085a7146c3393fbd9787b7a6b3f68
 product-marketing-manager-agent c60c24b2926c922dc6c403431cb613f17f02a17a
 code-reviewer-agent db8ee9b75f52efd357149ee17d48b957f5a01b32
 frontier-mode 56b0759363d6f20d82b99900b515b9e81d11a4a0
+agency-work-reviewer-agent 6bec9c7d9547ba66304fab353837a175bd826c49
+agent-fleet-dispatcher-agent 6ce63bc9a2a8533c9877a8a568fa2dcb4596ebf1

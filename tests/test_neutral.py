@@ -135,6 +135,9 @@ named = [s["name"] for s in cat["skills"] if s["name"] != "opinion-police-agent"
 check(named == [], f"catalogue: no AI tool in skill_description outside the known three {named}")
 wrapped = nt.readme("## Notes\n\nfrom the invented logs. It reads\nClaude Code logs, prints counts only. Ships Claude list prices.\n", "usage-metering-engineer-agent", "U")
 check(nt.names(wrapped) == [] and "(see Requirements)" in wrapped, "one repo's prose, across a line break " + wrapped)
+meta = nt.repo_text("It measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools. Apache-2.0. "
+                    "Use it: a weekly token report for Claude Code or a similar agent tool, what one run cost.", "token-usage-analyst-agent")
+check(nt.names(meta) == [] and "spends tokens. Apache-2.0." in meta and "report for an AI coding agent, what" in meta, "token-usage description " + meta)
 kept = nt.readme("$ provider_rules.py check --uses gemini,openai\n", "head-of-legal-agent", "H")
 check("--uses gemini,openai" in kept, "literal program input stays")
 check(all(nt.REPO_LINES[k] for k in nt.REPO_LINES) and "fact-checker-agent" not in nt.REPO_LINES, "repo lines")
